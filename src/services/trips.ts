@@ -1,5 +1,10 @@
 import { supabase } from '@/lib/supabase';
-import type { MyTripRow, TripMemberRow } from '@/types/database';
+import type {
+  MyTripRow,
+  TripBalanceRow,
+  TripExpenseRow,
+  TripMemberRow,
+} from '@/types/database';
 
 /**
  * Trips a traveller has joined.
@@ -47,4 +52,46 @@ export async function leaveTrip(groupId: string, memberId: string): Promise<void
     .eq('member_id', memberId);
 
   if (error) throw error;
+}
+
+/**
+ * Shared costs.
+ *
+ * Amounts are minor units throughout — a travel ledger is exactly where float
+ * rounding shows up, so cents never become a decimal on the way in or out.
+ */
+export async function listTripExpenses(groupId: string): Promise<TripExpenseRow[]> {
+  const { data, error } = await supabase
+    .from('trip_expenses')
+    .select('*')
+    .eq('group_id', groupId)
+    .order('created_at', { ascending: false });
+
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function tripBalances(groupId: string): Promise<TripBalanceRow[]> {
+  const { data, error } = await supabase.rpc('trip_balances', { p_group_id: groupId });
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function addTripExpense(params: {
+  groupId: string;
+  description: string;
+  amountCents: number;
+  debtorIds: string[];
+  currency?: string;
+}): Promise<string> {
+  const { data, error } = await supabase.rpc('add_trip_expense', {
+    p_group_id: params.groupId,
+    p_description: params.description.trim(),
+    p_amount_cents: params.amountCents,
+    p_debtor_ids: params.debtorIds,
+    p_currency: params.currency ?? 'EUR',
+  });
+
+  if (error) throw error;
+  return data as string;
 }

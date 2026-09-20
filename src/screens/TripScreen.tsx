@@ -17,6 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ChatInput } from '@/components/chat/ChatInput';
 import { MessageBubble } from '@/components/chat/MessageBubble';
+import { TripCosts } from '@/components/trip/TripCosts';
 import { Avatar } from '@/components/ui/Avatar';
 import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { colors } from '@/constants/theme';
@@ -47,6 +48,7 @@ export function TripScreen() {
   const [members, setMembers] = useState<TripMemberRow[]>([]);
   const [loadingTrip, setLoadingTrip] = useState(true);
   const [showRoster, setShowRoster] = useState(false);
+  const [tab, setTab] = useState<'chat' | 'costs'>('chat');
   const listRef = useRef<FlatList>(null);
 
   const thread = useMemo<Thread>(
@@ -196,54 +198,82 @@ export function TripScreen() {
         </View>
       )}
 
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
-      >
-        {loading ? (
-          <View className="flex-1 items-center justify-center">
-            <ActivityIndicator color={colors.brand} />
-          </View>
-        ) : (
-          <FlatList
-            ref={listRef}
-            data={messages}
-            keyExtractor={(item) => item.id}
-            contentContainerStyle={{ padding: 16, paddingBottom: 8 }}
-            renderItem={({ item }) => {
-              const mine = item.sender_id === userId;
-              return (
-                <View>
-                  {/* In a group thread you need to know who is talking. */}
-                  {mine ? null : (
-                    <Text className="mb-0.5 ml-2 text-[11px] font-semibold text-ink-400">
-                      {nameFor(item.sender_id)}
-                    </Text>
-                  )}
-                  <MessageBubble message={item} mine={mine} />
+      {/* Chat is where the trip gets planned; Costs is where it gets settled. */}
+      <View className="flex-row border-b border-ink-100 px-5">
+        {(['chat', 'costs'] as const).map((value) => {
+          const active = tab === value;
+          return (
+            <Pressable
+              key={value}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
+              onPress={() => setTab(value)}
+              className={`mr-6 border-b-2 py-3 ${
+                active ? 'border-brand-400' : 'border-transparent'
+              }`}
+            >
+              <Text
+                className={`text-sm font-semibold ${active ? 'text-ink-900' : 'text-ink-400'}`}
+              >
+                {value === 'chat' ? 'Chat' : 'Costs'}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {tab === 'costs' ? (
+        <TripCosts groupId={params.groupId} members={members} userId={userId} />
+      ) : (
+        <KeyboardAvoidingView
+          className="flex-1"
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
+        >
+          {loading ? (
+            <View className="flex-1 items-center justify-center">
+              <ActivityIndicator color={colors.brand} />
+            </View>
+          ) : (
+            <FlatList
+              ref={listRef}
+              data={messages}
+              keyExtractor={(item) => item.id}
+              contentContainerStyle={{ padding: 16, paddingBottom: 8 }}
+              renderItem={({ item }) => {
+                const mine = item.sender_id === userId;
+                return (
+                  <View>
+                    {/* In a group thread you need to know who is talking. */}
+                    {mine ? null : (
+                      <Text className="mb-0.5 ml-2 text-[11px] font-semibold text-ink-400">
+                        {nameFor(item.sender_id)}
+                      </Text>
+                    )}
+                    <MessageBubble message={item} mine={mine} />
+                  </View>
+                );
+              }}
+              onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+              ListEmptyComponent={
+                <View className="mt-16 items-center px-10">
+                  <Ionicons name="people-outline" size={40} color={colors.mutedLight} />
+                  <Text className="mt-3 text-center text-sm text-ink-500">
+                    This is the group thread for {params.title}. Everyone who joined sees it —
+                    sort out dates, budget and who books what.
+                  </Text>
                 </View>
-              );
-            }}
-            onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
-            ListEmptyComponent={
-              <View className="mt-16 items-center px-10">
-                <Ionicons name="people-outline" size={40} color={colors.mutedLight} />
-                <Text className="mt-3 text-center text-sm text-ink-500">
-                  This is the group thread for {params.title}. Everyone who joined sees it —
-                  sort out dates, budget and who books what.
-                </Text>
-              </View>
-            }
-          />
-        )}
+              }
+            />
+          )}
 
-        {error ? (
-          <Text className="px-5 pb-1 text-center text-xs text-red-500">{error}</Text>
-        ) : null}
+          {error ? (
+            <Text className="px-5 pb-1 text-center text-xs text-red-500">{error}</Text>
+          ) : null}
 
-        <ChatInput onSend={(content) => void send(content)} sending={sending} />
-      </KeyboardAvoidingView>
+          <ChatInput onSend={(content) => void send(content)} sending={sending} />
+        </KeyboardAvoidingView>
+      )}
     </SafeAreaView>
   );
 }

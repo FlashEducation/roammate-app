@@ -85,3 +85,18 @@ export function initialsFor(name: string | null): string {
 export function pluralize(count: number, singular: string, plural = `${singular}s`): string {
   return `${count} ${count === 1 ? singular : plural}`;
 }
+
+/**
+ * "€12.50" from minor units.
+ *
+ * Money is carried as integer cents everywhere; this is the only place it
+ * becomes a decimal, and only for display.
+ */
+export function formatMoney(cents: number, currency = 'EUR'): string {
+  const symbols: Record<string, string> = { EUR: '\u20AC', USD: '$', GBP: '\u00A3' };
+  const symbol = symbols[currency] ?? `${currency} `;
+  const negative = cents < 0;
+  const absolute = Math.abs(cents);
+  const value = `${Math.floor(absolute / 100)}.${String(absolute % 100).padStart(2, '0')}`;
+  return `${negative ? '-' : ''}${symbol}${value}`;
+}

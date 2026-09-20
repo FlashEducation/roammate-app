@@ -120,6 +120,27 @@ export type MyTripRow = {
   last_message_at: string | null;
 };
 
+export type TripExpenseRow = {
+  id: string;
+  group_id: string;
+  payer_id: string;
+  description: string;
+  /** Minor units — 12.50 EUR is 1250. Never a float. */
+  amount_cents: number;
+  currency: string;
+  created_at: string;
+};
+
+export type TripBalanceRow = {
+  profile_id: string;
+  full_name: string | null;
+  avatar_url: string | null;
+  paid_cents: number;
+  owed_cents: number;
+  /** Positive: the trip owes them. Negative: they owe the trip. */
+  net_cents: number;
+};
+
 export type ConversationRow = {
   match_id: string;
   matched_at: string;
@@ -166,6 +187,15 @@ export type Database = {
         Update: Partial<TripMemberLinkRow>;
         Relationships: [];
       };
+      trip_expenses: {
+        Row: TripExpenseRow;
+        Insert: Omit<TripExpenseRow, 'id' | 'created_at'> & {
+          id?: string;
+          created_at?: string;
+        };
+        Update: Partial<TripExpenseRow>;
+        Relationships: [];
+      };
       blocks: {
         Row: BlockRow;
         Insert: Omit<BlockRow, 'id' | 'created_at'> & { id?: string; created_at?: string };
@@ -197,6 +227,20 @@ export type Database = {
       list_trip_members: {
         Args: { p_group_id: string };
         Returns: TripMemberRow[];
+      };
+      add_trip_expense: {
+        Args: {
+          p_group_id: string;
+          p_description: string;
+          p_amount_cents: number;
+          p_debtor_ids: string[];
+          p_currency?: string;
+        };
+        Returns: string;
+      };
+      trip_balances: {
+        Args: { p_group_id: string };
+        Returns: TripBalanceRow[];
       };
       list_my_trips: {
         Args: Record<never, never>;
