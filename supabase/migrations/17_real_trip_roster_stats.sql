@@ -88,7 +88,18 @@ declare
   v_avatars  text[];
   v_people   integer;
 begin
+  /*
+    A solo traveler has no roster, so these are emptied rather than left alone.
+    Returning early here left them writable on a SOLO row: harmless to today's
+    screens, which only read them for a GROUP, but `member_avatars` is rendered
+    as image URLs in other people's decks, and a column a client can put
+    arbitrary URLs into is not one to leave lying around.
+  */
   if new.profile_type <> 'GROUP' then
+    new.member_avatars  := '{}';
+    new.group_size      := null;
+    new.trip_capacity   := null;
+    new.spots_available := null;
     return new;
   end if;
 

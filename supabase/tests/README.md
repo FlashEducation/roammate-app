@@ -51,4 +51,5 @@ psql "$(supabase status -o env | grep DB_URL | cut -d= -f2-)" \
 | T20–T21 | `delete_my_account` removes profile, swipes and matches |
 | T24–T25 | A report outlives the deletion of the account it is about |
 | R1–R7 | `trip_roster_preview`: visible without membership, honors blocks both ways, carries each member's photo gallery |
+| P1–P6 | Columns a client must not award itself: the Verified badge and a paid Boost, attempted as a signed-in client rather than inspected as grants |
 | S1–S13 | Derived trip numbers: the avatar stack, traveler count and spots left all follow `trip_members`; seats return on removal; the Verified badge cannot be self-awarded |

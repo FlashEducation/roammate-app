@@ -47,5 +47,9 @@ create trigger force_phone_verified
   before insert or update on public.profiles
   for each row execute function public.force_phone_verified();
 
--- The no-op from 05, removed so it stops reading as protection that exists.
--- Nothing depends on it; the trigger above is the guard.
+-- The no-op statement in 05 is left where it is: an applied migration is
+-- history, and editing one rewrites what other environments already ran. It is
+-- inert either way. The trigger above is the guard, and
+-- 11_privilege_columns_test.sql proves it by attempting the write.
+--
+-- The same shape exists in 08 for `boosted_until`; 19 closes that one.
