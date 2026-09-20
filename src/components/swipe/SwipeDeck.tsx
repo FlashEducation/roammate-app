@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import React, { useCallback, useEffect, useImperativeHandle, useMemo } from 'react';
-import { Dimensions, Pressable, Text, View } from 'react-native';
+import { Dimensions, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Extrapolation,
@@ -22,7 +22,25 @@ const SWIPE_THRESHOLD = SCREEN_WIDTH * SWIPE_THRESHOLD_RATIO;
 const FLING_VELOCITY = 800;
 
 const STAMP_BASE = { position: 'absolute', top: 80 } as const;
-const FILL = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const;
+
+/**
+ * Registered styles rather than object literals.
+ *
+ * Every card in the deck used to be handed the *same* literal as the first
+ * entry of its style array. Reanimated writes into the styles it is given, so
+ * one shared object serving several Animated.Views ends up with the cards
+ * fighting over it — the card lays out 0pt tall and the deck looks empty while
+ * it still holds cards. A StyleSheet entry is stable and is not mutated.
+ */
+const styles = StyleSheet.create({
+  fill: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+});
 
 export interface SwipeDeckHandle {
   /** Drives a swipe from the Like / Pass buttons. */
@@ -184,7 +202,7 @@ export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(funct
               key={card.id}
               pointerEvents="none"
               style={[
-                FILL,
+                styles.fill,
                 { transform: [{ scale: 0.88 }, { translateY: 26 }], opacity: 0.7 },
                 isSecond ? secondCardStyle : undefined,
               ]}
@@ -195,7 +213,7 @@ export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(funct
         })}
 
       <GestureDetector gesture={pan}>
-        <Animated.View style={[FILL, topCardStyle]}>
+        <Animated.View style={[styles.fill, topCardStyle]}>
           <ProfileCard profile={top}>
             {/* Reporting has to be reachable wherever a profile is shown, not
                 only once a conversation exists (App Store Guideline 1.2). */}
