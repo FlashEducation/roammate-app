@@ -3,11 +3,33 @@ import type { RealtimeChannel } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
 import type { MessageRow } from '@/types/database';
 
-export async function fetchMessages(matchId: string, limit = 100): Promise<MessageRow[]> {
+/**
+ * A conversation is either a pair (a match) or a trip's shared thread.
+ *
+ * Both live in `messages`; exactly one of match_id / group_id is set, which the
+ * database enforces. Everything below takes the thread rather than an id so a
+ * caller cannot accidentally read one kind as the other.
+ */
+export type Thread = { kind: 'match'; matchId: string } | { kind: 'trip'; groupId: string };
+
+function threadColumn(thread: Thread): 'match_id' | 'group_id' {
+  return thread.kind === 'match' ? 'match_id' : 'group_id';
+}
+
+function threadValue(thread: Thread): string {
+  return thread.kind === 'match' ? thread.matchId : thread.groupId;
+}
+
+/** Stable key for a realtime channel name. */
+export function threadKey(thread: Thread): string {
+  return `${threadColumn(thread)}:${threadValue(thread)}`;
+}
+
+export async function fetchMessages(thread: Thread, limit = 100): Promise<MessageRow[]> {
   const { data, error } = await supabase
     .from('messages')
     .select('*')
-    .eq('match_id', matchId)
+    .eq(threadColumn(thread), threadValue(thread))
     .order('created_at', { ascending: true })
     .limit(limit);
 
@@ -16,16 +38,23 @@ export async function fetchMessages(matchId: string, limit = 100): Promise<Messa
 }
 
 export async function sendMessage(params: {
-  matchId: string;
+  thread: Thread;
   senderId: string;
   content: string;
 }): Promise<MessageRow> {
   const content = params.content.trim();
   if (!content) throw new Error('Message cannot be empty.');
 
+  const { thread } = params;
+
   const { data, error } = await supabase
     .from('messages')
-    .insert({ match_id: params.matchId, sender_id: params.senderId, content })
+    .insert({
+      match_id: thread.kind === 'match' ? thread.matchId : null,
+      group_id: thread.kind === 'trip' ? thread.groupId : null,
+      sender_id: params.senderId,
+      content,
+    })
     .select('*')
     .single();
 
@@ -40,18 +69,18 @@ export async function sendMessage(params: {
  * ever receives rows for the conversation they have open.
  */
 export function subscribeToMessages(
-  matchId: string,
+  thread: Thread,
   onInsert: (message: MessageRow) => void,
 ): RealtimeChannel {
   const channel = supabase
-    .channel(`messages:${matchId}`)
+    .channel(`messages:${threadKey(thread)}`)
     .on(
       'postgres_changes',
       {
         event: 'INSERT',
         schema: 'public',
         table: 'messages',
-        filter: `match_id=eq.${matchId}`,
+        filter: `${threadColumn(thread)}=eq.${threadValue(thread)}`,
       },
       (payload) => onInsert(payload.new as MessageRow),
     )

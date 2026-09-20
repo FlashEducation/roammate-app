@@ -18,6 +18,7 @@ export type RootStackParamList = {
     partnerName: string;
     partnerAvatar: string | null;
   };
+  Trip: { groupId: string; title: string };
   EditProfile: undefined;
   BlockedUsers: undefined;
 };

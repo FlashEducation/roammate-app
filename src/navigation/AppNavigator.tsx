@@ -13,6 +13,7 @@ import { EditProfileScreen } from '@/screens/EditProfileScreen';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { OnboardingScreen } from '@/screens/onboarding/OnboardingScreen';
 import { PhoneVerificationScreen } from '@/screens/PhoneVerificationScreen';
+import { TripScreen } from '@/screens/TripScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -63,6 +64,11 @@ export function AppNavigator() {
             <Stack.Screen
               name="Chat"
               component={ChatScreen}
+              options={{ animation: 'slide_from_right' }}
+            />
+            <Stack.Screen
+              name="Trip"
+              component={TripScreen}
               options={{ animation: 'slide_from_right' }}
             />
             <Stack.Screen

@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import type { RouteProp } from '@react-navigation/native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
   ActionSheetIOS,
   ActivityIndicator,
@@ -26,6 +26,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useChat } from '@/hooks/useChat';
 import type { RootStackParamList } from '@/navigation/types';
 import { unmatch } from '@/services/matches';
+import type { Thread } from '@/services/messages';
 import { blockUser, reportAndBlock, reportUser } from '@/services/moderation';
 import type { ReportReason } from '@/types/database';
 
@@ -37,7 +38,11 @@ export function ChatScreen() {
   const { params } = useRoute<ChatRoute>();
   const { userId } = useAuth();
 
-  const { messages, loading, sending, error, send } = useChat(params.matchId, userId);
+  const thread = useMemo<Thread>(
+    () => ({ kind: 'match', matchId: params.matchId }),
+    [params.matchId],
+  );
+  const { messages, loading, sending, error, send } = useChat(thread, userId);
   const [reportVisible, setReportVisible] = useState(false);
   const [blockVisible, setBlockVisible] = useState(false);
   const listRef = useRef<FlatList>(null);

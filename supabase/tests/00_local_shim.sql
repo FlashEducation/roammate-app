@@ -21,7 +21,10 @@ create table if not exists auth.users (
   created_at timestamptz default now(),
   updated_at timestamptz default now(),
   raw_app_meta_data jsonb default '{}'::jsonb,
-  raw_user_meta_data jsonb default '{}'::jsonb
+  raw_user_meta_data jsonb default '{}'::jsonb,
+  -- The verification mirror in 05 reads these.
+  phone text,
+  phone_confirmed_at timestamptz
 );
 
 -- Test harness stands in for the JWT claim.

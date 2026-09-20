@@ -59,10 +59,18 @@ export type MatchRow = {
 
 export type MessageRow = {
   id: string;
-  match_id: string;
+  /** Exactly one of match_id / group_id is set. */
+  match_id: string | null;
+  group_id: string | null;
   sender_id: string;
   content: string;
   created_at: string;
+};
+
+export type TripMemberLinkRow = {
+  group_id: string;
+  member_id: string;
+  joined_at: string;
 };
 
 export type BlockRow = {
@@ -88,6 +96,28 @@ export type BlockedProfileRow = {
   full_name: string | null;
   avatar_url: string | null;
   blocked_at: string;
+};
+
+export type TripMemberRow = {
+  id: string;
+  full_name: string | null;
+  avatar_url: string | null;
+  phone_verified: boolean;
+  is_organiser: boolean;
+  joined_at: string;
+};
+
+export type MyTripRow = {
+  group_id: string;
+  trip_title: string | null;
+  avatar_url: string | null;
+  destinations: string[];
+  trip_start_date: string | null;
+  trip_end_date: string | null;
+  member_count: number;
+  joined_at: string;
+  last_message: string | null;
+  last_message_at: string | null;
 };
 
 export type ConversationRow = {
@@ -130,6 +160,12 @@ export type Database = {
         Update: Partial<MessageRow>;
         Relationships: [];
       };
+      trip_members: {
+        Row: TripMemberLinkRow;
+        Insert: Omit<TripMemberLinkRow, 'joined_at'> & { joined_at?: string };
+        Update: Partial<TripMemberLinkRow>;
+        Relationships: [];
+      };
       blocks: {
         Row: BlockRow;
         Insert: Omit<BlockRow, 'id' | 'created_at'> & { id?: string; created_at?: string };
@@ -157,6 +193,14 @@ export type Database = {
           p_destination?: string | null;
         };
         Returns: ProfileRow[];
+      };
+      list_trip_members: {
+        Args: { p_group_id: string };
+        Returns: TripMemberRow[];
+      };
+      list_my_trips: {
+        Args: Record<never, never>;
+        Returns: MyTripRow[];
       };
       list_conversations: {
         Args: Record<never, never>;

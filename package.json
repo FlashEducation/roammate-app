@@ -1,7 +1,7 @@
 {
   "name": "roammate",
   "version": "1.0.0",
-  "description": "RoamMate — Travel Better, Together. Swipe-and-match travel app for solo travelers joining group trips.",
+  "description": "RoamMate \u2014 Travel Better, Together. Swipe-and-match travel app for solo travelers joining group trips.",
   "main": "index.ts",
   "private": true,
   "scripts": {
@@ -14,7 +14,7 @@
     "db:reset": "supabase db reset",
     "db:push": "supabase db push",
     "fn:deploy": "supabase functions deploy delete-account",
-    "db:test": "psql -v ON_ERROR_STOP=1 -f supabase/tests/00_local_shim.sql -f supabase/migrations/01_init.sql -f supabase/migrations/02_moderation_and_discovery.sql -f supabase/migrations/03_blocked_list_and_report_retention.sql -f supabase/tests/01_matching_test.sql",
+    "db:test": "psql -v ON_ERROR_STOP=1 -f supabase/tests/00_local_shim.sql -f supabase/migrations/01_init.sql -f supabase/migrations/02_moderation_and_discovery.sql -f supabase/migrations/03_blocked_list_and_report_retention.sql -f supabase/migrations/04_stable_deck_order.sql -f supabase/migrations/05_verification_badge.sql -f supabase/migrations/06_trip_members_and_group_chat.sql -f supabase/tests/01_matching_test.sql -f supabase/tests/02_trip_group_test.sql",
     "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\""
   },
   "dependencies": {

@@ -5,12 +5,22 @@ import {
   fetchMessages,
   sendMessage as sendMessageRequest,
   subscribeToMessages,
+  type Thread,
+  threadKey,
   unsubscribe,
 } from '@/services/messages';
 import type { MessageRow } from '@/types/database';
 
-/** One conversation's messages, backed by a Supabase Realtime channel. */
-export function useChat(matchId: string, senderId: string | null) {
+/**
+ * One conversation's messages, backed by a Supabase Realtime channel.
+ *
+ * Works for both kinds of thread: a match between two travellers and a trip's
+ * shared thread.
+ */
+export function useChat(thread: Thread, senderId: string | null) {
+  // A stable primitive to hang effects off, so passing a fresh object literal
+  // from a screen does not resubscribe on every render.
+  const key = threadKey(thread);
   const [messages, setMessages] = useState<MessageRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
@@ -28,7 +38,7 @@ export function useChat(matchId: string, senderId: string | null) {
 
     void (async () => {
       try {
-        const rows = await fetchMessages(matchId);
+        const rows = await fetchMessages(thread);
         if (active) setMessages(rows);
       } catch (err) {
         if (active) setError(err instanceof Error ? err.message : 'Could not load messages.');
@@ -37,14 +47,15 @@ export function useChat(matchId: string, senderId: string | null) {
       }
     })();
 
-    channelRef.current = subscribeToMessages(matchId, appendUnique);
+    channelRef.current = subscribeToMessages(thread, appendUnique);
 
     return () => {
       active = false;
       void unsubscribe(channelRef.current);
       channelRef.current = null;
     };
-  }, [matchId, appendUnique]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, appendUnique]);
 
   const send = useCallback(
     async (content: string) => {
@@ -53,7 +64,7 @@ export function useChat(matchId: string, senderId: string | null) {
       setSending(true);
       try {
         // Append immediately; the realtime echo is de-duplicated by id.
-        const message = await sendMessageRequest({ matchId, senderId, content });
+        const message = await sendMessageRequest({ thread, senderId, content });
         appendUnique(message);
         setError(null);
       } catch (err) {
@@ -62,7 +73,8 @@ export function useChat(matchId: string, senderId: string | null) {
         setSending(false);
       }
     },
-    [matchId, senderId, sending, appendUnique],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [key, senderId, sending, appendUnique],
   );
 
   return { messages, loading, sending, error, send };

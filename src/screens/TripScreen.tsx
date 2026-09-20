@@ -1,0 +1,249 @@
+import { Ionicons } from '@expo/vector-icons';
+import type { RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  Alert,
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { ChatInput } from '@/components/chat/ChatInput';
+import { MessageBubble } from '@/components/chat/MessageBubble';
+import { Avatar } from '@/components/ui/Avatar';
+import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
+import { colors } from '@/constants/theme';
+import { useAuth } from '@/context/AuthContext';
+import { useChat } from '@/hooks/useChat';
+import type { RootStackParamList } from '@/navigation/types';
+import type { Thread } from '@/services/messages';
+import { getTrip, leaveTrip, listTripMembers } from '@/services/trips';
+import type { ProfileRow, TripMemberRow } from '@/types/database';
+import { formatTripDates, pluralize } from '@/utils/format';
+
+type TripRoute = RouteProp<RootStackParamList, 'Trip'>;
+
+/**
+ * A matched trip, as a place rather than a conversation.
+ *
+ * Matching is pairwise, so before this screen a traveller who joined a
+ * six-person trip only ever saw a 1:1 thread with the organiser — the other
+ * five were invisible. Here the whole roster is visible and everyone shares one
+ * thread.
+ */
+export function TripScreen() {
+  const navigation = useNavigation();
+  const { params } = useRoute<TripRoute>();
+  const { userId } = useAuth();
+
+  const [trip, setTrip] = useState<ProfileRow | null>(null);
+  const [members, setMembers] = useState<TripMemberRow[]>([]);
+  const [loadingTrip, setLoadingTrip] = useState(true);
+  const [showRoster, setShowRoster] = useState(false);
+  const listRef = useRef<FlatList>(null);
+
+  const thread = useMemo<Thread>(
+    () => ({ kind: 'trip', groupId: params.groupId }),
+    [params.groupId],
+  );
+  const { messages, loading, sending, error, send } = useChat(thread, userId);
+
+  useEffect(() => {
+    let active = true;
+
+    void (async () => {
+      try {
+        const [tripRow, roster] = await Promise.all([
+          getTrip(params.groupId),
+          listTripMembers(params.groupId),
+        ]);
+        if (!active) return;
+        setTrip(tripRow);
+        setMembers(roster);
+      } finally {
+        if (active) setLoadingTrip(false);
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [params.groupId]);
+
+  const nameFor = useCallback(
+    (senderId: string) =>
+      members.find((member) => member.id === senderId)?.full_name ?? 'Traveller',
+    [members],
+  );
+
+  const confirmLeave = () => {
+    if (!userId) return;
+
+    Alert.alert(
+      'Leave this trip?',
+      'You will stop seeing the group thread. Your match with the organiser stays.',
+      [
+        { text: 'Stay', style: 'cancel' },
+        {
+          text: 'Leave',
+          style: 'destructive',
+          onPress: () => {
+            void (async () => {
+              try {
+                await leaveTrip(params.groupId, userId);
+                navigation.goBack();
+              } catch (leaveError) {
+                Alert.alert(
+                  'Could not leave the trip',
+                  leaveError instanceof Error ? leaveError.message : 'Please try again.',
+                );
+              }
+            })();
+          },
+        },
+      ],
+    );
+  };
+
+  const dates = formatTripDates(trip?.trip_start_date ?? null, trip?.trip_end_date ?? null);
+
+  return (
+    <SafeAreaView className="flex-1 bg-white" edges={['top', 'bottom']}>
+      <View className="flex-row items-center border-b border-ink-100 px-4 pb-3 pt-1">
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Back"
+          onPress={() => navigation.goBack()}
+          className="pr-2"
+        >
+          <Ionicons name="chevron-back" size={26} color={colors.ink} />
+        </Pressable>
+
+        <Avatar uri={trip?.avatar_url ?? null} name={params.title} size={42} />
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Show who is on this trip"
+          onPress={() => setShowRoster((value) => !value)}
+          className="ml-3 flex-1"
+        >
+          <Text className="text-base font-bold text-ink-900" numberOfLines={1}>
+            {params.title}
+          </Text>
+          <Text className="text-xs text-brand-600">
+            {pluralize(members.length, 'traveller')} · tap to see who
+          </Text>
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Leave trip"
+          onPress={confirmLeave}
+          className="h-10 w-10 items-center justify-center"
+        >
+          <Ionicons name="exit-outline" size={20} color={colors.muted} />
+        </Pressable>
+      </View>
+
+      {/* Trip detail, and the roster on demand. */}
+      {loadingTrip ? (
+        <View className="py-4">
+          <ActivityIndicator color={colors.brand} />
+        </View>
+      ) : (
+        <View className="border-b border-ink-100 bg-ink-100/50 px-5 py-3">
+          <View className="flex-row flex-wrap items-center">
+            {trip?.destinations?.length ? (
+              <View className="mr-4 flex-row items-center">
+                <Ionicons name="location-outline" size={14} color={colors.muted} />
+                <Text className="ml-1.5 text-xs text-ink-500">
+                  {trip.destinations.join(' · ')}
+                </Text>
+              </View>
+            ) : null}
+            {dates ? (
+              <View className="flex-row items-center">
+                <Ionicons name="calendar-outline" size={14} color={colors.muted} />
+                <Text className="ml-1.5 text-xs text-ink-500">{dates}</Text>
+              </View>
+            ) : null}
+          </View>
+
+          {showRoster ? (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mt-3">
+              {members.map((member) => (
+                <View key={member.id} className="mr-4 w-16 items-center">
+                  <Avatar uri={member.avatar_url} name={member.full_name} size={44} />
+                  <Text className="mt-1 text-center text-[11px] text-ink-700" numberOfLines={1}>
+                    {member.is_organiser ? 'Organiser' : (member.full_name ?? 'Traveller')}
+                  </Text>
+                  {member.phone_verified ? (
+                    <View className="mt-0.5">
+                      <VerifiedBadge verified size="sm" />
+                    </View>
+                  ) : null}
+                </View>
+              ))}
+            </ScrollView>
+          ) : null}
+        </View>
+      )}
+
+      <KeyboardAvoidingView
+        className="flex-1"
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
+      >
+        {loading ? (
+          <View className="flex-1 items-center justify-center">
+            <ActivityIndicator color={colors.brand} />
+          </View>
+        ) : (
+          <FlatList
+            ref={listRef}
+            data={messages}
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={{ padding: 16, paddingBottom: 8 }}
+            renderItem={({ item }) => {
+              const mine = item.sender_id === userId;
+              return (
+                <View>
+                  {/* In a group thread you need to know who is talking. */}
+                  {mine ? null : (
+                    <Text className="mb-0.5 ml-2 text-[11px] font-semibold text-ink-400">
+                      {nameFor(item.sender_id)}
+                    </Text>
+                  )}
+                  <MessageBubble message={item} mine={mine} />
+                </View>
+              );
+            }}
+            onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+            ListEmptyComponent={
+              <View className="mt-16 items-center px-10">
+                <Ionicons name="people-outline" size={40} color={colors.mutedLight} />
+                <Text className="mt-3 text-center text-sm text-ink-500">
+                  This is the group thread for {params.title}. Everyone who joined sees it —
+                  sort out dates, budget and who books what.
+                </Text>
+              </View>
+            }
+          />
+        )}
+
+        {error ? (
+          <Text className="px-5 pb-1 text-center text-xs text-red-500">{error}</Text>
+        ) : null}
+
+        <ChatInput onSend={(content) => void send(content)} sending={sending} />
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
