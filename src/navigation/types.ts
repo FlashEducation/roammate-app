@@ -24,6 +24,7 @@ export type RootStackParamList = {
   EditProfile: undefined;
   TripVotes: undefined;
   BlockedUsers: undefined;
+  Credits: undefined;
 };
 
 declare global {

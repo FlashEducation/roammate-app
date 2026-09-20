@@ -31,6 +31,9 @@ type Provider = 'google' | 'apple';
   release. Nothing else on the screen depends on which photo this is.
 */
 const HERO = require('../../assets/hero-sunset.jpg');
+/* Country outlines, white on transparent — see scripts/build-world-map.mjs. */
+const WORLD_MAP = require('../../assets/world-map.png');
+const WORLD_MAP_ASPECT = 1010 / 666;
 const HERO_W = 941;
 const HERO_H = 398;
 /** Where the group of travelers is centred in the source, in source pixels. */
@@ -268,6 +271,35 @@ export function LoginScreen() {
         />
       </View>
 
+      <View
+        style={[
+          styles.worldMap,
+          // Anchored so Europe lands beside the wordmark and Africa under the
+          // plane; the western hemisphere runs off the left edge unseen.
+          { width: width * 1.55, height: (width * 1.55) / WORLD_MAP_ASPECT, right: -width * 0.34 },
+        ]}
+        pointerEvents="none"
+        accessibilityElementsHidden
+      >
+        <Image
+          source={WORLD_MAP}
+          style={styles.worldMapImage}
+          resizeMode="stretch"
+        />
+        <LinearGradient
+          colors={['rgba(10,27,46,0)', 'rgba(10,27,46,0)', PAGE_TOP]}
+          locations={[0, 0.45, 1]}
+          style={StyleSheet.absoluteFill}
+        />
+        <LinearGradient
+          colors={[PAGE_TOP, 'rgba(10,27,46,0)']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          locations={[0.3, 0.62]}
+          style={StyleSheet.absoluteFill}
+        />
+      </View>
+
       <View style={styles.flightPath} pointerEvents="none">
         <FlightPath width={width} />
         <Ionicons
@@ -292,19 +324,30 @@ export function LoginScreen() {
         </View>
 
         <View className="mt-9">
-          <Text className="text-[44px] font-extrabold leading-[50px] text-white">
+          <Text className="text-[40px] font-extrabold leading-[46px] text-white">
             Swipe solo.
           </Text>
-          <Text className="text-[44px] font-extrabold leading-[50px] text-white">
+          <Text className="text-[40px] font-extrabold leading-[46px] text-white">
             Join <Text style={styles.accent}>group trips.</Text>
           </Text>
 
-          <Text
-            style={[script, styles.scriptTopRight]}
-            className="absolute right-0 -top-3 text-right text-[18px] leading-[18px] text-brand-100"
-          >
-            Good{'\n'}People{'\n'}Further{'\n'}Places
-          </Text>
+          <View style={styles.scriptTopRight} className="absolute -right-1 -top-7 items-end">
+            <Text
+              style={script}
+              className="text-right text-[18px] leading-[18px] text-brand-100"
+            >
+              Good{'\n'}People{'\n'}Further{'\n'}Places
+            </Text>
+            <Svg width={40} height={10} viewBox="0 0 40 10" style={styles.swash}>
+              <Path
+                d="M2 6 C 11 2, 23 9, 38 3"
+                stroke="#A5F3FC"
+                strokeWidth={1.6}
+                strokeLinecap="round"
+                fill="none"
+              />
+            </Svg>
+          </View>
         </View>
 
         <Text className="mt-4 pr-2 text-[17px] leading-6 text-white/85">
@@ -379,6 +422,19 @@ const styles = StyleSheet.create({
     bottom: 0,
     height: '48%',
   },
+  worldMap: {
+    position: 'absolute',
+    top: -30,
+    opacity: 0.13,
+  },
+  worldMapImage: {
+    width: '100%',
+    height: '100%',
+  },
+  swash: {
+    marginTop: 1,
+    marginRight: 2,
+  },
   flightPath: {
     position: 'absolute',
     top: 0,
@@ -387,10 +443,13 @@ const styles = StyleSheet.create({
     height: 260,
   },
   plane: {
+    // On the path, not beside it: the curve passes through roughly (w-58, 78)
+    // and climbs at about 35° there, so the plane sits at that point and
+    // banks to match.
     position: 'absolute',
-    right: 46,
-    top: 96,
-    transform: [{ rotate: '-22deg' }],
+    right: 44,
+    top: 62,
+    transform: [{ rotate: '-35deg' }],
   },
   accent: {
     color: '#7FE7F5',

@@ -266,6 +266,11 @@ export function ProfileScreen() {
             onPress={() => openLink(TERMS_URL)}
           />
           <Row
+            icon="ribbon-outline"
+            label="Licences & credits"
+            onPress={() => navigation.navigate('Credits')}
+          />
+          <Row
             icon="mail-outline"
             label="Contact support"
             trailing={SUPPORT_EMAIL}

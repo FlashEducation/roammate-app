@@ -10,6 +10,7 @@ import { MainTabNavigator } from '@/navigation/MainTabNavigator';
 import type { RootStackParamList } from '@/navigation/types';
 import { BlockedUsersScreen } from '@/screens/BlockedUsersScreen';
 import { ChatScreen } from '@/screens/ChatScreen';
+import { CreditsScreen } from '@/screens/CreditsScreen';
 import { EditProfileScreen } from '@/screens/EditProfileScreen';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { OnboardingScreen } from '@/screens/onboarding/OnboardingScreen';
@@ -147,6 +148,15 @@ export function AppNavigator() {
               options={{
                 headerShown: true,
                 title: 'Who joins the trip',
+                animation: 'slide_from_right',
+              }}
+            />
+            <Stack.Screen
+              name="Credits"
+              component={CreditsScreen}
+              options={{
+                headerShown: true,
+                title: 'Licences & credits',
                 animation: 'slide_from_right',
               }}
             />
