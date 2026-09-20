@@ -28,6 +28,8 @@ export type ProfileRow = {
   destinations: string[];
   budget_range: string | null;
   is_onboarded: boolean;
+  /** Set by the service role when a boost is purchased. */
+  boosted_until: string | null;
   /** Mirrored from auth.users by a trigger; the number itself never leaves auth. */
   phone_verified: boolean;
   created_at: string;
@@ -241,6 +243,34 @@ export type Database = {
       trip_balances: {
         Args: { p_group_id: string };
         Returns: TripBalanceRow[];
+      };
+      is_plus: {
+        Args: { p_user_id?: string };
+        Returns: boolean;
+      };
+      likes_used_today: {
+        Args: { p_user_id?: string };
+        Returns: number;
+      };
+      daily_like_allowance: {
+        Args: Record<never, never>;
+        Returns: number;
+      };
+      who_liked_me: {
+        Args: Record<never, never>;
+        Returns: {
+          id: string;
+          full_name: string | null;
+          avatar_url: string | null;
+          profile_type: ProfileType;
+          trip_title: string | null;
+          phone_verified: boolean;
+          liked_at: string;
+        }[];
+      };
+      likes_waiting_count: {
+        Args: Record<never, never>;
+        Returns: number;
       };
       list_my_trips: {
         Args: Record<never, never>;

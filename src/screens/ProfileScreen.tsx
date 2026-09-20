@@ -204,6 +204,19 @@ export function ProfileScreen() {
           ) : null}
         </View>
 
+        <Section title="RoamMate+">
+          <Row
+            icon="heart-outline"
+            label="See who liked you"
+            onPress={() => navigation.navigate('WhoLikedYou')}
+          />
+          <Row
+            icon="sparkles-outline"
+            label="Upgrade to RoamMate+"
+            onPress={() => navigation.navigate('Paywall', undefined)}
+          />
+        </Section>
+
         <Section title="Your profile">
           <Row
             icon="create-outline"

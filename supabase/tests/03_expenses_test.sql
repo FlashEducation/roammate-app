@@ -1,6 +1,11 @@
 \set ON_ERROR_STOP on
 \pset pager off
 
+-- Each suite starts from the superuser role: the previous file may have
+-- left the session acting as `authenticated`.
+reset role;
+reset app.current_user_id;
+
 -- Shared costs: even splits, the remainder, netting, and who may see a ledger.
 
 insert into auth.users (id, email) values

@@ -1,6 +1,11 @@
 \set ON_ERROR_STOP on
 \pset pager off
 
+-- Each suite starts from the superuser role: the previous file may have
+-- left the session acting as `authenticated`.
+reset role;
+reset app.current_user_id;
+
 -- Trip membership and the shared thread: joining, the roster, and who can
 -- read or post in a trip that is not theirs.
 

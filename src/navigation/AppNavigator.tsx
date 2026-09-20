@@ -12,8 +12,10 @@ import { ChatScreen } from '@/screens/ChatScreen';
 import { EditProfileScreen } from '@/screens/EditProfileScreen';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { OnboardingScreen } from '@/screens/onboarding/OnboardingScreen';
+import { PaywallScreen } from '@/screens/PaywallScreen';
 import { PhoneVerificationScreen } from '@/screens/PhoneVerificationScreen';
 import { TripScreen } from '@/screens/TripScreen';
+import { WhoLikedYouScreen } from '@/screens/WhoLikedYouScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -65,6 +67,16 @@ export function AppNavigator() {
               name="Chat"
               component={ChatScreen}
               options={{ animation: 'slide_from_right' }}
+            />
+            <Stack.Screen
+              name="WhoLikedYou"
+              component={WhoLikedYouScreen}
+              options={{ headerShown: true, title: 'Likes you', animation: 'slide_from_right' }}
+            />
+            <Stack.Screen
+              name="Paywall"
+              component={PaywallScreen}
+              options={{ animation: 'slide_from_bottom', presentation: 'modal' }}
             />
             <Stack.Screen
               name="Trip"

@@ -24,6 +24,7 @@ import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { useDeck } from '@/hooks/useDeck';
 import type { RootStackParamList } from '@/navigation/types';
+import { isDailyLikeLimit } from '@/services/billing';
 import { blockUser, reportAndBlock, reportUser } from '@/services/moderation';
 import { recordSwipe } from '@/services/swipes';
 import type { ProfileRow, ProfileType, ReportReason, SwipeDirection } from '@/types/database';
@@ -70,6 +71,14 @@ export function HomeScreen() {
         // The card was removed optimistically and the write did not land, so
         // put it back rather than quietly dropping the profile from the deck.
         restoreTop(target);
+
+        // Running out of likes is not a failure to apologise for — it is the
+        // moment the upgrade is worth something.
+        if (isDailyLikeLimit(swipeError)) {
+          navigation.navigate('Paywall', { reason: 'likes' });
+          return;
+        }
+
         Alert.alert(
           'That swipe did not save',
           swipeError instanceof Error
@@ -78,7 +87,7 @@ export function HomeScreen() {
         );
       }
     },
-    [userId, consumeTop, restoreTop],
+    [userId, consumeTop, restoreTop, navigation],
   );
 
   /**
