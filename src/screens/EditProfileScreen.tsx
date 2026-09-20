@@ -29,6 +29,7 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { upsertProfile } from '@/services/profiles';
 import { pickAvatar, pickPhotos, uploadAvatar, uploadPhotos } from '@/services/storage';
+import { pluralize } from '@/utils/format';
 
 export function EditProfileScreen() {
   const navigation = useNavigation();
@@ -43,9 +44,9 @@ export function EditProfileScreen() {
   const [tripTitle, setTripTitle] = useState(profile?.trip_title ?? '');
   const [tripStart, setTripStart] = useState(profile?.trip_start_date ?? '');
   const [tripEnd, setTripEnd] = useState(profile?.trip_end_date ?? '');
-  const [spots, setSpots] = useState(
-    profile?.spots_available !== null && profile?.spots_available !== undefined
-      ? String(profile.spots_available)
+  const [capacity, setCapacity] = useState(
+    profile?.trip_capacity !== null && profile?.trip_capacity !== undefined
+      ? String(profile.trip_capacity)
       : '',
   );
   const [photos, setPhotos] = useState<string[]>(profile?.photos ?? []);
@@ -124,7 +125,7 @@ export function EditProfileScreen() {
 
     setSaving(true);
     try {
-      const parsedSpots = Number.parseInt(spots, 10);
+      const parsedCapacity = Number.parseInt(capacity, 10);
       const saved = await upsertProfile(userId, {
         full_name: fullName.trim(),
         bio: bio.trim() || null,
@@ -136,7 +137,9 @@ export function EditProfileScreen() {
         ...(isGroup
           ? {
               trip_title: tripTitle.trim() || null,
-              spots_available: Number.isFinite(parsedSpots) ? parsedSpots : null,
+              // Spots left and the traveler count are counted from the roster
+              // against this, in the database — never sent from here.
+              trip_capacity: Number.isFinite(parsedCapacity) ? parsedCapacity : null,
               // Only write a complete date; a half-typed one is not a change.
               trip_start_date: /^\d{4}-\d{2}-\d{2}$/.test(tripStart) ? tripStart : null,
               trip_end_date: /^\d{4}-\d{2}-\d{2}$/.test(tripEnd) ? tripEnd : null,
@@ -249,14 +252,19 @@ export function EditProfileScreen() {
               />
 
               <Text className="mb-2 mt-4 text-sm font-semibold text-ink-900">
-                Spots still open
+                How many travelers, including you
               </Text>
               <TextInput
-                value={spots}
-                onChangeText={(value) => setSpots(value.replace(/[^0-9]/g, '').slice(0, 2))}
+                value={capacity}
+                onChangeText={(value) => setCapacity(value.replace(/[^0-9]/g, '').slice(0, 2))}
                 keyboardType="number-pad"
                 className="rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
               />
+              <Text className="mt-1.5 text-xs text-ink-400">
+                {profile?.spots_available === null || profile?.spots_available === undefined
+                  ? 'Spots left are counted as people join.'
+                  : `${pluralize(profile.spots_available, 'spot')} left right now.`}
+              </Text>
 
               <View className="mt-4">
                 <DateField label="Start date" value={tripStart} onChange={setTripStart} />

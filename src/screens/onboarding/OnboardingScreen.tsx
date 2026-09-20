@@ -35,11 +35,10 @@ function emptyDraft(fullName: string | null, avatarUrl: string | null): Onboardi
     bio: '',
     avatarUri: avatarUrl,
     profileType: 'SOLO',
-    groupSize: '',
+    tripCapacity: '',
     tripTitle: '',
     tripStartDate: '',
     tripEndDate: '',
-    spotsAvailable: '',
     travelStyles: [],
     budgetRange: null,
     destinations: [],
@@ -59,7 +58,7 @@ function validateStep(step: number, draft: OnboardingDraft): string | null {
 
   if (step === 1) {
     if (draft.profileType !== 'GROUP') return null;
-    const size = Number.parseInt(draft.groupSize, 10);
+    const size = Number.parseInt(draft.tripCapacity, 10);
     if (!Number.isFinite(size) || size < 2) return 'A group trip needs at least 2 travelers.';
     if (!draft.tripTitle.trim()) return 'Give your trip a name.';
     for (const [label, value] of [
@@ -90,8 +89,7 @@ function validateStep(step: number, draft: OnboardingDraft): string | null {
 
 function toProfilePatch(draft: OnboardingDraft): ProfileUpdate {
   const isGroup = draft.profileType === 'GROUP';
-  const groupSize = Number.parseInt(draft.groupSize, 10);
-  const spots = Number.parseInt(draft.spotsAvailable, 10);
+  const capacity = Number.parseInt(draft.tripCapacity, 10);
 
   return {
     full_name: draft.fullName.trim(),
@@ -99,14 +97,15 @@ function toProfilePatch(draft: OnboardingDraft): ProfileUpdate {
     bio: draft.bio.trim() || null,
     avatar_url: draft.avatarUri,
     profile_type: draft.profileType,
-    group_size: isGroup && Number.isFinite(groupSize) ? groupSize : null,
+    // group_size and spots_available are counted from the roster against this
+    // capacity, in the database. Sending them would be sending a guess.
+    trip_capacity: isGroup && Number.isFinite(capacity) ? capacity : null,
     travel_styles: draft.travelStyles,
     destinations: draft.destinations,
     budget_range: draft.budgetRange,
     trip_title: isGroup ? draft.tripTitle.trim() || null : null,
     trip_start_date: isGroup && draft.tripStartDate ? draft.tripStartDate : null,
     trip_end_date: isGroup && draft.tripEndDate ? draft.tripEndDate : null,
-    spots_available: isGroup && Number.isFinite(spots) ? spots : null,
   };
 }
 

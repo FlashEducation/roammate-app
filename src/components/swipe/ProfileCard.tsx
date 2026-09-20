@@ -57,11 +57,19 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
   const destinations = profile.destinations.filter(Boolean);
   const tags = profile.travel_styles.slice(0, 5);
 
+  /*
+    The stack is the travelers who have joined; `group_size` counts them plus
+    the organizer, so the overflow is whoever the row could not fit. With an
+    empty roster that arithmetic yields a lone "+1" chip standing for the
+    organizer, which reads as a hidden person rather than an empty trip — so
+    an empty roster says so in words instead.
+  */
   const memberAvatars = profile.member_avatars.slice(0, 4);
   const memberOverflow = Math.max(
     (profile.group_size ?? profile.member_avatars.length) - memberAvatars.length,
     0,
   );
+  const rosterIsEmpty = profile.member_avatars.length === 0;
 
   return (
     <View className="flex-1 overflow-hidden rounded-card bg-white shadow-lg shadow-ink-900/20">
@@ -171,14 +179,30 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
         {isGroup ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`See who is going on ${title}`}
+            accessibilityLabel={
+              rosterIsEmpty
+                ? `Nobody has joined ${title} yet. See the organizer.`
+                : `See who is going on ${title}`
+            }
             onPress={() => onViewRoster?.(profile)}
             disabled={!onViewRoster}
             hitSlop={6}
             className="mt-3 flex-row items-center self-start rounded-full bg-ink-100 py-1 pl-1 pr-3"
           >
-            <AvatarStack uris={memberAvatars} extraCount={memberOverflow} size={26} />
-            <Text className="ml-2 text-xs font-semibold text-ink-700">See who's going</Text>
+            {rosterIsEmpty ? (
+              <View className="ml-2 h-[26px] justify-center">
+                <Text className="text-xs font-semibold text-ink-700">
+                  Be the first to join
+                </Text>
+              </View>
+            ) : (
+              <>
+                <AvatarStack uris={memberAvatars} extraCount={memberOverflow} size={26} />
+                <Text className="ml-2 text-xs font-semibold text-ink-700">
+                  See who's going
+                </Text>
+              </>
+            )}
             <Ionicons
               name="chevron-forward"
               size={13}

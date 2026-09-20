@@ -103,22 +103,18 @@ export function StepProfileType({ draft, update }: StepProfileTypeProps) {
             onChangeText={(value) => update({ tripTitle: value })}
             placeholder="Greek Islands Adventure"
           />
+          {/*
+            One number, not two. Asking for a group size AND spots still open
+            invited them to disagree, and nothing moved either as people
+            joined. Spots left is now counted from the roster against this.
+          */}
           <Field
-            label="Group size"
-            value={draft.groupSize}
+            label="How many travelers, including you"
+            value={draft.tripCapacity}
             onChangeText={(value) =>
-              update({ groupSize: value.replace(/[^0-9]/g, '').slice(0, 2) })
+              update({ tripCapacity: value.replace(/[^0-9]/g, '').slice(0, 2) })
             }
             placeholder="6"
-            keyboardType="number-pad"
-          />
-          <Field
-            label="Spots still open"
-            value={draft.spotsAvailable}
-            onChangeText={(value) =>
-              update({ spotsAvailable: value.replace(/[^0-9]/g, '').slice(0, 2) })
-            }
-            placeholder="2"
             keyboardType="number-pad"
           />
           <View className="mt-4">

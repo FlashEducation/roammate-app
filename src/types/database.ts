@@ -25,6 +25,7 @@ export type ProfileRow = {
   bio: string | null;
   age: number | null;
   profile_type: ProfileType;
+  /** Counted from the roster: 1 organizer + joined travelers. Not writable. */
   group_size: number | null;
   travel_styles: string[];
   destinations: string[];
@@ -39,7 +40,11 @@ export type ProfileRow = {
   trip_title: string | null;
   trip_start_date: string | null;
   trip_end_date: string | null;
+  /** Total travelers the trip is for, organizer included. The one an organizer sets. */
+  trip_capacity: number | null;
+  /** Counted as trip_capacity - group_size. Not writable. */
   spots_available: number | null;
+  /** The joined travelers' photos, in joining order. Not writable. */
   member_avatars: string[];
 };
 

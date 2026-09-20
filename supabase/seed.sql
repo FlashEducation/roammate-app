@@ -61,16 +61,17 @@ set
   bio = v.bio,
   age = v.age,
   profile_type = v.profile_type::public.profile_type,
-  group_size = v.group_size,
   travel_styles = v.travel_styles,
   destinations = v.destinations,
   budget_range = v.budget_range,
   trip_title = v.trip_title,
   trip_start_date = v.trip_start_date,
   trip_end_date = v.trip_end_date,
-  spots_available = v.spots_available,
+  -- The one occupancy number a human sets. group_size, spots_available and
+  -- member_avatars are counted from trip_members by a trigger; assigning them
+  -- here is how the card ended up advertising faces belonging to nobody.
+  trip_capacity = v.group_size,
   avatar_url = v.avatar_url,
-  member_avatars = v.member_avatars,
   -- A small gallery so the card's photo paging has something to page through.
   photos = case
     when v.profile_type = 'GROUP' then array[
@@ -88,36 +89,60 @@ set
 from ranked r
 join (
   values
-    (1, 'Greek Islands Crew', 'Six of us island hopping through the Cyclades. Good people, great places.', null::int, 'GROUP', 6, array['Island Hopping','Beaches','Local Culture','Foodie'], array['Santorini','Naxos','Paros'], '$$', 'Greek Islands Adventure', current_date + 21, current_date + 28, 8, 'https://picsum.photos/seed/roammate-santorini-blue/900/800', array['https://i.pravatar.cc/400?img=11','https://i.pravatar.cc/400?img=12','https://i.pravatar.cc/400?img=13','https://i.pravatar.cc/400?img=14']),
-    (2, 'Croatia Trekking Crew', 'Hiking the Dalmatian coast and swimming after every summit.', null::int, 'GROUP', 5, array['Hiking','Nature','Adventure','Social Vibes'], array['Split','Hvar','Dubrovnik'], '$$', 'Trekking in Croatia', current_date + 45, current_date + 52, 3, 'https://picsum.photos/seed/roammate-dalmatian-coast/900/800', array['https://i.pravatar.cc/400?img=15','https://i.pravatar.cc/400?img=16','https://i.pravatar.cc/400?img=17']),
-    (3, 'Lisbon Food Week', 'Eating our way across Lisbon and Porto. Pastel de nata count: high.', null::int, 'GROUP', 4, array['Foodie','Nightlife','Local Culture'], array['Lisbon','Porto'], '$$$', 'Lisbon Food Week', current_date + 80, current_date + 87, 2, 'https://picsum.photos/seed/roammate-lisbon-tram/900/800', array['https://i.pravatar.cc/400?img=18','https://i.pravatar.cc/400?img=19','https://i.pravatar.cc/400?img=20']),
-    (4, 'Iceland Ring Road', 'Campervans, waterfalls and absolutely no sleep schedule.', null::int, 'GROUP', 4, array['Adventure','Nature','Hiking'], array['Reykjavik','Vik','Akureyri'], '$$$', 'Iceland Ring Road', current_date + 30, current_date + 40, 2, 'https://picsum.photos/seed/roammate-iceland-falls/900/800', array['https://i.pravatar.cc/400?img=21','https://i.pravatar.cc/400?img=22']),
-    (5, 'Morocco Desert Run', 'Marrakech markets then two nights under the stars in Merzouga.', null::int, 'GROUP', 7, array['Adventure','Local Culture','Budget'], array['Marrakech','Fes','Merzouga'], '$$', 'Sahara & Souks', current_date + 60, current_date + 70, 3, 'https://picsum.photos/seed/roammate-sahara-dunes/900/800', array['https://i.pravatar.cc/400?img=23','https://i.pravatar.cc/400?img=24','https://i.pravatar.cc/400?img=25','https://i.pravatar.cc/400?img=26']),
-    (6, 'Japan Cherry Blossom', 'Tokyo to Kyoto by rail, chasing sakura and ramen.', null::int, 'GROUP', 6, array['Local Culture','Foodie','Nature'], array['Tokyo','Kyoto','Osaka'], '$$$', 'Japan in Bloom', current_date + 120, current_date + 134, 1, 'https://picsum.photos/seed/roammate-kyoto-blossom/900/800', array['https://i.pravatar.cc/400?img=27','https://i.pravatar.cc/400?img=28','https://i.pravatar.cc/400?img=29']),
-    (7, 'Vietnam Coast Riders', 'Motorbiking Hanoi to Ho Chi Minh. Helmets provided, nerves not.', null::int, 'GROUP', 5, array['Adventure','Budget','Backpacking'], array['Hanoi','Hue','Ho Chi Minh City'], '$', 'Vietnam Coast to Coast', current_date + 95, current_date + 112, 4, 'https://picsum.photos/seed/roammate-halong-bay/900/800', array['https://i.pravatar.cc/400?img=30','https://i.pravatar.cc/400?img=31','https://i.pravatar.cc/400?img=32']),
-    (8, 'Peru Inca Trail', 'Four day trek to Machu Picchu with a rest day in Cusco.', null::int, 'GROUP', 8, array['Hiking','Adventure','Nature'], array['Cusco','Machu Picchu'], '$$', 'Inca Trail Trek', current_date + 75, current_date + 84, 2, 'https://picsum.photos/seed/roammate-machu-picchu/900/800', array['https://i.pravatar.cc/400?img=33','https://i.pravatar.cc/400?img=34','https://i.pravatar.cc/400?img=35','https://i.pravatar.cc/400?img=36']),
-    (9, 'Norway Fjords', 'Chasing aurora above the Arctic Circle in February.', null::int, 'GROUP', 4, array['Nature','Adventure','Luxury'], array['Tromso','Lofoten'], '$$$$', 'Fjords & Northern Lights', current_date + 150, current_date + 160, 2, 'https://picsum.photos/seed/roammate-lofoten-aurora/900/800', array['https://i.pravatar.cc/400?img=37','https://i.pravatar.cc/400?img=38']),
-    (10, 'Thailand Island Hop', 'Full moon party then somewhere much quieter to recover.', null::int, 'GROUP', 6, array['Beaches','Nightlife','Budget'], array['Koh Phangan','Koh Tao','Krabi'], '$', 'Thai Island Hopping', current_date + 40, current_date + 55, 5, 'https://picsum.photos/seed/roammate-krabi-longtail/900/800', array['https://i.pravatar.cc/400?img=39','https://i.pravatar.cc/400?img=40','https://i.pravatar.cc/400?img=41']),
-    (11, 'Colombia Coffee Run', 'Medellin, Salento and every finca in between.', null::int, 'GROUP', 5, array['Foodie','Local Culture','Budget'], array['Medellin','Salento','Cartagena'], '$$', 'Colombia Coffee Trail', current_date + 65, current_date + 78, 3, 'https://picsum.photos/seed/roammate-salento-valley/900/800', array['https://i.pravatar.cc/400?img=42','https://i.pravatar.cc/400?img=43','https://i.pravatar.cc/400?img=44']),
-    (12, 'Italy Amalfi Crew', 'Boats, lemons and far too much pasta.', null::int, 'GROUP', 6, array['Beaches','Foodie','Luxury'], array['Naples','Positano','Capri'], '$$$', 'Amalfi Coast Summer', current_date + 50, current_date + 58, 2, 'https://picsum.photos/seed/roammate-amalfi-cliffs/900/800', array['https://i.pravatar.cc/400?img=45','https://i.pravatar.cc/400?img=46','https://i.pravatar.cc/400?img=47']),
-    (13, 'Alex', 'Solo traveler, 3 continents this year. Always up for a sunrise hike.', 28, 'SOLO', null, array['Backpacking','Budget','Adventure'], array['Greece','Croatia','Albania'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=51', array[]::text[]),
-    (14, 'Maya', 'Photographer chasing good light and better street food.', 31, 'SOLO', null, array['Foodie','Local Culture','Luxury'], array['Japan','Vietnam','Portugal'], '$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=52', array[]::text[]),
-    (15, 'Sam', 'Remote worker splitting long stays. Looking for people to share costs with.', 26, 'SOLO', null, array['Budget','Backpacking','Nightlife'], array['Mexico','Colombia','Portugal'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=53', array[]::text[]),
-    (16, 'Priya', 'Climber and coffee snob. Will detour for good bouldering.', 29, 'SOLO', null, array['Adventure','Hiking','Foodie'], array['Spain','Greece','Thailand'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=54', array[]::text[]),
-    (17, 'Tom', 'Two weeks off a year and I intend to use them properly.', 34, 'SOLO', null, array['Luxury','Beaches','Foodie'], array['Italy','Croatia','Greece'], '$$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=55', array[]::text[]),
-    (18, 'Yuki', 'First big solo trip. Nervous but going anyway.', 25, 'SOLO', null, array['Budget','Local Culture','Nature'], array['Vietnam','Thailand','Indonesia'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=56', array[]::text[]),
-    (19, 'Lena', 'Diving instructor between contracts. Ask me about wrecks.', 30, 'SOLO', null, array['Beaches','Adventure','Nature'], array['Indonesia','Philippines','Egypt'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=57', array[]::text[]),
-    (20, 'Marco', 'Chef. I plan trips entirely around markets.', 27, 'SOLO', null, array['Foodie','Local Culture','Nightlife'], array['Peru','Mexico','Japan'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=58', array[]::text[]),
-    (21, 'Aisha', 'Slow travel only. One city, one month, no rush.', 32, 'SOLO', null, array['Local Culture','Budget','Foodie'], array['Morocco','Turkey','Portugal'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=59', array[]::text[]),
-    (22, 'Ben', 'Just finished uni, have a rail pass and no plan.', 24, 'SOLO', null, array['Backpacking','Budget','Nightlife'], array['Germany','Czechia','Poland'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=60', array[]::text[]),
-    (23, 'Sofia', 'Trail runner. Happiest at altitude.', 33, 'SOLO', null, array['Hiking','Nature','Adventure'], array['Peru','Nepal','Norway'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=61', array[]::text[]),
-    (24, 'Kwame', 'Music festivals across three continents this year.', 29, 'SOLO', null, array['Nightlife','Social Vibes','Budget'], array['Spain','Netherlands','Brazil'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=62', array[]::text[]),
-    (25, 'Elena', 'Architect. I travel for buildings and stay for the food.', 35, 'SOLO', null, array['Local Culture','Foodie','Luxury'], array['Italy','Japan','Spain'], '$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=63', array[]::text[]),
-    (26, 'Diego', 'Surf, sleep, repeat. Cheapest possible everything.', 22, 'SOLO', null, array['Beaches','Budget','Backpacking'], array['Portugal','Morocco','Indonesia'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=64', array[]::text[]),
-    (27, 'Hannah', 'Wildlife vet. Safaris are work but I never say no.', 28, 'SOLO', null, array['Nature','Adventure','Local Culture'], array['Kenya','South Africa','Namibia'], '$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=65', array[]::text[]),
-    (28, 'Omar', 'Long distance cyclist. Panniers, not suitcases.', 31, 'SOLO', null, array['Adventure','Budget','Nature'], array['Turkey','Georgia','Iran'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=66', array[]::text[]),
-    (29, 'Freya', 'Yoga teacher doing retreats and cheap flights.', 26, 'SOLO', null, array['Nature','Beaches','Social Vibes'], array['India','Thailand','Greece'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=67', array[]::text[]),
-    (30, 'Luca', 'Ski bum in winter, island hopper in summer.', 30, 'SOLO', null, array['Adventure','Beaches','Nightlife'], array['Austria','Greece','Croatia'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=68', array[]::text[])
-) as v (n, full_name, bio, age, profile_type, group_size, travel_styles, destinations, budget_range, trip_title, trip_start_date, trip_end_date, spots_available, avatar_url, member_avatars)
+    (1, 'Greek Islands Crew', 'Six of us island hopping through the Cyclades. Good people, great places.', null::int, 'GROUP', 6, array['Island Hopping','Beaches','Local Culture','Foodie'], array['Santorini','Naxos','Paros'], '$$', 'Greek Islands Adventure', current_date + 21, current_date + 28, 8, 'https://picsum.photos/seed/roammate-santorini-blue/900/800'),
+    (2, 'Croatia Trekking Crew', 'Hiking the Dalmatian coast and swimming after every summit.', null::int, 'GROUP', 5, array['Hiking','Nature','Adventure','Social Vibes'], array['Split','Hvar','Dubrovnik'], '$$', 'Trekking in Croatia', current_date + 45, current_date + 52, 3, 'https://picsum.photos/seed/roammate-dalmatian-coast/900/800'),
+    (3, 'Lisbon Food Week', 'Eating our way across Lisbon and Porto. Pastel de nata count: high.', null::int, 'GROUP', 4, array['Foodie','Nightlife','Local Culture'], array['Lisbon','Porto'], '$$$', 'Lisbon Food Week', current_date + 80, current_date + 87, 2, 'https://picsum.photos/seed/roammate-lisbon-tram/900/800'),
+    (4, 'Iceland Ring Road', 'Campervans, waterfalls and absolutely no sleep schedule.', null::int, 'GROUP', 4, array['Adventure','Nature','Hiking'], array['Reykjavik','Vik','Akureyri'], '$$$', 'Iceland Ring Road', current_date + 30, current_date + 40, 2, 'https://picsum.photos/seed/roammate-iceland-falls/900/800'),
+    (5, 'Morocco Desert Run', 'Marrakech markets then two nights under the stars in Merzouga.', null::int, 'GROUP', 7, array['Adventure','Local Culture','Budget'], array['Marrakech','Fes','Merzouga'], '$$', 'Sahara & Souks', current_date + 60, current_date + 70, 3, 'https://picsum.photos/seed/roammate-sahara-dunes/900/800'),
+    (6, 'Japan Cherry Blossom', 'Tokyo to Kyoto by rail, chasing sakura and ramen.', null::int, 'GROUP', 6, array['Local Culture','Foodie','Nature'], array['Tokyo','Kyoto','Osaka'], '$$$', 'Japan in Bloom', current_date + 120, current_date + 134, 1, 'https://picsum.photos/seed/roammate-kyoto-blossom/900/800'),
+    (7, 'Vietnam Coast Riders', 'Motorbiking Hanoi to Ho Chi Minh. Helmets provided, nerves not.', null::int, 'GROUP', 5, array['Adventure','Budget','Backpacking'], array['Hanoi','Hue','Ho Chi Minh City'], '$', 'Vietnam Coast to Coast', current_date + 95, current_date + 112, 4, 'https://picsum.photos/seed/roammate-halong-bay/900/800'),
+    (8, 'Peru Inca Trail', 'Four day trek to Machu Picchu with a rest day in Cusco.', null::int, 'GROUP', 8, array['Hiking','Adventure','Nature'], array['Cusco','Machu Picchu'], '$$', 'Inca Trail Trek', current_date + 75, current_date + 84, 2, 'https://picsum.photos/seed/roammate-machu-picchu/900/800'),
+    (9, 'Norway Fjords', 'Chasing aurora above the Arctic Circle in February.', null::int, 'GROUP', 4, array['Nature','Adventure','Luxury'], array['Tromso','Lofoten'], '$$$$', 'Fjords & Northern Lights', current_date + 150, current_date + 160, 2, 'https://picsum.photos/seed/roammate-lofoten-aurora/900/800'),
+    (10, 'Thailand Island Hop', 'Full moon party then somewhere much quieter to recover.', null::int, 'GROUP', 6, array['Beaches','Nightlife','Budget'], array['Koh Phangan','Koh Tao','Krabi'], '$', 'Thai Island Hopping', current_date + 40, current_date + 55, 5, 'https://picsum.photos/seed/roammate-krabi-longtail/900/800'),
+    (11, 'Colombia Coffee Run', 'Medellin, Salento and every finca in between.', null::int, 'GROUP', 5, array['Foodie','Local Culture','Budget'], array['Medellin','Salento','Cartagena'], '$$', 'Colombia Coffee Trail', current_date + 65, current_date + 78, 3, 'https://picsum.photos/seed/roammate-salento-valley/900/800'),
+    (12, 'Italy Amalfi Crew', 'Boats, lemons and far too much pasta.', null::int, 'GROUP', 6, array['Beaches','Foodie','Luxury'], array['Naples','Positano','Capri'], '$$$', 'Amalfi Coast Summer', current_date + 50, current_date + 58, 2, 'https://picsum.photos/seed/roammate-amalfi-cliffs/900/800'),
+    (13, 'Alex', 'Solo traveler, 3 continents this year. Always up for a sunrise hike.', 28, 'SOLO', null, array['Backpacking','Budget','Adventure'], array['Greece','Croatia','Albania'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=51'),
+    (14, 'Maya', 'Photographer chasing good light and better street food.', 31, 'SOLO', null, array['Foodie','Local Culture','Luxury'], array['Japan','Vietnam','Portugal'], '$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=52'),
+    (15, 'Sam', 'Remote worker splitting long stays. Looking for people to share costs with.', 26, 'SOLO', null, array['Budget','Backpacking','Nightlife'], array['Mexico','Colombia','Portugal'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=53'),
+    (16, 'Priya', 'Climber and coffee snob. Will detour for good bouldering.', 29, 'SOLO', null, array['Adventure','Hiking','Foodie'], array['Spain','Greece','Thailand'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=54'),
+    (17, 'Tom', 'Two weeks off a year and I intend to use them properly.', 34, 'SOLO', null, array['Luxury','Beaches','Foodie'], array['Italy','Croatia','Greece'], '$$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=55'),
+    (18, 'Yuki', 'First big solo trip. Nervous but going anyway.', 25, 'SOLO', null, array['Budget','Local Culture','Nature'], array['Vietnam','Thailand','Indonesia'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=56'),
+    (19, 'Lena', 'Diving instructor between contracts. Ask me about wrecks.', 30, 'SOLO', null, array['Beaches','Adventure','Nature'], array['Indonesia','Philippines','Egypt'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=57'),
+    (20, 'Marco', 'Chef. I plan trips entirely around markets.', 27, 'SOLO', null, array['Foodie','Local Culture','Nightlife'], array['Peru','Mexico','Japan'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=58'),
+    (21, 'Aisha', 'Slow travel only. One city, one month, no rush.', 32, 'SOLO', null, array['Local Culture','Budget','Foodie'], array['Morocco','Turkey','Portugal'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=59'),
+    (22, 'Ben', 'Just finished uni, have a rail pass and no plan.', 24, 'SOLO', null, array['Backpacking','Budget','Nightlife'], array['Germany','Czechia','Poland'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=60'),
+    (23, 'Sofia', 'Trail runner. Happiest at altitude.', 33, 'SOLO', null, array['Hiking','Nature','Adventure'], array['Peru','Nepal','Norway'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=61'),
+    (24, 'Kwame', 'Music festivals across three continents this year.', 29, 'SOLO', null, array['Nightlife','Social Vibes','Budget'], array['Spain','Netherlands','Brazil'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=62'),
+    (25, 'Elena', 'Architect. I travel for buildings and stay for the food.', 35, 'SOLO', null, array['Local Culture','Foodie','Luxury'], array['Italy','Japan','Spain'], '$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=63'),
+    (26, 'Diego', 'Surf, sleep, repeat. Cheapest possible everything.', 22, 'SOLO', null, array['Beaches','Budget','Backpacking'], array['Portugal','Morocco','Indonesia'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=64'),
+    (27, 'Hannah', 'Wildlife vet. Safaris are work but I never say no.', 28, 'SOLO', null, array['Nature','Adventure','Local Culture'], array['Kenya','South Africa','Namibia'], '$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=65'),
+    (28, 'Omar', 'Long distance cyclist. Panniers, not suitcases.', 31, 'SOLO', null, array['Adventure','Budget','Nature'], array['Turkey','Georgia','Iran'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=66'),
+    (29, 'Freya', 'Yoga teacher doing retreats and cheap flights.', 26, 'SOLO', null, array['Nature','Beaches','Social Vibes'], array['India','Thailand','Greece'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=67'),
+    (30, 'Luca', 'Ski bum in winter, island hopper in summer.', 30, 'SOLO', null, array['Adventure','Beaches','Nightlife'], array['Austria','Greece','Croatia'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=68')
+) as v (n, full_name, bio, age, profile_type, group_size, travel_styles, destinations, budget_range, trip_title, trip_start_date, trip_end_date, spots_available, avatar_url)
   on v.n = r.n
 where p.id = r.id;
+
+-- ---------------------------------------------------------------------------
+-- Real rosters.
+--
+-- The avatar stack on a trip card, its traveler count and its spots left are
+-- all counted from `trip_members`, so a demo with an empty membership table
+-- shows every trip as empty however many faces the fixture claimed. These join
+-- by swiping right, which is the only way in for a real user too, and lets the
+-- seed exercise the same triggers the app depends on.
+-- ---------------------------------------------------------------------------
+with trips as (
+  select id, row_number() over (order by trip_title) as t
+  from public.profiles where profile_type = 'GROUP'
+),
+travelers as (
+  select id, row_number() over (order by full_name) as s
+  from public.profiles where profile_type = 'SOLO'
+)
+insert into public.swipes (swiper_id, target_id, direction)
+select tr.id, t.id, 'LIKE'
+from (values (1, 1), (1, 2), (1, 3), (2, 4), (2, 5), (3, 6), (4, 7)) as j (trip_n, solo_n)
+join trips t      on t.t = j.trip_n
+join travelers tr on tr.s = j.solo_n
+on conflict do nothing;

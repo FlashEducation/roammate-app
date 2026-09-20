@@ -18,11 +18,11 @@ export interface OnboardingDraft {
   bio: string;
   avatarUri: string | null;
   profileType: ProfileType;
-  groupSize: string;
+  /** Total travelers the trip is for, organizer included. */
+  tripCapacity: string;
   tripTitle: string;
   tripStartDate: string;
   tripEndDate: string;
-  spotsAvailable: string;
   travelStyles: string[];
   budgetRange: string | null;
   destinations: string[];
