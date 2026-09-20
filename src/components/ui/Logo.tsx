@@ -10,7 +10,18 @@ import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-na
  * the same geometry — and so the app icon can be generated from this same
  * source instead of drifting away from it.
  */
-export function LogoMark({ size = 40 }: { size?: number }) {
+export function LogoMark({
+  size = 40,
+  shape = 'disc',
+}: {
+  size?: number;
+  /**
+   * `disc` is the in-app mark. `tile` is the app-icon treatment — a rounded
+   * square on a lighter blue — used where the mark stands in for the icon,
+   * as on the sign-in screen.
+   */
+  shape?: 'disc' | 'tile';
+}) {
   return (
     <Svg width={size} height={size} viewBox="0 0 100 100">
       <Defs>
@@ -19,9 +30,17 @@ export function LogoMark({ size = 40 }: { size?: number }) {
           <Stop offset="0.55" stopColor="#24557F" />
           <Stop offset="1" stopColor="#2F6C96" />
         </LinearGradient>
+        <LinearGradient id="roammateTile" x1="0" y1="0" x2="1" y2="1">
+          <Stop offset="0" stopColor="#2B7FB8" />
+          <Stop offset="1" stopColor="#4FC3E6" />
+        </LinearGradient>
       </Defs>
 
-      <Circle cx="50" cy="50" r="50" fill="url(#roammateDisc)" />
+      {shape === 'tile' ? (
+        <Rect x="0" y="0" width="100" height="100" rx="24" fill="url(#roammateTile)" />
+      ) : (
+        <Circle cx="50" cy="50" r="50" fill="url(#roammateDisc)" />
+      )}
 
       {/* A grip on top of the case, not a shackle. */}
       <Rect x="44" y="26" width="12" height="9" rx="3" fill="#FFFFFF" />
