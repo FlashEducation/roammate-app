@@ -2,6 +2,7 @@ import { DEFAULT_CURRENCY } from '@/constants/config';
 import { supabase } from '@/lib/supabase';
 import type {
   MyTripRow,
+  RosterMemberRow,
   TripBalanceRow,
   TripExpenseRow,
   TripMemberRow,
@@ -23,6 +24,20 @@ export async function listMyTrips(): Promise<MyTripRow[]> {
 /** Everyone on the trip, organiser first. Members only. */
 export async function listTripMembers(groupId: string): Promise<TripMemberRow[]> {
   const { data, error } = await supabase.rpc('list_trip_members', { p_group_id: groupId });
+  if (error) throw error;
+  return data ?? [];
+}
+
+/**
+ * Who is on a trip, for someone deciding whether to join it.
+ *
+ * Needs no membership — that is the point: the decision a solo traveller is
+ * making is whether to travel with these people. It carries only the public
+ * profile fields the Travel Buddies deck already shows, and honours blocks in
+ * both directions so the roster cannot be used to get around one.
+ */
+export async function tripRosterPreview(groupId: string): Promise<RosterMemberRow[]> {
+  const { data, error } = await supabase.rpc('trip_roster_preview', { p_group_id: groupId });
   if (error) throw error;
   return data ?? [];
 }

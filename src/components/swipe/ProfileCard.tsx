@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
-import { Image, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 
 import { AvatarStack } from '@/components/ui/Avatar';
 import { Pill } from '@/components/ui/Pill';
@@ -12,6 +12,8 @@ import { formatTripDates, pluralize } from '@/utils/format';
 
 interface ProfileCardProps {
   profile: ProfileRow;
+  /** Opens the roster. Absent on the cards stacked behind the top one. */
+  onViewRoster?: (profile: ProfileRow) => void;
   /** Stamps and gestures are layered on top by the deck. */
   children?: React.ReactNode;
 }
@@ -33,7 +35,7 @@ function MetaRow({
   );
 }
 
-export function ProfileCard({ profile, children }: ProfileCardProps) {
+export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProps) {
   const isGroup = profile.profile_type === 'GROUP';
   const title = isGroup
     ? (profile.trip_title ?? profile.full_name ?? 'Group trip')
@@ -115,10 +117,27 @@ export function ProfileCard({ profile, children }: ProfileCardProps) {
           <MetaRow icon="wallet-outline">{profile.budget_range} budget</MetaRow>
         ) : null}
 
-        {isGroup && (memberAvatars.length > 0 || memberOverflow > 0) ? (
-          <View className="mt-3">
-            <AvatarStack uris={memberAvatars} extraCount={memberOverflow} />
-          </View>
+        {/* The trip's people, and the way in to their profiles. Deciding to
+            join a trip is deciding to travel with these particular people, so
+            the stack is a control rather than decoration. */}
+        {isGroup ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`See who is going on ${title}`}
+            onPress={() => onViewRoster?.(profile)}
+            disabled={!onViewRoster}
+            hitSlop={6}
+            className="mt-3 flex-row items-center self-start rounded-full bg-ink-100 py-1 pl-1 pr-3"
+          >
+            <AvatarStack uris={memberAvatars} extraCount={memberOverflow} size={26} />
+            <Text className="ml-2 text-xs font-semibold text-ink-700">See who's going</Text>
+            <Ionicons
+              name="chevron-forward"
+              size={13}
+              color={colors.muted}
+              style={{ marginLeft: 2 }}
+            />
+          </Pressable>
         ) : null}
 
         {profile.bio ? (

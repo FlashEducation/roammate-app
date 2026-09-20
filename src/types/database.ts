@@ -109,6 +109,19 @@ export type TripMemberRow = {
   joined_at: string;
 };
 
+export type RosterMemberRow = {
+  id: string;
+  full_name: string | null;
+  avatar_url: string | null;
+  age: number | null;
+  bio: string | null;
+  travel_styles: string[];
+  destinations: string[];
+  phone_verified: boolean;
+  is_organiser: boolean;
+  joined_at: string;
+};
+
 export type MyTripRow = {
   group_id: string;
   trip_title: string | null;
@@ -248,6 +261,10 @@ export type Database = {
           p_destination?: string | null;
         };
         Returns: ProfileRow[];
+      };
+      trip_roster_preview: {
+        Args: { p_group_id: string };
+        Returns: RosterMemberRow[];
       };
       list_trip_members: {
         Args: { p_group_id: string };

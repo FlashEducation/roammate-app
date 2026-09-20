@@ -18,6 +18,7 @@ import { ReportModal } from '@/components/ReportModal';
 import { MatchOverlay } from '@/components/swipe/MatchOverlay';
 import { SwipeActions } from '@/components/swipe/SwipeActions';
 import { SwipeDeck, type SwipeDeckHandle } from '@/components/swipe/SwipeDeck';
+import { TripRosterSheet } from '@/components/trip/TripRosterSheet';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Logo } from '@/components/ui/Logo';
 import { colors } from '@/constants/theme';
@@ -49,6 +50,7 @@ export function HomeScreen() {
   const [match, setMatch] = useState<MatchState | null>(null);
   const [reportTarget, setReportTarget] = useState<ProfileRow | null>(null);
   const [blockTarget, setBlockTarget] = useState<ProfileRow | null>(null);
+  const [rosterTrip, setRosterTrip] = useState<ProfileRow | null>(null);
   const deckRef = useRef<SwipeDeckHandle>(null);
 
   const { cards, loading, error, consumeTop, restoreTop, maybeLoadMore, refresh } =
@@ -245,6 +247,7 @@ export function HomeScreen() {
             onSwipe={(target, direction) => void handleSwipe(target, direction)}
             onLowOnCards={maybeLoadMore}
             onReport={openSafetySheet}
+            onViewRoster={setRosterTrip}
           />
         )}
       </View>
@@ -257,6 +260,8 @@ export function HomeScreen() {
       ) : (
         <View className="h-24" />
       )}
+
+      <TripRosterSheet trip={rosterTrip} onClose={() => setRosterTrip(null)} />
 
       <ReportModal
         visible={reportTarget !== null}

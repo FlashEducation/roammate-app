@@ -58,6 +58,8 @@ interface SwipeDeckProps {
   onLowOnCards?: () => void;
   /** Opens the safety sheet for the card on top. */
   onReport?: (profile: ProfileRow) => void;
+  /** Opens the roster for the card on top. */
+  onViewRoster?: (profile: ProfileRow) => void;
 }
 
 /**
@@ -67,7 +69,7 @@ interface SwipeDeckProps {
  * card responds to gestures; the two behind it scale up as it leaves.
  */
 export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(function SwipeDeck(
-  { cards, onSwipe, onLowOnCards, onReport },
+  { cards, onSwipe, onLowOnCards, onReport, onViewRoster },
   ref,
 ) {
   const translateX = useSharedValue(0);
@@ -236,7 +238,7 @@ export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(funct
           key={top.id}
           style={[styles.fill, styles.topCard, topCardStyle]}
         >
-          <ProfileCard profile={top}>
+          <ProfileCard profile={top} onViewRoster={onViewRoster}>
             {/* Reporting has to be reachable wherever a profile is shown, not
                 only once a conversation exists (App Store Guideline 1.2). */}
             {onReport ? (
