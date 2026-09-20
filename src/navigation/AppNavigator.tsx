@@ -16,6 +16,7 @@ import { LoginScreen } from '@/screens/LoginScreen';
 import { OnboardingScreen } from '@/screens/onboarding/OnboardingScreen';
 import { PaywallScreen } from '@/screens/PaywallScreen';
 import { PhoneVerificationScreen } from '@/screens/PhoneVerificationScreen';
+import { SetNewPasswordScreen } from '@/screens/SetNewPasswordScreen';
 import { TripScreen } from '@/screens/TripScreen';
 import { TripVotesScreen } from '@/screens/TripVotesScreen';
 import { WhoLikedYouScreen } from '@/screens/WhoLikedYouScreen';
@@ -79,6 +80,7 @@ function SplashScreen() {
 /**
  * Auth guard.
  *
+ *   recovery link opened             -> SetNewPassword
  *   no session                       -> Login
  *   session + phone unverified       -> PhoneVerification
  *   session + verified + !onboarded  -> Onboarding
@@ -89,7 +91,8 @@ function SplashScreen() {
  * and no way around the phone gate short of signing out.
  */
 export function AppNavigator() {
-  const { session, profile, phoneVerified, initializing, profileLoading } = useAuth();
+  const { session, profile, phoneVerified, initializing, profileLoading, recovering } =
+    useAuth();
 
   // Wait for the profile row before deciding between Onboarding and Main,
   // otherwise a signed-in user flashes the onboarding wizard on cold start.
@@ -104,7 +107,11 @@ export function AppNavigator() {
     <NavigationContainer>
       {signedIn ? <NotificationRouter /> : null}
       <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {!signedIn ? (
+        {signedIn && recovering ? (
+          // Ahead of the phone gate: the link's whole purpose is the password,
+          // and an unverified traveler can arrive here just as easily.
+          <Stack.Screen name="SetNewPassword" component={SetNewPasswordScreen} />
+        ) : !signedIn ? (
           <Stack.Screen name="Login" component={LoginScreen} />
         ) : !phoneVerified ? (
           <Stack.Screen name="PhoneVerification" component={PhoneVerificationScreen} />

@@ -237,9 +237,34 @@ export async function signUpWithEmail(
   return { status: 'confirm_email' };
 }
 
+/**
+ * Where a reset link comes back to.
+ *
+ * The bare scheme, and deliberately so. GoTrue does not honour a path on a
+ * custom scheme: asking for `roammate://reset` and measuring what arrives,
+ * the link came back as the project's Site URL every time — the path never
+ * matched the allow-list, whatever was listed there. So the setting that
+ * decides whether a reset link opens the app at all is
+ * Authentication -> URL Configuration -> **Site URL**, which must be
+ * `roammate://`. A fresh project ships with `http://localhost:3000`, and a
+ * link pointing there is a dead page on a phone.
+ *
+ * handleAuthLink ignores the path anyway — the tokens are in the fragment —
+ * so this asking for exactly what it will get keeps the two honest.
+ */
+export const PASSWORD_RESET_URL = 'roammate://';
+
 /** Sends the reset link. Says nothing about whether the address exists. */
 export async function sendPasswordReset(email: string): Promise<void> {
-  const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase());
+  const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+    redirectTo: PASSWORD_RESET_URL,
+  });
+  if (error) throw error;
+}
+
+/** Sets a new password for the session a recovery link established. */
+export async function setNewPassword(password: string): Promise<void> {
+  const { error } = await supabase.auth.updateUser({ password });
   if (error) throw error;
 }
 

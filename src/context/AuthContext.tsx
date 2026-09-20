@@ -1,4 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
+import * as Linking from 'expo-linking';
 import React, {
   createContext,
   useCallback,
@@ -8,7 +9,14 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { Alert } from 'react-native';
 
+
+import {
+  type AuthLinkResult,
+  consumeInitialAuthLink,
+  handleAuthLink,
+} from '@/lib/authLinks';
 import { supabase } from '@/lib/supabase';
 import * as authService from '@/services/auth';
 import { registerForPush, unregisterPush } from '@/services/notifications';
@@ -32,6 +40,14 @@ interface AuthContextValue {
   setProfile: (profile: ProfileRow) => void;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
+  /**
+   * True from the moment a recovery link is opened until a new password is
+   * set. The session it creates is a real one, so without this flag the app
+   * would drop the person straight into the deck with nothing said about the
+   * password they came here to change.
+   */
+  recovering: boolean;
+  endRecovery: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -41,6 +57,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfileState] = useState<ProfileRow | null>(null);
   const [initializing, setInitializing] = useState(true);
   const [profileLoading, setProfileLoading] = useState(false);
+  const [recovering, setRecovering] = useState(false);
   const mounted = useRef(true);
 
   const loadProfile = useCallback(async (userId: string | null) => {
@@ -110,8 +127,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (event === 'SIGNED_OUT' || !nextSession) {
         setProfileState(null);
+        setRecovering(false);
         return;
       }
+
+      // Fired when a recovery link establishes the session.
+      if (event === 'PASSWORD_RECOVERY') setRecovering(true);
 
       // A token refresh does not change the profile, so skip the round trip.
       if (event === 'TOKEN_REFRESHED') return;
@@ -124,6 +145,43 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       subscription.subscription.unsubscribe();
     };
   }, [loadProfile]);
+
+  const endRecovery = useCallback(() => setRecovering(false), []);
+
+  /*
+    Inbound auth links live here because the session does.
+
+    supabase-js only emits PASSWORD_RECOVERY when it parses the URL itself,
+    which it does on the web and not in a React Native app — setSession fires
+    SIGNED_IN like any other sign-in. Relying on that event put somebody who
+    tapped a reset link straight onto the deck, signed in, with the password
+    they came to change untouched. So the link's own `type=recovery` is what
+    sets this, not the auth event.
+  */
+  useEffect(() => {
+    let active = true;
+
+    const settle = (result: AuthLinkResult) => {
+      if (!active) return;
+      if (result === 'recovery') setRecovering(true);
+      if (result === 'error') {
+        Alert.alert(
+          'That link has expired',
+          'Password links can only be used once. Ask for a new one from the login screen.',
+        );
+      }
+    };
+
+    void consumeInitialAuthLink().then(settle);
+    const subscription = Linking.addEventListener('url', ({ url }) => {
+      void handleAuthLink(url).then(settle);
+    });
+
+    return () => {
+      active = false;
+      subscription.remove();
+    };
+  }, []);
 
   const refreshProfile = useCallback(
     () => loadProfile(session?.user.id ?? null),
@@ -167,12 +225,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setProfile,
       signOut,
       deleteAccount,
+      recovering,
+      endRecovery,
     }),
     [
       session,
       profile,
       initializing,
       profileLoading,
+      recovering,
+      endRecovery,
       refreshProfile,
       refreshSession,
       setProfile,
