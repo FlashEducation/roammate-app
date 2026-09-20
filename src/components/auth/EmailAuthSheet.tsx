@@ -29,6 +29,65 @@ const MIN_PASSWORD = 8;
  * switch without losing what they typed. Nothing here navigates on success:
  * a session flips the auth state and the navigator swaps screens on its own.
  */
+/*
+  Providers people actually mistype, and the shapes they mistype them into.
+  Not a spellchecker: a one-edit-away match against a short list of domains
+  that cover most real sign-ups. Anything unrecognised is left alone, because
+  guessing at somebody's company domain would be worse than saying nothing.
+*/
+const COMMON_DOMAINS = [
+  'gmail.com', 'googlemail.com', 'yahoo.com', 'hotmail.com', 'outlook.com',
+  'live.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com',
+];
+
+/*
+  Damerau-Levenshtein, not plain Levenshtein, because it counts a swap of two
+  adjacent letters as one edit rather than two — and that is the typo people
+  actually make. "gmial.com" is a transposition; under plain Levenshtein it
+  scores 2 and a one-edit threshold misses it, which is exactly what this
+  function was doing when it stayed silent on the first real test.
+*/
+function editDistanceWithin(a: string, b: string, max: number): boolean {
+  if (Math.abs(a.length - b.length) > max) return false;
+
+  const rows: number[][] = [];
+  for (let i = 0; i <= a.length; i += 1) {
+    rows[i] = new Array<number>(b.length + 1).fill(0);
+    rows[i]![0] = i;
+  }
+  for (let j = 0; j <= b.length; j += 1) rows[0]![j] = j;
+
+  for (let i = 1; i <= a.length; i += 1) {
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let best = Math.min(
+        rows[i - 1]![j]! + 1,
+        rows[i]![j - 1]! + 1,
+        rows[i - 1]![j - 1]! + cost,
+      );
+      // The adjacent swap.
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        best = Math.min(best, rows[i - 2]![j - 2]! + 1);
+      }
+      rows[i]![j] = best;
+    }
+  }
+
+  return rows[a.length]![b.length]! <= max;
+}
+
+/** The address they probably meant, or null when there is nothing to suggest. */
+function suggestAddress(address: string): string | null {
+  const at = address.lastIndexOf('@');
+  if (at < 1) return null;
+  const local = address.slice(0, at);
+  const domain = address.slice(at + 1).toLowerCase();
+  if (COMMON_DOMAINS.includes(domain)) return null;
+
+  const match = COMMON_DOMAINS.find((d) => editDistanceWithin(domain, d, 1));
+  return match ? `${local}@${match}` : null;
+}
+
 export function EmailAuthSheet({
   mode: initialMode,
   visible,
@@ -45,16 +104,26 @@ export function EmailAuthSheet({
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /*
+    Sign-up shows the address back before creating anything. Password recovery
+    is the only way into an account whose password is forgotten, so an address
+    with a typo in it is an account nobody can ever get back — and the typo is
+    invisible at the moment it is made, because nothing is ever sent to it.
+    One beat here costs almost nothing and catches it.
+  */
+  const [confirming, setConfirming] = useState(false);
 
   // Opening from a different entry point picks that mode; the fields survive.
   useEffect(() => {
     if (visible) {
       setMode(initialMode);
       setError(null);
+      setConfirming(false);
     }
   }, [visible, initialMode]);
 
   const signup = mode === 'signup';
+  const suggestion = confirming ? suggestAddress(email.trim().toLowerCase()) : null;
 
   const validate = (): string | null => {
     if (!EMAIL_PATTERN.test(email.trim())) return 'Enter a valid email address.';
@@ -72,6 +141,14 @@ export function EmailAuthSheet({
       return;
     }
     setError(null);
+
+    // Look once before creating the account, never before logging in: an
+    // address that is wrong at login simply fails, and says so.
+    if (signup && !confirming) {
+      setConfirming(true);
+      return;
+    }
+
     setBusy(true);
     try {
       if (signup) {
@@ -128,18 +205,92 @@ export function EmailAuthSheet({
             <View className="flex-row items-start">
               <View className="flex-1 pr-3">
                 <Text className="text-2xl font-extrabold text-ink-900">
-                  {signup ? 'Create your account' : 'Welcome back'}
+                  {confirming
+                    ? 'Is this right?'
+                    : signup
+                      ? 'Create your account'
+                      : 'Welcome back'}
                 </Text>
                 <Text className="mt-1 text-sm text-ink-500">
-                  {signup
-                    ? 'You will verify your phone next, so travelers know you are real.'
-                    : 'Log in with the email you signed up with.'}
+                  {confirming
+                    ? 'If you ever forget your password, this is the only way back into your account.'
+                    : signup
+                      ? 'You will verify your phone next, so travelers know you are real.'
+                      : 'Log in with the email you signed up with.'}
                 </Text>
               </View>
               <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose}>
                 <Ionicons name="close" size={24} color={colors.muted} />
               </Pressable>
             </View>
+
+            {confirming ? (
+              <>
+                <View className="mt-6 rounded-2xl bg-ink-100 px-4 py-4">
+                  <Text
+                    className="text-center text-lg font-semibold text-ink-900"
+                    selectable
+                  >
+                    {email.trim().toLowerCase()}
+                  </Text>
+                </View>
+
+                {suggestion ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Use ${suggestion} instead`}
+                    onPress={() => {
+                      setEmail(suggestion);
+                      setConfirming(false);
+                    }}
+                    className="mt-3 flex-row items-start rounded-2xl bg-brand-50 px-4 py-3"
+                  >
+                    <Ionicons name="bulb-outline" size={18} color={colors.brand} />
+                    <Text className="ml-2 flex-1 text-sm text-ink-700">
+                      Did you mean{' '}
+                      <Text className="font-semibold text-brand-700">{suggestion}</Text>?
+                    </Text>
+                  </Pressable>
+                ) : null}
+
+                {error ? (
+                  <View className="mt-4 flex-row items-start rounded-2xl bg-red-50 px-4 py-3">
+                    <Ionicons name="alert-circle" size={18} color={colors.danger} />
+                    <Text className="ml-2 flex-1 text-sm text-red-700">{error}</Text>
+                  </View>
+                ) : null}
+
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={busy}
+                  onPress={() => void submit()}
+                  className={`mt-6 h-14 items-center justify-center rounded-2xl bg-brand-400 ${
+                    busy ? 'opacity-60' : ''
+                  }`}
+                >
+                  {busy ? (
+                    <ActivityIndicator color={colors.ink} />
+                  ) : (
+                    <Text className="text-base font-bold text-ink-900">
+                      Yes, create my account
+                    </Text>
+                  )}
+                </Pressable>
+
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={busy}
+                  onPress={() => setConfirming(false)}
+                  className="mt-4 items-center"
+                  hitSlop={8}
+                >
+                  <Text className="text-sm font-semibold text-brand-700">
+                    Let me change it
+                  </Text>
+                </Pressable>
+              </>
+            ) : (
+              <>
 
             <Text className="mb-1.5 mt-6 text-sm font-semibold text-ink-900">Email</Text>
             <TextInput
@@ -241,6 +392,7 @@ export function EmailAuthSheet({
               onPress={() => {
                 setMode(signup ? 'login' : 'signup');
                 setError(null);
+                setConfirming(false);
               }}
               className="mt-4 items-center"
               hitSlop={8}
@@ -252,6 +404,8 @@ export function EmailAuthSheet({
                 </Text>
               </Text>
             </Pressable>
+              </>
+            )}
           </ScrollView>
         </View>
       </KeyboardAvoidingView>
