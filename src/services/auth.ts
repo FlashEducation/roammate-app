@@ -193,25 +193,17 @@ export async function deleteAccount(): Promise<void> {
 }
 
 /**
- * Development-only email sign-in.
+ * Email and password.
  *
- * RoamMate ships with Apple and Google only, which cannot be driven in a
- * simulator or by an App Store reviewer without real OAuth clients. These two
- * helpers exist so a local stack (and the review demo account) has a way in;
- * both refuse to run outside a development build, so the path cannot reach
- * production even if a button were left on screen.
+ * The third way in, beside Apple and Google. A hosted project can require
+ * the address to be confirmed before the first session exists, in which case
+ * sign-up returns no session and the caller tells the person to check their
+ * inbox; the local stack (see supabase/config.toml) has confirmations off and
+ * hands back a session at once.
  */
-function assertDevelopmentBuild(): void {
-  if (!__DEV__) {
-    throw new Error('Email sign-in is available in development builds only.');
-  }
-}
-
-export async function signInWithEmailForDev(email: string, password: string): Promise<Session> {
-  assertDevelopmentBuild();
-
+export async function signInWithEmail(email: string, password: string): Promise<Session> {
   const { data, error } = await supabase.auth.signInWithPassword({
-    email: email.trim(),
+    email: email.trim().toLowerCase(),
     password,
   });
 
@@ -220,14 +212,57 @@ export async function signInWithEmailForDev(email: string, password: string): Pr
   return data.session;
 }
 
-export async function signUpWithEmailForDev(email: string, password: string): Promise<Session> {
-  assertDevelopmentBuild();
+export type EmailSignUpResult =
+  | { status: 'signed_in'; session: Session }
+  | { status: 'confirm_email' };
 
-  const { data, error } = await supabase.auth.signUp({ email: email.trim(), password });
+export async function signUpWithEmail(
+  email: string,
+  password: string,
+): Promise<EmailSignUpResult> {
+  const { data, error } = await supabase.auth.signUp({
+    email: email.trim().toLowerCase(),
+    password,
+  });
   if (error) throw error;
 
-  // With email confirmations off (see supabase/config.toml) sign-up returns a
-  // session straight away; if they are on, fall back to signing in.
-  if (data.session) return data.session;
-  return signInWithEmailForDev(email, password);
+  if (data.session) return { status: 'signed_in', session: data.session };
+
+  /*
+    No session but no error means the address needs confirming. Supabase
+    also answers this way for an address that already exists, on purpose, so
+    an attacker cannot use the sign-up form to learn who has an account —
+    the message the caller shows has to be true in both cases.
+  */
+  return { status: 'confirm_email' };
+}
+
+/** Sends the reset link. Says nothing about whether the address exists. */
+export async function sendPasswordReset(email: string): Promise<void> {
+  const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase());
+  if (error) throw error;
+}
+
+/**
+ * Development-only wrappers kept for the seeded-account picker, which must
+ * not be reachable in a release build even if the component were left in.
+ */
+function assertDevelopmentBuild(): void {
+  if (!__DEV__) {
+    throw new Error('The development sign-in is available in development builds only.');
+  }
+}
+
+export async function signInWithEmailForDev(email: string, password: string): Promise<Session> {
+  assertDevelopmentBuild();
+  return signInWithEmail(email, password);
+}
+
+export async function signUpWithEmailForDev(email: string, password: string): Promise<Session> {
+  assertDevelopmentBuild();
+  const result = await signUpWithEmail(email, password);
+  if (result.status === 'signed_in') return result.session;
+  // Confirmations are off locally, so this is only reached for an address
+  // that already exists: sign in instead.
+  return signInWithEmail(email, password);
 }

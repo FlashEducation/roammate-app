@@ -18,6 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { DevSignIn } from '@/components/auth/DevSignIn';
+import { EmailAuthSheet, type EmailAuthMode } from '@/components/auth/EmailAuthSheet';
 import { LogoMark } from '@/components/ui/Logo';
 import { PRIVACY_POLICY_URL, TERMS_URL } from '@/constants/config';
 import { AuthCanceledError, signInWithApple, signInWithGoogle } from '@/services/auth';
@@ -35,7 +36,8 @@ const HERO = require('../../assets/hero-sunset.jpg');
 const WORLD_MAP = require('../../assets/world-map.png');
 const WORLD_MAP_ASPECT = 1010 / 666;
 const HERO_W = 941;
-const HERO_H = 398;
+/** 398 rows of photograph under 250 of synthesised sky — see scripts/extend-hero-sky.py. */
+const HERO_H = 648;
 
 const PAGE_TOP = '#0A1B2E';
 const PAGE_MID = '#123A5C';
@@ -155,12 +157,12 @@ function Feature({
   return (
     <View className="flex-1 items-center px-1">
       <View
-        className="h-[62px] w-[62px] items-center justify-center rounded-full"
+        className="h-[58px] w-[58px] items-center justify-center rounded-full"
         style={styles.glass}
       >
         <Ionicons name={icon} size={26} color="#FFFFFF" />
       </View>
-      <Text className="mt-2.5 text-center text-[15px] font-medium leading-5 text-white">
+      <Text className="mt-2 text-center text-[14px] font-medium leading-[18px] text-white">
         {label}
       </Text>
     </View>
@@ -186,7 +188,7 @@ function ProviderButton({
       accessibilityLabel={label}
       disabled={disabled}
       onPress={onPress}
-      className={`mb-3 h-[58px] flex-row items-center justify-center rounded-2xl ${
+      className={`mb-2.5 h-[52px] flex-row items-center justify-center rounded-2xl ${
         dark ? 'bg-black' : 'bg-white'
       } ${disabled ? 'opacity-60' : ''}`}
       style={styles.buttonShadow}
@@ -207,6 +209,7 @@ export function LoginScreen() {
   const [fontsLoaded] = useFonts({ Kalam_700Bold });
   const [pending, setPending] = useState<Provider | null>(null);
   const [appleAvailable, setAppleAvailable] = useState(false);
+  const [emailMode, setEmailMode] = useState<EmailAuthMode | null>(null);
 
   useEffect(() => {
     if (Platform.OS !== 'ios') return;
@@ -262,7 +265,7 @@ export function LoginScreen() {
     whole sky stays clear of it. Below the photo the page colour takes over,
     which is where the second button and the legal line sit.
   */
-  const heroBottom = appleAvailable ? 224 : 156;
+  const heroBottom = appleAvailable ? 300 : 240;
   /*
     The page behind the photo is a gradient, so a fade that ends in a fixed
     colour meets it with a faint seam wherever the page is not exactly that
@@ -291,8 +294,8 @@ export function LoginScreen() {
         />
         {/* Sky into page colour at the top; a touch of depth under the buttons. */}
         <LinearGradient
-          colors={[pageAtTop, withAlpha(pageAtTop, 0.55), withAlpha(pageAtTop, 0)]}
-          locations={[0, 0.4, 1]}
+          colors={[pageAtTop, withAlpha(pageAtTop, 0)]}
+          locations={[0, 1]}
           style={styles.heroFadeTop}
         />
         <LinearGradient
@@ -353,7 +356,7 @@ export function LoginScreen() {
       </View>
 
       <SafeAreaView className="flex-1 px-6" edges={['top', 'bottom']}>
-        <View className="mt-4 flex-row items-center">
+        <View className="mt-2 flex-row items-center">
           <View style={styles.tileShadow}>
             <LogoMark size={64} shape="tile" />
           </View>
@@ -365,7 +368,7 @@ export function LoginScreen() {
           </View>
         </View>
 
-        <View className="mt-9">
+        <View className="mt-7">
           <Text className="text-[40px] font-extrabold leading-[46px] text-white">
             Swipe solo.
           </Text>
@@ -392,11 +395,11 @@ export function LoginScreen() {
           </View>
         </View>
 
-        <Text className="mt-4 pr-2 text-[17px] leading-6 text-white/85">
+        <Text className="mt-3 pr-2 text-[16px] leading-[22px] text-white/85">
           Meet travel groups and like-minded travelers — split costs, keep the freedom.
         </Text>
 
-        <View className="mt-7 flex-row">
+        <View className="mt-5 flex-row">
           <Feature icon="people" label={'Swipe\ngroup trips'} />
           <Feature icon="person" label={'Find travel\nbuddies'} />
           <Feature icon="airplane" label={'Make real\nconnections'} />
@@ -422,9 +425,38 @@ export function LoginScreen() {
             />
           ) : null}
 
-          {__DEV__ ? <DevSignIn /> : null}
+          {/* — or — */}
+          <View className="mb-2.5 mt-0.5 flex-row items-center px-1">
+            <View className="h-px flex-1 bg-white/35" />
+            <Text className="mx-4 text-[15px] text-white/75">or</Text>
+            <View className="h-px flex-1 bg-white/35" />
+          </View>
 
-          <Text className="mt-2 px-4 text-center text-[13px] leading-[18px] text-white/70">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Sign up with email"
+            disabled={pending !== null}
+            onPress={() => setEmailMode('signup')}
+            className="h-[52px] flex-row items-center justify-center rounded-2xl border-[1.5px] border-white/85"
+          >
+            <Ionicons name="mail-outline" size={22} color="#FFFFFF" />
+            <Text className="ml-3.5 text-[17px] font-semibold text-white">Sign up with email</Text>
+          </Pressable>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Log in"
+            onPress={() => setEmailMode('login')}
+            className="mt-3 items-center"
+            hitSlop={8}
+          >
+            <Text className="text-[15px] text-white/85">
+              Already have an account?{' '}
+              <Text className="font-semibold text-brand-300 underline">Log in</Text>
+            </Text>
+          </Pressable>
+
+          <Text className="mt-2.5 px-4 text-center text-[12px] leading-[16px] text-white/70">
             By continuing you agree to our{' '}
             <Text className="font-semibold text-brand-300" onPress={() => openLink(TERMS_URL)}>
               Terms of Service
@@ -438,8 +470,16 @@ export function LoginScreen() {
             </Text>
             . RoamMate is 18+.
           </Text>
+
+          {__DEV__ ? <DevSignIn /> : null}
         </View>
       </SafeAreaView>
+
+      <EmailAuthSheet
+        mode={emailMode ?? 'signup'}
+        visible={emailMode !== null}
+        onClose={() => setEmailMode(null)}
+      />
     </View>
   );
 }
@@ -455,7 +495,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     top: 0,
-    height: '22%',
+    height: '14%',
   },
   heroFadeBottom: {
     position: 'absolute',
