@@ -22,6 +22,7 @@ export type RootStackParamList = {
   WhoLikedYou: undefined;
   Paywall: { reason?: 'likes' | 'who-liked-you' | 'filters' } | undefined;
   EditProfile: undefined;
+  TripVotes: undefined;
   BlockedUsers: undefined;
 };
 

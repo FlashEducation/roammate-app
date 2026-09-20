@@ -24,6 +24,8 @@ export const EVENTS = {
   matched: 'matched',
   rosterOpened: 'trip_roster_opened',
   tripJoined: 'trip_joined',
+  tripInviteProposed: 'trip_invite_proposed',
+  tripVoteCast: 'trip_vote_cast',
   tripLeft: 'trip_left',
   tripMemberRemoved: 'trip_member_removed',
   messageSent: 'message_sent',

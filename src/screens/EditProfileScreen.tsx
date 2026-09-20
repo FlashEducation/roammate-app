@@ -44,6 +44,7 @@ export function EditProfileScreen() {
   const [tripTitle, setTripTitle] = useState(profile?.trip_title ?? '');
   const [tripStart, setTripStart] = useState(profile?.trip_start_date ?? '');
   const [tripEnd, setTripEnd] = useState(profile?.trip_end_date ?? '');
+  const [vetJoiners, setVetJoiners] = useState(profile?.vet_new_joiners ?? false);
   const [capacity, setCapacity] = useState(
     profile?.trip_capacity !== null && profile?.trip_capacity !== undefined
       ? String(profile.trip_capacity)
@@ -140,6 +141,7 @@ export function EditProfileScreen() {
               // Spots left and the traveler count are counted from the roster
               // against this, in the database — never sent from here.
               trip_capacity: Number.isFinite(parsedCapacity) ? parsedCapacity : null,
+              vet_new_joiners: vetJoiners,
               // Only write a complete date; a half-typed one is not a change.
               trip_start_date: /^\d{4}-\d{2}-\d{2}$/.test(tripStart) ? tripStart : null,
               trip_end_date: /^\d{4}-\d{2}-\d{2}$/.test(tripEnd) ? tripEnd : null,
@@ -265,6 +267,39 @@ export function EditProfileScreen() {
                   ? 'Spots left are counted as people join.'
                   : `${pluralize(profile.spots_available, 'spot')} left right now.`}
               </Text>
+
+              {/*
+                Whether the trip vets arrivals as well as invitations. An
+                organizer's own nomination always needs everyone's agreement;
+                this decides whether a traveler swiping right is an arrival or
+                a request.
+              */}
+              <Pressable
+                accessibilityRole="switch"
+                accessibilityState={{ checked: vetJoiners }}
+                onPress={() => setVetJoiners((v) => !v)}
+                className="mt-5 flex-row items-center rounded-2xl border border-ink-200 p-4"
+              >
+                <View className="flex-1 pr-3">
+                  <Text className="text-sm font-semibold text-ink-900">
+                    Everyone approves new joiners
+                  </Text>
+                  <Text className="mt-1 text-xs leading-4 text-ink-500">
+                    {vetJoiners
+                      ? 'A right swipe becomes a request your travelers vote on. One no turns it down.'
+                      : 'Travelers join instantly while there are spots left. People you invite still need everyone to agree.'}
+                  </Text>
+                </View>
+                <View
+                  className={`h-7 w-12 justify-center rounded-full px-0.5 ${
+                    vetJoiners ? 'bg-brand-400' : 'bg-ink-200'
+                  }`}
+                >
+                  <View
+                    className={`h-6 w-6 rounded-full bg-white ${vetJoiners ? 'self-end' : 'self-start'}`}
+                  />
+                </View>
+              </Pressable>
 
               <View className="mt-4">
                 <DateField label="Start date" value={tripStart} onChange={setTripStart} />

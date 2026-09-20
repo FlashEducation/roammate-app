@@ -5,6 +5,8 @@ import type {
   RosterMemberRow,
   TripBalanceRow,
   TripExpenseRow,
+  TripInviteRow,
+  TripInviteStatus,
   TripMemberRow,
 } from '@/types/database';
 
@@ -128,4 +130,29 @@ export async function addTripExpense(params: {
 
   if (error) throw error;
   return data as string;
+}
+
+/**
+ * Travelers this viewer is being asked to vote on.
+ *
+ * A trip's invite only becomes the group's like when everybody already aboard
+ * agrees, so these are decisions waiting on the person asking.
+ */
+export async function listTripInvites(): Promise<TripInviteRow[]> {
+  const { data, error } = await supabase.rpc('list_trip_invites');
+  if (error) throw error;
+  return (data ?? []) as TripInviteRow[];
+}
+
+/** Casts this viewer's vote. Returns where the invite stands afterwards. */
+export async function voteOnTripInvite(
+  inviteId: string,
+  approve: boolean,
+): Promise<TripInviteStatus> {
+  const { data, error } = await supabase.rpc('vote_on_trip_invite', {
+    p_invite_id: inviteId,
+    p_approve: approve,
+  });
+  if (error) throw error;
+  return (data ?? 'PENDING') as TripInviteStatus;
 }

@@ -42,6 +42,8 @@ export type ProfileRow = {
   trip_end_date: string | null;
   /** Total travelers the trip is for, organizer included. The one an organizer sets. */
   trip_capacity: number | null;
+  /** GROUP only. When on, a right swipe becomes a request the trip votes on. */
+  vet_new_joiners: boolean;
   /** Counted as trip_capacity - group_size. Not writable. */
   spots_available: number | null;
   /** The joined travelers' photos, in joining order. Not writable. */
@@ -135,6 +137,29 @@ export type RosterMemberRow = {
   is_organizer: boolean;
   joined_at: string;
 };
+
+/** A traveler the trip is deciding on, with everything a swipe would show. */
+export type TripInviteRow = {
+  invite_id: string;
+  group_id: string;
+  trip_title: string | null;
+  solo_id: string;
+  full_name: string | null;
+  avatar_url: string | null;
+  photos: string[];
+  age: number | null;
+  bio: string | null;
+  travel_styles: string[];
+  destinations: string[];
+  phone_verified: boolean;
+  approvals: number;
+  required: number;
+  /** This viewer's own vote, or null if they have not voted yet. */
+  my_vote: boolean | null;
+  created_at: string;
+};
+
+export type TripInviteStatus = 'PENDING' | 'APPROVED' | 'DECLINED';
 
 export type MyTripRow = {
   group_id: string;
@@ -303,6 +328,14 @@ export type Database = {
       trip_roster_preview: {
         Args: { p_group_id: string };
         Returns: RosterMemberRow[];
+      };
+      list_trip_invites: {
+        Args: Record<string, never>;
+        Returns: TripInviteRow[];
+      };
+      vote_on_trip_invite: {
+        Args: { p_invite_id: string; p_approve: boolean };
+        Returns: TripInviteStatus;
       };
       retract_message: {
         Args: { p_message_id: string };

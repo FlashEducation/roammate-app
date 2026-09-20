@@ -24,6 +24,7 @@ import { ReportModal } from '@/components/ReportModal';
 import { MatchOverlay } from '@/components/swipe/MatchOverlay';
 import { SwipeActions } from '@/components/swipe/SwipeActions';
 import { SwipeDeck, type SwipeDeckHandle } from '@/components/swipe/SwipeDeck';
+import { OrganizerHome } from '@/components/trip/OrganizerHome';
 import { TripRosterSheet } from '@/components/trip/TripRosterSheet';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Logo } from '@/components/ui/Logo';
@@ -44,6 +45,30 @@ const FILTERS: { value: ProfileType; label: string; icon: keyof typeof Ionicons.
   { value: 'SOLO', label: 'Travel Buddies', icon: 'person' },
 ];
 
+/** The same two slots, meaning something else when the viewer is the trip. */
+const ORGANIZER_TABS: typeof FILTERS = [
+  { value: 'GROUP', label: 'Your trip', icon: 'people' },
+  { value: 'SOLO', label: 'Find travelers', icon: 'person' },
+];
+
+/**
+ * Supabase rejects with a plain object rather than an Error, so an
+ * `instanceof Error` test falls through to whatever the fallback says. The old
+ * fallback blamed the connection, which turned every permanent rule into
+ * "check your connection and try again" — an organizer swiping on a deck they
+ * were never allowed to swipe on got that message forever.
+ */
+function swipeMessage(error: unknown): string {
+  if (error instanceof Error && error.message) return error.message;
+  if (error && typeof error === 'object') {
+    const shape = error as { message?: unknown; details?: unknown; hint?: unknown };
+    for (const field of [shape.message, shape.details, shape.hint]) {
+      if (typeof field === 'string' && field.trim()) return field;
+    }
+  }
+  return 'Check your connection and try again.';
+}
+
 interface MatchState {
   profile: ProfileRow;
   matchId: string;
@@ -53,7 +78,14 @@ export function HomeScreen() {
   const navigation = useNavigation<Navigation>();
   const { userId, profile } = useAuth();
 
-  const [filter, setFilter] = useState<ProfileType>('GROUP');
+  /*
+    A trip organizer is not shopping for trips: their first tab is their own
+    trip, and the only deck that means anything to them is travelers. Groups
+    used to get the same two decks as everybody else, including a Group Trips
+    deck whose every swipe the database refused.
+  */
+  const viewerIsGroup = profile?.profile_type === 'GROUP';
+  const [filter, setFilter] = useState<ProfileType>(viewerIsGroup ? 'SOLO' : 'GROUP');
   const [match, setMatch] = useState<MatchState | null>(null);
   const [reportTarget, setReportTarget] = useState<ProfileRow | null>(null);
   const [blockTarget, setBlockTarget] = useState<ProfileRow | null>(null);
@@ -86,6 +118,18 @@ export function HomeScreen() {
           userId,
         );
 
+        // A trip's like is a proposal until everybody aboard agrees, so the
+        // deck must not imply it landed.
+        if (viewerIsGroup && direction === 'LIKE' && !result.matched) {
+          track(EVENTS.tripInviteProposed, { solo_id: target.id }, userId);
+          Alert.alert(
+            'Sent to your travelers',
+            `Everyone already on the trip has to agree before ${
+              target.full_name ?? 'they'
+            } can join.`,
+          );
+        }
+
         if (result.matched && result.matchId) {
           track(
             EVENTS.matched,
@@ -110,15 +154,10 @@ export function HomeScreen() {
           return;
         }
 
-        Alert.alert(
-          'That swipe did not save',
-          swipeError instanceof Error
-            ? swipeError.message
-            : 'Check your connection and try again.',
-        );
+        Alert.alert('That swipe did not save', swipeMessage(swipeError));
       }
     },
-    [userId, consumeTop, restoreTop, navigation],
+    [userId, consumeTop, restoreTop, navigation, viewerIsGroup],
   );
 
   /**
@@ -235,9 +274,9 @@ export function HomeScreen() {
         </View>
       </View>
 
-      {/* Group trips vs travel buddies */}
+      {/* Group trips vs travel buddies — or, for a trip, its own trip vs people */}
       <View className="mx-5 mb-3 flex-row rounded-full bg-white p-1">
-        {FILTERS.map((option) => {
+        {(viewerIsGroup ? ORGANIZER_TABS : FILTERS).map((option) => {
           const active = filter === option.value;
           return (
             <Pressable
@@ -265,7 +304,14 @@ export function HomeScreen() {
       </View>
 
       <View className="flex-1 px-5">
-        {loading ? (
+        {viewerIsGroup && filter === 'GROUP' && profile ? (
+          <OrganizerHome
+            profile={profile}
+            onViewRoster={() => setRosterTrip(profile)}
+            onEditTrip={() => navigation.navigate('EditProfile')}
+            onOpenMessages={() => navigation.navigate('Main', { screen: 'Messages' })}
+          />
+        ) : loading ? (
           <View className="flex-1 items-center justify-center">
             <ActivityIndicator color={colors.brand} size="large" />
           </View>
@@ -302,7 +348,8 @@ export function HomeScreen() {
         )}
       </View>
 
-      {!loading && cards.length > 0 ? (
+      {/* No deck under the organizer's trip pane, so no buttons for it either. */}
+      {!loading && cards.length > 0 && !(viewerIsGroup && filter === 'GROUP') ? (
         <SwipeActions
           onPress={(direction) => deckRef.current?.swipe(direction)}
           likeHint={filter === 'GROUP' ? 'Swipe Right to Join' : 'Swipe Right to Like'}

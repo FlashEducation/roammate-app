@@ -16,6 +16,7 @@ import { OnboardingScreen } from '@/screens/onboarding/OnboardingScreen';
 import { PaywallScreen } from '@/screens/PaywallScreen';
 import { PhoneVerificationScreen } from '@/screens/PhoneVerificationScreen';
 import { TripScreen } from '@/screens/TripScreen';
+import { TripVotesScreen } from '@/screens/TripVotesScreen';
 import { WhoLikedYouScreen } from '@/screens/WhoLikedYouScreen';
 import { targetFromNotification } from '@/services/notifications';
 
@@ -133,6 +134,15 @@ export function AppNavigator() {
               options={{
                 headerShown: true,
                 title: 'Edit profile',
+                animation: 'slide_from_right',
+              }}
+            />
+            <Stack.Screen
+              name="TripVotes"
+              component={TripVotesScreen}
+              options={{
+                headerShown: true,
+                title: 'Who joins the trip',
                 animation: 'slide_from_right',
               }}
             />

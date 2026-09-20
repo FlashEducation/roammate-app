@@ -23,6 +23,14 @@ if (__DEV__) {
     '[push] no EAS projectId configured',
     '[push] unregister skipped',
     '[auth] session belongs to a deleted account',
+    /*
+      expo-notifications reads its stored registration from the keychain the
+      moment it is imported. An ad-hoc-signed simulator build has no keychain
+      entitlement, so that read rejects before any of our code runs. A properly
+      signed build does not do this; here it only steals the first two taps.
+    */
+    'Could not fetch registration information from keychain',
+    'SecureStore is unavailable',
   ]);
 }
 

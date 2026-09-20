@@ -5,6 +5,7 @@ import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PendingVotesBanner } from '@/components/trip/PendingVotesBanner';
 import { Avatar } from '@/components/ui/Avatar';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { colors } from '@/constants/theme';
@@ -59,6 +60,11 @@ export function TripsScreen() {
       <View className="px-5 pb-2 pt-2">
         <Text className="text-3xl font-extrabold text-ink-900">Your trips</Text>
         <Text className="mt-1 text-sm text-ink-500">Trips you have joined</Text>
+      </View>
+
+      {/* A vote your trip is waiting on outranks the list itself. */}
+      <View className="px-5">
+        <PendingVotesBanner />
       </View>
 
       {error ? (
