@@ -210,6 +210,8 @@ export function LoginScreen() {
   const [pending, setPending] = useState<Provider | null>(null);
   const [appleAvailable, setAppleAvailable] = useState(false);
   const [emailMode, setEmailMode] = useState<EmailAuthMode | null>(null);
+  /* Starts at a sensible guess so the first frame is close, then measures. */
+  const [stackHeight, setStackHeight] = useState(280);
 
   useEffect(() => {
     if (Platform.OS !== 'ios') return;
@@ -260,12 +262,25 @@ export function LoginScreen() {
   const heroWidth = width;
   const heroLeft = 0;
   /*
-    Its bottom edge sits just under the top of the first button, so the rock
-    and the travelers' laps run behind the button as in the design while the
-    whole sky stays clear of it. Below the photo the page colour takes over,
-    which is where the second button and the legal line sit.
+    The photograph is anchored to the measured height of the stack below it,
+    not to a constant. Its bottom edge lands just under the top button, so the
+    rock tucks behind it as in the design and everyone stays above it.
+
+    Measured because that stack changes height for reasons the layout cannot
+    predict — Apple sign-in missing on a simulator or an Android build, the
+    development picker present or absent, larger accessibility type wrapping
+    the legal line. Every constant I picked by eye was wrong for one of those,
+    and the cost of being wrong is the travelers' legs disappearing behind a
+    button.
   */
-  const heroBottom = appleAvailable ? 258 : 206;
+  /*
+    No tuck: the photograph's bottom edge meets the top button rather than
+    running behind it. The design can overlap there because its crop keeps
+    plenty of rock below the handwritten "Same Routes Brighter Stories";
+    ours ends a few points under the swash beneath its last line, so any
+    overlap at all eats the wording. It clears the button by 10pt instead.
+  */
+  const heroBottom = stackHeight + 10;
   /*
     The page behind the photo is a gradient, so a fade that ends in a fixed
     colour meets it with a faint seam wherever the page is not exactly that
@@ -299,8 +314,8 @@ export function LoginScreen() {
           style={styles.heroFadeTop}
         />
         <LinearGradient
-          colors={[withAlpha(pageAtBottom, 0), withAlpha(pageAtBottom, 0.75), pageAtBottom]}
-          locations={[0, 0.7, 1]}
+          colors={[withAlpha(pageAtBottom, 0), withAlpha(pageAtBottom, 0.45), pageAtBottom]}
+          locations={[0, 0.65, 1]}
           style={styles.heroFadeBottom}
         />
       </View>
@@ -407,7 +422,10 @@ export function LoginScreen() {
 
         <View className="flex-1" />
 
-        <View className="pb-1">
+        <View
+          className="pb-1"
+          onLayout={(event) => setStackHeight(event.nativeEvent.layout.height)}
+        >
           <ProviderButton
             label="Continue with Google"
             leading={<GoogleG size={20} />}
@@ -470,10 +488,21 @@ export function LoginScreen() {
             </Text>
             . RoamMate is 18+.
           </Text>
-
-          {__DEV__ ? <DevSignIn /> : null}
         </View>
       </SafeAreaView>
+
+      {/*
+        The development picker floats in the corner rather than sitting in the
+        stack. In the stack it added about 45pt of height that only exists in a
+        development build, and since the photograph is anchored to that stack's
+        height, a tool nobody ships was pushing the travelers up behind the
+        buttons. Out of flow, what is measured is what release builds have.
+      */}
+      {__DEV__ ? (
+        <SafeAreaView edges={['bottom']} style={styles.devCorner} pointerEvents="box-none">
+          <DevSignIn />
+        </SafeAreaView>
+      ) : null}
 
       <EmailAuthSheet
         mode={emailMode ?? 'signup'}
@@ -502,7 +531,13 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    height: '26%',
+    /*
+      Short on purpose. At 26% this reached a quarter of the way up the
+      photograph and washed out the handwritten "Same Routes Brighter
+      Stories", which sits in its last tenth. The button covers the edge
+      itself, so this only has to soften the corners either side of it.
+    */
+    height: '9%',
   },
   worldMap: {
     position: 'absolute',
@@ -543,6 +578,12 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.35,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 },
+  },
+  devCorner: {
+    position: 'absolute',
+    right: 10,
+    bottom: 0,
+    opacity: 0.75,
   },
   buttonShadow: {
     shadowColor: '#000',
