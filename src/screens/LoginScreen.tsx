@@ -36,10 +36,6 @@ const WORLD_MAP = require('../../assets/world-map.png');
 const WORLD_MAP_ASPECT = 1010 / 666;
 const HERO_W = 941;
 const HERO_H = 398;
-/** Where the group of travelers is centred in the source, in source pixels. */
-const HERO_FOCUS_X = 375;
-/** How wide the four of them are, so the scale can be chosen to fit them all. */
-const HERO_GROUP_W = 640;
 
 const PAGE_TOP = '#0A1B2E';
 const PAGE_MID = '#123A5C';
@@ -212,26 +208,23 @@ export function LoginScreen() {
     : { fontStyle: 'italic' as const, fontWeight: '600' as const };
 
   /*
-    The photograph is a wide band (941x398) with the four travelers spanning
-    roughly x 60-690, so their centre sits at 40% of its width, not 50%.
-    `cover` on a portrait container would centre-crop and cut two of them off.
-    Instead the height is chosen, the width follows from the aspect, and the
-    image is panned so the group lands in the middle of the screen. At the
-    default height all four fit inside a 393pt screen with the sunset above
-    them; the buttons then overlay their laps and the rock, as in the design.
+    The photograph is shown whole, fitted to the screen's width. An earlier
+    pass zoomed in on the four travelers so they filled the width, which
+    pushed the sunset — the sun, the clouds, the light on the water — out of
+    the top of the frame and left a dark band of hillside. The design shows
+    the sky; the people are two-thirds of the width, not all of it.
   */
-  const heroScale = (width - 12) / HERO_GROUP_W;
+  const heroScale = width / HERO_W;
   const heroHeight = Math.round(HERO_H * heroScale);
-  const heroWidth = HERO_W * heroScale;
-  const heroLeft = width / 2 - HERO_FOCUS_X * heroScale;
+  const heroWidth = width;
+  const heroLeft = 0;
   /*
-    Anchored above the lower stack rather than to the screen edge, so the
-    travelers' heads and shoulders show between the features and the first
-    button and the rock runs behind it — the design's split — instead of the
-    whole photograph disappearing under the buttons. Below the photo the page
-    colour takes over, which is where the second button and the legal line sit.
+    Its bottom edge sits just under the top of the first button, so the rock
+    and the travelers' laps run behind the button as in the design while the
+    whole sky stays clear of it. Below the photo the page colour takes over,
+    which is where the second button and the legal line sit.
   */
-  const heroBottom = appleAvailable ? 190 : 122;
+  const heroBottom = appleAvailable ? 224 : 156;
   /*
     The page behind the photo is a gradient, so a fade that ends in a fixed
     colour meets it with a faint seam wherever the page is not exactly that
@@ -260,13 +253,13 @@ export function LoginScreen() {
         />
         {/* Sky into page colour at the top; a touch of depth under the buttons. */}
         <LinearGradient
-          colors={[pageAtTop, pageAtTop, withAlpha(pageAtTop, 0.7), withAlpha(pageAtTop, 0)]}
-          locations={[0, 0.12, 0.5, 1]}
+          colors={[pageAtTop, withAlpha(pageAtTop, 0.55), withAlpha(pageAtTop, 0)]}
+          locations={[0, 0.4, 1]}
           style={styles.heroFadeTop}
         />
         <LinearGradient
-          colors={[withAlpha(pageAtBottom, 0), withAlpha(pageAtBottom, 0.7), pageAtBottom]}
-          locations={[0, 0.6, 1]}
+          colors={[withAlpha(pageAtBottom, 0), withAlpha(pageAtBottom, 0.75), pageAtBottom]}
+          locations={[0, 0.7, 1]}
           style={styles.heroFadeBottom}
         />
       </View>
@@ -423,14 +416,14 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     top: 0,
-    height: '55%',
+    height: '22%',
   },
   heroFadeBottom: {
     position: 'absolute',
     left: 0,
     right: 0,
     bottom: 0,
-    height: '48%',
+    height: '26%',
   },
   worldMap: {
     position: 'absolute',
