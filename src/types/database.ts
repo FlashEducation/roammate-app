@@ -127,7 +127,7 @@ export type TripExpenseRow = {
   group_id: string;
   payer_id: string;
   description: string;
-  /** Minor units — 12.50 EUR is 1250. Never a float. */
+  /** Minor units — $12.50 is 1250. Never a float. */
   amount_cents: number;
   currency: string;
   created_at: string;

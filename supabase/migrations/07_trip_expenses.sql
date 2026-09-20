@@ -6,7 +6,7 @@
 --
 -- Money is stored in minor units (cents) as bigint. Floating point money
 -- accumulates rounding error, and a travel ledger is exactly where that shows
--- up: three people splitting €10 can otherwise end up owing €3.33 each and
+-- up: three people splitting $10 can otherwise end up owing $3.33 each and
 -- losing a cent.
 -- ============================================================================
 
@@ -15,7 +15,7 @@ create table if not exists public.trip_expenses (
   group_id    uuid not null references public.profiles (id) on delete cascade,
   payer_id    uuid not null references public.profiles (id) on delete cascade,
   description text not null check (char_length(btrim(description)) between 1 and 120),
-  -- Minor units. 12.50 EUR is 1250.
+  -- Minor units. $12.50 is 1250.
   amount_cents bigint not null check (amount_cents > 0),
   currency    text not null default 'EUR' check (char_length(currency) = 3),
   created_at  timestamptz not null default now()

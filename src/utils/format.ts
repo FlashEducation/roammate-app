@@ -1,5 +1,7 @@
 /** Formatting helpers shared across cards, chat bubbles and the matches list. */
 
+import { DEFAULT_CURRENCY } from '@/constants/config';
+
 const MONTHS = [
   'Jan',
   'Feb',
@@ -87,13 +89,13 @@ export function pluralize(count: number, singular: string, plural = `${singular}
 }
 
 /**
- * "€12.50" from minor units.
+ * "$12.50" from minor units.
  *
  * Money is carried as integer cents everywhere; this is the only place it
  * becomes a decimal, and only for display.
  */
-export function formatMoney(cents: number, currency = 'EUR'): string {
-  const symbols: Record<string, string> = { EUR: '\u20AC', USD: '$', GBP: '\u00A3' };
+export function formatMoney(cents: number, currency: string = DEFAULT_CURRENCY): string {
+  const symbols: Record<string, string> = { USD: '$', EUR: '\u20AC', GBP: '\u00A3' };
   const symbol = symbols[currency] ?? `${currency} `;
   const negative = cents < 0;
   const absolute = Math.abs(cents);

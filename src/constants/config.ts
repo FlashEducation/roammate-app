@@ -33,5 +33,14 @@ export const PRIVACY_POLICY_URL =
 export const TERMS_URL = process.env.EXPO_PUBLIC_TERMS_URL ?? 'https://roammate.app/terms';
 export const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'support@roammate.app';
 
+/**
+ * What RoamMate prices in.
+ *
+ * Expenses still carry their own currency column, so a ledger can hold a
+ * booking paid abroad; this is only what a new expense defaults to and what
+ * a netted balance is shown in.
+ */
+export const DEFAULT_CURRENCY = 'USD';
+
 export const AVATAR_BUCKET = 'avatars';
 export const DECK_PAGE_SIZE = 20;

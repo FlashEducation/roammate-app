@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY } from '@/constants/config';
 import { supabase } from '@/lib/supabase';
 import type {
   MyTripRow,
@@ -89,7 +90,7 @@ export async function addTripExpense(params: {
     p_description: params.description.trim(),
     p_amount_cents: params.amountCents,
     p_debtor_ids: params.debtorIds,
-    p_currency: params.currency ?? 'EUR',
+    p_currency: params.currency ?? DEFAULT_CURRENCY,
   });
 
   if (error) throw error;
