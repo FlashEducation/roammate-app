@@ -40,6 +40,10 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
   },
+  /** Always above every back card, whatever order React mounts them in. */
+  topCard: {
+    zIndex: 10,
+  },
 });
 
 export interface SwipeDeckHandle {
@@ -191,7 +195,16 @@ export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(funct
 
   return (
     <View className="flex-1">
-      {/* Back cards, furthest first. */}
+      {/*
+        Back cards, furthest first.
+
+        Stacking is set with an explicit zIndex rather than left to the order
+        the views are declared in. React reuses and reorders these views as
+        cards are consumed, and once the native order diverges from the JSX
+        order a back card paints over the top card: the traveller sees the
+        second profile, swipes land on the first one they cannot see, and
+        because back cards render no children the report button vanishes too.
+      */}
       {visible
         .slice(1)
         .reverse()
@@ -203,6 +216,8 @@ export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(funct
               pointerEvents="none"
               style={[
                 styles.fill,
+                // Furthest back is drawn first: 1 for the last card, 2 for the second.
+                { zIndex: reversedIndex + 1 },
                 { transform: [{ scale: 0.88 }, { translateY: 26 }], opacity: 0.7 },
                 isSecond ? secondCardStyle : undefined,
               ]}
@@ -213,7 +228,14 @@ export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(funct
         })}
 
       <GestureDetector gesture={pan}>
-        <Animated.View style={[styles.fill, topCardStyle]}>
+        <Animated.View
+          // Keyed on the card so React mounts a fresh view for each one. The
+          // back cards are keyed and this one was not, so React recycled a back
+          // card's native view for the top card and it kept that view's place
+          // in the native order — the second profile painted over the first.
+          key={top.id}
+          style={[styles.fill, styles.topCard, topCardStyle]}
+        >
           <ProfileCard profile={top}>
             {/* Reporting has to be reachable wherever a profile is shown, not
                 only once a conversation exists (App Store Guideline 1.2). */}

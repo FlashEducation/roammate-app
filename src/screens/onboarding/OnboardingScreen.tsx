@@ -110,7 +110,7 @@ function toProfilePatch(draft: OnboardingDraft): ProfileUpdate {
 }
 
 export function OnboardingScreen() {
-  const { userId, profile, setProfile } = useAuth();
+  const { userId, profile, setProfile, signOut } = useAuth();
   const [step, setStep] = useState(0);
   const [draft, setDraft] = useState<OnboardingDraft>(() =>
     emptyDraft(profile?.full_name ?? null, profile?.avatar_url ?? null),
@@ -177,9 +177,16 @@ export function OnboardingScreen() {
       // Flipping is_onboarded is what moves the navigator to the main tabs.
       setProfile(saved);
     } catch (error) {
+      // Some failures are not retryable — an account deleted server-side can
+      // never satisfy the foreign key on profiles.id — so say what happened and
+      // leave signing out as the way out.
       Alert.alert(
         'Could not save your profile',
         error instanceof Error ? error.message : 'Please try again.',
+        [
+          { text: 'Try again', style: 'cancel' },
+          { text: 'Sign out', style: 'destructive', onPress: () => void signOut() },
+        ],
       );
     } finally {
       setSaving(false);
@@ -205,6 +212,22 @@ export function OnboardingScreen() {
           <Text className="ml-3 text-sm font-semibold text-ink-500">
             Step {step + 1} of {TOTAL_STEPS}
           </Text>
+
+          <View className="flex-1" />
+
+          {/* Without this the only way out of a profile that will not save is
+              to delete the app. */}
+          <Pressable
+            accessibilityRole="button"
+            onPress={() =>
+              Alert.alert('Sign out?', 'Your progress here will not be saved.', [
+                { text: 'Keep going', style: 'cancel' },
+                { text: 'Sign out', style: 'destructive', onPress: () => void signOut() },
+              ])
+            }
+          >
+            <Text className="text-sm font-semibold text-ink-400">Sign out</Text>
+          </Pressable>
         </View>
 
         <View className="mx-5 h-1.5 overflow-hidden rounded-full bg-ink-100">

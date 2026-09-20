@@ -8,12 +8,15 @@ import { signInWithEmailForDev, signUpWithEmailForDev } from '@/services/auth';
 
 const SEED_PASSWORD = 'password123';
 const SEED_ACCOUNTS = [
+  // seed1..seed12 are the group trips, seed13..seed30 the solo travellers.
   { email: 'seed1@roammate.test', label: 'Greek Islands Crew', kind: 'Group trip' },
-  { email: 'seed2@roammate.test', label: 'Croatia Trekking Crew', kind: 'Group trip' },
-  { email: 'seed3@roammate.test', label: 'Lisbon Food Week', kind: 'Group trip' },
-  { email: 'seed4@roammate.test', label: 'Alex', kind: 'Solo traveller' },
-  { email: 'seed5@roammate.test', label: 'Maya', kind: 'Solo traveller' },
-  { email: 'seed6@roammate.test', label: 'Sam', kind: 'Solo traveller' },
+  { email: 'seed4@roammate.test', label: 'Iceland Ring Road', kind: 'Group trip' },
+  { email: 'seed10@roammate.test', label: 'Thailand Island Hop', kind: 'Group trip' },
+  { email: 'seed13@roammate.test', label: 'Alex', kind: 'Solo traveller' },
+  { email: 'seed14@roammate.test', label: 'Maya', kind: 'Solo traveller' },
+  { email: 'seed15@roammate.test', label: 'Sam', kind: 'Solo traveller' },
+  { email: 'seed16@roammate.test', label: 'Priya', kind: 'Solo traveller' },
+  { email: 'seed17@roammate.test', label: 'Tom', kind: 'Solo traveller' },
 ];
 
 /**
@@ -27,7 +30,7 @@ const SEED_ACCOUNTS = [
  */
 export function DevSignIn() {
   const [visible, setVisible] = useState(false);
-  const [email, setEmail] = useState('seed4@roammate.test');
+  const [email, setEmail] = useState('seed13@roammate.test');
   const [password, setPassword] = useState(SEED_PASSWORD);
   const [busy, setBusy] = useState(false);
 
