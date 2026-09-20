@@ -5,6 +5,7 @@ import { Image, Text, View } from 'react-native';
 
 import { AvatarStack } from '@/components/ui/Avatar';
 import { Pill } from '@/components/ui/Pill';
+import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { colors } from '@/constants/theme';
 import type { ProfileRow } from '@/types/database';
 import { formatTripDates, pluralize } from '@/utils/format';
@@ -68,11 +69,19 @@ export function ProfileCard({ profile, children }: ProfileCardProps) {
 
         {/* Type + availability badges */}
         <View className="absolute left-4 right-4 top-4 flex-row items-center justify-between">
-          <View className="flex-row items-center rounded-full bg-ink-900/70 px-3 py-1.5">
-            <Ionicons name={isGroup ? 'people' : 'person'} size={14} color="#FFFFFF" />
-            <Text className="ml-1.5 text-xs font-semibold text-white">
-              {isGroup ? 'Group Trip' : 'Solo Traveller'}
-            </Text>
+          <View className="flex-row items-center">
+            <View className="flex-row items-center rounded-full bg-ink-900/70 px-3 py-1.5">
+              <Ionicons name={isGroup ? 'people' : 'person'} size={14} color="#FFFFFF" />
+              <Text className="ml-1.5 text-xs font-semibold text-white">
+                {isGroup ? 'Group Trip' : 'Solo Traveller'}
+              </Text>
+            </View>
+
+            {profile.phone_verified ? (
+              <View className="ml-2">
+                <VerifiedBadge verified size="sm" tone="dark" />
+              </View>
+            ) : null}
           </View>
 
           {isGroup && profile.spots_available !== null ? (

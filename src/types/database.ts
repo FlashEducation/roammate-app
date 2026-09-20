@@ -28,6 +28,8 @@ export type ProfileRow = {
   destinations: string[];
   budget_range: string | null;
   is_onboarded: boolean;
+  /** Mirrored from auth.users by a trigger; the number itself never leaves auth. */
+  phone_verified: boolean;
   created_at: string;
   updated_at: string;
   trip_title: string | null;

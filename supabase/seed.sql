@@ -18,7 +18,11 @@ insert into auth.users (
   created_at, updated_at, raw_app_meta_data, raw_user_meta_data,
   confirmation_token, recovery_token, email_change, email_change_token_new,
   email_change_token_current, phone_change, phone_change_token,
-  reauthentication_token
+  reauthentication_token,
+  -- Seeded travellers arrive already phone-verified, so the deck shows the
+  -- verification badge the way it will in production. on_auth_user_phone_changed
+  -- mirrors this onto profiles.phone_verified.
+  phone, phone_confirmed_at
 )
 select
   gen_random_uuid(),
@@ -30,7 +34,8 @@ select
   now(), now(), now(),
   '{"provider":"email","providers":["email"]}'::jsonb,
   '{}'::jsonb,
-  '', '', '', '', '', '', '', ''
+  '', '', '', '', '', '', '', '',
+  '+1555' || lpad(g::text, 7, '0'), now()
 from generate_series(1, 30) g
 on conflict do nothing;
 

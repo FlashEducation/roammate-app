@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/ui/Avatar';
 import { Pill } from '@/components/ui/Pill';
+import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { PRIVACY_POLICY_URL, SUPPORT_EMAIL, TERMS_URL } from '@/constants/config';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
@@ -149,6 +150,12 @@ export function ProfileScreen() {
             {profile?.full_name ?? 'Your profile'}
             {profile?.age ? `, ${profile.age}` : ''}
           </Text>
+
+          {profile?.phone_verified ? (
+            <View className="mt-2">
+              <VerifiedBadge verified />
+            </View>
+          ) : null}
 
           <View className="mt-2 flex-row items-center rounded-full bg-brand-50 px-3 py-1.5">
             <Ionicons name={isGroup ? 'people' : 'person'} size={14} color={colors.brand} />
