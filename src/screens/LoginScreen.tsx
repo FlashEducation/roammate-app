@@ -188,14 +188,14 @@ function ProviderButton({
       accessibilityLabel={label}
       disabled={disabled}
       onPress={onPress}
-      className={`mb-2.5 h-[52px] flex-row items-center justify-center rounded-2xl ${
+      className={`mb-2 h-[44px] flex-row items-center justify-center rounded-xl ${
         dark ? 'bg-black' : 'bg-white'
       } ${disabled ? 'opacity-60' : ''}`}
       style={styles.buttonShadow}
     >
       {leading}
       <Text
-        className={`ml-3.5 text-[17px] font-semibold ${dark ? 'text-white' : 'text-ink-900'}`}
+        className={`ml-3 text-[16px] font-semibold ${dark ? 'text-white' : 'text-ink-900'}`}
       >
         {label}
       </Text>
@@ -265,7 +265,7 @@ export function LoginScreen() {
     whole sky stays clear of it. Below the photo the page colour takes over,
     which is where the second button and the legal line sit.
   */
-  const heroBottom = appleAvailable ? 300 : 240;
+  const heroBottom = appleAvailable ? 258 : 206;
   /*
     The page behind the photo is a gradient, so a fade that ends in a fixed
     colour meets it with a faint seam wherever the page is not exactly that
@@ -410,7 +410,7 @@ export function LoginScreen() {
         <View className="pb-1">
           <ProviderButton
             label="Continue with Google"
-            leading={<GoogleG />}
+            leading={<GoogleG size={20} />}
             onPress={() => handle('google')}
             disabled={pending !== null}
           />
@@ -418,7 +418,7 @@ export function LoginScreen() {
           {appleAvailable ? (
             <ProviderButton
               label="Continue with Apple"
-              leading={<Ionicons name="logo-apple" size={24} color="#FFFFFF" />}
+              leading={<Ionicons name="logo-apple" size={21} color="#FFFFFF" />}
               onPress={() => handle('apple')}
               disabled={pending !== null}
               dark
@@ -426,9 +426,9 @@ export function LoginScreen() {
           ) : null}
 
           {/* — or — */}
-          <View className="mb-2.5 mt-0.5 flex-row items-center px-1">
+          <View className="mb-2 mt-0.5 flex-row items-center px-1">
             <View className="h-px flex-1 bg-white/35" />
-            <Text className="mx-4 text-[15px] text-white/75">or</Text>
+            <Text className="mx-3 text-[13px] text-white/75">or</Text>
             <View className="h-px flex-1 bg-white/35" />
           </View>
 
@@ -437,26 +437,26 @@ export function LoginScreen() {
             accessibilityLabel="Sign up with email"
             disabled={pending !== null}
             onPress={() => setEmailMode('signup')}
-            className="h-[52px] flex-row items-center justify-center rounded-2xl border-[1.5px] border-white/85"
+            className="h-[44px] flex-row items-center justify-center rounded-xl border-[1.5px] border-white/85"
           >
-            <Ionicons name="mail-outline" size={22} color="#FFFFFF" />
-            <Text className="ml-3.5 text-[17px] font-semibold text-white">Sign up with email</Text>
+            <Ionicons name="mail-outline" size={20} color="#FFFFFF" />
+            <Text className="ml-3 text-[16px] font-semibold text-white">Sign up with email</Text>
           </Pressable>
 
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Log in"
             onPress={() => setEmailMode('login')}
-            className="mt-3 items-center"
+            className="mt-2 items-center"
             hitSlop={8}
           >
-            <Text className="text-[15px] text-white/85">
+            <Text className="text-[14px] text-white/85">
               Already have an account?{' '}
               <Text className="font-semibold text-brand-300 underline">Log in</Text>
             </Text>
           </Pressable>
 
-          <Text className="mt-2.5 px-4 text-center text-[12px] leading-[16px] text-white/70">
+          <Text className="mt-1.5 px-4 text-center text-[11px] leading-[15px] text-white/70">
             By continuing you agree to our{' '}
             <Text className="font-semibold text-brand-300" onPress={() => openLink(TERMS_URL)}>
               Terms of Service

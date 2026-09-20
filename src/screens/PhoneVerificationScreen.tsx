@@ -125,13 +125,19 @@ export function PhoneVerificationScreen() {
     [e164, refreshSession, country.code],
   );
 
+  /*
+    "Back" from the first stage is back to the sign-in screen, and the only
+    way there is to end the session. Under a chevron that costs something the
+    person would not expect a back button to cost, so it asks — in terms of
+    where they will end up, not the mechanism.
+  */
   const leave = () => {
     Alert.alert(
-      'Sign out?',
-      'Verifying a phone number is how RoamMate keeps trips free of fake profiles. You can sign back in and finish any time.',
+      'Go back to sign in?',
+      'Your account is saved. Sign in again any time to pick up where you left off.',
       [
-        { text: 'Keep verifying', style: 'cancel' },
-        { text: 'Sign out', style: 'destructive', onPress: () => void signOut() },
+        { text: 'Stay', style: 'cancel' },
+        { text: 'Back to sign in', onPress: () => void signOut() },
       ],
     );
   };
@@ -142,7 +148,7 @@ export function PhoneVerificationScreen() {
         className="flex-1"
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <View className="flex-row items-center px-5 pb-2 pt-2">
+        <View className="flex-row items-center px-3 pb-2 pt-2">
           {stage === 'code' ? (
             <Pressable
               accessibilityRole="button"
@@ -152,14 +158,24 @@ export function PhoneVerificationScreen() {
                 setCode('');
                 setError(null);
               }}
+              hitSlop={8}
+              className="flex-row items-center py-1 pr-3"
             >
-              <Ionicons name="chevron-back" size={24} color={colors.ink} />
+              <Ionicons name="chevron-back" size={26} color={colors.brand} />
+              <Text className="text-base font-semibold text-brand-700">Change number</Text>
             </Pressable>
-          ) : null}
-          <View className="flex-1" />
-          <Pressable accessibilityRole="button" onPress={leave}>
-            <Text className="text-sm font-semibold text-ink-400">Sign out</Text>
-          </Pressable>
+          ) : (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Back to sign in"
+              onPress={leave}
+              hitSlop={8}
+              className="flex-row items-center py-1 pr-3"
+            >
+              <Ionicons name="chevron-back" size={26} color={colors.brand} />
+              <Text className="text-base font-semibold text-brand-700">Back</Text>
+            </Pressable>
+          )}
         </View>
 
         <ScrollView
