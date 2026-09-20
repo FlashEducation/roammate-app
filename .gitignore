@@ -10,3 +10,6 @@ android/
 .DS_Store
 supabase/.branches
 supabase/.temp
+
+# Ad-hoc backups of .env taken while switching between stacks.
+.env*-backup
