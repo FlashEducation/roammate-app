@@ -89,6 +89,10 @@ export type ReportRow = {
   match_id: string | null;
   reason: ReportReason;
   details: string | null;
+  /** Set when the report is about one message rather than a person. */
+  message_id: string | null;
+  /** The message as it read when reported; the original can be deleted. */
+  reported_text: string | null;
   status: ReportStatus;
   created_at: string;
 };
@@ -196,6 +200,23 @@ export type Database = {
         Update: Partial<MessageRow>;
         Relationships: [];
       };
+      analytics_events: {
+        Row: {
+          id: number;
+          profile_id: string | null;
+          name: string;
+          props: Record<string, unknown>;
+          created_at: string;
+        };
+        Insert: {
+          profile_id: string | null;
+          name: string;
+          props?: Record<string, unknown>;
+          created_at?: string;
+        };
+        Update: Partial<{ name: string; props: Record<string, unknown> }>;
+        Relationships: [];
+      };
       trip_members: {
         Row: TripMemberLinkRow;
         Insert: Omit<TripMemberLinkRow, 'joined_at'> & { joined_at?: string };
@@ -259,6 +280,9 @@ export type Database = {
           p_limit?: number;
           p_offset?: number;
           p_destination?: string | null;
+          p_start_after?: string | null;
+          p_end_before?: string | null;
+          p_budgets?: string[] | null;
         };
         Returns: ProfileRow[];
       };

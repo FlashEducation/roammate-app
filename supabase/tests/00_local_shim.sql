@@ -32,6 +32,12 @@ create or replace function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('app.current_user_id', true), '')::uuid;
 $$;
 
+-- Supabase grants these; without them auth.uid() is unreachable from a policy
+-- evaluated as `authenticated`, and RLS silently behaves differently here than
+-- it does in production — which is worse than no test at all.
+grant usage on schema auth to anon, authenticated, service_role;
+grant execute on function auth.uid() to anon, authenticated, service_role;
+
 create table if not exists storage.buckets (
   id text primary key,
   name text,

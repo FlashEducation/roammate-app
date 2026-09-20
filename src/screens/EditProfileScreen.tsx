@@ -15,6 +15,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
+import { DateField } from '@/components/ui/DateField';
 import { Pill } from '@/components/ui/Pill';
 import { colors } from '@/constants/theme';
 import {
@@ -38,6 +39,8 @@ export function EditProfileScreen() {
   const [destinations, setDestinations] = useState<string[]>(profile?.destinations ?? []);
   const [budget, setBudget] = useState<string | null>(profile?.budget_range ?? null);
   const [tripTitle, setTripTitle] = useState(profile?.trip_title ?? '');
+  const [tripStart, setTripStart] = useState(profile?.trip_start_date ?? '');
+  const [tripEnd, setTripEnd] = useState(profile?.trip_end_date ?? '');
   const [spots, setSpots] = useState(
     profile?.spots_available !== null && profile?.spots_available !== undefined
       ? String(profile.spots_available)
@@ -96,6 +99,9 @@ export function EditProfileScreen() {
           ? {
               trip_title: tripTitle.trim() || null,
               spots_available: Number.isFinite(parsedSpots) ? parsedSpots : null,
+              // Only write a complete date; a half-typed one is not a change.
+              trip_start_date: /^\d{4}-\d{2}-\d{2}$/.test(tripStart) ? tripStart : null,
+              trip_end_date: /^\d{4}-\d{2}-\d{2}$/.test(tripEnd) ? tripEnd : null,
             }
           : {}),
       });
@@ -171,6 +177,13 @@ export function EditProfileScreen() {
                 keyboardType="number-pad"
                 className="rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
               />
+
+              <View className="mt-4">
+                <DateField label="Start date" value={tripStart} onChange={setTripStart} />
+              </View>
+              <View className="mt-4">
+                <DateField label="End date" value={tripEnd} onChange={setTripEnd} />
+              </View>
             </>
           ) : null}
 

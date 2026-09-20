@@ -11,6 +11,8 @@ interface ReportModalProps {
   visible: boolean;
   /** Name shown in the sheet's copy. */
   subjectName: string;
+  /** Set when the report is about one message; shown so it is unambiguous. */
+  quotedMessage?: string | null;
   onClose: () => void;
   onSubmit: (reason: ReportReason, details: string, alsoBlock: boolean) => Promise<void>;
 }
@@ -19,7 +21,13 @@ interface ReportModalProps {
  * Reporting sheet required by App Store Guideline 1.2 for user-generated
  * content. Blocking is offered in the same flow and defaults to on.
  */
-export function ReportModal({ visible, subjectName, onClose, onSubmit }: ReportModalProps) {
+export function ReportModal({
+  visible,
+  subjectName,
+  quotedMessage,
+  onClose,
+  onSubmit,
+}: ReportModalProps) {
   const [reason, setReason] = useState<ReportReason | null>(null);
   const [details, setDetails] = useState('');
   const [alsoBlock, setAlsoBlock] = useState(true);
@@ -69,6 +77,17 @@ export function ReportModal({ visible, subjectName, onClose, onSubmit }: ReportM
               Reports are confidential. We review every one and take action on anything that
               breaks our community rules.
             </Text>
+
+            {quotedMessage ? (
+              <View className="mb-4 rounded-2xl border-l-2 border-ink-200 bg-ink-100 px-4 py-3">
+                <Text className="text-[11px] font-bold uppercase tracking-wider text-ink-400">
+                  Reporting this message
+                </Text>
+                <Text className="mt-1 text-sm text-ink-700" numberOfLines={4}>
+                  {quotedMessage}
+                </Text>
+              </View>
+            ) : null}
 
             {REPORT_REASONS.map((option) => {
               const selected = reason === option.value;

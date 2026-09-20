@@ -19,6 +19,7 @@ import { StepBasics } from '@/screens/onboarding/steps/StepBasics';
 import { StepPreferences } from '@/screens/onboarding/steps/StepPreferences';
 import { StepProfileType } from '@/screens/onboarding/steps/StepProfileType';
 import { StepStyles } from '@/screens/onboarding/steps/StepStyles';
+import { EVENTS, track } from '@/services/analytics';
 import { completeOnboarding } from '@/services/profiles';
 import { pickAvatar, uploadAvatar } from '@/services/storage';
 import type { ProfileUpdate } from '@/types/database';
@@ -153,6 +154,7 @@ export function OnboardingScreen() {
       return;
     }
     if (step < TOTAL_STEPS - 1) {
+      track(EVENTS.onboardingStep, { step: step + 1, profile_type: draft.profileType }, userId);
       setStep((value) => value + 1);
       return;
     }
@@ -174,6 +176,16 @@ export function OnboardingScreen() {
     setSaving(true);
     try {
       const saved = await completeOnboarding(userId, toProfilePatch(draft));
+      track(
+        EVENTS.onboardingCompleted,
+        {
+          profile_type: draft.profileType,
+          styles: draft.travelStyles.length,
+          destinations: draft.destinations.length,
+          has_photo: Boolean(draft.avatarUri),
+        },
+        userId,
+      );
       // Flipping is_onboarded is what moves the navigator to the main tabs.
       setProfile(saved);
     } catch (error) {

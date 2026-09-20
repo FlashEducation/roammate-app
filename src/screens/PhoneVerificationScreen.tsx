@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/Button';
 import { DEFAULT_COUNTRY, type Country } from '@/constants/countries';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
+import { EVENTS, track } from '@/services/analytics';
 import {
   confirmVerificationCode,
   resendVerificationCode,
@@ -67,6 +68,7 @@ export function PhoneVerificationScreen() {
     setError(null);
     try {
       await sendVerificationCode(e164);
+      track(EVENTS.phoneCodeSent, { country: country.code });
       setStage('code');
       setCode('');
       setCooldown(RESEND_COOLDOWN_SECONDS);
@@ -75,7 +77,7 @@ export function PhoneVerificationScreen() {
     } finally {
       setBusy(false);
     }
-  }, [canSend, e164]);
+  }, [canSend, e164, country.code]);
 
   const resend = useCallback(async () => {
     if (cooldown > 0 || busy) return;
@@ -106,6 +108,7 @@ export function PhoneVerificationScreen() {
       setError(null);
       try {
         await confirmVerificationCode(e164, value);
+        track(EVENTS.phoneVerified, { country: country.code });
         // The navigator watches the session, so a refresh is what moves the
         // traveller on to onboarding.
         await refreshSession();
@@ -119,7 +122,7 @@ export function PhoneVerificationScreen() {
         setBusy(false);
       }
     },
-    [e164, refreshSession],
+    [e164, refreshSession, country.code],
   );
 
   const leave = () => {

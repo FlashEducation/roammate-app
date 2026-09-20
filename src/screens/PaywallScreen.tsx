@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { SUPPORT_EMAIL } from '@/constants/config';
 import { colors } from '@/constants/theme';
 import type { RootStackParamList } from '@/navigation/types';
+import { EVENTS, track } from '@/services/analytics';
 import { likesWaitingCount } from '@/services/billing';
 
 type PaywallRoute = RouteProp<RootStackParamList, 'Paywall'>;
@@ -50,10 +51,11 @@ export function PaywallScreen() {
   const [waiting, setWaiting] = useState<number | null>(null);
 
   useEffect(() => {
+    track(EVENTS.paywallShown, { reason: params?.reason ?? 'profile' });
     void likesWaitingCount()
       .then(setWaiting)
       .catch(() => setWaiting(null));
-  }, []);
+  }, [params?.reason]);
 
   const purchase = () => {
     // The entitlement itself is granted server-side from a verified store

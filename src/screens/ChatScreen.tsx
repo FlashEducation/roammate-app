@@ -25,10 +25,11 @@ import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { useChat } from '@/hooks/useChat';
 import type { RootStackParamList } from '@/navigation/types';
+import { EVENTS, track } from '@/services/analytics';
 import { unmatch } from '@/services/matches';
 import type { Thread } from '@/services/messages';
 import { blockUser, reportAndBlock, reportUser } from '@/services/moderation';
-import type { ReportReason } from '@/types/database';
+import type { MessageRow, ReportReason } from '@/types/database';
 
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
 type ChatRoute = RouteProp<RootStackParamList, 'Chat'>;
@@ -44,8 +45,30 @@ export function ChatScreen() {
   );
   const { messages, loading, sending, error, send } = useChat(thread, userId);
   const [reportVisible, setReportVisible] = useState(false);
+  // Set when reporting one message rather than the person as a whole.
+  const [reportedMessage, setReportedMessage] = useState<MessageRow | null>(null);
   const [blockVisible, setBlockVisible] = useState(false);
   const listRef = useRef<FlatList>(null);
+
+  /** Long-press a message someone else sent to report that message. */
+  const reportMessage = useCallback(
+    (message: MessageRow) => {
+      if (message.sender_id === userId) return;
+
+      Alert.alert('Report this message?', `"${message.content.slice(0, 120)}"`, [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Report message',
+          style: 'destructive',
+          onPress: () => {
+            setReportedMessage(message);
+            setReportVisible(true);
+          },
+        },
+      ]);
+    },
+    [userId],
+  );
 
   const leaveConversation = useCallback(() => {
     navigation.navigate('Main', { screen: 'Messages' });
@@ -67,16 +90,33 @@ export function ChatScreen() {
         matchId: params.matchId,
         reason,
         details,
+        messageId: reportedMessage?.id ?? null,
+        // Copied onto the report: the sender can delete the original, and a
+        // moderator needs to see what was actually said.
+        reportedText: reportedMessage?.content ?? null,
       };
 
       if (alsoBlock) {
         await reportAndBlock(payload);
+        track(
+          EVENTS.reportFiled,
+          { reason, about_message: Boolean(reportedMessage), blocked: true },
+          userId,
+        );
+        track(EVENTS.blockCreated, { from: 'chat' }, userId);
         leaveConversation();
       } else {
         await reportUser(payload);
+        track(
+          EVENTS.reportFiled,
+          { reason, about_message: Boolean(reportedMessage), blocked: false },
+          userId,
+        );
       }
+
+      setReportedMessage(null);
     },
-    [userId, params.partnerId, params.matchId, leaveConversation],
+    [userId, params.partnerId, params.matchId, leaveConversation, reportedMessage],
   );
 
   const confirmUnmatch = useCallback(() => {
@@ -179,7 +219,16 @@ export function ChatScreen() {
             keyExtractor={(item) => item.id}
             contentContainerStyle={{ padding: 16, paddingBottom: 8 }}
             renderItem={({ item }) => (
-              <MessageBubble message={item} mine={item.sender_id === userId} />
+              <Pressable
+                onLongPress={() => reportMessage(item)}
+                delayLongPress={350}
+                accessibilityRole="text"
+                accessibilityHint={
+                  item.sender_id === userId ? undefined : 'Long press to report this message'
+                }
+              >
+                <MessageBubble message={item} mine={item.sender_id === userId} />
+              </Pressable>
             )}
             onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
             ListEmptyComponent={
@@ -204,7 +253,11 @@ export function ChatScreen() {
       <ReportModal
         visible={reportVisible}
         subjectName={params.partnerName}
-        onClose={() => setReportVisible(false)}
+        quotedMessage={reportedMessage?.content ?? null}
+        onClose={() => {
+          setReportVisible(false);
+          setReportedMessage(null);
+        }}
         onSubmit={handleReport}
       />
 

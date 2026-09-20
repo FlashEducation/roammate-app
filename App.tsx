@@ -1,5 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
+import { LogBox } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -10,6 +11,19 @@ import '@/lib/nativewind';
 
 import { AuthProvider } from '@/context/AuthContext';
 import { AppNavigator } from '@/navigation/AppNavigator';
+
+/**
+ * Expected development notices, muted so the LogBox overlay does not sit on
+ * top of the app during testing. These are states the app handles on purpose;
+ * genuine warnings and every error still surface.
+ */
+if (__DEV__) {
+  LogBox.ignoreLogs([
+    '[push] no EAS projectId configured',
+    '[push] unregister skipped',
+    '[auth] session belongs to a deleted account',
+  ]);
+}
 
 export default function App() {
   return (

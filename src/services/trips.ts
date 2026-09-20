@@ -55,6 +55,24 @@ export async function getTrip(groupId: string) {
 }
 
 /**
+ * Remove someone from a trip.
+ *
+ * Same call as leaving — the difference is who is allowed to make it, which
+ * the database decides: a member may remove themselves, and an organiser may
+ * remove anyone from their own trip. It is the organiser's only moderation
+ * tool short of blocking.
+ */
+export async function removeTripMember(groupId: string, memberId: string): Promise<void> {
+  const { error } = await supabase
+    .from('trip_members')
+    .delete()
+    .eq('group_id', groupId)
+    .eq('member_id', memberId);
+
+  if (error) throw error;
+}
+
+/**
  * Leave a trip.
  *
  * Only removes membership. The match and its 1:1 thread with the organiser are

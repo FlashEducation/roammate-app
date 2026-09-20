@@ -24,8 +24,9 @@ import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { useChat } from '@/hooks/useChat';
 import type { RootStackParamList } from '@/navigation/types';
+import { EVENTS, track } from '@/services/analytics';
 import type { Thread } from '@/services/messages';
-import { getTrip, leaveTrip, listTripMembers } from '@/services/trips';
+import { getTrip, leaveTrip, listTripMembers, removeTripMember } from '@/services/trips';
 import type { ProfileRow, TripMemberRow } from '@/types/database';
 import { formatTripDates, pluralize } from '@/utils/format';
 
@@ -116,6 +117,57 @@ export function TripScreen() {
 
   const dates = formatTripDates(trip?.trip_start_date ?? null, trip?.trip_end_date ?? null);
 
+  // The organiser's GROUP profile id is the trip id, so "this is my trip" and
+  // "this is me" are the same comparison.
+  const isOrganiser = userId === params.groupId;
+
+  /**
+   * Remove a traveller from the roster.
+   *
+   * The same call whether you are leaving or the organiser is removing
+   * somebody; the database decides who may.
+   */
+  const confirmRemove = (member: TripMemberRow) => {
+    if (!userId) return;
+    const self = member.id === userId;
+
+    Alert.alert(
+      self ? 'Leave this trip?' : `Remove ${member.full_name ?? 'this traveller'}?`,
+      self
+        ? 'You will stop seeing the group thread. Your match with the organiser stays.'
+        : 'They lose access to the group thread. Their match with you stays, and you can still block them.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: self ? 'Leave' : 'Remove',
+          style: 'destructive',
+          onPress: () => {
+            void (async () => {
+              try {
+                await removeTripMember(params.groupId, member.id);
+                track(
+                  self ? EVENTS.tripLeft : EVENTS.tripMemberRemoved,
+                  { group_id: params.groupId },
+                  userId,
+                );
+                if (self) {
+                  navigation.goBack();
+                  return;
+                }
+                setMembers((prev) => prev.filter((m) => m.id !== member.id));
+              } catch (removeError) {
+                Alert.alert(
+                  'Could not do that',
+                  removeError instanceof Error ? removeError.message : 'Please try again.',
+                );
+              }
+            })();
+          },
+        },
+      ],
+    );
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'bottom']}>
       <View className="flex-row items-center border-b border-ink-100 px-4 pb-3 pt-1">
@@ -141,6 +193,9 @@ export function TripScreen() {
           </Text>
           <Text className="text-xs text-brand-600">
             {pluralize(members.length, 'traveller')} · tap to see who
+            {showRoster && (isOrganiser || members.some((m) => m.id === userId))
+              ? ' · hold to remove'
+              : ''}
           </Text>
         </Pressable>
 
@@ -180,19 +235,45 @@ export function TripScreen() {
 
           {showRoster ? (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mt-3">
-              {members.map((member) => (
-                <View key={member.id} className="mr-4 w-16 items-center">
-                  <Avatar uri={member.avatar_url} name={member.full_name} size={44} />
-                  <Text className="mt-1 text-center text-[11px] text-ink-700" numberOfLines={1}>
-                    {member.is_organiser ? 'Organiser' : (member.full_name ?? 'Traveller')}
-                  </Text>
-                  {member.phone_verified ? (
-                    <View className="mt-0.5">
-                      <VerifiedBadge verified size="sm" />
-                    </View>
-                  ) : null}
-                </View>
-              ))}
+              {members.map((member) => {
+                const self = member.id === userId;
+                // You can always leave; an organiser can also remove others.
+                const removable = !member.is_organiser && (self || isOrganiser);
+
+                return (
+                  <Pressable
+                    key={member.id}
+                    accessibilityRole={removable ? 'button' : 'none'}
+                    accessibilityLabel={
+                      removable
+                        ? self
+                          ? 'Leave this trip'
+                          : `Remove ${member.full_name ?? 'traveller'} from the trip`
+                        : undefined
+                    }
+                    onLongPress={() => removable && confirmRemove(member)}
+                    delayLongPress={350}
+                    className="mr-4 w-16 items-center"
+                  >
+                    <Avatar uri={member.avatar_url} name={member.full_name} size={44} />
+                    <Text
+                      className="mt-1 text-center text-[11px] text-ink-700"
+                      numberOfLines={1}
+                    >
+                      {member.is_organiser
+                        ? 'Organiser'
+                        : self
+                          ? 'You'
+                          : (member.full_name ?? 'Traveller')}
+                    </Text>
+                    {member.phone_verified ? (
+                      <View className="mt-0.5">
+                        <VerifiedBadge verified size="sm" />
+                      </View>
+                    ) : null}
+                  </Pressable>
+                );
+              })}
             </ScrollView>
           ) : null}
         </View>

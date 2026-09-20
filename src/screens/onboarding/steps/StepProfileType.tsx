@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
+import { DateField } from '@/components/ui/DateField';
 import { colors } from '@/constants/theme';
 import { PROFILE_TYPE_COPY } from '@/constants/travel';
 import type { ProfileType } from '@/types/database';
@@ -120,18 +121,21 @@ export function StepProfileType({ draft, update }: StepProfileTypeProps) {
             placeholder="2"
             keyboardType="number-pad"
           />
-          <Field
-            label="Start date"
-            value={draft.tripStartDate}
-            onChangeText={(value) => update({ tripStartDate: value })}
-            placeholder="YYYY-MM-DD"
-          />
-          <Field
-            label="End date"
-            value={draft.tripEndDate}
-            onChangeText={(value) => update({ tripEndDate: value })}
-            placeholder="YYYY-MM-DD"
-          />
+          <View className="mt-4">
+            <DateField
+              label="Start date"
+              value={draft.tripStartDate}
+              onChange={(tripStartDate) => update({ tripStartDate })}
+            />
+          </View>
+          <View className="mt-4">
+            <DateField
+              label="End date"
+              value={draft.tripEndDate}
+              onChange={(tripEndDate) => update({ tripEndDate })}
+              hint="Leave both blank if the dates are not fixed yet."
+            />
+          </View>
         </View>
       ) : null}
     </View>

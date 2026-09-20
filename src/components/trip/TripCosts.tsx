@@ -14,6 +14,7 @@ import {
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { colors } from '@/constants/theme';
+import { EVENTS, track } from '@/services/analytics';
 import { addTripExpense, listTripExpenses, tripBalances } from '@/services/trips';
 import type { TripBalanceRow, TripExpenseRow, TripMemberRow } from '@/types/database';
 import { formatMoney } from '@/utils/format';
@@ -92,6 +93,7 @@ export function TripCosts({
         amountCents: cents,
         debtorIds: members.map((member) => member.id),
       });
+      track(EVENTS.expenseAdded, { split_between: members.length }, userId);
       setDescription('');
       setAmount('');
       setAdding(false);

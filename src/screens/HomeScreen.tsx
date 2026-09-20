@@ -14,6 +14,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BlockModal } from '@/components/BlockModal';
+import {
+  countActiveFilters,
+  DeckFilters,
+  type DeckFilterValues,
+  EMPTY_FILTERS,
+} from '@/components/deck/DeckFilters';
 import { ReportModal } from '@/components/ReportModal';
 import { MatchOverlay } from '@/components/swipe/MatchOverlay';
 import { SwipeActions } from '@/components/swipe/SwipeActions';
@@ -25,6 +31,7 @@ import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { useDeck } from '@/hooks/useDeck';
 import type { RootStackParamList } from '@/navigation/types';
+import { EVENTS, track } from '@/services/analytics';
 import { isDailyLikeLimit } from '@/services/billing';
 import { blockUser, reportAndBlock, reportUser } from '@/services/moderation';
 import { recordSwipe } from '@/services/swipes';
@@ -51,10 +58,16 @@ export function HomeScreen() {
   const [reportTarget, setReportTarget] = useState<ProfileRow | null>(null);
   const [blockTarget, setBlockTarget] = useState<ProfileRow | null>(null);
   const [rosterTrip, setRosterTrip] = useState<ProfileRow | null>(null);
+  const [filters, setFilters] = useState<DeckFilterValues>(EMPTY_FILTERS);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const deckRef = useRef<SwipeDeckHandle>(null);
 
-  const { cards, loading, error, consumeTop, restoreTop, maybeLoadMore, refresh } =
-    useDeck(filter);
+  const { cards, loading, error, consumeTop, restoreTop, maybeLoadMore, refresh } = useDeck(
+    filter,
+    filters,
+  );
+
+  const activeFilters = countActiveFilters(filters);
 
   const handleSwipe = useCallback(
     async (target: ProfileRow, direction: SwipeDirection) => {
@@ -66,7 +79,22 @@ export function HomeScreen() {
 
       try {
         const result = await recordSwipe({ swiperId: userId, target, direction });
+
+        track(
+          EVENTS.swipe,
+          { direction, target_type: target.profile_type, matched: result.matched },
+          userId,
+        );
+
         if (result.matched && result.matchId) {
+          track(
+            EVENTS.matched,
+            { target_type: target.profile_type, instant: target.profile_type === 'GROUP' },
+            userId,
+          );
+          if (target.profile_type === 'GROUP') {
+            track(EVENTS.tripJoined, { group_id: target.id }, userId);
+          }
           setMatch({ profile: target, matchId: result.matchId });
         }
       } catch (swipeError) {
@@ -77,6 +105,7 @@ export function HomeScreen() {
         // Running out of likes is not a failure to apologise for — it is the
         // moment the upgrade is worth something.
         if (isDailyLikeLimit(swipeError)) {
+          track(EVENTS.paywallShown, { reason: 'likes' }, userId);
           navigation.navigate('Paywall', { reason: 'likes' });
           return;
         }
@@ -178,14 +207,32 @@ export function HomeScreen() {
     <SafeAreaView className="flex-1 bg-ink-100" edges={['top']}>
       <View className="flex-row items-center justify-between px-5 pb-3 pt-1">
         <Logo size="md" />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Refresh deck"
-          onPress={refresh}
-          className="h-10 w-10 items-center justify-center rounded-full bg-white"
-        >
-          <Ionicons name="refresh" size={20} color={colors.ink} />
-        </Pressable>
+        <View className="flex-row items-center">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Refresh deck"
+            onPress={refresh}
+            className="mr-2 h-10 w-10 items-center justify-center rounded-full bg-white"
+          >
+            <Ionicons name="refresh" size={20} color={colors.ink} />
+          </Pressable>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={
+              activeFilters > 0 ? `Filters, ${activeFilters} active` : 'Filters'
+            }
+            onPress={() => setFiltersOpen(true)}
+            className={`h-10 flex-row items-center justify-center rounded-full px-3 ${
+              activeFilters > 0 ? 'bg-brand-400' : 'bg-white'
+            }`}
+          >
+            <Ionicons name="options-outline" size={19} color={colors.ink} />
+            {activeFilters > 0 ? (
+              <Text className="ml-1.5 text-sm font-bold text-ink-900">{activeFilters}</Text>
+            ) : null}
+          </Pressable>
+        </View>
       </View>
 
       {/* Group trips vs travel buddies */}
@@ -247,7 +294,10 @@ export function HomeScreen() {
             onSwipe={(target, direction) => void handleSwipe(target, direction)}
             onLowOnCards={maybeLoadMore}
             onReport={openSafetySheet}
-            onViewRoster={setRosterTrip}
+            onViewRoster={(trip) => {
+              track(EVENTS.rosterOpened, { group_id: trip.id }, userId);
+              setRosterTrip(trip);
+            }}
           />
         )}
       </View>
@@ -260,6 +310,30 @@ export function HomeScreen() {
       ) : (
         <View className="h-24" />
       )}
+
+      <DeckFilters
+        visible={filtersOpen}
+        value={filters}
+        onApply={(next) => {
+          setFilters(next);
+          setFiltersOpen(false);
+          track(
+            EVENTS.filtersApplied,
+            {
+              has_destination: Boolean(next.destination.trim()),
+              has_dates: Boolean(next.startAfter),
+              budgets: next.budgets.length,
+            },
+            userId,
+          );
+        }}
+        onClose={() => setFiltersOpen(false)}
+        onUpgrade={() => {
+          setFiltersOpen(false);
+          track(EVENTS.paywallShown, { reason: 'filters' }, userId);
+          navigation.navigate('Paywall', { reason: 'filters' });
+        }}
+      />
 
       <TripRosterSheet trip={rosterTrip} onClose={() => setRosterTrip(null)} />
 

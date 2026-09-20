@@ -1,6 +1,7 @@
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { EVENTS, track } from '@/services/analytics';
 import {
   fetchMessages,
   sendMessage as sendMessageRequest,
@@ -65,6 +66,11 @@ export function useChat(thread: Thread, senderId: string | null) {
       try {
         // Append immediately; the realtime echo is de-duplicated by id.
         const message = await sendMessageRequest({ thread, senderId, content });
+        track(
+          EVENTS.messageSent,
+          { thread: thread.kind, length: content.trim().length },
+          senderId,
+        );
         appendUnique(message);
         setError(null);
       } catch (err) {

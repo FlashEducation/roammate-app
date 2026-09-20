@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import type { DeckFilterValues } from '@/components/deck/DeckFilters';
 import { DECK_PAGE_SIZE } from '@/constants/config';
 import { fetchDeck } from '@/services/profiles';
 import type { ProfileRow, ProfileType } from '@/types/database';
@@ -19,7 +20,10 @@ interface DeckState {
  * the queue runs low, using an offset that discounts already-swiped rows (the
  * RPC filters them out server-side, so the offset only advances by what we keep).
  */
-export function useDeck(profileType: ProfileType, destination: string | null = null) {
+export function useDeck(profileType: ProfileType, filters?: DeckFilterValues) {
+  // A primitive key, so a fresh object literal from the screen does not
+  // refetch on every render.
+  const filterKey = JSON.stringify(filters ?? null);
   const [state, setState] = useState<DeckState>({
     cards: [],
     loading: true,
@@ -51,7 +55,10 @@ export function useDeck(profileType: ProfileType, destination: string | null = n
           profileType,
           limit: DECK_PAGE_SIZE,
           offset,
-          destination,
+          destination: filters?.destination ?? null,
+          startAfter: filters?.startAfter ?? null,
+          endBefore: filters?.endBefore ?? null,
+          budgets: filters?.budgets ?? null,
         });
 
         if (id !== requestId.current) return;
@@ -81,14 +88,15 @@ export function useDeck(profileType: ProfileType, destination: string | null = n
         loadingMore.current = false;
       }
     },
-    [profileType, destination, state.cards.length],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [profileType, filterKey, state.cards.length],
   );
 
   useEffect(() => {
     void load('initial');
     // Re-run only when the feed itself changes, not on every card removal.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profileType, destination]);
+  }, [profileType, filterKey]);
 
   /** Drops the top card once it has been swiped away. */
   const consumeTop = useCallback((profileId: string) => {

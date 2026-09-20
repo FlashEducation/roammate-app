@@ -44,14 +44,30 @@ export async function fetchDeck(options: {
   limit?: number;
   offset?: number;
   destination?: string | null;
+  startAfter?: string | null;
+  endBefore?: string | null;
+  budgets?: string[] | null;
 }): Promise<ProfileRow[]> {
-  const { profileType, limit = 20, offset = 0, destination = null } = options;
+  const {
+    profileType,
+    limit = 20,
+    offset = 0,
+    destination = null,
+    startAfter = null,
+    endBefore = null,
+    budgets = null,
+  } = options;
 
   const { data, error } = await supabase.rpc('discover_profiles', {
     p_profile_type: profileType,
     p_limit: limit,
     p_offset: offset,
     p_destination: destination && destination.trim().length > 0 ? destination.trim() : null,
+    p_start_after: startAfter,
+    p_end_before: endBefore,
+    // The date and budget filters are RoamMate+; the database ignores them for
+    // everyone else rather than erroring, so sending them is always safe.
+    p_budgets: budgets && budgets.length > 0 ? budgets : null,
   });
 
   if (error) throw error;

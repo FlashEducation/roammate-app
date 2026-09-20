@@ -46,32 +46,38 @@ export async function listBlockedProfiles(): Promise<BlockedProfileRow[]> {
   return data ?? [];
 }
 
-export async function reportUser(params: {
+export interface ReportParams {
   reporterId: string;
   reportedId: string;
   matchId?: string | null;
   reason: ReportReason;
   details?: string;
-}): Promise<void> {
+  /** Set when the report is about one message rather than the person. */
+  messageId?: string | null;
+  /**
+   * The message as it read when reported. Copied onto the report because the
+   * sender can delete the original, and a moderator judging a report needs to
+   * see what was actually said.
+   */
+  reportedText?: string | null;
+}
+
+export async function reportUser(params: ReportParams): Promise<void> {
   const { error } = await supabase.from('reports').insert({
     reporter_id: params.reporterId,
     reported_id: params.reportedId,
     match_id: params.matchId ?? null,
     reason: params.reason,
     details: params.details?.trim() || null,
+    message_id: params.messageId ?? null,
+    reported_text: params.reportedText?.slice(0, 2000) ?? null,
   });
 
   if (error) throw error;
 }
 
 /** Reporting someone should also get them out of your way immediately. */
-export async function reportAndBlock(params: {
-  reporterId: string;
-  reportedId: string;
-  matchId?: string | null;
-  reason: ReportReason;
-  details?: string;
-}): Promise<void> {
+export async function reportAndBlock(params: ReportParams): Promise<void> {
   await reportUser(params);
   await blockUser(params.reporterId, params.reportedId);
 }
