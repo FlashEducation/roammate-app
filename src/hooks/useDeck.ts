@@ -111,7 +111,7 @@ export function useDeck(profileType: ProfileType, filters?: DeckFilterValues) {
    *
    * The deck removes a card the moment it is swiped so the gesture never waits
    * on the network. When the write then fails there is nothing recorded
-   * server-side, so without this the traveller simply never sees that profile
+   * server-side, so without this the traveler simply never sees that profile
    * again — it is gone from the local queue while the RPC still considers it
    * unswiped.
    */

@@ -52,7 +52,7 @@ const MONTHS = [
  *
  * Destination search is free — it is how anyone finds anything. Dates and
  * budget are the RoamMate+ filters the paywall advertises, so they are shown
- * to everyone but locked until the traveller has the tier; the database
+ * to everyone but locked until the traveler has the tier; the database
  * enforces the same rule, and a free client sending them simply gets the
  * unfiltered deck.
  *
@@ -85,7 +85,7 @@ export function DeckFilters({
 
   const year = new Date().getFullYear();
 
-  /** First and last day of the chosen month, in the traveller's local year. */
+  /** First and last day of the chosen month, in the traveler's local year. */
   const pickMonth = (month: number) => {
     if (!plus) {
       onUpgrade();

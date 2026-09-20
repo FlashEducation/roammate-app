@@ -4,7 +4,7 @@
 reset role;
 reset app.current_user_id;
 
--- Deck filters (paid), organiser removal, per-message reports, and analytics.
+-- Deck filters (paid), organizer removal, per-message reports, and analytics.
 
 insert into auth.users (id, email) values
   ('d0d0d0d0-0000-0000-0000-000000000001','fg@t'),
@@ -39,7 +39,7 @@ select 'F3 paid tier: date window excludes a trip outside it' as test,
           from public.discover_profiles('GROUP',20,0,null,current_date + 100,current_date + 120,null)
           where trip_title = 'Cheap Trip') as passed;
 
--- A free traveller sending filters gets the unfiltered deck, not an error.
+-- A free traveler sending filters gets the unfiltered deck, not an error.
 set app.current_user_id = 'd1d1d1d1-0000-0000-0000-000000000002';
 select 'F4 free tier: paid filters are ignored, not rejected' as test,
        (select count(*) = 1 from public.discover_profiles('GROUP',20,0,null,null,null,array['$$$$'])
@@ -47,7 +47,7 @@ select 'F4 free tier: paid filters are ignored, not rejected' as test,
 select 'F5 destination search stays free' as test,
        (select count(*) = 1 from public.discover_profiles('GROUP',20,0,'Cheap',null,null,null)) as passed;
 
--- Organiser removal.
+-- Organizer removal.
 reset role;
 insert into public.swipes (swiper_id, target_id, direction)
 values ('d3d3d3d3-0000-0000-0000-000000000004','d0d0d0d0-0000-0000-0000-000000000001','LIKE');
@@ -70,7 +70,7 @@ where group_id='d0d0d0d0-0000-0000-0000-000000000001'
   and member_id='d3d3d3d3-0000-0000-0000-000000000004';
 
 reset role;
-select 'M2 the organiser can remove a member from their own trip' as test,
+select 'M2 the organizer can remove a member from their own trip' as test,
        (select count(*) = 0 from public.trip_members
           where group_id='d0d0d0d0-0000-0000-0000-000000000001') as passed;
 set role authenticated;
@@ -97,16 +97,18 @@ from public.messages m where m.content = 'send me money';
 select 'R1 a report can name the message it is about' as test,
        (select count(*) = 1 from public.reports where message_id is not null) as passed;
 
-set app.current_user_id = 'd2d2d2d2-0000-0000-0000-000000000003';
-delete from public.messages where content = 'send me money';
+-- Travelers can no longer delete a message outright (15); they retract it,
+-- and the row survives. A hard delete now only happens with the service role,
+-- for instance when an account is removed — which is the path this checks.
 reset role;
+delete from public.messages where content = 'send me money';
 
 select 'R2 the report outlives the message it was about' as test,
        (select count(*) = 1 from public.reports where reported_text = 'send me money') as passed;
 select 'R3 and the message link is cleared rather than the report deleted' as test,
        (select message_id is null from public.reports where reported_text = 'send me money') as passed;
 
--- Analytics: write-only for travellers.
+-- Analytics: write-only for travelers.
 set role authenticated;
 set app.current_user_id = 'd1d1d1d1-0000-0000-0000-000000000002';
 insert into public.analytics_events (profile_id, name, props)
@@ -119,7 +121,7 @@ begin
     perform count(*) from public.analytics_events;
   exception when insufficient_privilege then ok := true;
   end;
-  raise notice 'A1 analytics is write-only for travellers | passed=%', ok;
+  raise notice 'A1 analytics is write-only for travelers | passed=%', ok;
 end $$;
 
 do $$

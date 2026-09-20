@@ -6,10 +6,10 @@ import { Platform } from 'react-native';
 import { GOOGLE_IOS_CLIENT_ID, GOOGLE_WEB_CLIENT_ID } from '@/constants/config';
 import { supabase } from '@/lib/supabase';
 
-export class AuthCancelledError extends Error {
+export class AuthCanceledError extends Error {
   constructor() {
-    super('Sign-in was cancelled');
-    this.name = 'AuthCancelledError';
+    super('Sign-in was canceled');
+    this.name = 'AuthCanceledError';
   }
 }
 
@@ -80,7 +80,7 @@ export async function signInWithGoogle(): Promise<Session> {
 
     return data.session;
   } catch (error) {
-    if (isCancellation(error)) throw new AuthCancelledError();
+    if (isCancellation(error)) throw new AuthCanceledError();
     throw error;
   }
 }
@@ -136,7 +136,7 @@ export async function signInWithApple(): Promise<Session> {
 
     return data.session;
   } catch (error) {
-    if (isCancellation(error)) throw new AuthCancelledError();
+    if (isCancellation(error)) throw new AuthCanceledError();
     throw error;
   }
 }

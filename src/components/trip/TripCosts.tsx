@@ -63,9 +63,9 @@ export function TripCosts({
   }, [load]);
 
   const nameFor = (id: string) =>
-    members.find((member) => member.id === id)?.full_name ?? 'Traveller';
+    members.find((member) => member.id === id)?.full_name ?? 'Traveler';
 
-  /** "12.50", "12,50" and "12" all mean the same thing to a traveller. */
+  /** "12.50", "12,50" and "12" all mean the same thing to a traveler. */
   const parseAmountToCents = (raw: string): number | null => {
     const cleaned = raw.replace(',', '.').trim();
     if (!/^\d+(\.\d{0,2})?$/.test(cleaned)) return null;
@@ -138,7 +138,7 @@ export function TripCosts({
                 <Avatar uri={balance.avatar_url} name={balance.full_name} size={36} />
                 <View className="ml-3 flex-1">
                   <Text className="text-sm font-semibold text-ink-900">
-                    {balance.profile_id === userId ? 'You' : (balance.full_name ?? 'Traveller')}
+                    {balance.profile_id === userId ? 'You' : (balance.full_name ?? 'Traveler')}
                   </Text>
                   <Text className="text-xs text-ink-400">
                     paid {formatMoney(balance.paid_cents)} · owes{' '}
@@ -230,7 +230,7 @@ export function TripCosts({
             />
 
             <Text className="mt-2 text-xs text-ink-400">
-              Split evenly between all {members.length} travellers on this trip.
+              Split evenly between all {members.length} travelers on this trip.
             </Text>
 
             <View className="mt-5">

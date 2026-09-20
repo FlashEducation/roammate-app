@@ -67,7 +67,7 @@ export function StepBasics({ draft, update, onPickPhoto, uploading }: StepBasics
         keyboardType="number-pad"
         className="rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
       />
-      <Text className="mt-1 text-xs text-ink-400">RoamMate is for travellers 18 and over.</Text>
+      <Text className="mt-1 text-xs text-ink-400">RoamMate is for travelers 18 and over.</Text>
 
       <Text className="mb-2 mt-4 text-sm font-semibold text-ink-900">Bio</Text>
       <TextInput

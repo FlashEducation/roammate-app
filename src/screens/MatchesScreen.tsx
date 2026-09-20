@@ -27,7 +27,7 @@ function displayName(conversation: ConversationRow): string {
   if (conversation.other_profile_type === 'GROUP') {
     return conversation.other_trip_title ?? conversation.other_full_name ?? 'Group trip';
   }
-  return conversation.other_full_name ?? 'Traveller';
+  return conversation.other_full_name ?? 'Traveler';
 }
 
 export function MatchesScreen({
@@ -84,7 +84,7 @@ export function MatchesScreen({
         <EmptyState
           icon="heart-outline"
           title={filter === 'GROUP' ? 'No trips joined yet' : 'No matches yet'}
-          description="Swipe right on a trip or a traveller in Discover — matches show up here."
+          description="Swipe right on a trip or a traveler in Discover — matches show up here."
           actionLabel="Start swiping"
           onAction={() => navigation.navigate('Main', { screen: 'Discover' })}
         />

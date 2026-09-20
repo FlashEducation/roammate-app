@@ -5,7 +5,7 @@
 -- were advertised on the paywall and did not exist at all.
 --
 -- Filtering is a RoamMate+ feature, so the gate lives here rather than in the
--- screen that draws the controls: a free traveller who sends filter arguments
+-- screen that draws the controls: a free traveler who sends filter arguments
 -- gets the unfiltered deck, not an error, because a stale client is not a
 -- reason to break somebody's deck.
 -- ============================================================================
@@ -56,7 +56,7 @@ as $$
       )
       or coalesce(p.trip_title, '') ilike '%' || p_destination || '%'
     )
-    -- Dates and budget are the paid filters. A free traveller sending them
+    -- Dates and budget are the paid filters. A free traveler sending them
     -- gets the unfiltered deck rather than an error.
     and (
       not gate.plus

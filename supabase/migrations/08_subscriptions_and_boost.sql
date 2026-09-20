@@ -40,7 +40,7 @@ create policy "owners read their subscription"
   using (profile_id = (select auth.uid()));
 
 -- ---------------------------------------------------------------------------
--- Is this traveller on the paid tier right now?
+-- Is this traveler on the paid tier right now?
 -- ---------------------------------------------------------------------------
 create or replace function public.is_plus(p_user_id uuid default null)
 returns boolean
@@ -177,7 +177,7 @@ as $$
 $$;
 
 -- ---------------------------------------------------------------------------
--- Trip boost: an organiser with seats to fill pays to surface the trip.
+-- Trip boost: an organizer with seats to fill pays to surface the trip.
 --
 -- A trip with empty seats has real willingness to pay, and unlike a
 -- subscription it is bought when the need is felt.

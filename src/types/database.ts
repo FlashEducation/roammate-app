@@ -20,6 +20,8 @@ export type ProfileRow = {
   id: string;
   full_name: string | null;
   avatar_url: string | null;
+  /** Extra photos beyond avatar_url, in display order. Max 6. */
+  photos: string[];
   bio: string | null;
   age: number | null;
   profile_type: ProfileType;
@@ -66,6 +68,8 @@ export type MessageRow = {
   group_id: string | null;
   sender_id: string;
   content: string;
+  /** Set when the sender took the message back; content is then empty. */
+  deleted_at: string | null;
   created_at: string;
 };
 
@@ -109,7 +113,7 @@ export type TripMemberRow = {
   full_name: string | null;
   avatar_url: string | null;
   phone_verified: boolean;
-  is_organiser: boolean;
+  is_organizer: boolean;
   joined_at: string;
 };
 
@@ -117,12 +121,13 @@ export type RosterMemberRow = {
   id: string;
   full_name: string | null;
   avatar_url: string | null;
+  photos: string[];
   age: number | null;
   bio: string | null;
   travel_styles: string[];
   destinations: string[];
   phone_verified: boolean;
-  is_organiser: boolean;
+  is_organizer: boolean;
   joined_at: string;
 };
 
@@ -196,7 +201,11 @@ export type Database = {
       };
       messages: {
         Row: MessageRow;
-        Insert: Omit<MessageRow, 'id' | 'created_at'> & { id?: string; created_at?: string };
+        Insert: Omit<MessageRow, 'id' | 'created_at' | 'deleted_at'> & {
+          id?: string;
+          created_at?: string;
+          deleted_at?: string | null;
+        };
         Update: Partial<MessageRow>;
         Relationships: [];
       };
@@ -289,6 +298,10 @@ export type Database = {
       trip_roster_preview: {
         Args: { p_group_id: string };
         Returns: RosterMemberRow[];
+      };
+      retract_message: {
+        Args: { p_message_id: string };
+        Returns: undefined;
       };
       list_trip_members: {
         Args: { p_group_id: string };

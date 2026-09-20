@@ -40,7 +40,7 @@ export function BlockedUsersScreen() {
 
     Alert.alert(
       'Unblock?',
-      `${target.full_name ?? 'This traveller'} will show up in Discover again.`,
+      `${target.full_name ?? 'This traveler'} will show up in Discover again.`,
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -85,7 +85,7 @@ export function BlockedUsersScreen() {
         <EmptyState
           icon="hand-left-outline"
           title="Nobody is blocked"
-          description="Travellers you block from a chat or a profile show up here."
+          description="Travelers you block from a chat or a profile show up here."
         />
       ) : (
         <FlatList
@@ -97,7 +97,7 @@ export function BlockedUsersScreen() {
 
               <View className="ml-3 flex-1">
                 <Text className="text-base text-ink-900" numberOfLines={1}>
-                  {item.full_name ?? 'Traveller'}
+                  {item.full_name ?? 'Traveler'}
                 </Text>
                 <Text className="text-xs text-ink-400">
                   Blocked {formatRelativeTime(item.blocked_at)}
@@ -106,7 +106,7 @@ export function BlockedUsersScreen() {
 
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`Unblock ${item.full_name ?? 'traveller'}`}
+                accessibilityLabel={`Unblock ${item.full_name ?? 'traveler'}`}
                 onPress={() => unblock(item)}
                 className="rounded-full border border-ink-200 px-4 py-2"
               >

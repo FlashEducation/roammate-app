@@ -179,7 +179,7 @@ as $$
 $$;
 
 -- ---------------------------------------------------------------------------
--- Conversation list: every match with the other traveller's profile and the
+-- Conversation list: every match with the other traveler's profile and the
 -- most recent message, ordered by activity.
 -- ---------------------------------------------------------------------------
 create or replace function public.list_conversations()

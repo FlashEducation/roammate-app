@@ -44,3 +44,6 @@ export const DEFAULT_CURRENCY = 'USD';
 
 export const AVATAR_BUCKET = 'avatars';
 export const DECK_PAGE_SIZE = 20;
+
+/** Including the primary one, so the gallery holds five more. */
+export const MAX_PROFILE_PHOTOS = 6;

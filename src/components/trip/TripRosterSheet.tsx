@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 
 import { Avatar } from '@/components/ui/Avatar';
+import { galleryFor, PhotoGallery } from '@/components/ui/PhotoGallery';
 import { Pill } from '@/components/ui/Pill';
 import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { colors } from '@/constants/theme';
@@ -55,7 +56,7 @@ export function TripRosterSheet({
   if (!trip) return null;
 
   const title = trip.trip_title ?? trip.full_name ?? 'This trip';
-  const travellers = members.filter((m) => !m.is_organiser).length;
+  const travelers = members.filter((m) => !m.is_organizer).length;
 
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
@@ -90,18 +91,20 @@ export function TripRosterSheet({
           ) : (
             <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 8 }}>
               <Text className="mb-3 text-xs font-bold uppercase tracking-wider text-ink-400">
-                {travellers === 0
-                  ? 'Organiser'
-                  : `Organiser + ${pluralize(travellers, 'traveller')}`}
+                {travelers === 0
+                  ? 'Organizer'
+                  : `Organizer + ${pluralize(travelers, 'traveler')}`}
               </Text>
 
               {members.map((member) => {
                 const open = openId === member.id;
-                const name = member.full_name ?? 'Traveller';
+                const name = member.full_name ?? 'Traveler';
+                const memberGallery = galleryFor(member.avatar_url, member.photos);
                 const hasDetail =
                   Boolean(member.bio) ||
                   member.travel_styles.length > 0 ||
-                  member.destinations.length > 0;
+                  member.destinations.length > 0 ||
+                  memberGallery.length > 1;
 
                 return (
                   <Pressable
@@ -134,7 +137,7 @@ export function TripRosterSheet({
                         </View>
 
                         <Text className="mt-0.5 text-xs text-ink-400">
-                          {member.is_organiser ? 'Organising this trip' : 'Joined'}
+                          {member.is_organizer ? 'Organizing this trip' : 'Joined'}
                         </Text>
                       </View>
 
@@ -149,6 +152,23 @@ export function TripRosterSheet({
 
                     {open ? (
                       <View className="mt-3 border-t border-brand-200 pt-3">
+                        {/*
+                          Faces first: the strip is the reason to open the row,
+                          and a 46pt circle was never enough to judge by. The
+                          negative margin lets it run to the card's edges the
+                          way the strip is designed to.
+                        */}
+                        {memberGallery.length > 1 ? (
+                          <View className="-mx-4 mb-3">
+                            <PhotoGallery
+                              photos={memberGallery}
+                              size={96}
+                              edgePadding={16}
+                              label={`${name}'s photos`}
+                            />
+                          </View>
+                        ) : null}
+
                         {member.bio ? (
                           <Text className="text-sm leading-5 text-ink-700">{member.bio}</Text>
                         ) : null}

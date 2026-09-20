@@ -30,7 +30,7 @@ function easProjectId(): string | undefined {
     : undefined;
 }
 
-/** Foreground behaviour: show it, the user is not necessarily on that screen. */
+/** Foreground behavior: show it, the user is not necessarily on that screen. */
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -107,7 +107,7 @@ export async function registerForPush(userId: string): Promise<string | null> {
  * Drops this device's token.
  *
  * Called on sign-out: the next person to sign in on this device must not
- * receive the previous traveller's matches.
+ * receive the previous traveler's matches.
  */
 export async function unregisterPush(): Promise<void> {
   try {

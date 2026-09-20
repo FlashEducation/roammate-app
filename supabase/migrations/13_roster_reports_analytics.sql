@@ -1,23 +1,23 @@
 -- ============================================================================
 -- RoamMate — three gaps that only show up once a trip has people in it.
 --
---   * an organiser could not remove anyone from their own trip, so the first
+--   * an organizer could not remove anyone from their own trip, so the first
 --     time a trip went wrong there was nothing to do about it;
---   * a traveller could report a person but not a specific message, which is
+--   * a traveler could report a person but not a specific message, which is
 --     what a moderator actually needs to judge a report;
 --   * nothing was measured, so there was no way to know whether any of this
 --     works.
 -- ============================================================================
 
 -- ---------------------------------------------------------------------------
--- 1. An organiser can remove a member from their own trip.
+-- 1. An organizer can remove a member from their own trip.
 --
 -- The existing policy only let a member remove themselves. Removal is the
--- organiser's moderation tool, and it is scoped to their own trip: group_id is
--- the organiser's own profile id, so "my trip" and "me" are the same check.
+-- organizer's moderation tool, and it is scoped to their own trip: group_id is
+-- the organizer's own profile id, so "my trip" and "me" are the same check.
 -- ---------------------------------------------------------------------------
-drop policy if exists "organisers remove members" on public.trip_members;
-create policy "organisers remove members"
+drop policy if exists "organizers remove members" on public.trip_members;
+create policy "organizers remove members"
   on public.trip_members for delete
   to authenticated
   using (group_id = (select auth.uid()));
@@ -42,7 +42,7 @@ create index if not exists reports_message_idx
 -- ---------------------------------------------------------------------------
 -- 3. Product analytics.
 --
--- Deliberately narrow: an event name, the traveller it belongs to, and a small
+-- Deliberately narrow: an event name, the traveler it belongs to, and a small
 -- JSON payload. No message contents, no names, no phone numbers — an analytics
 -- table is the easiest place to accidentally build a second copy of everything
 -- private, so the client is only ever meant to send counts and identifiers.
@@ -60,10 +60,10 @@ create index if not exists analytics_events_profile_idx on public.analytics_even
 
 alter table public.analytics_events enable row level security;
 
--- Write-only for travellers: you may record your own events and read none,
+-- Write-only for travelers: you may record your own events and read none,
 -- including your own. Reading is a service-role job.
-drop policy if exists "travellers record their own events" on public.analytics_events;
-create policy "travellers record their own events"
+drop policy if exists "travelers record their own events" on public.analytics_events;
+create policy "travelers record their own events"
   on public.analytics_events for insert
   to authenticated
   with check (profile_id = (select auth.uid()));
@@ -77,7 +77,7 @@ create or replace view public.analytics_funnel as
   select
     name,
     count(*)                        as events,
-    count(distinct profile_id)      as travellers,
+    count(distinct profile_id)      as travelers,
     min(created_at)                 as first_seen,
     max(created_at)                 as last_seen
   from public.analytics_events

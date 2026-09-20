@@ -13,7 +13,7 @@ _Last updated: {DATE}_
 | Travel styles, destinations, budget | Matching and discovery | `profiles` |
 | Email address (from Google/Apple) | Account identity | Supabase Auth |
 | Swipes | Deciding who you have already seen, and creating matches | `swipes` |
-| Messages | Delivering chat between matched travellers | `messages` |
+| Messages | Delivering chat between matched travelers | `messages` |
 | Reports and blocks | Safety and moderation | `reports`, `blocks` |
 
 We do not sell personal data and we do not run third-party advertising SDKs.

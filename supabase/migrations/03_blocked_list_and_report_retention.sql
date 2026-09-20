@@ -1,10 +1,10 @@
 -- ============================================================================
 -- RoamMate — two corrections to the moderation layer.
 --
--- 1. The "Blocked travellers" screen could never list anyone: the profiles
+-- 1. The "Blocked travelers" screen could never list anyone: the profiles
 --    SELECT policy hides exactly the rows a blocked list is made of, so the
 --    screen has to read them through a security-definer function instead.
--- 2. A report vanished the moment the reported traveller deleted their
+-- 2. A report vanished the moment the reported traveler deleted their
 --    account, because reports.reported_id cascaded. Moderation evidence has to
 --    outlive the account it is about.
 -- ============================================================================

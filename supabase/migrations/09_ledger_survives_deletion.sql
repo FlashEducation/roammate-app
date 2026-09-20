@@ -6,7 +6,7 @@
 --
 --   * a debtor deleting their account took their share with them, so the
 --     shares no longer summed to the amount charged — the remaining
---     travellers' debts shrank and the payer silently absorbed the difference;
+--     travelers' debts shrank and the payer silently absorbed the difference;
 --   * a payer deleting their account took the whole expense, erasing a cost
 --     the group had actually incurred.
 --

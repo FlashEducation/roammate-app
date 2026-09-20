@@ -1,7 +1,7 @@
 # RoamMate
 
-**Travel Better, Together.** A swipe-and-match travel app for solo travellers who
-want to join group trips — or find another solo traveller to split costs with.
+**Travel Better, Together.** A swipe-and-match travel app for solo travelers who
+want to join group trips — or find another solo traveler to split costs with.
 
 Built with React Native (Expo SDK 51), TypeScript, NativeWind and Supabase.
 
@@ -84,7 +84,7 @@ match-making trigger, the `avatars` storage bucket and its policies, and add
 `messages` / `matches` to the realtime publication.
 
 `supabase/seed.sql` fills a local database with three group trips and three solo
-travellers so the deck has something in it.
+travelers so the deck has something in it.
 
 ### 3. Auth providers
 
@@ -102,7 +102,7 @@ time *is* the sign-up: Supabase creates the `auth.users` row and the
 
 ### 3b. SMS verification
 
-Every traveller confirms a phone number between signing in and onboarding. The
+Every traveler confirms a phone number between signing in and onboarding. The
 number is attached to the existing Apple/Google identity with
 `updateUser({ phone })` + `verifyOtp({ type: 'phone_change' })`, so one person
 is one account.
@@ -190,7 +190,7 @@ into login, or out of onboarding into a half-finished profile.
 | ----------- | -------------- |
 | Block users (Guideline 1.2) | `BlockModal`, reachable from the safety menu in Chat *and* on the Discover card; `blocks` table + `handle_block` trigger removes the match and messages |
 | Report users (Guideline 1.2) | `ReportModal` from the same two menus, with "also block" on by default; `reports` table, and a report outlives the account it is about |
-| Unblock | Profile → Blocked travellers, read through `list_blocked_profiles()` |
+| Unblock | Profile → Blocked travelers, read through `list_blocked_profiles()` |
 | Delete account (Guideline 5.1.1) | Profile → Account → Delete account, two confirmations; `delete-account` edge function removes storage, rows and the auth identity |
 | Age gate | Onboarding requires 18+, enforced by a `CHECK` constraint on `profiles.age` |
 | Privacy Policy / Terms | Linked from Login and Profile; placeholder text in `docs/` |

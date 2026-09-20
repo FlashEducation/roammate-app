@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 
 import { AvatarStack } from '@/components/ui/Avatar';
@@ -36,10 +36,23 @@ function MetaRow({
 }
 
 export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProps) {
+  /**
+   * The card's images: the primary one first, then the gallery.
+   *
+   * Tapping the right half advances, the left half goes back — the gesture
+   * people already know from every other card deck, and it stays clear of the
+   * horizontal swipe because a tap is not a drag.
+   */
+  const gallery = useMemo(
+    () => [profile.avatar_url, ...(profile.photos ?? [])].filter(Boolean) as string[],
+    [profile.avatar_url, profile.photos],
+  );
+  const [index, setIndex] = useState(0);
+  const photo = gallery[Math.min(index, Math.max(gallery.length - 1, 0))] ?? null;
   const isGroup = profile.profile_type === 'GROUP';
   const title = isGroup
     ? (profile.trip_title ?? profile.full_name ?? 'Group trip')
-    : (profile.full_name ?? 'Traveller');
+    : (profile.full_name ?? 'Traveler');
   const tripDates = formatTripDates(profile.trip_start_date, profile.trip_end_date);
   const destinations = profile.destinations.filter(Boolean);
   const tags = profile.travel_styles.slice(0, 5);
@@ -53,10 +66,10 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
   return (
     <View className="flex-1 overflow-hidden rounded-card bg-white shadow-lg shadow-ink-900/20">
       <View className="relative flex-[1.35]">
-        {profile.avatar_url ? (
+        {photo ? (
           <Image
             accessibilityIgnoresInvertColors
-            source={{ uri: profile.avatar_url }}
+            source={{ uri: photo }}
             className="h-full w-full"
             resizeMode="cover"
           />
@@ -64,18 +77,53 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
           <LinearGradient colors={['#22D3EE', '#0891B2']} className="h-full w-full" />
         )}
 
+        {/* Tap targets for paging, and the progress bars that say how many. */}
+        {gallery.length > 1 ? (
+          <>
+            <View className="absolute inset-0 flex-row">
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Previous photo"
+                onPress={() => setIndex((i) => Math.max(i - 1, 0))}
+                className="flex-1"
+              />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Next photo"
+                onPress={() => setIndex((i) => Math.min(i + 1, gallery.length - 1))}
+                className="flex-1"
+              />
+            </View>
+
+            <View className="absolute left-4 right-4 top-2 flex-row">
+              {gallery.map((url, i) => (
+                <View
+                  key={url}
+                  className={`mr-1 h-1 flex-1 rounded-full ${
+                    i === index ? 'bg-white' : 'bg-white/35'
+                  }`}
+                />
+              ))}
+            </View>
+          </>
+        ) : null}
+
         <LinearGradient
           colors={['rgba(11,18,32,0.55)', 'transparent', 'rgba(11,18,32,0.25)']}
           className="absolute inset-0"
         />
 
         {/* Type + availability badges */}
-        <View className="absolute left-4 right-4 top-4 flex-row items-center justify-between">
+        <View
+          className={`absolute left-4 right-4 flex-row items-center justify-between ${
+            gallery.length > 1 ? 'top-6' : 'top-4'
+          }`}
+        >
           <View className="flex-row items-center">
             <View className="flex-row items-center rounded-full bg-ink-900/70 px-3 py-1.5">
               <Ionicons name={isGroup ? 'people' : 'person'} size={14} color="#FFFFFF" />
               <Text className="ml-1.5 text-xs font-semibold text-white">
-                {isGroup ? 'Group Trip' : 'Solo Traveller'}
+                {isGroup ? 'Group Trip' : 'Solo Traveler'}
               </Text>
             </View>
 

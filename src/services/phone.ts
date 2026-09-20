@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
 
 /**
- * Phone verification for an already signed-in traveller.
+ * Phone verification for an already signed-in traveler.
  *
  * The number is attached to the existing Apple/Google identity rather than
  * creating a second account: `updateUser({ phone })` starts a `phone_change`
@@ -16,7 +16,7 @@ import { supabase } from '@/lib/supabase';
  * owner and the service role, which is where it belongs.
  */
 
-/** Supabase's own wording for these is not something to show a traveller. */
+/** Supabase's own wording for these is not something to show a traveler. */
 function friendlyMessage(message: string): string {
   const text = message.toLowerCase();
 
@@ -64,7 +64,7 @@ export async function resendVerificationCode(phone: string): Promise<void> {
   const { error } = await supabase.auth.resend({ type: 'phone_change', phone });
 
   // Older Supabase projects reject `resend` for phone_change; re-issuing the
-  // change is equivalent from the traveller's point of view.
+  // change is equivalent from the traveler's point of view.
   if (error) {
     const { error: retryError } = await supabase.auth.updateUser({ phone });
     if (retryError) throw new PhoneVerificationError(retryError.message);

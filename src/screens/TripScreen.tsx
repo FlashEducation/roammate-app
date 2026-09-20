@@ -25,7 +25,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useChat } from '@/hooks/useChat';
 import type { RootStackParamList } from '@/navigation/types';
 import { EVENTS, track } from '@/services/analytics';
-import type { Thread } from '@/services/messages';
+import { retractMessage, type Thread } from '@/services/messages';
 import { getTrip, leaveTrip, listTripMembers, removeTripMember } from '@/services/trips';
 import type { ProfileRow, TripMemberRow } from '@/types/database';
 import { formatTripDates, pluralize } from '@/utils/format';
@@ -35,8 +35,8 @@ type TripRoute = RouteProp<RootStackParamList, 'Trip'>;
 /**
  * A matched trip, as a place rather than a conversation.
  *
- * Matching is pairwise, so before this screen a traveller who joined a
- * six-person trip only ever saw a 1:1 thread with the organiser — the other
+ * Matching is pairwise, so before this screen a traveler who joined a
+ * six-person trip only ever saw a 1:1 thread with the organizer — the other
  * five were invisible. Here the whole roster is visible and everyone shares one
  * thread.
  */
@@ -56,7 +56,8 @@ export function TripScreen() {
     () => ({ kind: 'trip', groupId: params.groupId }),
     [params.groupId],
   );
-  const { messages, loading, sending, error, send } = useChat(thread, userId);
+  const { messages, loading, sending, error, send, hasMore, loadingMore, loadOlder, retract } =
+    useChat(thread, userId);
 
   useEffect(() => {
     let active = true;
@@ -80,9 +81,36 @@ export function TripScreen() {
     };
   }, [params.groupId]);
 
+  /** Long-press your own message in the group thread to take it back. */
+  const confirmRetract = useCallback(
+    (messageId: string) => {
+      Alert.alert('Take this message back?', 'It stays in the thread marked as withdrawn.', [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Take back',
+          style: 'destructive',
+          onPress: () => {
+            void (async () => {
+              try {
+                await retractMessage(messageId);
+                retract(messageId);
+              } catch (retractError) {
+                Alert.alert(
+                  'Could not take it back',
+                  retractError instanceof Error ? retractError.message : 'Please try again.',
+                );
+              }
+            })();
+          },
+        },
+      ]);
+    },
+    [retract],
+  );
+
   const nameFor = useCallback(
     (senderId: string) =>
-      members.find((member) => member.id === senderId)?.full_name ?? 'Traveller',
+      members.find((member) => member.id === senderId)?.full_name ?? 'Traveler',
     [members],
   );
 
@@ -91,7 +119,7 @@ export function TripScreen() {
 
     Alert.alert(
       'Leave this trip?',
-      'You will stop seeing the group thread. Your match with the organiser stays.',
+      'You will stop seeing the group thread. Your match with the organizer stays.',
       [
         { text: 'Stay', style: 'cancel' },
         {
@@ -117,14 +145,14 @@ export function TripScreen() {
 
   const dates = formatTripDates(trip?.trip_start_date ?? null, trip?.trip_end_date ?? null);
 
-  // The organiser's GROUP profile id is the trip id, so "this is my trip" and
+  // The organizer's GROUP profile id is the trip id, so "this is my trip" and
   // "this is me" are the same comparison.
-  const isOrganiser = userId === params.groupId;
+  const isOrganizer = userId === params.groupId;
 
   /**
-   * Remove a traveller from the roster.
+   * Remove a traveler from the roster.
    *
-   * The same call whether you are leaving or the organiser is removing
+   * The same call whether you are leaving or the organizer is removing
    * somebody; the database decides who may.
    */
   const confirmRemove = (member: TripMemberRow) => {
@@ -132,9 +160,9 @@ export function TripScreen() {
     const self = member.id === userId;
 
     Alert.alert(
-      self ? 'Leave this trip?' : `Remove ${member.full_name ?? 'this traveller'}?`,
+      self ? 'Leave this trip?' : `Remove ${member.full_name ?? 'this traveler'}?`,
       self
-        ? 'You will stop seeing the group thread. Your match with the organiser stays.'
+        ? 'You will stop seeing the group thread. Your match with the organizer stays.'
         : 'They lose access to the group thread. Their match with you stays, and you can still block them.',
       [
         { text: 'Cancel', style: 'cancel' },
@@ -192,8 +220,8 @@ export function TripScreen() {
             {params.title}
           </Text>
           <Text className="text-xs text-brand-600">
-            {pluralize(members.length, 'traveller')} · tap to see who
-            {showRoster && (isOrganiser || members.some((m) => m.id === userId))
+            {pluralize(members.length, 'traveler')} · tap to see who
+            {showRoster && (isOrganizer || members.some((m) => m.id === userId))
               ? ' · hold to remove'
               : ''}
           </Text>
@@ -237,8 +265,8 @@ export function TripScreen() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mt-3">
               {members.map((member) => {
                 const self = member.id === userId;
-                // You can always leave; an organiser can also remove others.
-                const removable = !member.is_organiser && (self || isOrganiser);
+                // You can always leave; an organizer can also remove others.
+                const removable = !member.is_organizer && (self || isOrganizer);
 
                 return (
                   <Pressable
@@ -248,7 +276,7 @@ export function TripScreen() {
                       removable
                         ? self
                           ? 'Leave this trip'
-                          : `Remove ${member.full_name ?? 'traveller'} from the trip`
+                          : `Remove ${member.full_name ?? 'traveler'} from the trip`
                         : undefined
                     }
                     onLongPress={() => removable && confirmRemove(member)}
@@ -260,11 +288,11 @@ export function TripScreen() {
                       className="mt-1 text-center text-[11px] text-ink-700"
                       numberOfLines={1}
                     >
-                      {member.is_organiser
-                        ? 'Organiser'
+                      {member.is_organizer
+                        ? 'Organizer'
                         : self
                           ? 'You'
-                          : (member.full_name ?? 'Traveller')}
+                          : (member.full_name ?? 'Traveler')}
                     </Text>
                     {member.phone_verified ? (
                       <View className="mt-0.5">
@@ -324,7 +352,14 @@ export function TripScreen() {
               renderItem={({ item }) => {
                 const mine = item.sender_id === userId;
                 return (
-                  <View>
+                  <Pressable
+                    onLongPress={() => mine && !item.deleted_at && confirmRetract(item.id)}
+                    delayLongPress={350}
+                    accessibilityRole="text"
+                    accessibilityHint={
+                      mine ? 'Long press to take this message back' : undefined
+                    }
+                  >
                     {/* In a group thread you need to know who is talking. */}
                     {mine ? null : (
                       <Text className="mb-0.5 ml-2 text-[11px] font-semibold text-ink-400">
@@ -332,10 +367,27 @@ export function TripScreen() {
                       </Text>
                     )}
                     <MessageBubble message={item} mine={mine} />
-                  </View>
+                  </Pressable>
                 );
               }}
               onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+              onStartReached={() => void loadOlder()}
+              onStartReachedThreshold={0.3}
+              ListHeaderComponent={
+                hasMore ? (
+                  <View className="items-center py-3">
+                    {loadingMore ? (
+                      <ActivityIndicator color={colors.brand} />
+                    ) : (
+                      <Pressable accessibilityRole="button" onPress={() => void loadOlder()}>
+                        <Text className="text-xs font-semibold text-brand-600">
+                          Load earlier messages
+                        </Text>
+                      </Pressable>
+                    )}
+                  </View>
+                ) : null
+              }
               ListEmptyComponent={
                 <View className="mt-16 items-center px-10">
                   <Ionicons name="people-outline" size={40} color={colors.mutedLight} />

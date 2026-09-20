@@ -9,7 +9,7 @@ import type {
 } from '@/types/database';
 
 /**
- * Trips a traveller has joined.
+ * Trips a traveler has joined.
  *
  * A GROUP profile is the trip, and `trip_members` records who joined it. The
  * roster and the thread are the reason a matched group stays in RoamMate
@@ -21,7 +21,7 @@ export async function listMyTrips(): Promise<MyTripRow[]> {
   return data ?? [];
 }
 
-/** Everyone on the trip, organiser first. Members only. */
+/** Everyone on the trip, organizer first. Members only. */
 export async function listTripMembers(groupId: string): Promise<TripMemberRow[]> {
   const { data, error } = await supabase.rpc('list_trip_members', { p_group_id: groupId });
   if (error) throw error;
@@ -31,9 +31,9 @@ export async function listTripMembers(groupId: string): Promise<TripMemberRow[]>
 /**
  * Who is on a trip, for someone deciding whether to join it.
  *
- * Needs no membership — that is the point: the decision a solo traveller is
+ * Needs no membership — that is the point: the decision a solo traveler is
  * making is whether to travel with these people. It carries only the public
- * profile fields the Travel Buddies deck already shows, and honours blocks in
+ * profile fields the Travel Buddies deck already shows, and honors blocks in
  * both directions so the roster cannot be used to get around one.
  */
 export async function tripRosterPreview(groupId: string): Promise<RosterMemberRow[]> {
@@ -58,8 +58,8 @@ export async function getTrip(groupId: string) {
  * Remove someone from a trip.
  *
  * Same call as leaving — the difference is who is allowed to make it, which
- * the database decides: a member may remove themselves, and an organiser may
- * remove anyone from their own trip. It is the organiser's only moderation
+ * the database decides: a member may remove themselves, and an organizer may
+ * remove anyone from their own trip. It is the organizer's only moderation
  * tool short of blocking.
  */
 export async function removeTripMember(groupId: string, memberId: string): Promise<void> {
@@ -75,7 +75,7 @@ export async function removeTripMember(groupId: string, memberId: string): Promi
 /**
  * Leave a trip.
  *
- * Only removes membership. The match and its 1:1 thread with the organiser are
+ * Only removes membership. The match and its 1:1 thread with the organizer are
  * separate, so leaving a trip is not the same as unmatching.
  */
 export async function leaveTrip(groupId: string, memberId: string): Promise<void> {

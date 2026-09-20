@@ -32,7 +32,7 @@ select 'N2 the match notification says who it was with' as test,
           where kind='MATCH' and recipient_id='56785678-0000-0000-0000-000000000002'
             and body like '%Notify Trip%') as passed;
 
--- A second traveller joins, then posts in the trip thread.
+-- A second traveler joins, then posts in the trip thread.
 insert into public.swipes (swiper_id, target_id, direction)
 values ('90129012-0000-0000-0000-000000000003','12341234-0000-0000-0000-000000000001','LIKE');
 
@@ -42,7 +42,7 @@ insert into public.messages (group_id, sender_id, content)
 values ('12341234-0000-0000-0000-000000000001','90129012-0000-0000-0000-000000000003','hello trip');
 reset role;
 
-select 'N3 a trip message notifies the other member and the organiser' as test,
+select 'N3 a trip message notifies the other member and the organizer' as test,
        (select count(*) = 2 from public.notification_queue
           where kind='TRIP_MESSAGE'
             and data->>'groupId' = '12341234-0000-0000-0000-000000000001') as passed;
@@ -67,7 +67,7 @@ begin
     perform count(*) from public.notification_queue;
   exception when insufficient_privilege then ok := true;
   end;
-  raise notice 'N6 the queue is unreadable by travellers | passed=%', ok;
+  raise notice 'N6 the queue is unreadable by travelers | passed=%', ok;
 end $$;
 
 -- Push tokens are private to their owner.
@@ -75,7 +75,7 @@ insert into public.push_tokens (token, profile_id, platform)
 values ('ExponentPushToken[aaa]', '56785678-0000-0000-0000-000000000002', 'ios');
 
 set app.current_user_id = '90129012-0000-0000-0000-000000000003';
-select 'N7 a traveller cannot read another traveller push token' as test,
+select 'N7 a traveler cannot read another traveler push token' as test,
        (select count(*) = 0 from public.push_tokens) as passed;
 
 do $$
@@ -86,6 +86,6 @@ begin
     values ('ExponentPushToken[bbb]', '56785678-0000-0000-0000-000000000002', 'ios');
   exception when others then ok := true;
   end;
-  raise notice 'N8 a traveller cannot register a token for someone else | passed=%', ok;
+  raise notice 'N8 a traveler cannot register a token for someone else | passed=%', ok;
 end $$;
 reset role;

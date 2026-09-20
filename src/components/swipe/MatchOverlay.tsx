@@ -41,7 +41,7 @@ export function MatchOverlay({
   const isGroup = match.profile_type === 'GROUP';
   const matchName = isGroup
     ? (match.trip_title ?? match.full_name ?? 'Group trip')
-    : (match.full_name ?? 'Traveller');
+    : (match.full_name ?? 'Traveler');
   const memberAvatars = match.member_avatars.slice(0, 4);
   const memberOverflow = Math.max((match.group_size ?? 0) - memberAvatars.length, 0);
 
@@ -53,7 +53,7 @@ export function MatchOverlay({
             Trip Match!
           </Text>
           <Text className="mt-2 text-center text-base text-white/80">
-            {isGroup ? 'You matched with a trip!' : 'You matched with a traveller!'}
+            {isGroup ? 'You matched with a trip!' : 'You matched with a traveler!'}
           </Text>
 
           <View className="mt-10 flex-row items-center justify-center">
@@ -70,7 +70,7 @@ export function MatchOverlay({
                 You
               </Text>
               <Text className="text-xs text-white/60">
-                {me?.profile_type === 'GROUP' ? 'Group trip' : 'Solo traveller'}
+                {me?.profile_type === 'GROUP' ? 'Group trip' : 'Solo traveler'}
               </Text>
             </View>
             <View className="w-32 items-center">
@@ -80,7 +80,7 @@ export function MatchOverlay({
               {isGroup && match.group_size ? (
                 <>
                   <Text className="text-xs text-white/60">
-                    {pluralize(match.group_size, 'traveller')}
+                    {pluralize(match.group_size, 'traveler')}
                   </Text>
                   <View className="mt-2">
                     <AvatarStack uris={memberAvatars} extraCount={memberOverflow} size={26} />
@@ -92,7 +92,7 @@ export function MatchOverlay({
 
           <View className="mt-8 w-full">
             <CheckRow
-              label={isGroup ? 'Solo traveller + group trip' : 'You both swiped right'}
+              label={isGroup ? 'Solo traveler + group trip' : 'You both swiped right'}
             />
             <CheckRow label="Shared travel vibe" />
             <CheckRow label="Ready to plan together" />

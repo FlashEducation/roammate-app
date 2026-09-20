@@ -27,6 +27,7 @@ import { useChat } from '@/hooks/useChat';
 import type { RootStackParamList } from '@/navigation/types';
 import { EVENTS, track } from '@/services/analytics';
 import { unmatch } from '@/services/matches';
+import { retractMessage } from '@/services/messages';
 import type { Thread } from '@/services/messages';
 import { blockUser, reportAndBlock, reportUser } from '@/services/moderation';
 import type { MessageRow, ReportReason } from '@/types/database';
@@ -43,17 +44,46 @@ export function ChatScreen() {
     () => ({ kind: 'match', matchId: params.matchId }),
     [params.matchId],
   );
-  const { messages, loading, sending, error, send } = useChat(thread, userId);
+  const { messages, loading, sending, error, send, hasMore, loadingMore, loadOlder, retract } =
+    useChat(thread, userId);
   const [reportVisible, setReportVisible] = useState(false);
   // Set when reporting one message rather than the person as a whole.
   const [reportedMessage, setReportedMessage] = useState<MessageRow | null>(null);
   const [blockVisible, setBlockVisible] = useState(false);
   const listRef = useRef<FlatList>(null);
 
-  /** Long-press a message someone else sent to report that message. */
+  /**
+   * Long-press a message: your own can be taken back, theirs can be reported.
+   * Reporting without being able to retract is a lopsided arrangement in an
+   * app where strangers talk.
+   */
   const reportMessage = useCallback(
     (message: MessageRow) => {
-      if (message.sender_id === userId) return;
+      if (message.deleted_at) return;
+
+      if (message.sender_id === userId) {
+        Alert.alert('Take this message back?', 'It stays in the thread marked as withdrawn.', [
+          { text: 'Cancel', style: 'cancel' },
+          {
+            text: 'Take back',
+            style: 'destructive',
+            onPress: () => {
+              void (async () => {
+                try {
+                  await retractMessage(message.id);
+                  retract(message.id);
+                } catch (retractError) {
+                  Alert.alert(
+                    'Could not take it back',
+                    retractError instanceof Error ? retractError.message : 'Please try again.',
+                  );
+                }
+              })();
+            },
+          },
+        ]);
+        return;
+      }
 
       Alert.alert('Report this message?', `"${message.content.slice(0, 120)}"`, [
         { text: 'Cancel', style: 'cancel' },
@@ -67,7 +97,7 @@ export function ChatScreen() {
         },
       ]);
     },
-    [userId],
+    [userId, retract],
   );
 
   const leaveConversation = useCallback(() => {
@@ -231,6 +261,24 @@ export function ChatScreen() {
               </Pressable>
             )}
             onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+            // Older messages live above, so reaching the top loads history.
+            onStartReached={() => void loadOlder()}
+            onStartReachedThreshold={0.3}
+            ListHeaderComponent={
+              hasMore ? (
+                <View className="items-center py-3">
+                  {loadingMore ? (
+                    <ActivityIndicator color={colors.brand} />
+                  ) : (
+                    <Pressable accessibilityRole="button" onPress={() => void loadOlder()}>
+                      <Text className="text-xs font-semibold text-brand-600">
+                        Load earlier messages
+                      </Text>
+                    </Pressable>
+                  )}
+                </View>
+              ) : null
+            }
             ListEmptyComponent={
               <View className="mt-16 items-center px-10">
                 <Ionicons name="chatbubbles-outline" size={40} color={colors.mutedLight} />

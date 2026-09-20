@@ -93,8 +93,8 @@ export function PaywallScreen() {
               <Ionicons name="heart" size={18} color={colors.brandLight} />
               <Text className="ml-2 text-sm text-white">
                 {waiting === 1
-                  ? '1 traveller already liked you'
-                  : `${waiting} travellers already liked you`}
+                  ? '1 traveler already liked you'
+                  : `${waiting} travelers already liked you`}
               </Text>
             </View>
           ) : null}

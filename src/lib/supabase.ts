@@ -14,7 +14,7 @@ import type { Database } from '@/types/database';
  * timeout of its own, so on a dead connection the promise simply stays
  * pending. Every optimistic action then hangs with it — a swipe removes its
  * card, waits forever for a write that will never land, and neither records
- * the swipe nor tells the traveller anything went wrong.
+ * the swipe nor tells the traveler anything went wrong.
  *
  * Generous enough for an avatar upload on a slow connection, short enough that
  * a lost network surfaces as an error the UI can recover from.

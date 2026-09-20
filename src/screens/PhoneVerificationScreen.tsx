@@ -34,7 +34,7 @@ type Stage = 'number' | 'code';
 /**
  * The gate between signing in and using the app.
  *
- * Every traveller verifies a phone number: it is the one signal that makes a
+ * Every traveler verifies a phone number: it is the one signal that makes a
  * report actionable and a banned account expensive to replace, which matters in
  * an app where strangers agree to travel together.
  */
@@ -110,7 +110,7 @@ export function PhoneVerificationScreen() {
         await confirmVerificationCode(e164, value);
         track(EVENTS.phoneVerified, { country: country.code });
         // The navigator watches the session, so a refresh is what moves the
-        // traveller on to onboarding.
+        // traveler on to onboarding.
         await refreshSession();
       } catch (confirmError) {
         setCode('');
@@ -183,7 +183,7 @@ export function PhoneVerificationScreen() {
                 Verify your number
               </Text>
               <Text className="mt-2 text-base leading-6 text-ink-500">
-                Every traveller on RoamMate verifies a phone number. It keeps fake profiles out
+                Every traveler on RoamMate verifies a phone number. It keeps fake profiles out
                 of the deck — your number is never shown to anyone you match with.
               </Text>
 

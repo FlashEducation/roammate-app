@@ -6,7 +6,7 @@
 reset role;
 reset app.current_user_id;
 
--- Account deletion (Guideline 5.1.1) against everything a traveller touches,
+-- Account deletion (Guideline 5.1.1) against everything a traveler touches,
 -- including a shared ledger that other people still depend on.
 
 insert into auth.users (id, email) values
@@ -64,6 +64,6 @@ select 'D8 the departed share is unattributed, not deleted' as test,
 
 set role authenticated;
 set app.current_user_id = 'bbbb2222-0000-0000-0000-000000000002';
-select 'D9 the group can see what a departed traveller still owed' as test,
+select 'D9 the group can see what a departed traveler still owed' as test,
        (select public.trip_departed_balance('aaaa1111-0000-0000-0000-000000000001') = 1000) as passed;
 reset role;

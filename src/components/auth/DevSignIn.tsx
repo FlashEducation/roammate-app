@@ -8,15 +8,15 @@ import { signInWithEmailForDev, signUpWithEmailForDev } from '@/services/auth';
 
 const SEED_PASSWORD = 'password123';
 const SEED_ACCOUNTS = [
-  // seed1..seed12 are the group trips, seed13..seed30 the solo travellers.
+  // seed1..seed12 are the group trips, seed13..seed30 the solo travelers.
   { email: 'seed1@roammate.test', label: 'Greek Islands Crew', kind: 'Group trip' },
   { email: 'seed4@roammate.test', label: 'Iceland Ring Road', kind: 'Group trip' },
   { email: 'seed10@roammate.test', label: 'Thailand Island Hop', kind: 'Group trip' },
-  { email: 'seed13@roammate.test', label: 'Alex', kind: 'Solo traveller' },
-  { email: 'seed14@roammate.test', label: 'Maya', kind: 'Solo traveller' },
-  { email: 'seed15@roammate.test', label: 'Sam', kind: 'Solo traveller' },
-  { email: 'seed16@roammate.test', label: 'Priya', kind: 'Solo traveller' },
-  { email: 'seed17@roammate.test', label: 'Tom', kind: 'Solo traveller' },
+  { email: 'seed13@roammate.test', label: 'Alex', kind: 'Solo traveler' },
+  { email: 'seed14@roammate.test', label: 'Maya', kind: 'Solo traveler' },
+  { email: 'seed15@roammate.test', label: 'Sam', kind: 'Solo traveler' },
+  { email: 'seed16@roammate.test', label: 'Priya', kind: 'Solo traveler' },
+  { email: 'seed17@roammate.test', label: 'Tom', kind: 'Solo traveler' },
 ];
 
 /**
@@ -97,7 +97,7 @@ export function DevSignIn() {
 
             <ScrollView keyboardShouldPersistTaps="handled">
               <Text className="mb-2 text-xs font-bold uppercase tracking-wider text-ink-400">
-                Seeded travellers
+                Seeded travelers
               </Text>
               {SEED_ACCOUNTS.map((account) => {
                 const active = email === account.email;

@@ -53,12 +53,12 @@ async function secureStoreUsable(): Promise<boolean> {
 }
 
 /** SecureStore keys must be alphanumeric plus `.`, `-` and `_`. */
-function normalise(key: string): string {
+function normalize(key: string): string {
   return key.replace(/[^A-Za-z0-9._-]/g, '_');
 }
 
-const countKey = (key: string) => `${normalise(key)}.chunks`;
-const chunkKey = (key: string, index: number) => `${normalise(key)}.${index}`;
+const countKey = (key: string) => `${normalize(key)}.chunks`;
+const chunkKey = (key: string, index: number) => `${normalize(key)}.${index}`;
 
 async function readChunkCount(key: string): Promise<number | null> {
   const raw = await SecureStore.getItemAsync(countKey(key));
@@ -71,7 +71,7 @@ async function clearChunks(key: string): Promise<void> {
   const count = await readChunkCount(key);
   if (count === null) {
     // Value may predate chunking, or may never have existed.
-    await SecureStore.deleteItemAsync(normalise(key)).catch(() => undefined);
+    await SecureStore.deleteItemAsync(normalize(key)).catch(() => undefined);
     return;
   }
   const deletions: Promise<void>[] = [];
@@ -92,7 +92,7 @@ export const sessionStorage = {
       const count = await readChunkCount(key);
       if (count === null) {
         // Fall back to a single unchunked value written by an older build.
-        return SecureStore.getItemAsync(normalise(key));
+        return SecureStore.getItemAsync(normalize(key));
       }
 
       const parts: string[] = [];

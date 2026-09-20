@@ -21,7 +21,7 @@ interface AuthContextValue {
   session: Session | null;
   profile: ProfileRow | null;
   userId: string | null;
-  /** Whether this traveller has confirmed a phone number. */
+  /** Whether this traveler has confirmed a phone number. */
   phoneVerified: boolean;
   /** True until the first session + profile read settles. */
   initializing: boolean;
@@ -58,7 +58,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // signed-in user without one means the account was removed
         // server-side. That session can never recover — every write fails the
         // foreign key on profiles.id — and leaving it in place strands the
-        // traveller on onboarding, so end it.
+        // traveler on onboarding, so end it.
         const stillExists = await authService.getUser();
         if (!stillExists) {
           if (__DEV__) console.warn('[auth] session belongs to a deleted account; signing out');
@@ -141,7 +141,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = useCallback(async () => {
     // Before the session goes: the next person to sign in on this device must
-    // not inherit the previous traveller's matches.
+    // not inherit the previous traveler's matches.
     await unregisterPush();
     await authService.signOut();
     setProfileState(null);

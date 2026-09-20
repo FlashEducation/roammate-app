@@ -68,8 +68,8 @@ export function WhoLikedYouScreen() {
             {waiting === 0
               ? 'Nobody yet'
               : waiting === 1
-                ? '1 traveller likes you'
-                : `${waiting} travellers like you`}
+                ? '1 traveler likes you'
+                : `${waiting} travelers like you`}
           </Text>
           <Text className="mt-2 text-center text-sm leading-5 text-ink-500">
             {waiting === 0
@@ -107,7 +107,7 @@ export function WhoLikedYouScreen() {
             const name =
               (item.profile_type === 'GROUP' ? item.trip_title : item.full_name) ??
               item.full_name ??
-              'Traveller';
+              'Traveler';
 
             return (
               <Pressable

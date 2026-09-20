@@ -1,7 +1,7 @@
 -- ============================================================================
 -- RoamMate — surface phone verification without leaking phone numbers.
 --
--- Every traveller verifies a phone number before reaching the deck, but that
+-- Every traveler verifies a phone number before reaching the deck, but that
 -- fact lives in auth.users, which only the owner and the service role can
 -- read. So the deck could never show it — the one signal that makes a stranger
 -- look like a plausible travel companion was invisible.
@@ -20,7 +20,7 @@ create index if not exists profiles_phone_verified_idx
 -- ---------------------------------------------------------------------------
 -- Keep the mirror honest.
 --
--- Fires on the auth.users row rather than being set by the client: a traveller
+-- Fires on the auth.users row rather than being set by the client: a traveler
 -- must not be able to mark themselves verified with a profile update.
 -- ---------------------------------------------------------------------------
 create or replace function public.sync_phone_verified()

@@ -75,7 +75,7 @@ create index if not exists swipes_target_idx on public.swipes (target_id, direct
 
 -- ---------------------------------------------------------------------------
 -- matches
--- Pairs are stored normalised (user1_id < user2_id) so a pair can only match
+-- Pairs are stored normalized (user1_id < user2_id) so a pair can only match
 -- once regardless of who swiped first.
 -- ---------------------------------------------------------------------------
 create table if not exists public.matches (
@@ -168,7 +168,7 @@ $$;
 -- Match-making trigger
 --
 --   SOLO -> GROUP : a right swipe is a request to join, and RoamMate treats it
---                   as an instant match so the traveller can talk to the crew.
+--                   as an instant match so the traveler can talk to the crew.
 --   SOLO -> SOLO  : a match is created only when the like is reciprocated.
 --   GROUP -> *    : rejected. Groups never swipe; solos initiate.
 -- ---------------------------------------------------------------------------
@@ -193,7 +193,7 @@ begin
   end if;
 
   if v_swiper_type = 'GROUP' then
-    raise exception 'Group profiles cannot swipe; solo travellers initiate matches';
+    raise exception 'Group profiles cannot swipe; solo travelers initiate matches';
   end if;
 
   if new.direction <> 'LIKE' then

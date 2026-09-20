@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { EVENTS, track } from '@/services/analytics';
 import {
   fetchMessages,
+  MESSAGE_PAGE_SIZE,
   sendMessage as sendMessageRequest,
   subscribeToMessages,
   type Thread,
@@ -15,7 +16,7 @@ import type { MessageRow } from '@/types/database';
 /**
  * One conversation's messages, backed by a Supabase Realtime channel.
  *
- * Works for both kinds of thread: a match between two travellers and a trip's
+ * Works for both kinds of thread: a match between two travelers and a trip's
  * shared thread.
  */
 export function useChat(thread: Thread, senderId: string | null) {
@@ -26,6 +27,8 @@ export function useChat(thread: Thread, senderId: string | null) {
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const channelRef = useRef<RealtimeChannel | null>(null);
 
   const appendUnique = useCallback((incoming: MessageRow) => {
@@ -39,8 +42,11 @@ export function useChat(thread: Thread, senderId: string | null) {
 
     void (async () => {
       try {
-        const rows = await fetchMessages(thread);
-        if (active) setMessages(rows);
+        const page = await fetchMessages(thread, { limit: MESSAGE_PAGE_SIZE });
+        if (active) {
+          setMessages(page.messages);
+          setHasMore(page.hasMore);
+        }
       } catch (err) {
         if (active) setError(err instanceof Error ? err.message : 'Could not load messages.');
       } finally {
@@ -83,5 +89,42 @@ export function useChat(thread: Thread, senderId: string | null) {
     [key, senderId, sending, appendUnique],
   );
 
-  return { messages, loading, sending, error, send };
+  /**
+   * Walks backwards into the thread.
+   *
+   * Paged from the oldest message currently held, so it never depends on an
+   * offset that shifts when somebody sends while you are reading.
+   */
+  const loadOlder = useCallback(async () => {
+    const oldest = messages[0];
+    if (!oldest || !hasMore || loadingMore) return;
+
+    setLoadingMore(true);
+    try {
+      const page = await fetchMessages(thread, {
+        limit: MESSAGE_PAGE_SIZE,
+        before: oldest.created_at,
+      });
+      setMessages((prev) => [...page.messages, ...prev]);
+      setHasMore(page.hasMore);
+    } catch (err) {
+      if (__DEV__) console.info('[chat] could not load older messages', err);
+    } finally {
+      setLoadingMore(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, messages, hasMore, loadingMore]);
+
+  /** Empties a retracted message in place rather than removing the bubble. */
+  const retract = useCallback((messageId: string) => {
+    setMessages((prev) =>
+      prev.map((message) =>
+        message.id === messageId
+          ? { ...message, content: '', deleted_at: new Date().toISOString() }
+          : message,
+      ),
+    );
+  }, []);
+
+  return { messages, loading, sending, error, send, hasMore, loadingMore, loadOlder, retract };
 }

@@ -51,7 +51,7 @@ export function StepProfileType({ draft, update }: StepProfileTypeProps) {
     <View>
       <Text className="text-2xl font-extrabold text-ink-900">How are you travelling?</Text>
       <Text className="mt-1 text-sm text-ink-500">
-        Solo travellers do the swiping — groups get discovered by travellers looking to join.
+        Solo travelers do the swiping — groups get discovered by travelers looking to join.
       </Text>
 
       <View className="mt-6">
@@ -94,7 +94,7 @@ export function StepProfileType({ draft, update }: StepProfileTypeProps) {
         <View className="mt-2 rounded-3xl bg-ink-100 p-5">
           <Text className="text-base font-bold text-ink-900">About your trip</Text>
           <Text className="mt-1 text-xs text-ink-500">
-            This is what solo travellers see on your card.
+            This is what solo travelers see on your card.
           </Text>
 
           <Field

@@ -141,7 +141,7 @@ export function AppNavigator() {
               component={BlockedUsersScreen}
               options={{
                 headerShown: true,
-                title: 'Blocked travellers',
+                title: 'Blocked travelers',
                 animation: 'slide_from_right',
               }}
             />

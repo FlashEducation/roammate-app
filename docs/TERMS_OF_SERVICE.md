@@ -16,7 +16,7 @@ your account. One account per person.
 
 ## 3. Community rules
 
-There is zero tolerance for objectionable content or abusive behaviour. You will
+There is zero tolerance for objectionable content or abusive behavior. You will
 not:
 
 - harass, threaten or impersonate anyone;
@@ -27,9 +27,9 @@ not:
 Every user can report and block any other user. We review reports within 24
 hours and may remove content or terminate accounts without notice.
 
-## 4. Trips are between travellers
+## 4. Trips are between travelers
 
-RoamMate introduces travellers to one another. We are not a travel agency, tour
+RoamMate introduces travelers to one another. We are not a travel agency, tour
 operator or payment processor. We do not organise, vet, insure, supervise or
 guarantee any trip, group or cost split. Arrangements — including money — are
 strictly between you and the people you meet. Meet in public, verify plans
@@ -37,7 +37,7 @@ independently, and use your judgement.
 
 ## 5. Content you post
 
-You keep ownership of your photos and text. You grant RoamMate a licence to host
+You keep ownership of your photos and text. You grant RoamMate a license to host
 and display them in the app so the product works.
 
 ## 6. Termination

@@ -7,9 +7,15 @@ import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/ui/Avatar';
+import { galleryFor, PhotoGallery } from '@/components/ui/PhotoGallery';
 import { Pill } from '@/components/ui/Pill';
 import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
-import { PRIVACY_POLICY_URL, SUPPORT_EMAIL, TERMS_URL } from '@/constants/config';
+import {
+  MAX_PROFILE_PHOTOS,
+  PRIVACY_POLICY_URL,
+  SUPPORT_EMAIL,
+  TERMS_URL,
+} from '@/constants/config';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import type { RootStackParamList } from '@/navigation/types';
@@ -64,6 +70,7 @@ export function ProfileScreen() {
   const [busy, setBusy] = useState(false);
 
   const isGroup = profile?.profile_type === 'GROUP';
+  const gallery = galleryFor(profile?.avatar_url, profile?.photos);
   const tripDates = formatTripDates(
     profile?.trip_start_date ?? null,
     profile?.trip_end_date ?? null,
@@ -161,8 +168,8 @@ export function ProfileScreen() {
             <Ionicons name={isGroup ? 'people' : 'person'} size={14} color={colors.brand} />
             <Text className="ml-1.5 text-xs font-semibold text-brand-700">
               {isGroup
-                ? `Group trip${profile?.group_size ? ` · ${pluralize(profile.group_size, 'traveller')}` : ''}`
-                : 'Solo traveller'}
+                ? `Group trip${profile?.group_size ? ` · ${pluralize(profile.group_size, 'traveler')}` : ''}`
+                : 'Solo traveler'}
             </Text>
           </View>
 
@@ -204,6 +211,23 @@ export function ProfileScreen() {
           ) : null}
         </View>
 
+        {/*
+          Your photos, the way other people see them. Uploading several and
+          then finding only the circular avatar on your own profile reads as
+          though the rest were lost.
+        */}
+        {gallery.length > 0 ? (
+          <View className="mt-3 bg-white py-4">
+            <View className="flex-row items-center justify-between px-5 pb-3">
+              <Text className="text-sm font-semibold text-ink-900">Your photos</Text>
+              <Text className="text-xs text-ink-400">
+                {gallery.length} of {MAX_PROFILE_PHOTOS}
+              </Text>
+            </View>
+            <PhotoGallery photos={gallery} label="Your photos" />
+          </View>
+        ) : null}
+
         <Section title="RoamMate+">
           <Row
             icon="heart-outline"
@@ -225,7 +249,7 @@ export function ProfileScreen() {
           />
           <Row
             icon="hand-left-outline"
-            label="Blocked travellers"
+            label="Blocked travelers"
             onPress={() => navigation.navigate('BlockedUsers')}
           />
         </Section>

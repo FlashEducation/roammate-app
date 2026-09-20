@@ -102,7 +102,7 @@ export function HomeScreen() {
         // put it back rather than quietly dropping the profile from the deck.
         restoreTop(target);
 
-        // Running out of likes is not a failure to apologise for — it is the
+        // Running out of likes is not a failure to apologize for — it is the
         // moment the upgrade is worth something.
         if (isDailyLikeLimit(swipeError)) {
           track(EVENTS.paywallShown, { reason: 'likes' }, userId);
@@ -161,7 +161,7 @@ export function HomeScreen() {
     const name =
       (profile.profile_type === 'GROUP' ? profile.trip_title : profile.full_name) ??
       profile.full_name ??
-      'this traveller';
+      'this traveler';
 
     const choose = (index: number) => {
       if (index === 0) setReportTarget(profile);
@@ -198,7 +198,7 @@ export function HomeScreen() {
       partnerName:
         (matched.profile_type === 'GROUP' ? matched.trip_title : matched.full_name) ??
         matched.full_name ??
-        'Traveller',
+        'Traveler',
       partnerAvatar: matched.avatar_url,
     });
   };
@@ -344,7 +344,7 @@ export function HomeScreen() {
             ? reportTarget?.trip_title
             : reportTarget?.full_name) ??
           reportTarget?.full_name ??
-          'this traveller'
+          'this traveler'
         }
         onClose={() => setReportTarget(null)}
         onSubmit={handleReport}
@@ -357,7 +357,7 @@ export function HomeScreen() {
             ? blockTarget?.trip_title
             : blockTarget?.full_name) ??
           blockTarget?.full_name ??
-          'this traveller'
+          'this traveler'
         }
         onClose={() => setBlockTarget(null)}
         onConfirm={handleBlock}

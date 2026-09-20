@@ -8,7 +8,7 @@
 -- planner, which has two consequences:
 --
 --   * the deck can come back in a different order on any refetch, so the card
---     the traveller is looking at need not be the card at the top of the
+--     the traveler is looking at need not be the card at the top of the
 --     client's queue — a right swipe can land on the wrong trip;
 --   * LIMIT/OFFSET paging over an unstable sort silently repeats or skips
 --     profiles between pages.

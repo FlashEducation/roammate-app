@@ -203,7 +203,7 @@ export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(funct
         Stacking is set with an explicit zIndex rather than left to the order
         the views are declared in. React reuses and reorders these views as
         cards are consumed, and once the native order diverges from the JSX
-        order a back card paints over the top card: the traveller sees the
+        order a back card paints over the top card: the traveler sees the
         second profile, swipes land on the first one they cannot see, and
         because back cards render no children the report button vanishes too.
       */}
@@ -244,7 +244,7 @@ export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(funct
             {onReport ? (
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`Report or block ${top.full_name ?? 'this traveller'}`}
+                accessibilityLabel={`Report or block ${top.full_name ?? 'this traveler'}`}
                 onPress={() => onReport(top)}
                 hitSlop={10}
                 className="absolute bottom-3 right-4 h-9 w-9 items-center justify-center rounded-full bg-ink-900/55"

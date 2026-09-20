@@ -8,7 +8,7 @@ a human before submission.
 
 ### Guideline 1.2 — user-generated content
 
-- **Report** — two entry points, because a traveller has to be reportable
+- **Report** — two entry points, because a traveler has to be reportable
   before there is ever a conversation: the safety menu in `ChatScreen` (⋮ in the
   header) and the flag button on the Discover card. Both open `ReportModal`:
   six reasons, an optional free-text field, and an "also block" toggle that
@@ -19,7 +19,7 @@ a human before submission.
   fires `handle_block`, which deletes the match and its messages. The `profiles`
   SELECT policy then hides both users from each other, and `discover_profiles`
   filters them out of the deck.
-- **Unblock** — Profile → Blocked travellers, which reads `list_blocked_profiles()`.
+- **Unblock** — Profile → Blocked travelers, which reads `list_blocked_profiles()`.
   It has to be an RPC: the `profiles` policy hides everyone in a block
   relationship with you, so a direct query would always come back empty.
 - **Filtering** — blocked users never appear in the deck, in conversations, or

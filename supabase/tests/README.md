@@ -50,3 +50,4 @@ psql "$(supabase status -o env | grep DB_URL | cut -d= -f2-)" \
 | T22–T23 | `list_blocked_profiles` — the one read that has to bypass the profiles policy |
 | T20–T21 | `delete_my_account` removes profile, swipes and matches |
 | T24–T25 | A report outlives the deletion of the account it is about |
+| R1–R7 | `trip_roster_preview`: visible without membership, honors blocks both ways, carries each member's photo gallery |

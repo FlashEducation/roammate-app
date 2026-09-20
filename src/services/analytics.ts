@@ -4,9 +4,9 @@ import { supabase } from '@/lib/supabase';
  * Product analytics.
  *
  * Deliberately narrow: an event name and a few counts or identifiers. Never
- * message contents, names, phone numbers or anything a traveller wrote — an
+ * message contents, names, phone numbers or anything a traveler wrote — an
  * analytics table is the easiest place to accidentally build a second copy of
- * everything private, and it is write-only for travellers so nobody can read
+ * everything private, and it is write-only for travelers so nobody can read
  * it back from the app either.
  *
  * Tracking never throws and never blocks: a failed insert must not interrupt a

@@ -16,10 +16,10 @@ import { formatRelativeTime, formatTripDates, pluralize } from '@/utils/format';
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
 
 /**
- * The trips this traveller has joined.
+ * The trips this traveler has joined.
  *
  * Previously this tab was the matches list filtered to groups, which showed a
- * 1:1 thread with each organiser. A joined trip is now a place with a roster
+ * 1:1 thread with each organizer. A joined trip is now a place with a roster
  * and one shared thread, so this lists those.
  */
 export function TripsScreen() {
@@ -107,7 +107,7 @@ export function TripsScreen() {
                   <View className="mt-0.5 flex-row items-center">
                     <Ionicons name="people" size={13} color={colors.brand} />
                     <Text className="ml-1 text-xs text-ink-500">
-                      {pluralize(item.member_count, 'traveller')}
+                      {pluralize(item.member_count, 'traveler')}
                       {dates ? ` · ${dates}` : ''}
                     </Text>
                   </View>

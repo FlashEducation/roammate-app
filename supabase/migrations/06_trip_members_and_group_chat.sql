@@ -1,8 +1,8 @@
 -- ============================================================================
 -- RoamMate — turn a matched trip into a group people actually join.
 --
--- Matching is pairwise: a solo traveller who joins a six-person trip gets a
--- 1:1 thread with the organiser and never meets the other five. Six travellers
+-- Matching is pairwise: a solo traveler who joins a six-person trip gets a
+-- 1:1 thread with the organizer and never meets the other five. Six travelers
 -- who all joined the same trip end up in six unconnected conversations, so the
 -- group moves to WhatsApp on day one and the trip leaves the app with them.
 --
@@ -40,7 +40,7 @@ security definer
 set search_path = public
 as $$
   select
-    p_group_id = p_user_id  -- the organiser's own GROUP profile
+    p_group_id = p_user_id  -- the organizer's own GROUP profile
     or exists (
       select 1 from public.trip_members tm
       where tm.group_id = p_group_id and tm.member_id = p_user_id
@@ -121,7 +121,7 @@ begin
   end if;
 
   if v_swiper_type = 'GROUP' then
-    raise exception 'Group profiles cannot swipe; solo travellers initiate matches';
+    raise exception 'Group profiles cannot swipe; solo travelers initiate matches';
   end if;
 
   if new.direction <> 'LIKE' then
@@ -166,7 +166,7 @@ end;
 $$;
 
 -- ---------------------------------------------------------------------------
--- The roster, with the organiser first.
+-- The roster, with the organizer first.
 -- ---------------------------------------------------------------------------
 create or replace function public.list_trip_members(p_group_id uuid)
 returns table (
@@ -174,7 +174,7 @@ returns table (
   full_name      text,
   avatar_url     text,
   phone_verified boolean,
-  is_organiser   boolean,
+  is_organizer   boolean,
   joined_at      timestamptz
 )
 language sql
@@ -200,7 +200,7 @@ as $$
 $$;
 
 -- ---------------------------------------------------------------------------
--- Trips this traveller belongs to, with the last thing said in each.
+-- Trips this traveler belongs to, with the last thing said in each.
 -- ---------------------------------------------------------------------------
 create or replace function public.list_my_trips()
 returns table (

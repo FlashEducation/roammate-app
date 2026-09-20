@@ -48,7 +48,7 @@ export const PROFILE_TYPE_COPY: Record<
   { title: string; subtitle: string; deckLabel: string; emptyLabel: string }
 > = {
   SOLO: {
-    title: 'Solo traveller',
+    title: 'Solo traveler',
     subtitle: "I'm travelling on my own and want to join trips or meet buddies.",
     deckLabel: 'Travel Buddies',
     emptyLabel: 'No travel buddies left nearby',

@@ -25,16 +25,54 @@ export function threadKey(thread: Thread): string {
   return `${threadColumn(thread)}:${threadValue(thread)}`;
 }
 
-export async function fetchMessages(thread: Thread, limit = 100): Promise<MessageRow[]> {
-  const { data, error } = await supabase
+export const MESSAGE_PAGE_SIZE = 40;
+
+/**
+ * One page of a conversation, newest first from the server and returned
+ * oldest-first for display.
+ *
+ * It used to take the oldest 100 and stop, so an active trip thread reached
+ * the ceiling in about a week and then showed only its beginning while every
+ * new message fell off the end. Paging from the newest backwards means the
+ * thread always opens on what was just said, and `before` walks into history.
+ */
+export async function fetchMessages(
+  thread: Thread,
+  options: { limit?: number; before?: string } = {},
+): Promise<{ messages: MessageRow[]; hasMore: boolean }> {
+  const limit = options.limit ?? MESSAGE_PAGE_SIZE;
+
+  let query = supabase
     .from('messages')
     .select('*')
     .eq(threadColumn(thread), threadValue(thread))
-    .order('created_at', { ascending: true })
-    .limit(limit);
+    .order('created_at', { ascending: false })
+    .limit(limit + 1);
 
+  if (options.before) query = query.lt('created_at', options.before);
+
+  const { data, error } = await query;
   if (error) throw error;
-  return data ?? [];
+
+  const rows = data ?? [];
+  const hasMore = rows.length > limit;
+
+  return {
+    messages: rows.slice(0, limit).reverse(),
+    hasMore,
+  };
+}
+
+/**
+ * Takes a message back.
+ *
+ * The row survives with its text cleared rather than being deleted, so a
+ * message somebody reported cannot be erased from the moderation queue by its
+ * author.
+ */
+export async function retractMessage(messageId: string): Promise<void> {
+  const { error } = await supabase.rpc('retract_message', { p_message_id: messageId });
+  if (error) throw error;
 }
 
 export async function sendMessage(params: {

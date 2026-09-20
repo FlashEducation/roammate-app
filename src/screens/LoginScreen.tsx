@@ -10,7 +10,7 @@ import { DevSignIn } from '@/components/auth/DevSignIn';
 import { Logo } from '@/components/ui/Logo';
 import { PRIVACY_POLICY_URL, TERMS_URL } from '@/constants/config';
 import { colors } from '@/constants/theme';
-import { AuthCancelledError, signInWithApple, signInWithGoogle } from '@/services/auth';
+import { AuthCanceledError, signInWithApple, signInWithGoogle } from '@/services/auth';
 
 type Provider = 'google' | 'apple';
 
@@ -85,7 +85,7 @@ export function LoginScreen() {
         await signInWithApple();
       }
     } catch (error) {
-      if (!(error instanceof AuthCancelledError)) {
+      if (!(error instanceof AuthCanceledError)) {
         Alert.alert(
           'Could not sign in',
           error instanceof Error ? error.message : 'Please try again.',
@@ -110,7 +110,7 @@ export function LoginScreen() {
             Swipe solo.{'\n'}Join group trips.
           </Text>
           <Text className="mt-3 text-base text-white/70">
-            Solo travellers meet groups and buddies — split the costs, keep the freedom.
+            Solo travelers meet groups and buddies — split the costs, keep the freedom.
           </Text>
 
           <View className="mt-10 flex-row">

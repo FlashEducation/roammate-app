@@ -129,7 +129,7 @@ select 'T17 blocker hidden from the blocked user' as test,
 -- The blocked list has to come from the RPC: a plain `profiles` query returns
 -- nothing here, which is exactly what T16 asserts.
 set app.current_user_id = '11111111-1111-1111-1111-111111111111';
-select 'T22 list_blocked_profiles returns the blocked traveller' as test,
+select 'T22 list_blocked_profiles returns the blocked traveler' as test,
        (select count(*) = 1 and min(full_name) = 'Solo B'
           from public.list_blocked_profiles()) as passed;
 

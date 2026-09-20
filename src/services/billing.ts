@@ -20,7 +20,7 @@ export interface LikeAllowance {
   remaining: number;
 }
 
-/** Postgres raises this when a free traveller is out of likes for the day. */
+/** Postgres raises this when a free traveler is out of likes for the day. */
 export const DAILY_LIKE_LIMIT_CODE = 'DAILY_LIKE_LIMIT';
 
 export function isDailyLikeLimit(error: unknown): boolean {

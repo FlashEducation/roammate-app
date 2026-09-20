@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   Image,
   KeyboardAvoidingView,
@@ -17,6 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/ui/Button';
 import { DateField } from '@/components/ui/DateField';
 import { Pill } from '@/components/ui/Pill';
+import { MAX_PROFILE_PHOTOS } from '@/constants/config';
 import { colors } from '@/constants/theme';
 import {
   BUDGET_RANGES,
@@ -26,7 +28,7 @@ import {
 } from '@/constants/travel';
 import { useAuth } from '@/context/AuthContext';
 import { upsertProfile } from '@/services/profiles';
-import { pickAvatar, uploadAvatar } from '@/services/storage';
+import { pickAvatar, pickPhotos, uploadAvatar, uploadPhotos } from '@/services/storage';
 
 export function EditProfileScreen() {
   const navigation = useNavigation();
@@ -46,7 +48,9 @@ export function EditProfileScreen() {
       ? String(profile.spots_available)
       : '',
   );
+  const [photos, setPhotos] = useState<string[]>(profile?.photos ?? []);
   const [uploading, setUploading] = useState(false);
+  const [addingPhotos, setAddingPhotos] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const isGroup = profile?.profile_type === 'GROUP';
@@ -74,14 +78,47 @@ export function EditProfileScreen() {
     }
   };
 
+  /**
+   * Extra photos beyond the card's primary one.
+   *
+   * A swipe app with a single picture gives people almost nothing to decide
+   * on, and the trip roster made faces matter more still.
+   */
+  const addPhotos = async () => {
+    if (!userId) return;
+    const room = MAX_PROFILE_PHOTOS - 1 - photos.length;
+    if (room <= 0) {
+      Alert.alert('That is the lot', `You can have ${MAX_PROFILE_PHOTOS} photos in total.`);
+      return;
+    }
+
+    try {
+      const picked = await pickPhotos(room);
+      if (picked.length === 0) return;
+
+      setAddingPhotos(true);
+      const urls = await uploadPhotos(userId, picked);
+      setPhotos((prev) => [...prev, ...urls].slice(0, MAX_PROFILE_PHOTOS - 1));
+    } catch (error) {
+      Alert.alert(
+        'Could not add those photos',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
+    } finally {
+      setAddingPhotos(false);
+    }
+  };
+
+  const removePhoto = (url: string) => setPhotos((prev) => prev.filter((p) => p !== url));
+
   const save = async () => {
     if (!userId) return;
     if (fullName.trim().length < 2) {
-      Alert.alert('Add a name', 'Other travellers need something to call you.');
+      Alert.alert('Add a name', 'Other travelers need something to call you.');
       return;
     }
-    if (uploading) {
-      Alert.alert('Hang on', 'Your photo is still uploading.');
+    if (uploading || addingPhotos) {
+      Alert.alert('Hang on', 'Your photos are still uploading.');
       return;
     }
 
@@ -92,6 +129,7 @@ export function EditProfileScreen() {
         full_name: fullName.trim(),
         bio: bio.trim() || null,
         avatar_url: avatarUrl,
+        photos,
         travel_styles: styles,
         destinations,
         budget_range: budget,
@@ -149,6 +187,48 @@ export function EditProfileScreen() {
               {uploading ? 'Uploading…' : 'Change photo'}
             </Text>
           </Pressable>
+
+          <Text className="mb-2 mt-6 text-sm font-semibold text-ink-900">More photos</Text>
+          <Text className="mb-3 text-xs text-ink-400">
+            Up to {MAX_PROFILE_PHOTOS} in total. People swipe on faces and places, not bios.
+          </Text>
+
+          <View className="flex-row flex-wrap">
+            {photos.map((url) => (
+              <View key={url} className="mb-2 mr-2">
+                <Image
+                  accessibilityIgnoresInvertColors
+                  source={{ uri: url }}
+                  className="h-20 w-20 rounded-2xl"
+                />
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Remove this photo"
+                  onPress={() => removePhoto(url)}
+                  hitSlop={8}
+                  className="absolute -right-1.5 -top-1.5 h-6 w-6 items-center justify-center rounded-full bg-ink-900"
+                >
+                  <Ionicons name="close" size={13} color="#FFFFFF" />
+                </Pressable>
+              </View>
+            ))}
+
+            {photos.length < MAX_PROFILE_PHOTOS - 1 ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Add photos"
+                onPress={() => void addPhotos()}
+                disabled={addingPhotos}
+                className="mb-2 h-20 w-20 items-center justify-center rounded-2xl border border-dashed border-ink-200 bg-ink-100"
+              >
+                {addingPhotos ? (
+                  <ActivityIndicator color={colors.brand} />
+                ) : (
+                  <Ionicons name="add" size={22} color={colors.muted} />
+                )}
+              </Pressable>
+            ) : null}
+          </View>
 
           <Text className="mb-2 mt-6 text-sm font-semibold text-ink-900">Name</Text>
           <TextInput

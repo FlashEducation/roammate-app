@@ -34,7 +34,7 @@ export async function unblockUser(blockerId: string, blockedId: string): Promise
 }
 
 /**
- * The travellers this user has blocked.
+ * The travelers this user has blocked.
  *
  * Read through an RPC rather than a `profiles` query: the SELECT policy on
  * `profiles` hides anyone in a block relationship with the caller, so a direct

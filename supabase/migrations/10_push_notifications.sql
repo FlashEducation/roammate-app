@@ -22,7 +22,7 @@ create index if not exists push_tokens_profile_idx on public.push_tokens (profil
 
 alter table public.push_tokens enable row level security;
 
--- A traveller manages only their own tokens, and can never read anyone else's.
+-- A traveler manages only their own tokens, and can never read anyone else's.
 drop policy if exists "owners read their push tokens" on public.push_tokens;
 create policy "owners read their push tokens"
   on public.push_tokens for select
@@ -114,7 +114,7 @@ begin
 
     union all
 
-    -- The organiser is a member of their own trip without a roster row.
+    -- The organizer is a member of their own trip without a roster row.
     select
       new.group_id,
       'TRIP_MESSAGE'::public.notification_kind,

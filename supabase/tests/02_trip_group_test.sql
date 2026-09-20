@@ -9,7 +9,7 @@ reset app.current_user_id;
 -- Trip membership and the shared thread: joining, the roster, and who can
 -- read or post in a trip that is not theirs.
 
--- One group trip, three solo travellers.
+-- One group trip, three solo travelers.
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-000000000001','grp@t'),
   ('bbbbbbbb-0000-0000-0000-000000000002','s1@t'),
@@ -33,8 +33,8 @@ select 'G2 each seat taken decrements spots_available' as test,
 
 set role authenticated;
 set app.current_user_id = 'bbbbbbbb-0000-0000-0000-000000000002';
-select 'G3 a member sees the whole roster, organiser first' as test,
-       (select count(*) = 3 and (array_agg(is_organiser order by is_organiser desc))[1]
+select 'G3 a member sees the whole roster, organizer first' as test,
+       (select count(*) = 3 and (array_agg(is_organizer order by is_organizer desc))[1]
           from public.list_trip_members('aaaaaaaa-0000-0000-0000-000000000001')) as passed;
 
 insert into public.messages (group_id, sender_id, content)

@@ -9,6 +9,7 @@ import './global.css';
 // Registers className support for LinearGradient, SafeAreaView and Animated.*
 import '@/lib/nativewind';
 
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { AuthProvider } from '@/context/AuthContext';
 import { AppNavigator } from '@/navigation/AppNavigator';
 
@@ -29,10 +30,14 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <AuthProvider>
-          <StatusBar style="dark" />
-          <AppNavigator />
-        </AuthProvider>
+        {/* Inside SafeAreaProvider so the fallback can use insets, and outside
+            everything else so a failure anywhere still lands here. */}
+        <ErrorBoundary>
+          <AuthProvider>
+            <StatusBar style="dark" />
+            <AppNavigator />
+          </AuthProvider>
+        </ErrorBoundary>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

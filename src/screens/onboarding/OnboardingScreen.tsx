@@ -49,7 +49,7 @@ function emptyDraft(fullName: string | null, avatarUrl: string | null): Onboardi
 /** Validates one step and returns the first problem, or null when it passes. */
 function validateStep(step: number, draft: OnboardingDraft): string | null {
   if (step === 0) {
-    if (draft.fullName.trim().length < 2) return 'Add the name other travellers will see.';
+    if (draft.fullName.trim().length < 2) return 'Add the name other travelers will see.';
     const age = Number.parseInt(draft.age, 10);
     if (!Number.isFinite(age) || age < MIN_AGE || age > MAX_AGE) {
       return `Enter an age between ${MIN_AGE} and ${MAX_AGE}.`;
@@ -60,7 +60,7 @@ function validateStep(step: number, draft: OnboardingDraft): string | null {
   if (step === 1) {
     if (draft.profileType !== 'GROUP') return null;
     const size = Number.parseInt(draft.groupSize, 10);
-    if (!Number.isFinite(size) || size < 2) return 'A group trip needs at least 2 travellers.';
+    if (!Number.isFinite(size) || size < 2) return 'A group trip needs at least 2 travelers.';
     if (!draft.tripTitle.trim()) return 'Give your trip a name.';
     for (const [label, value] of [
       ['start date', draft.tripStartDate],

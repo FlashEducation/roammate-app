@@ -1,13 +1,13 @@
 -- Local development seed data.
 --
--- 12 group trips and 18 solo travellers — enough to page the deck, exercise
+-- 12 group trips and 18 solo travelers — enough to page the deck, exercise
 -- both filters and leave plenty left after a long swiping session.
 --
 -- PHOTOS ARE PLACEHOLDERS FROM THIRD-PARTY SERVICES (picsum.photos for the
 -- trip covers, pravatar.cc for faces). They exist so the deck and the trip
 -- roster look like the real thing while developing. They are not licensed as
 -- your marketing material and the faces are not your users, so never ship them
--- in App Store screenshots or anywhere they would read as real travellers.
+-- in App Store screenshots or anywhere they would read as real travelers.
 --
 -- Trip dates are relative to the day the seed runs, so the deck always shows
 -- trips that are still ahead rather than dates that quietly went stale.
@@ -25,7 +25,7 @@ insert into auth.users (
   confirmation_token, recovery_token, email_change, email_change_token_new,
   email_change_token_current, phone_change, phone_change_token,
   reauthentication_token,
-  -- Seeded travellers arrive already phone-verified, so the deck shows the
+  -- Seeded travelers arrive already phone-verified, so the deck shows the
   -- verification badge the way it will in production. on_auth_user_phone_changed
   -- mirrors this onto profiles.phone_verified.
   phone, phone_confirmed_at
@@ -71,6 +71,17 @@ set
   spots_available = v.spots_available,
   avatar_url = v.avatar_url,
   member_avatars = v.member_avatars,
+  -- A small gallery so the card's photo paging has something to page through.
+  photos = case
+    when v.profile_type = 'GROUP' then array[
+      'https://picsum.photos/seed/roammate-' || v.n || '-b/900/800',
+      'https://picsum.photos/seed/roammate-' || v.n || '-c/900/800'
+    ]
+    else array[
+      'https://picsum.photos/seed/roammate-' || v.n || '-trip/900/800',
+      'https://picsum.photos/seed/roammate-' || v.n || '-trip2/900/800'
+    ]
+  end,
   is_onboarded = true,
   -- Distinct and descending: row 1 is newest, so the deck order is stable.
   created_at = now() - (v.n || ' minutes')::interval
@@ -89,7 +100,7 @@ join (
     (10, 'Thailand Island Hop', 'Full moon party then somewhere much quieter to recover.', null::int, 'GROUP', 6, array['Beaches','Nightlife','Budget'], array['Koh Phangan','Koh Tao','Krabi'], '$', 'Thai Island Hopping', current_date + 40, current_date + 55, 5, 'https://picsum.photos/seed/roammate-krabi-longtail/900/800', array['https://i.pravatar.cc/400?img=39','https://i.pravatar.cc/400?img=40','https://i.pravatar.cc/400?img=41']),
     (11, 'Colombia Coffee Run', 'Medellin, Salento and every finca in between.', null::int, 'GROUP', 5, array['Foodie','Local Culture','Budget'], array['Medellin','Salento','Cartagena'], '$$', 'Colombia Coffee Trail', current_date + 65, current_date + 78, 3, 'https://picsum.photos/seed/roammate-salento-valley/900/800', array['https://i.pravatar.cc/400?img=42','https://i.pravatar.cc/400?img=43','https://i.pravatar.cc/400?img=44']),
     (12, 'Italy Amalfi Crew', 'Boats, lemons and far too much pasta.', null::int, 'GROUP', 6, array['Beaches','Foodie','Luxury'], array['Naples','Positano','Capri'], '$$$', 'Amalfi Coast Summer', current_date + 50, current_date + 58, 2, 'https://picsum.photos/seed/roammate-amalfi-cliffs/900/800', array['https://i.pravatar.cc/400?img=45','https://i.pravatar.cc/400?img=46','https://i.pravatar.cc/400?img=47']),
-    (13, 'Alex', 'Solo traveller, 3 continents this year. Always up for a sunrise hike.', 28, 'SOLO', null, array['Backpacking','Budget','Adventure'], array['Greece','Croatia','Albania'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=51', array[]::text[]),
+    (13, 'Alex', 'Solo traveler, 3 continents this year. Always up for a sunrise hike.', 28, 'SOLO', null, array['Backpacking','Budget','Adventure'], array['Greece','Croatia','Albania'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=51', array[]::text[]),
     (14, 'Maya', 'Photographer chasing good light and better street food.', 31, 'SOLO', null, array['Foodie','Local Culture','Luxury'], array['Japan','Vietnam','Portugal'], '$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=52', array[]::text[]),
     (15, 'Sam', 'Remote worker splitting long stays. Looking for people to share costs with.', 26, 'SOLO', null, array['Budget','Backpacking','Nightlife'], array['Mexico','Colombia','Portugal'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=53', array[]::text[]),
     (16, 'Priya', 'Climber and coffee snob. Will detour for good bouldering.', 29, 'SOLO', null, array['Adventure','Hiking','Foodie'], array['Spain','Greece','Thailand'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=54', array[]::text[]),
