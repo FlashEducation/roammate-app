@@ -191,3 +191,43 @@ export async function deleteAccount(): Promise<void> {
     await GoogleSignin.signOut().catch(() => undefined);
   }
 }
+
+/**
+ * Development-only email sign-in.
+ *
+ * RoamMate ships with Apple and Google only, which cannot be driven in a
+ * simulator or by an App Store reviewer without real OAuth clients. These two
+ * helpers exist so a local stack (and the review demo account) has a way in;
+ * both refuse to run outside a development build, so the path cannot reach
+ * production even if a button were left on screen.
+ */
+function assertDevelopmentBuild(): void {
+  if (!__DEV__) {
+    throw new Error('Email sign-in is available in development builds only.');
+  }
+}
+
+export async function signInWithEmailForDev(email: string, password: string): Promise<Session> {
+  assertDevelopmentBuild();
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: email.trim(),
+    password,
+  });
+
+  if (error) throw error;
+  if (!data.session) throw new Error('Supabase did not return a session.');
+  return data.session;
+}
+
+export async function signUpWithEmailForDev(email: string, password: string): Promise<Session> {
+  assertDevelopmentBuild();
+
+  const { data, error } = await supabase.auth.signUp({ email: email.trim(), password });
+  if (error) throw error;
+
+  // With email confirmations off (see supabase/config.toml) sign-up returns a
+  // session straight away; if they are on, fall back to signing in.
+  if (data.session) return data.session;
+  return signInWithEmailForDev(email, password);
+}

@@ -6,6 +6,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Platform, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { DevSignIn } from '@/components/auth/DevSignIn';
 import { Logo } from '@/components/ui/Logo';
 import { PRIVACY_POLICY_URL, TERMS_URL } from '@/constants/config';
 import { colors } from '@/constants/theme';
@@ -136,6 +137,8 @@ export function LoginScreen() {
               dark
             />
           ) : null}
+
+          {__DEV__ ? <DevSignIn /> : null}
 
           <Text className="mt-3 text-center text-[11px] leading-4 text-white/55">
             By continuing you agree to our{' '}

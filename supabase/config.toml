@@ -27,6 +27,35 @@ jwt_expiry = 3600
 enable_refresh_token_rotation = true
 enable_signup = true
 
+# Email sign-in exists for local development and for the App Review demo
+# account only — the shipped app offers Apple and Google. See DevSignIn.
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = true
+
+# GoTrue disables phone auth outright unless *some* provider is configured, even
+# when every number in use is a test number. These credentials are deliberately
+# fake: with [auth.sms.test_otp] set, the codes below are matched locally and
+# Twilio is never called. A hosted project needs real credentials here.
+[auth.sms.twilio]
+enabled = true
+account_sid = "ACtest00000000000000000000000000"
+message_service_sid = "MGtest00000000000000000000000000"
+auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+
+# Fixed codes so the phone gate can be walked locally without an SMS provider.
+# These apply to the local stack only; a hosted project needs a real provider
+# (Twilio/MessageBird/Vonage) configured in the dashboard.
+[auth.sms.test_otp]
+"15555550100" = "123456"
+"15555550101" = "123456"
+"15555550102" = "123456"
+"15555550103" = "123456"
+
 [auth.external.google]
 enabled = true
 client_id = "env(SUPABASE_AUTH_GOOGLE_CLIENT_ID)"

@@ -12,6 +12,7 @@ import { ChatScreen } from '@/screens/ChatScreen';
 import { EditProfileScreen } from '@/screens/EditProfileScreen';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { OnboardingScreen } from '@/screens/onboarding/OnboardingScreen';
+import { PhoneVerificationScreen } from '@/screens/PhoneVerificationScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -26,15 +27,17 @@ function SplashScreen() {
 /**
  * Auth guard.
  *
- *   no session                    -> Login
- *   session + is_onboarded false  -> Onboarding
- *   session + is_onboarded true   -> Main tabs
+ *   no session                       -> Login
+ *   session + phone unverified       -> PhoneVerification
+ *   session + verified + !onboarded  -> Onboarding
+ *   session + verified + onboarded   -> Main tabs
  *
  * Only one branch is registered at a time, so there is no back gesture from the
- * app into the login screen (or out of onboarding into a half-built profile).
+ * app into the login screen (or out of onboarding into a half-built profile),
+ * and no way around the phone gate short of signing out.
  */
 export function AppNavigator() {
-  const { session, profile, initializing, profileLoading } = useAuth();
+  const { session, profile, phoneVerified, initializing, profileLoading } = useAuth();
 
   // Wait for the profile row before deciding between Onboarding and Main,
   // otherwise a signed-in user flashes the onboarding wizard on cold start.
@@ -50,6 +53,8 @@ export function AppNavigator() {
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {!signedIn ? (
           <Stack.Screen name="Login" component={LoginScreen} />
+        ) : !phoneVerified ? (
+          <Stack.Screen name="PhoneVerification" component={PhoneVerificationScreen} />
         ) : !onboarded ? (
           <Stack.Screen name="Onboarding" component={OnboardingScreen} />
         ) : (

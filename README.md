@@ -96,7 +96,28 @@ travellers so the deck has something in it.
   Supabase. `usesAppleSignIn` is already set in `app.json`.
 
 Both providers use `supabase.auth.signInWithIdToken()`; no web redirect is
-involved, which is why `detectSessionInUrl` is off.
+involved, which is why `detectSessionInUrl` is off. Signing in for the first
+time *is* the sign-up: Supabase creates the `auth.users` row and the
+`handle_new_user` trigger creates the matching profile.
+
+### 3b. SMS verification
+
+Every traveller confirms a phone number between signing in and onboarding. The
+number is attached to the existing Apple/Google identity with
+`updateUser({ phone })` + `verifyOtp({ type: 'phone_change' })`, so one person
+is one account.
+
+The number is stored **only** in `auth.users`. It is deliberately never copied
+into `public.profiles`, because that table is readable by every signed-in user —
+a phone column there would hand everyone's number to everyone else.
+
+A hosted project needs an SMS provider (Twilio, MessageBird or Vonage) enabled
+under Auth → Providers → Phone. Locally, `supabase/config.toml` registers fixed
+test codes so the gate can be walked without sending a real message:
+
+| Test number | Code |
+| ----------- | ---- |
+| +1 555 555 0100 – 0103 | `123456` |
 
 ### 4. Run
 
@@ -115,6 +136,7 @@ Expo Go cannot load `@react-native-google-signin/google-signin` or
 ```
 src/
 ├── components/
+│   ├── auth/            OtpInput, CountryCodePicker, DevSignIn (dev builds only)
 │   ├── chat/            ChatInput, MessageBubble
 │   ├── swipe/           SwipeDeck (Reanimated), ProfileCard, SwipeActions, MatchOverlay
 │   ├── ui/              Button, Pill, Avatar, Logo, EmptyState
@@ -127,6 +149,7 @@ src/
 ├── navigation/          AppNavigator (auth guard), MainTabNavigator, route types
 ├── screens/
 │   ├── onboarding/      4-step wizard + step components
+│   ├── PhoneVerificationScreen  SMS gate: number entry, OTP, resend cooldown
 │   ├── LoginScreen, HomeScreen (Discover), TripsScreen,
 │   ├── MatchesScreen (Messages), ChatScreen,
 │   └── ProfileScreen, EditProfileScreen, BlockedUsersScreen
@@ -146,9 +169,10 @@ supabase/
 ### Navigation flow
 
 ```
-no session                       → LoginScreen
-session + is_onboarded = false   → OnboardingScreen
-session + is_onboarded = true    → MainTabNavigator
+no session                              → LoginScreen
+session + phone unverified              → PhoneVerificationScreen
+session + verified + is_onboarded false → OnboardingScreen
+session + verified + is_onboarded true  → MainTabNavigator
                                    ├── Discover  (swipe deck)
                                    ├── Trips     (group-trip matches)
                                    ├── Messages  (all conversations)

@@ -11,6 +11,7 @@ import React, {
 
 import { supabase } from '@/lib/supabase';
 import * as authService from '@/services/auth';
+import { isPhoneVerified } from '@/services/phone';
 import { getProfile } from '@/services/profiles';
 import type { ProfileRow } from '@/types/database';
 
@@ -19,10 +20,14 @@ interface AuthContextValue {
   session: Session | null;
   profile: ProfileRow | null;
   userId: string | null;
+  /** Whether this traveller has confirmed a phone number. */
+  phoneVerified: boolean;
   /** True until the first session + profile read settles. */
   initializing: boolean;
   profileLoading: boolean;
   refreshProfile: () => Promise<ProfileRow | null>;
+  /** Re-reads the session, e.g. right after a phone number is confirmed. */
+  refreshSession: () => Promise<void>;
   setProfile: (profile: ProfileRow) => void;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
@@ -102,6 +107,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setProfileState(next);
   }, []);
 
+  const refreshSession = useCallback(async () => {
+    const next = await authService.getSession();
+    if (mounted.current) setSession(next);
+  }, []);
+
   const signOut = useCallback(async () => {
     await authService.signOut();
     setProfileState(null);
@@ -119,9 +129,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       session,
       profile,
       userId: session?.user.id ?? null,
+      phoneVerified: isPhoneVerified(session),
       initializing,
       profileLoading,
       refreshProfile,
+      refreshSession,
       setProfile,
       signOut,
       deleteAccount,
@@ -132,6 +144,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       initializing,
       profileLoading,
       refreshProfile,
+      refreshSession,
       setProfile,
       signOut,
       deleteAccount,

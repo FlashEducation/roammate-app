@@ -9,6 +9,7 @@ export type MainTabParamList = {
 
 export type RootStackParamList = {
   Login: undefined;
+  PhoneVerification: undefined;
   Onboarding: undefined;
   Main: NavigatorScreenParams<MainTabParamList>;
   Chat: {

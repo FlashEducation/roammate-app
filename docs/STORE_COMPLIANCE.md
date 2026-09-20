@@ -39,6 +39,13 @@ If the function is unreachable the client falls back to the
 `delete_my_account()` RPC (data only) and still signs the user out — deploy the
 function before shipping so the auth record goes too.
 
+### Trust and safety
+
+- **Phone verification is mandatory.** Nobody reaches the deck without
+  confirming an SMS code, which makes a report actionable and makes a banned
+  account expensive to replace. The number lives in `auth.users` only — never in
+  `public.profiles`, which every signed-in user can read.
+
 ### Other
 
 - 18+ age gate in onboarding, backed by `CHECK (age between 18 and 120)`.
@@ -59,8 +66,13 @@ function before shipping so the auth record goes too.
 - [ ] Replace the placeholder artwork in `assets/`.
 - [ ] Fill in App Store privacy nutrition labels: name, photo, email address,
       user content (messages), identifiers.
-- [ ] Provide a demo account for App Review — sign-in is Google/Apple only, so
-      either supply working credentials or a review build with a test login.
+- [ ] Enable an SMS provider (Twilio / MessageBird / Vonage) under Auth →
+      Providers → Phone, and budget for the per-message cost. Without one the
+      phone gate blocks **every** sign-in, including App Review's.
+- [ ] Provide a demo account for App Review — sign-in is Google/Apple only. The
+      `__DEV__`-only email sign-in (`DevSignIn`) is the intended mechanism:
+      ship a review build with it enabled, or register a reviewer phone number
+      in the provider's test-number list so the SMS gate can be passed.
 - [ ] Apple: confirm Sign in with Apple is offered wherever another third-party
       sign-in is (4.8) — it is, on iOS.
 - [ ] Google Play: complete the Data Safety form and the Photo/Video permissions
