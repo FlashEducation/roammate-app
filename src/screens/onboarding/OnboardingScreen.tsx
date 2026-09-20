@@ -36,6 +36,8 @@ function emptyDraft(fullName: string | null, avatarUrl: string | null): Onboardi
     avatarUri: avatarUrl,
     profileType: 'SOLO',
     tripCapacity: '',
+    availableFrom: '',
+    availableTo: '',
     tripTitle: '',
     tripStartDate: '',
     tripEndDate: '',
@@ -57,7 +59,18 @@ function validateStep(step: number, draft: OnboardingDraft): string | null {
   }
 
   if (step === 1) {
-    if (draft.profileType !== 'GROUP') return null;
+    if (draft.profileType !== 'GROUP') {
+      for (const [label, value] of [
+        ['start of your window', draft.availableFrom],
+        ['end of your window', draft.availableTo],
+      ] as const) {
+        if (value && !DATE_PATTERN.test(value)) return `Use YYYY-MM-DD for the ${label}.`;
+      }
+      if (draft.availableFrom && draft.availableTo && draft.availableTo < draft.availableFrom) {
+        return 'Your window cannot end before it starts.';
+      }
+      return null;
+    }
     const size = Number.parseInt(draft.tripCapacity, 10);
     if (!Number.isFinite(size) || size < 2) return 'A group trip needs at least 2 travelers.';
     if (!draft.tripTitle.trim()) return 'Give your trip a name.';
@@ -106,6 +119,10 @@ function toProfilePatch(draft: OnboardingDraft): ProfileUpdate {
     trip_title: isGroup ? draft.tripTitle.trim() || null : null,
     trip_start_date: isGroup && draft.tripStartDate ? draft.tripStartDate : null,
     trip_end_date: isGroup && draft.tripEndDate ? draft.tripEndDate : null,
+    // A traveler's own window. Optional: leaving it blank costs them ranking,
+    // never visibility.
+    available_from: !isGroup && draft.availableFrom ? draft.availableFrom : null,
+    available_to: !isGroup && draft.availableTo ? draft.availableTo : null,
   };
 }
 

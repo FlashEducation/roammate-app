@@ -44,6 +44,9 @@ export type ProfileRow = {
   trip_capacity: number | null;
   /** GROUP only. When on, a right swipe becomes a request the trip votes on. */
   vet_new_joiners: boolean;
+  /** SOLO only: when this traveler is free. Used to rank the deck by fit. */
+  available_from: string | null;
+  available_to: string | null;
   /** Counted as trip_capacity - group_size. Not writable. */
   spots_available: number | null;
   /** The joined travelers' photos, in joining order. Not writable. */
@@ -157,6 +160,8 @@ export type TripInviteRow = {
   /** This viewer's own vote, or null if they have not voted yet. */
   my_vote: boolean | null;
   created_at: string;
+  /** When the vote lapses if the trip has not settled it. */
+  expires_at: string;
 };
 
 export type TripInviteStatus = 'PENDING' | 'APPROVED' | 'DECLINED';
@@ -332,6 +337,10 @@ export type Database = {
       list_trip_invites: {
         Args: Record<string, never>;
         Returns: TripInviteRow[];
+      };
+      cancel_trip_invite: {
+        Args: { p_invite_id: string };
+        Returns: undefined;
       };
       vote_on_trip_invite: {
         Args: { p_invite_id: string; p_approve: boolean };

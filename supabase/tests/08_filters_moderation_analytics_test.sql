@@ -41,11 +41,14 @@ select 'F3 paid tier: date window excludes a trip outside it' as test,
 
 -- A free traveler sending filters gets the unfiltered deck, not an error.
 set app.current_user_id = 'd1d1d1d1-0000-0000-0000-000000000002';
+-- The limit is generous on purpose: this is about whether the budget filter
+-- was applied, not about where the trip lands in a ranked deck. The suite
+-- shares one database, so a page of 20 is not guaranteed to reach it.
 select 'F4 free tier: paid filters are ignored, not rejected' as test,
-       (select count(*) = 1 from public.discover_profiles('GROUP',20,0,null,null,null,array['$$$$'])
+       (select count(*) = 1 from public.discover_profiles('GROUP',200,0,null,null,null,array['$$$$'])
           where trip_title = 'Cheap Trip') as passed;
 select 'F5 destination search stays free' as test,
-       (select count(*) = 1 from public.discover_profiles('GROUP',20,0,'Cheap',null,null,null)) as passed;
+       (select count(*) = 1 from public.discover_profiles('GROUP',200,0,'Cheap',null,null,null)) as passed;
 
 -- Organizer removal.
 reset role;

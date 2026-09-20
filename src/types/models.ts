@@ -20,6 +20,9 @@ export interface OnboardingDraft {
   profileType: ProfileType;
   /** Total travelers the trip is for, organizer included. */
   tripCapacity: string;
+  /** SOLO: when this traveler is free, used to rank the deck by fit. */
+  availableFrom: string;
+  availableTo: string;
   tripTitle: string;
   tripStartDate: string;
   tripEndDate: string;

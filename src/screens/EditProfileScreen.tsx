@@ -45,6 +45,8 @@ export function EditProfileScreen() {
   const [tripStart, setTripStart] = useState(profile?.trip_start_date ?? '');
   const [tripEnd, setTripEnd] = useState(profile?.trip_end_date ?? '');
   const [vetJoiners, setVetJoiners] = useState(profile?.vet_new_joiners ?? false);
+  const [availableFrom, setAvailableFrom] = useState(profile?.available_from ?? '');
+  const [availableTo, setAvailableTo] = useState(profile?.available_to ?? '');
   const [capacity, setCapacity] = useState(
     profile?.trip_capacity !== null && profile?.trip_capacity !== undefined
       ? String(profile.trip_capacity)
@@ -146,7 +148,13 @@ export function EditProfileScreen() {
               trip_start_date: /^\d{4}-\d{2}-\d{2}$/.test(tripStart) ? tripStart : null,
               trip_end_date: /^\d{4}-\d{2}-\d{2}$/.test(tripEnd) ? tripEnd : null,
             }
-          : {}),
+          : {
+              // A traveler's own window, same rule: only a complete date.
+              available_from: /^\d{4}-\d{2}-\d{2}$/.test(availableFrom)
+                ? availableFrom
+                : null,
+              available_to: /^\d{4}-\d{2}-\d{2}$/.test(availableTo) ? availableTo : null,
+            }),
       });
       setProfile(saved);
       navigation.goBack();
@@ -308,7 +316,27 @@ export function EditProfileScreen() {
                 <DateField label="End date" value={tripEnd} onChange={setTripEnd} />
               </View>
             </>
-          ) : null}
+          ) : (
+            <>
+              <Text className="mb-1 mt-6 text-sm font-semibold text-ink-900">
+                When are you free?
+              </Text>
+              <Text className="mb-2 text-xs text-ink-400">
+                Optional. Trips running while you are free come first in your
+                deck, and organisers see you first too.
+              </Text>
+              <View className="mt-2">
+                <DateField
+                  label="From"
+                  value={availableFrom}
+                  onChange={setAvailableFrom}
+                />
+              </View>
+              <View className="mt-4">
+                <DateField label="Until" value={availableTo} onChange={setAvailableTo} />
+              </View>
+            </>
+          )}
 
           <Text className="mb-2 mt-4 text-sm font-semibold text-ink-900">Bio</Text>
           <TextInput

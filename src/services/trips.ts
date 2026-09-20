@@ -156,3 +156,14 @@ export async function voteOnTripInvite(
   if (error) throw error;
   return (data ?? 'PENDING') as TripInviteStatus;
 }
+
+/**
+ * Withdraws a proposal the organizer made.
+ *
+ * Only the trip can do this, and only while the vote is still open — a
+ * settled one stays on the record.
+ */
+export async function cancelTripInvite(inviteId: string): Promise<void> {
+  const { error } = await supabase.rpc('cancel_trip_invite', { p_invite_id: inviteId });
+  if (error) throw error;
+}

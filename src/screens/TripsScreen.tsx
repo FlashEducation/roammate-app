@@ -6,6 +6,7 @@ import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PendingVotesBanner } from '@/components/trip/PendingVotesBanner';
+import { VoteRuleExplainer } from '@/components/trip/VoteRuleExplainer';
 import { Avatar } from '@/components/ui/Avatar';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { colors } from '@/constants/theme';
@@ -65,6 +66,7 @@ export function TripsScreen() {
       {/* A vote your trip is waiting on outranks the list itself. */}
       <View className="px-5">
         <PendingVotesBanner />
+        {trips.length > 0 ? <VoteRuleExplainer dismissible /> : null}
       </View>
 
       {error ? (

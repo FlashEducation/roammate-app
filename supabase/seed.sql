@@ -124,6 +124,52 @@ join (
 where p.id = r.id;
 
 -- ---------------------------------------------------------------------------
+-- A shared vocabulary for destinations.
+--
+-- The picker offers countries, so a trip created in the app carries countries
+-- and overlaps a traveler's list. The fixture wrote evocative city names, which
+-- overlap nothing a traveler can pick — so the deck's destination ranking was
+-- invisible here however well it worked. The cities stay on the card; the
+-- country joins them so the two sides can actually meet.
+-- ---------------------------------------------------------------------------
+update public.profiles p
+set destinations = p.destinations || c.country
+from (values
+  ('Greek Islands Adventure', 'Greece'),
+  ('Trekking in Croatia',     'Croatia'),
+  ('Japan in Bloom',          'Japan'),
+  ('Iceland Ring Road',       'Iceland'),
+  ('Vietnam Street Food',     'Vietnam'),
+  ('Morocco Desert Crossing', 'Morocco'),
+  ('Peru & Machu Picchu',     'Peru'),
+  ('Lisbon Food Week',        'Portugal'),
+  ('Fjords & Northern Lights','Norway'),
+  ('Thai Island Hopping',     'Thailand'),
+  ('Colombia Coffee Trail',   'Colombia'),
+  ('Amalfi Coast Summer',     'Italy')
+) as c (title, country)
+where p.trip_title = c.title
+  and not (c.country = any (p.destinations));
+
+-- ---------------------------------------------------------------------------
+-- Travel windows.
+--
+-- The deck ranks on whether a traveler is free while a trip is running, so a
+-- demo where nobody has said when they travel ranks on nothing. Spread across
+-- the next few months, with a couple left blank on purpose: somebody who has
+-- not said should still appear, just lower.
+-- ---------------------------------------------------------------------------
+with ranked as (
+  select id, row_number() over (order by full_name) as n
+  from public.profiles where profile_type = 'SOLO'
+)
+update public.profiles p
+set available_from = current_date + (((r.n % 6) * 15)::int),
+    available_to   = current_date + (((r.n % 6) * 15)::int) + 30
+from ranked r
+where p.id = r.id and r.n % 7 <> 0;
+
+-- ---------------------------------------------------------------------------
 -- Real rosters.
 --
 -- The avatar stack on a trip card, its traveler count and its spots left are

@@ -4,6 +4,7 @@ import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { VoteRuleExplainer } from '@/components/trip/VoteRuleExplainer';
 import { Avatar } from '@/components/ui/Avatar';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { galleryFor, PhotoGallery } from '@/components/ui/PhotoGallery';
@@ -12,7 +13,7 @@ import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { EVENTS, track } from '@/services/analytics';
-import { listTripInvites, voteOnTripInvite } from '@/services/trips';
+import { cancelTripInvite, listTripInvites, voteOnTripInvite } from '@/services/trips';
 import type { TripInviteRow } from '@/types/database';
 
 /**
@@ -24,6 +25,14 @@ import type { TripInviteRow } from '@/types/database';
  * would have shown — photos, bio, styles, destinations — rather than a name and
  * a thumbnail. You are deciding who you spend a week of your life with.
  */
+/** "· 3 days left", so a vote that will lapse says so before it does. */
+function expiryNote(expiresAt: string): string {
+  const days = Math.ceil((new Date(expiresAt).getTime() - Date.now()) / 86_400_000);
+  if (!Number.isFinite(days)) return '';
+  if (days <= 0) return ' · closing today';
+  return ` · ${days} ${days === 1 ? 'day' : 'days'} left`;
+}
+
 export function TripVotesScreen() {
   const { userId } = useAuth();
   const [invites, setInvites] = useState<TripInviteRow[]>([]);
@@ -45,6 +54,34 @@ export function TripVotesScreen() {
       void load();
     }, [load]),
   );
+
+  /** The organizer's own control: take back a proposal before it settles. */
+  const withdraw = (invite: TripInviteRow) => {
+    const name = invite.full_name ?? 'that traveler';
+    Alert.alert('Withdraw this proposal?', `Your travelers will stop being asked about ${name}.`, [
+      { text: 'Keep it', style: 'cancel' },
+      {
+        text: 'Withdraw',
+        style: 'destructive',
+        onPress: () => {
+          void (async () => {
+            setBusyId(invite.invite_id);
+            try {
+              await cancelTripInvite(invite.invite_id);
+              setInvites((prev) => prev.filter((i) => i.invite_id !== invite.invite_id));
+            } catch (error) {
+              Alert.alert(
+                'Could not withdraw it',
+                error instanceof Error ? error.message : 'Please try again.',
+              );
+            } finally {
+              setBusyId(null);
+            }
+          })();
+        },
+      },
+    ]);
+  };
 
   const vote = async (invite: TripInviteRow, approve: boolean) => {
     setBusyId(invite.invite_id);
@@ -100,9 +137,7 @@ export function TripVotesScreen() {
         />
       ) : (
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
-          <Text className="mb-4 text-sm text-ink-500">
-            Everyone aboard has to agree before someone joins. One no is enough.
-          </Text>
+          <VoteRuleExplainer />
 
           {invites.map((invite) => {
             const name = invite.full_name ?? 'Traveler';
@@ -166,6 +201,7 @@ export function TripVotesScreen() {
 
                   <Text className="mt-4 text-xs font-semibold text-ink-400">
                     {invite.approvals} of {invite.required} agreed so far
+                    {expiryNote(invite.expires_at)}
                   </Text>
 
                   {/*
@@ -173,10 +209,24 @@ export function TripVotesScreen() {
                     yes; the database refuses their vote. They watch it land.
                   */}
                   {invite.group_id === userId ? (
-                    <Text className="mt-3 text-sm text-ink-500">
-                      Waiting on your travelers. You will see them join the moment
-                      everyone has agreed.
-                    </Text>
+                    <>
+                      <Text className="mt-3 text-sm text-ink-500">
+                        Waiting on your travelers. You will see them join the
+                        moment everyone has agreed.
+                      </Text>
+                      <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel={`Withdraw the proposal for ${name}`}
+                        disabled={busy}
+                        onPress={() => void withdraw(invite)}
+                        className="mt-3 flex-row items-center justify-center rounded-2xl border border-ink-200 py-3"
+                      >
+                        <Ionicons name="close" size={18} color={colors.muted} />
+                        <Text className="ml-2 text-sm font-semibold text-ink-700">
+                          Withdraw this proposal
+                        </Text>
+                      </Pressable>
+                    </>
                   ) : (
                   <View className="mt-3 flex-row">
                     <Pressable

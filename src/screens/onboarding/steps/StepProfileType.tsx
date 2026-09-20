@@ -90,6 +90,30 @@ export function StepProfileType({ draft, update }: StepProfileTypeProps) {
         })}
       </View>
 
+      {draft.profileType === 'SOLO' ? (
+        <View className="mt-2 rounded-3xl bg-ink-100 p-5">
+          <Text className="text-base font-bold text-ink-900">When are you free?</Text>
+          <Text className="mt-1 text-xs text-ink-500">
+            Optional, and it only helps you: trips happening while you are free
+            come first in your deck, and organisers see you first too.
+          </Text>
+          <View className="mt-4">
+            <DateField
+              label="From"
+              value={draft.availableFrom}
+              onChange={(value) => update({ availableFrom: value })}
+            />
+          </View>
+          <View className="mt-4">
+            <DateField
+              label="Until"
+              value={draft.availableTo}
+              onChange={(value) => update({ availableTo: value })}
+            />
+          </View>
+        </View>
+      ) : null}
+
       {draft.profileType === 'GROUP' ? (
         <View className="mt-2 rounded-3xl bg-ink-100 p-5">
           <Text className="text-base font-bold text-ink-900">About your trip</Text>
