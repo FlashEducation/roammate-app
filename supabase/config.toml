@@ -69,3 +69,7 @@ secret = "env(SUPABASE_AUTH_APPLE_SECRET)"
 
 [functions.delete-account]
 verify_jwt = true
+
+# Called by a scheduler with the service-role key, not by a signed-in user.
+[functions.send-notifications]
+verify_jwt = false

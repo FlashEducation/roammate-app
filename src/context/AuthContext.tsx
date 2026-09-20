@@ -11,6 +11,7 @@ import React, {
 
 import { supabase } from '@/lib/supabase';
 import * as authService from '@/services/auth';
+import { registerForPush, unregisterPush } from '@/services/notifications';
 import { isPhoneVerified } from '@/services/phone';
 import { getProfile } from '@/services/profiles';
 import type { ProfileRow } from '@/types/database';
@@ -71,6 +72,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (mounted.current) setProfileState(row);
+
+      // Only once there is a profile — registering for a half-built account
+      // would notify somebody who cannot yet be matched with.
+      if (row?.is_onboarded) {
+        void registerForPush(userId);
+      }
+
       return row;
     } catch (error) {
       if (__DEV__) console.warn('[auth] failed to load profile', error);
@@ -132,6 +140,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    // Before the session goes: the next person to sign in on this device must
+    // not inherit the previous traveller's matches.
+    await unregisterPush();
     await authService.signOut();
     setProfileState(null);
     setSession(null);

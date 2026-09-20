@@ -1,6 +1,7 @@
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import React from 'react';
+import * as Notifications from 'expo-notifications';
+import React, { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 import { colors } from '@/constants/theme';
@@ -16,8 +17,50 @@ import { PaywallScreen } from '@/screens/PaywallScreen';
 import { PhoneVerificationScreen } from '@/screens/PhoneVerificationScreen';
 import { TripScreen } from '@/screens/TripScreen';
 import { WhoLikedYouScreen } from '@/screens/WhoLikedYouScreen';
+import { targetFromNotification } from '@/services/notifications';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+
+/**
+ * Sends a tapped notification to the thread it is about.
+ *
+ * Mounted inside the navigator so it can navigate, and only on the signed-in
+ * branch — a notification tapped while signed out has nowhere to go.
+ */
+function NotificationRouter() {
+  const navigation = useNavigation<any>();
+
+  useEffect(() => {
+    const goTo = (data: unknown) => {
+      const target = targetFromNotification(data);
+      if (!target) return;
+
+      if (target.screen === 'Chat') {
+        navigation.navigate('Main', { screen: 'Messages' });
+        return;
+      }
+      if (target.screen === 'Trip') {
+        navigation.navigate('Trip', { groupId: target.groupId, title: 'Your trip' });
+        return;
+      }
+      navigation.navigate('Main', { screen: 'Messages' });
+    };
+
+    // Tapped while the app was running.
+    const subscription = Notifications.addNotificationResponseReceivedListener((response) => {
+      goTo(response.notification.request.content.data);
+    });
+
+    // Tapped while the app was closed: the response is waiting at launch.
+    void Notifications.getLastNotificationResponseAsync().then((response) => {
+      if (response) goTo(response.notification.request.content.data);
+    });
+
+    return () => subscription.remove();
+  }, [navigation]);
+
+  return null;
+}
 
 function SplashScreen() {
   return (
@@ -53,6 +96,7 @@ export function AppNavigator() {
 
   return (
     <NavigationContainer>
+      {signedIn ? <NotificationRouter /> : null}
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {!signedIn ? (
           <Stack.Screen name="Login" component={LoginScreen} />

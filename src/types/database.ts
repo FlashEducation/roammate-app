@@ -198,6 +198,29 @@ export type Database = {
         Update: Partial<TripExpenseRow>;
         Relationships: [];
       };
+      push_tokens: {
+        Row: {
+          token: string;
+          profile_id: string;
+          platform: 'ios' | 'android';
+          created_at: string;
+          last_seen_at: string;
+        };
+        Insert: {
+          token: string;
+          profile_id: string;
+          platform: 'ios' | 'android';
+          created_at?: string;
+          last_seen_at?: string;
+        };
+        Update: Partial<{
+          token: string;
+          profile_id: string;
+          platform: 'ios' | 'android';
+          last_seen_at: string;
+        }>;
+        Relationships: [];
+      };
       blocks: {
         Row: BlockRow;
         Insert: Omit<BlockRow, 'id' | 'created_at'> & { id?: string; created_at?: string };

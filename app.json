@@ -26,6 +26,9 @@
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         }
+      },
+      "entitlements": {
+        "aps-environment": "development"
       }
     },
     "android": {
@@ -65,7 +68,14 @@
           }
         }
       ],
-      "expo-font"
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#22D3EE",
+          "defaultChannel": "default"
+        }
+      ]
     ],
     "extra": {
       "eas": {
