@@ -7,7 +7,7 @@ Everything RoamMate ships that it did not make, and the terms it ships under.
 | What | Source | Licence | Used for |
 | --- | --- | --- | --- |
 | World map outlines | [@svg-maps/world](https://github.com/VictorCazanave/svg-maps) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The faint map behind the sign-in header (`assets/world-map.png`, built by `scripts/build-world-map.mjs`) |
-| Caveat typeface | [The Caveat Project Authors](https://github.com/googlefonts/caveat) | [SIL Open Font License 1.1](https://openfontlicense.org) | The handwritten accents on the sign-in screen |
+| Kalam typeface | [Indian Type Foundry](https://github.com/itfoundry/kalam) | [SIL Open Font License 1.1](https://openfontlicense.org) | The handwritten accent on the sign-in screen |
 | Ionicons | [Ionic](https://ionic.io/ionicons) | MIT | Interface icons throughout |
 | Google "G" | Google | [Brand guidelines](https://developers.google.com/identity/branding-guidelines) | The Continue with Google button, drawn to the guideline colours |
 

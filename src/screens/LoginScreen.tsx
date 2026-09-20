@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Caveat_600SemiBold, useFonts } from '@expo-google-fonts/caveat';
+import { Kalam_700Bold, useFonts } from '@expo-google-fonts/kalam';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
@@ -170,7 +170,7 @@ function ProviderButton({
 
 export function LoginScreen() {
   const { width, height } = useWindowDimensions();
-  const [fontsLoaded] = useFonts({ Caveat_600SemiBold });
+  const [fontsLoaded] = useFonts({ Kalam_700Bold });
   const [pending, setPending] = useState<Provider | null>(null);
   const [appleAvailable, setAppleAvailable] = useState(false);
 
@@ -208,8 +208,8 @@ export function LoginScreen() {
   // The handwritten accents fall back to an italic until the face arrives;
   // the screen never waits on a font.
   const script = fontsLoaded
-    ? { fontFamily: 'Caveat_600SemiBold' }
-    : { fontStyle: 'italic' as const };
+    ? { fontFamily: 'Kalam_700Bold' }
+    : { fontStyle: 'italic' as const, fontWeight: '600' as const };
 
   /*
     The photograph is a wide band (941x398) with the four travelers spanning
@@ -274,9 +274,18 @@ export function LoginScreen() {
       <View
         style={[
           styles.worldMap,
-          // Anchored so Europe lands beside the wordmark and Africa under the
-          // plane; the western hemisphere runs off the left edge unseen.
-          { width: width * 1.55, height: (width * 1.55) / WORLD_MAP_ASPECT, right: -width * 0.34 },
+          /*
+            Twice the screen width, anchored so Europe (53% across the map)
+            lands at 61% of the screen beside the wordmark, which puts Africa
+            across the middle-right third at a size you can actually read —
+            the design's placement. The western hemisphere is then off to the
+            left and fades out before the logo tile.
+          */
+          {
+            width: width * 2,
+            height: (width * 2) / WORLD_MAP_ASPECT,
+            right: -width * 0.55,
+          },
         ]}
         pointerEvents="none"
         accessibilityElementsHidden
@@ -286,16 +295,17 @@ export function LoginScreen() {
           style={styles.worldMapImage}
           resizeMode="stretch"
         />
+        {/* Downward: gone by the subtitle. Leftward: gone before the tile. */}
         <LinearGradient
           colors={['rgba(10,27,46,0)', 'rgba(10,27,46,0)', PAGE_TOP]}
-          locations={[0, 0.45, 1]}
+          locations={[0, 0.5, 0.82]}
           style={StyleSheet.absoluteFill}
         />
         <LinearGradient
           colors={[PAGE_TOP, 'rgba(10,27,46,0)']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
-          locations={[0.3, 0.62]}
+          locations={[0.3, 0.46]}
           style={StyleSheet.absoluteFill}
         />
       </View>
@@ -334,7 +344,7 @@ export function LoginScreen() {
           <View style={styles.scriptTopRight} className="absolute -right-1 -top-7 items-end">
             <Text
               style={script}
-              className="text-right text-[18px] leading-[18px] text-brand-100"
+              className="text-right text-[17px] leading-[19px] text-brand-100"
             >
               Good{'\n'}People{'\n'}Further{'\n'}Places
             </Text>
@@ -424,8 +434,8 @@ const styles = StyleSheet.create({
   },
   worldMap: {
     position: 'absolute',
-    top: -30,
-    opacity: 0.13,
+    top: -104,
+    opacity: 0.16,
   },
   worldMapImage: {
     width: '100%',
@@ -455,7 +465,7 @@ const styles = StyleSheet.create({
     color: '#7FE7F5',
   },
   scriptTopRight: {
-    transform: [{ rotate: '-10deg' }],
+    transform: [{ rotate: '-10deg' }, { skewX: '-12deg' }],
   },
   glass: {
     backgroundColor: 'rgba(255,255,255,0.14)',

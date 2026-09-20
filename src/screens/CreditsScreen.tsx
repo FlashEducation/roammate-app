@@ -18,10 +18,10 @@ const CREDITS: { what: string; who: string; licence: string; url: string }[] = [
     url: 'https://github.com/VictorCazanave/svg-maps',
   },
   {
-    what: 'Caveat typeface',
-    who: 'The Caveat Project Authors',
+    what: 'Kalam typeface',
+    who: 'Indian Type Foundry',
     licence: 'SIL Open Font License 1.1',
-    url: 'https://github.com/googlefonts/caveat',
+    url: 'https://github.com/itfoundry/kalam',
   },
   {
     what: 'Ionicons',
