@@ -1,6 +1,7 @@
 import { DEFAULT_CURRENCY } from '@/constants/config';
 import { supabase } from '@/lib/supabase';
 import type {
+  MyJoinRequestRow,
   MyTripRow,
   RosterMemberRow,
   TripBalanceRow,
@@ -165,5 +166,23 @@ export async function voteOnTripInvite(
  */
 export async function cancelTripInvite(inviteId: string): Promise<void> {
   const { error } = await supabase.rpc('cancel_trip_invite', { p_invite_id: inviteId });
+  if (error) throw error;
+}
+
+/**
+ * Requests this traveler raised to join trips that vet their joiners.
+ *
+ * Only their own asking — a proposal a trip made about them stays private
+ * until the trip has decided.
+ */
+export async function myJoinRequests(): Promise<MyJoinRequestRow[]> {
+  const { data, error } = await supabase.rpc('my_join_requests');
+  if (error) throw error;
+  return (data ?? []) as MyJoinRequestRow[];
+}
+
+/** Takes back a request, and the like with it. */
+export async function withdrawJoinRequest(groupId: string): Promise<void> {
+  const { error } = await supabase.rpc('withdraw_join_request', { p_group_id: groupId });
   if (error) throw error;
 }

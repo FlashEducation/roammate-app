@@ -164,9 +164,26 @@ export type TripInviteRow = {
   expires_at: string;
 };
 
-export type TripInviteStatus = 'PENDING' | 'APPROVED' | 'DECLINED';
+export type TripInviteStatus =
+  | 'PENDING'
+  | 'APPROVED'
+  | 'DECLINED'
+  | 'EXPIRED'
+  | 'CANCELLED';
+
+/** A request this traveler raised to join a trip that vets its joiners. */
+export type MyJoinRequestRow = {
+  invite_id: string;
+  group_id: string;
+  trip_title: string | null;
+  avatar_url: string | null;
+  created_at: string;
+  expires_at: string;
+};
 
 export type MyTripRow = {
+  /** True for the trip this account runs, false for one it joined. */
+  is_organizer: boolean;
   group_id: string;
   trip_title: string | null;
   avatar_url: string | null;
@@ -337,6 +354,14 @@ export type Database = {
       list_trip_invites: {
         Args: Record<string, never>;
         Returns: TripInviteRow[];
+      };
+      my_join_requests: {
+        Args: Record<string, never>;
+        Returns: MyJoinRequestRow[];
+      };
+      withdraw_join_request: {
+        Args: { p_group_id: string };
+        Returns: undefined;
       };
       cancel_trip_invite: {
         Args: { p_invite_id: string };

@@ -5,6 +5,7 @@ import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PendingJoinRequests } from '@/components/trip/PendingJoinRequests';
 import { PendingVotesBanner } from '@/components/trip/PendingVotesBanner';
 import { VoteRuleExplainer } from '@/components/trip/VoteRuleExplainer';
 import { Avatar } from '@/components/ui/Avatar';
@@ -60,12 +61,17 @@ export function TripsScreen() {
     <SafeAreaView className="flex-1 bg-white" edges={['top']}>
       <View className="px-5 pb-2 pt-2">
         <Text className="text-3xl font-extrabold text-ink-900">Your trips</Text>
-        <Text className="mt-1 text-sm text-ink-500">Trips you have joined</Text>
+        <Text className="mt-1 text-sm text-ink-500">
+          {trips.some((t) => t.is_organizer)
+            ? 'The trip you run, and trips you have joined'
+            : 'Trips you have joined'}
+        </Text>
       </View>
 
       {/* A vote your trip is waiting on outranks the list itself. */}
       <View className="px-5">
         <PendingVotesBanner />
+        <PendingJoinRequests />
         {trips.length > 0 ? <VoteRuleExplainer dismissible /> : null}
       </View>
 
@@ -92,6 +98,9 @@ export function TripsScreen() {
           contentContainerStyle={{ paddingBottom: 24 }}
           renderItem={({ item }) => {
             const title = item.trip_title ?? 'Group trip';
+            // A trip you run and a trip you joined are both "yours", but only
+            // one of them is a thing you can leave.
+            const role = item.is_organizer ? 'You organize this' : null;
             const dates = formatTripDates(item.trip_start_date, item.trip_end_date);
 
             return (
@@ -114,7 +123,8 @@ export function TripsScreen() {
 
                   <View className="mt-0.5 flex-row items-center">
                     <Ionicons name="people" size={13} color={colors.brand} />
-                    <Text className="ml-1 text-xs text-ink-500">
+                    <Text className="ml-1 flex-1 text-xs text-ink-500" numberOfLines={1}>
+                      {role ? `${role} · ` : ''}
                       {pluralize(item.member_count, 'traveler')}
                       {dates ? ` · ${dates}` : ''}
                     </Text>

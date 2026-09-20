@@ -44,6 +44,10 @@ function NotificationRouter() {
         navigation.navigate('Trip', { groupId: target.groupId, title: 'Your trip' });
         return;
       }
+      if (target.screen === 'TripVotes') {
+        navigation.navigate('TripVotes');
+        return;
+      }
       navigation.navigate('Main', { screen: 'Messages' });
     };
 

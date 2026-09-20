@@ -125,6 +125,7 @@ export async function unregisterPush(): Promise<void> {
 export type NotificationTarget =
   | { screen: 'Chat'; matchId: string }
   | { screen: 'Trip'; groupId: string }
+  | { screen: 'TripVotes' }
   | { screen: 'Matches' };
 
 /** Reads where a tapped notification wants to go, ignoring anything malformed. */
@@ -138,6 +139,9 @@ export function targetFromNotification(data: unknown): NotificationTarget | null
   if (payload.screen === 'Trip' && typeof payload.groupId === 'string') {
     return { screen: 'Trip', groupId: payload.groupId };
   }
+  // A vote does not need its id to be useful: the screen lists everything
+  // waiting, and by the time somebody taps, another may have arrived too.
+  if (payload.screen === 'TripVotes') return { screen: 'TripVotes' };
   if (payload.screen === 'Matches') return { screen: 'Matches' };
   return null;
 }

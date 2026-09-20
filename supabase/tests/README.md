@@ -52,6 +52,7 @@ psql "$(supabase status -o env | grep DB_URL | cut -d= -f2-)" \
 | T24–T25 | A report outlives the deletion of the account it is about |
 | R1–R7 | `trip_roster_preview`: visible without membership, honors blocks both ways, carries each member's photo gallery |
 | P1–P6 | Columns a client must not award itself: the Verified badge and a paid Boost, attempted as a signed-in client rather than inspected as grants |
+| N1–N5, W1–W5, B1–B4, O1–O4 | Voters are notified; a traveler can withdraw a request they raised (but not see a proposal about them); a block settles the vote it touches; an organizer can find the trip they run |
 | F1–F6, H1–H8 | A full trip refuses joins and leaves the deck; a vote re-resolves when the roster changes, lapses on a deadline, and can be withdrawn by the organizer |
 | K1–K6 | The deck ranks on fit: availability first (a date clash is fatal), then shared destinations, then budget — above the paid boost |
 | I1–I16, V1–V8 | Trip invites: an organizer's right swipe is a proposal; every traveler aboard must agree, one no settles it; a declined traveler cannot walk in by swiping back; the per-trip "vet new joiners" switch turns arrivals into requests and approval finishes the join |
