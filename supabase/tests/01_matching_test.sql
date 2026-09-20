@@ -137,6 +137,10 @@ set app.current_user_id = '44444444-4444-4444-4444-444444444444';
 select 'T23 list_blocked_profiles is empty for someone who blocked nobody' as test,
        (select count(*) = 0 from public.list_blocked_profiles()) as passed;
 
+-- T18 files a report as Solo B, so hand the session back to them: the tests
+-- above left it acting as Solo C.
+set app.current_user_id = '22222222-2222-2222-2222-222222222222';
+
 -- Report, then account deletion.
 insert into public.reports (reporter_id, reported_id, reason, details)
 values ('22222222-2222-2222-2222-222222222222','44444444-4444-4444-4444-444444444444','SPAM_OR_SCAM','test');

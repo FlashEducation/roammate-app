@@ -4,7 +4,16 @@
 -- Creates a handful of auth users (handle_new_user fills in profiles) and then
 -- dresses them up as group trips and solo travellers.
 
-insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at, raw_app_meta_data, raw_user_meta_data)
+-- GoTrue scans several of these token columns into non-nullable Go strings, so
+-- a hand-written auth.users row has to set them to '' rather than leave them
+-- NULL — otherwise every sign-in fails with "Database error querying schema".
+insert into auth.users (
+  id, instance_id, aud, role, email, encrypted_password, email_confirmed_at,
+  created_at, updated_at, raw_app_meta_data, raw_user_meta_data,
+  confirmation_token, recovery_token, email_change, email_change_token_new,
+  email_change_token_current, phone_change, phone_change_token,
+  reauthentication_token
+)
 select
   gen_random_uuid(),
   '00000000-0000-0000-0000-000000000000',
@@ -14,7 +23,8 @@ select
   crypt('password123', gen_salt('bf')),
   now(), now(), now(),
   '{"provider":"email","providers":["email"]}'::jsonb,
-  '{}'::jsonb
+  '{}'::jsonb,
+  '', '', '', '', '', '', '', ''
 from generate_series(1, 6) g
 on conflict do nothing;
 

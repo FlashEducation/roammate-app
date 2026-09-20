@@ -12,7 +12,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#0B1220"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.roammate.app",
@@ -32,7 +34,10 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0B1220"
       },
-      "permissions": ["READ_EXTERNAL_STORAGE", "CAMERA"]
+      "permissions": [
+        "READ_EXTERNAL_STORAGE",
+        "CAMERA"
+      ]
     },
     "plugins": [
       "expo-secure-store",
@@ -59,7 +64,8 @@
             "minSdkVersion": 24
           }
         }
-      ]
+      ],
+      "expo-font"
     ],
     "extra": {
       "eas": {

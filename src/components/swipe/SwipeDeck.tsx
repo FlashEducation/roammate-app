@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import React, { useCallback, useImperativeHandle, useMemo } from 'react';
+import React, { useCallback, useEffect, useImperativeHandle, useMemo } from 'react';
 import { Dimensions, Pressable, Text, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
@@ -58,6 +58,21 @@ export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(funct
     translateX.value = 0;
     translateY.value = 0;
   }, [translateX, translateY]);
+
+  /**
+   * Whatever happened to the card that just left, the one arriving starts
+   * centred.
+   *
+   * These offsets are shared values, so they outlive the card they belonged
+   * to: the fly-out parks them a screen and a half to the right and only
+   * `commit` puts them back. Anything that stops `commit` short leaves every
+   * later card rendering off-screen — a deck that looks empty while the deck
+   * still holds cards.
+   */
+  useEffect(() => {
+    translateX.value = 0;
+    translateY.value = 0;
+  }, [top?.id, translateX, translateY]);
 
   const commit = useCallback(
     (direction: SwipeDirection) => {

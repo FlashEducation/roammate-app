@@ -1,5 +1,7 @@
 /** Phone helpers for the SMS verification step. */
 
+import { COUNTRIES } from '@/constants/countries';
+
 const MAX_E164_DIGITS = 15; // ITU-T E.164
 
 /** Everything that is not a digit, gone. */
@@ -29,12 +31,37 @@ export function looksLikePhoneNumber(dial: string, nationalNumber: string): bool
   return national.length >= 4 && total >= 7 && total <= MAX_E164_DIGITS;
 }
 
-/** "+1 555 123 4567" — grouped for display, never for sending. */
+/**
+ * "+1 555 555 0100" — grouped for display, never for sending.
+ *
+ * The country code is matched against the known dialling codes rather than
+ * assumed to be one digit, otherwise a UK number renders as "+4 477..." — and
+ * the national part is grouped so it never ends on an orphan digit.
+ */
 export function formatForDisplay(e164: string): string {
   const digits = digitsOnly(e164);
   if (!digits) return '';
-  const groups = digits.slice(1).replace(/(\d{3})(?=\d)/g, '$1 ');
-  return `+${digits.slice(0, 1)}${groups ? ` ${groups}` : ''}`.trim();
+
+  // Longest prefix wins, so +1 never shadows +1-something or +44.
+  const dialDigits = [...new Set(COUNTRIES.map((country) => digitsOnly(country.dial)))]
+    .sort((a, b) => b.length - a.length)
+    .find((dial) => digits.startsWith(dial));
+
+  const code = dialDigits ?? digits.slice(0, 1);
+  const national = digits.slice(code.length);
+  if (!national) return `+${code}`;
+
+  const groups: string[] = [];
+  for (let offset = 0; offset < national.length; offset += 3) {
+    groups.push(national.slice(offset, offset + 3));
+  }
+  // A trailing group of one digit reads as a typo; fold it into the previous.
+  if (groups.length > 1 && (groups[groups.length - 1] as string).length === 1) {
+    const orphan = groups.pop() as string;
+    groups[groups.length - 1] = `${groups[groups.length - 1]}${orphan}`;
+  }
+
+  return `+${code} ${groups.join(' ')}`;
 }
 
 /** Masks all but the last two digits: "+44 ••• ••• ••89". */

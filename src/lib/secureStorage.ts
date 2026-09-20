@@ -11,10 +11,46 @@ import { Platform } from 'react-native';
  * into chunks with a small header recording how many there are.
  *
  * On web SecureStore does not exist, so AsyncStorage is used instead.
+ *
+ * SecureStore can also be unavailable on a native build: the keychain needs the
+ * app to carry a keychain access group, which an ad-hoc simulator build without
+ * a team identity does not have, and a device keychain can be locked. Letting
+ * those errors propagate takes the whole auth layer down with an unhandled
+ * rejection, so they are caught and AsyncStorage is used instead.
+ *
+ * That fallback stores tokens unencrypted, which is a real downgrade — it is
+ * loud in development and should never be reached in a properly signed release
+ * build. If it ever is, the entitlement is missing and that is the bug to fix.
  */
 
 const CHUNK_SIZE = 1800;
 const isWeb = Platform.OS === 'web';
+
+/** Flips the moment SecureStore proves unusable, so it is tried only once. */
+let secureStoreUnavailable = false;
+
+function noteSecureStoreFailure(error: unknown): void {
+  if (secureStoreUnavailable) return;
+  secureStoreUnavailable = true;
+  console.warn(
+    '[auth] SecureStore is unavailable — falling back to AsyncStorage, which ' +
+      'does not encrypt the session. Check the app has a keychain entitlement. ' +
+      'Cause:',
+    error,
+  );
+}
+
+/** True when the keychain is usable; false once it has failed. */
+async function secureStoreUsable(): Promise<boolean> {
+  if (isWeb || secureStoreUnavailable) return false;
+  try {
+    await SecureStore.getItemAsync('roammate.probe');
+    return true;
+  } catch (error) {
+    noteSecureStoreFailure(error);
+    return false;
+  }
+}
 
 /** SecureStore keys must be alphanumeric plus `.`, `-` and `_`. */
 function normalise(key: string): string {
@@ -48,54 +84,69 @@ async function clearChunks(key: string): Promise<void> {
 
 export const sessionStorage = {
   async getItem(key: string): Promise<string | null> {
-    if (isWeb) {
+    if (!(await secureStoreUsable())) {
       return AsyncStorage.getItem(key);
     }
 
-    const count = await readChunkCount(key);
-    if (count === null) {
-      // Fall back to a single unchunked value written by an older build.
-      return SecureStore.getItemAsync(normalise(key));
-    }
-
-    const parts: string[] = [];
-    for (let index = 0; index < count; index += 1) {
-      const part = await SecureStore.getItemAsync(chunkKey(key, index));
-      if (part === null) {
-        // A partially written value is unusable — drop it and sign the user out.
-        await clearChunks(key);
-        return null;
+    try {
+      const count = await readChunkCount(key);
+      if (count === null) {
+        // Fall back to a single unchunked value written by an older build.
+        return SecureStore.getItemAsync(normalise(key));
       }
-      parts.push(part);
+
+      const parts: string[] = [];
+      for (let index = 0; index < count; index += 1) {
+        const part = await SecureStore.getItemAsync(chunkKey(key, index));
+        if (part === null) {
+          // A partially written value is unusable — drop it and sign the user out.
+          await clearChunks(key);
+          return null;
+        }
+        parts.push(part);
+      }
+      return parts.join('');
+    } catch (error) {
+      noteSecureStoreFailure(error);
+      return AsyncStorage.getItem(key);
     }
-    return parts.join('');
   },
 
   async setItem(key: string, value: string): Promise<void> {
-    if (isWeb) {
+    if (!(await secureStoreUsable())) {
       await AsyncStorage.setItem(key, value);
       return;
     }
 
-    await clearChunks(key);
+    try {
+      await clearChunks(key);
 
-    const chunks: string[] = [];
-    for (let offset = 0; offset < value.length; offset += CHUNK_SIZE) {
-      chunks.push(value.slice(offset, offset + CHUNK_SIZE));
-    }
-    if (chunks.length === 0) chunks.push('');
+      const chunks: string[] = [];
+      for (let offset = 0; offset < value.length; offset += CHUNK_SIZE) {
+        chunks.push(value.slice(offset, offset + CHUNK_SIZE));
+      }
+      if (chunks.length === 0) chunks.push('');
 
-    for (let index = 0; index < chunks.length; index += 1) {
-      await SecureStore.setItemAsync(chunkKey(key, index), chunks[index] as string);
+      for (let index = 0; index < chunks.length; index += 1) {
+        await SecureStore.setItemAsync(chunkKey(key, index), chunks[index] as string);
+      }
+      await SecureStore.setItemAsync(countKey(key), String(chunks.length));
+    } catch (error) {
+      noteSecureStoreFailure(error);
+      await AsyncStorage.setItem(key, value);
     }
-    await SecureStore.setItemAsync(countKey(key), String(chunks.length));
   },
 
   async removeItem(key: string): Promise<void> {
-    if (isWeb) {
+    if (!(await secureStoreUsable())) {
       await AsyncStorage.removeItem(key);
       return;
     }
-    await clearChunks(key);
+    try {
+      await clearChunks(key);
+    } catch (error) {
+      noteSecureStoreFailure(error);
+      await AsyncStorage.removeItem(key);
+    }
   },
 };

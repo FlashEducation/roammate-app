@@ -1,7 +1,7 @@
 {
   "name": "roammate",
   "version": "1.0.0",
-  "description": "RoamMate \u2014 Travel Better, Together. Swipe-and-match travel app for solo travelers joining group trips.",
+  "description": "RoamMate — Travel Better, Together. Swipe-and-match travel app for solo travelers joining group trips.",
   "main": "index.ts",
   "private": true,
   "scripts": {
@@ -30,8 +30,9 @@
     "expo-apple-authentication": "~6.4.2",
     "expo-build-properties": "~0.12.5",
     "expo-crypto": "~13.0.2",
+    "expo-font": "~12.0.10",
     "expo-haptics": "~13.0.1",
-    "expo-image-picker": "~15.0.7",
+    "expo-image-picker": "~15.1.0",
     "expo-linear-gradient": "~13.0.2",
     "expo-linking": "~6.3.1",
     "expo-secure-store": "~13.0.2",
