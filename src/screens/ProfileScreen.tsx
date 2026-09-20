@@ -1,0 +1,248 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import * as WebBrowser from 'expo-web-browser';
+import React, { useState } from 'react';
+import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { Avatar } from '@/components/ui/Avatar';
+import { Pill } from '@/components/ui/Pill';
+import { PRIVACY_POLICY_URL, SUPPORT_EMAIL, TERMS_URL } from '@/constants/config';
+import { colors } from '@/constants/theme';
+import { useAuth } from '@/context/AuthContext';
+import type { RootStackParamList } from '@/navigation/types';
+import { formatTripDates, pluralize } from '@/utils/format';
+
+type Navigation = NativeStackNavigationProp<RootStackParamList>;
+
+function Row({
+  icon,
+  label,
+  onPress,
+  tone = 'default',
+  trailing,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  label: string;
+  onPress: () => void;
+  tone?: 'default' | 'danger';
+  trailing?: string;
+}) {
+  const danger = tone === 'danger';
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      className="flex-row items-center border-b border-ink-100 px-5 py-4"
+    >
+      <Ionicons name={icon} size={20} color={danger ? colors.danger : colors.muted} />
+      <Text className={`ml-4 flex-1 text-base ${danger ? 'text-red-600' : 'text-ink-900'}`}>
+        {label}
+      </Text>
+      {trailing ? <Text className="mr-2 text-sm text-ink-400">{trailing}</Text> : null}
+      <Ionicons name="chevron-forward" size={18} color={colors.mutedLight} />
+    </Pressable>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <View className="mt-6">
+      <Text className="px-5 pb-2 text-xs font-bold uppercase tracking-wider text-ink-400">
+        {title}
+      </Text>
+      <View className="border-t border-ink-100 bg-white">{children}</View>
+    </View>
+  );
+}
+
+export function ProfileScreen() {
+  const navigation = useNavigation<Navigation>();
+  const { profile, signOut, deleteAccount } = useAuth();
+  const [busy, setBusy] = useState(false);
+
+  const isGroup = profile?.profile_type === 'GROUP';
+  const tripDates = formatTripDates(
+    profile?.trip_start_date ?? null,
+    profile?.trip_end_date ?? null,
+  );
+
+  const openLink = (url: string) => void WebBrowser.openBrowserAsync(url);
+
+  const confirmSignOut = () => {
+    Alert.alert('Sign out?', 'You can sign back in any time.', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Sign out',
+        style: 'destructive',
+        onPress: () => {
+          void (async () => {
+            try {
+              await signOut();
+            } catch (error) {
+              Alert.alert(
+                'Could not sign out',
+                error instanceof Error ? error.message : 'Please try again.',
+              );
+            }
+          })();
+        },
+      },
+    ]);
+  };
+
+  /**
+   * Account deletion (App Store Guideline 5.1.1). Two confirmations, because
+   * this wipes the profile, matches, messages and the login itself.
+   */
+  const confirmDelete = () => {
+    Alert.alert(
+      'Delete your account?',
+      'This permanently deletes your profile, matches, messages and photos. It cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Continue',
+          style: 'destructive',
+          onPress: () =>
+            Alert.alert('Last check', 'Delete everything and sign out for good?', [
+              { text: 'Keep my account', style: 'cancel' },
+              {
+                text: 'Delete forever',
+                style: 'destructive',
+                onPress: () => {
+                  void (async () => {
+                    setBusy(true);
+                    try {
+                      await deleteAccount();
+                    } catch (error) {
+                      Alert.alert(
+                        'Could not delete the account',
+                        error instanceof Error
+                          ? error.message
+                          : `Please contact ${SUPPORT_EMAIL}.`,
+                      );
+                    } finally {
+                      setBusy(false);
+                    }
+                  })();
+                },
+              },
+            ]),
+        },
+      ],
+    );
+  };
+
+  return (
+    <SafeAreaView className="flex-1 bg-ink-100" edges={['top']}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
+        <View className="items-center bg-white px-5 pb-6 pt-4">
+          <Avatar
+            uri={profile?.avatar_url ?? null}
+            name={profile?.full_name ?? null}
+            size={104}
+          />
+
+          <Text className="mt-3 text-2xl font-extrabold text-ink-900">
+            {profile?.full_name ?? 'Your profile'}
+            {profile?.age ? `, ${profile.age}` : ''}
+          </Text>
+
+          <View className="mt-2 flex-row items-center rounded-full bg-brand-50 px-3 py-1.5">
+            <Ionicons name={isGroup ? 'people' : 'person'} size={14} color={colors.brand} />
+            <Text className="ml-1.5 text-xs font-semibold text-brand-700">
+              {isGroup
+                ? `Group trip${profile?.group_size ? ` · ${pluralize(profile.group_size, 'traveller')}` : ''}`
+                : 'Solo traveller'}
+            </Text>
+          </View>
+
+          {isGroup && profile?.trip_title ? (
+            <Text className="mt-3 text-center text-base font-semibold text-ink-900">
+              {profile.trip_title}
+            </Text>
+          ) : null}
+          {tripDates ? <Text className="text-xs text-ink-500">{tripDates}</Text> : null}
+
+          {profile?.bio ? (
+            <Text className="mt-3 text-center text-sm leading-5 text-ink-500">
+              {profile.bio}
+            </Text>
+          ) : null}
+
+          {profile?.travel_styles.length ? (
+            <View className="mt-4 flex-row flex-wrap justify-center">
+              {profile.travel_styles.map((style) => (
+                <Pill key={style} label={style} size="sm" />
+              ))}
+            </View>
+          ) : null}
+
+          {profile?.destinations.length ? (
+            <View className="mt-1 flex-row items-center">
+              <Ionicons name="location-outline" size={14} color={colors.muted} />
+              <Text className="ml-1.5 text-xs text-ink-500">
+                {profile.destinations.join(' · ')}
+              </Text>
+            </View>
+          ) : null}
+
+          {profile?.budget_range ? (
+            <View className="mt-1 flex-row items-center">
+              <Ionicons name="wallet-outline" size={14} color={colors.muted} />
+              <Text className="ml-1.5 text-xs text-ink-500">{profile.budget_range} budget</Text>
+            </View>
+          ) : null}
+        </View>
+
+        <Section title="Your profile">
+          <Row
+            icon="create-outline"
+            label="Edit profile & preferences"
+            onPress={() => navigation.navigate('EditProfile')}
+          />
+          <Row
+            icon="hand-left-outline"
+            label="Blocked travellers"
+            onPress={() => navigation.navigate('BlockedUsers')}
+          />
+        </Section>
+
+        <Section title="Safety & legal">
+          <Row
+            icon="shield-checkmark-outline"
+            label="Privacy Policy"
+            onPress={() => openLink(PRIVACY_POLICY_URL)}
+          />
+          <Row
+            icon="document-text-outline"
+            label="Terms of Service"
+            onPress={() => openLink(TERMS_URL)}
+          />
+          <Row
+            icon="mail-outline"
+            label="Contact support"
+            trailing={SUPPORT_EMAIL}
+            onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}
+          />
+        </Section>
+
+        <Section title="Account">
+          <Row icon="log-out-outline" label="Sign out" onPress={confirmSignOut} />
+          <Row
+            icon="trash-outline"
+            label={busy ? 'Deleting…' : 'Delete account'}
+            tone="danger"
+            onPress={busy ? () => undefined : confirmDelete}
+          />
+        </Section>
+
+        <Text className="mt-8 text-center text-xs text-ink-400">
+          RoamMate · Travel Better, Together
+        </Text>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}

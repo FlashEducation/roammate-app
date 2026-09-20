@@ -1,0 +1,214 @@
+import { Ionicons } from '@expo/vector-icons';
+import type { RouteProp } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import React, { useCallback, useRef, useState } from 'react';
+import {
+  ActionSheetIOS,
+  ActivityIndicator,
+  Alert,
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  Text,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { BlockModal } from '@/components/BlockModal';
+import { ChatInput } from '@/components/chat/ChatInput';
+import { MessageBubble } from '@/components/chat/MessageBubble';
+import { ReportModal } from '@/components/ReportModal';
+import { Avatar } from '@/components/ui/Avatar';
+import { colors } from '@/constants/theme';
+import { useAuth } from '@/context/AuthContext';
+import { useChat } from '@/hooks/useChat';
+import type { RootStackParamList } from '@/navigation/types';
+import { unmatch } from '@/services/matches';
+import { blockUser, reportAndBlock, reportUser } from '@/services/moderation';
+import type { ReportReason } from '@/types/database';
+
+type Navigation = NativeStackNavigationProp<RootStackParamList>;
+type ChatRoute = RouteProp<RootStackParamList, 'Chat'>;
+
+export function ChatScreen() {
+  const navigation = useNavigation<Navigation>();
+  const { params } = useRoute<ChatRoute>();
+  const { userId } = useAuth();
+
+  const { messages, loading, sending, error, send } = useChat(params.matchId, userId);
+  const [reportVisible, setReportVisible] = useState(false);
+  const [blockVisible, setBlockVisible] = useState(false);
+  const listRef = useRef<FlatList>(null);
+
+  const leaveConversation = useCallback(() => {
+    navigation.navigate('Main', { screen: 'Messages' });
+  }, [navigation]);
+
+  const handleBlock = useCallback(async () => {
+    if (!userId) return;
+    await blockUser(userId, params.partnerId);
+    leaveConversation();
+  }, [userId, params.partnerId, leaveConversation]);
+
+  const handleReport = useCallback(
+    async (reason: ReportReason, details: string, alsoBlock: boolean) => {
+      if (!userId) return;
+
+      const payload = {
+        reporterId: userId,
+        reportedId: params.partnerId,
+        matchId: params.matchId,
+        reason,
+        details,
+      };
+
+      if (alsoBlock) {
+        await reportAndBlock(payload);
+        leaveConversation();
+      } else {
+        await reportUser(payload);
+      }
+    },
+    [userId, params.partnerId, params.matchId, leaveConversation],
+  );
+
+  const confirmUnmatch = useCallback(() => {
+    Alert.alert(
+      'Unmatch?',
+      `This removes your match with ${params.partnerName} and deletes the chat.`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Unmatch',
+          style: 'destructive',
+          onPress: () => {
+            void (async () => {
+              try {
+                await unmatch(params.matchId);
+                leaveConversation();
+              } catch (unmatchError) {
+                Alert.alert(
+                  'Could not unmatch',
+                  unmatchError instanceof Error ? unmatchError.message : 'Please try again.',
+                );
+              }
+            })();
+          },
+        },
+      ],
+    );
+  }, [params.matchId, params.partnerName, leaveConversation]);
+
+  /** Safety menu — reporting and blocking must be reachable from the chat. */
+  const openMenu = useCallback(() => {
+    const options = ['Report', 'Block', 'Unmatch', 'Cancel'];
+
+    const choose = (index: number) => {
+      if (index === 0) setReportVisible(true);
+      if (index === 1) setBlockVisible(true);
+      if (index === 2) confirmUnmatch();
+    };
+
+    if (Platform.OS === 'ios') {
+      ActionSheetIOS.showActionSheetWithOptions(
+        { options, destructiveButtonIndex: 1, cancelButtonIndex: 3 },
+        choose,
+      );
+      return;
+    }
+
+    Alert.alert(params.partnerName, 'Safety options', [
+      { text: 'Report', onPress: () => choose(0) },
+      { text: 'Block', style: 'destructive', onPress: () => choose(1) },
+      { text: 'Unmatch', onPress: () => choose(2) },
+      { text: 'Cancel', style: 'cancel' },
+    ]);
+  }, [params.partnerName, confirmUnmatch]);
+
+  return (
+    <SafeAreaView className="flex-1 bg-white" edges={['top', 'bottom']}>
+      <View className="flex-row items-center border-b border-ink-100 px-4 pb-3 pt-1">
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Back"
+          onPress={() => navigation.goBack()}
+          className="pr-2"
+        >
+          <Ionicons name="chevron-back" size={26} color={colors.ink} />
+        </Pressable>
+
+        <Avatar uri={params.partnerAvatar} name={params.partnerName} size={42} />
+
+        <View className="ml-3 flex-1">
+          <Text className="text-base font-bold text-ink-900" numberOfLines={1}>
+            {params.partnerName}
+          </Text>
+          <Text className="text-xs text-brand-600">Matched — say hello</Text>
+        </View>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Safety options"
+          onPress={openMenu}
+          className="h-10 w-10 items-center justify-center"
+        >
+          <Ionicons name="ellipsis-vertical" size={20} color={colors.ink} />
+        </Pressable>
+      </View>
+
+      <KeyboardAvoidingView
+        className="flex-1"
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
+      >
+        {loading ? (
+          <View className="flex-1 items-center justify-center">
+            <ActivityIndicator color={colors.brand} />
+          </View>
+        ) : (
+          <FlatList
+            ref={listRef}
+            data={messages}
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={{ padding: 16, paddingBottom: 8 }}
+            renderItem={({ item }) => (
+              <MessageBubble message={item} mine={item.sender_id === userId} />
+            )}
+            onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+            ListEmptyComponent={
+              <View className="mt-16 items-center px-10">
+                <Ionicons name="chatbubbles-outline" size={40} color={colors.mutedLight} />
+                <Text className="mt-3 text-center text-sm text-ink-500">
+                  You matched with {params.partnerName}. Break the ice — ask about the plan, the
+                  dates or the budget.
+                </Text>
+              </View>
+            }
+          />
+        )}
+
+        {error ? (
+          <Text className="px-5 pb-1 text-center text-xs text-red-500">{error}</Text>
+        ) : null}
+
+        <ChatInput onSend={(content) => void send(content)} sending={sending} />
+      </KeyboardAvoidingView>
+
+      <ReportModal
+        visible={reportVisible}
+        subjectName={params.partnerName}
+        onClose={() => setReportVisible(false)}
+        onSubmit={handleReport}
+      />
+
+      <BlockModal
+        visible={blockVisible}
+        subjectName={params.partnerName}
+        onClose={() => setBlockVisible(false)}
+        onConfirm={handleBlock}
+      />
+    </SafeAreaView>
+  );
+}

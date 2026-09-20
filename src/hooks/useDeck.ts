@@ -1,0 +1,119 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+import { DECK_PAGE_SIZE } from '@/constants/config';
+import { fetchDeck } from '@/services/profiles';
+import type { ProfileRow, ProfileType } from '@/types/database';
+
+interface DeckState {
+  cards: ProfileRow[];
+  loading: boolean;
+  refreshing: boolean;
+  error: string | null;
+  exhausted: boolean;
+}
+
+/**
+ * Keeps a queue of swipeable profiles topped up.
+ *
+ * Cards are removed locally as they are swiped; the next page is requested once
+ * the queue runs low, using an offset that discounts already-swiped rows (the
+ * RPC filters them out server-side, so the offset only advances by what we keep).
+ */
+export function useDeck(profileType: ProfileType, destination: string | null = null) {
+  const [state, setState] = useState<DeckState>({
+    cards: [],
+    loading: true,
+    refreshing: false,
+    error: null,
+    exhausted: false,
+  });
+
+  const requestId = useRef(0);
+  const loadingMore = useRef(false);
+
+  const load = useCallback(
+    async (mode: 'initial' | 'refresh' | 'append') => {
+      const id = ++requestId.current;
+
+      setState((prev) => ({
+        ...prev,
+        loading: mode === 'initial' ? true : prev.loading,
+        refreshing: mode === 'refresh',
+        error: null,
+      }));
+
+      try {
+        // Swiped profiles stop coming back from the RPC, so the offset for an
+        // append is simply what is still in hand.
+        const offset = mode === 'append' ? state.cards.length : 0;
+
+        const rows = await fetchDeck({
+          profileType,
+          limit: DECK_PAGE_SIZE,
+          offset,
+          destination,
+        });
+
+        if (id !== requestId.current) return;
+
+        setState((prev) => {
+          const base = mode === 'append' ? prev.cards : [];
+          const seen = new Set(base.map((card) => card.id));
+          const merged = [...base, ...rows.filter((row) => !seen.has(row.id))];
+
+          return {
+            cards: merged,
+            loading: false,
+            refreshing: false,
+            error: null,
+            exhausted: rows.length < DECK_PAGE_SIZE,
+          };
+        });
+      } catch (error) {
+        if (id !== requestId.current) return;
+        setState((prev) => ({
+          ...prev,
+          loading: false,
+          refreshing: false,
+          error: error instanceof Error ? error.message : 'Could not load profiles.',
+        }));
+      } finally {
+        loadingMore.current = false;
+      }
+    },
+    [profileType, destination, state.cards.length],
+  );
+
+  useEffect(() => {
+    void load('initial');
+    // Re-run only when the feed itself changes, not on every card removal.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profileType, destination]);
+
+  /** Drops the top card once it has been swiped away. */
+  const consumeTop = useCallback((profileId: string) => {
+    setState((prev) => ({
+      ...prev,
+      cards: prev.cards.filter((card) => card.id !== profileId),
+    }));
+  }, []);
+
+  const maybeLoadMore = useCallback(() => {
+    if (loadingMore.current || state.exhausted || state.loading) return;
+    loadingMore.current = true;
+    void load('append');
+  }, [load, state.exhausted, state.loading]);
+
+  const refresh = useCallback(() => load('refresh'), [load]);
+
+  return {
+    cards: state.cards,
+    loading: state.loading,
+    refreshing: state.refreshing,
+    error: state.error,
+    exhausted: state.exhausted,
+    consumeTop,
+    maybeLoadMore,
+    refresh,
+  };
+}

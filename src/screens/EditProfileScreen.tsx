@@ -1,0 +1,235 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
+import React, { useState } from 'react';
+import {
+  Alert,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { Button } from '@/components/ui/Button';
+import { Pill } from '@/components/ui/Pill';
+import { colors } from '@/constants/theme';
+import {
+  BUDGET_RANGES,
+  MAX_BIO_LENGTH,
+  POPULAR_DESTINATIONS,
+  TRAVEL_STYLES,
+} from '@/constants/travel';
+import { useAuth } from '@/context/AuthContext';
+import { upsertProfile } from '@/services/profiles';
+import { pickAvatar, uploadAvatar } from '@/services/storage';
+
+export function EditProfileScreen() {
+  const navigation = useNavigation();
+  const { userId, profile, setProfile } = useAuth();
+
+  const [fullName, setFullName] = useState(profile?.full_name ?? '');
+  const [bio, setBio] = useState(profile?.bio ?? '');
+  const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url ?? null);
+  const [styles, setStyles] = useState<string[]>(profile?.travel_styles ?? []);
+  const [destinations, setDestinations] = useState<string[]>(profile?.destinations ?? []);
+  const [budget, setBudget] = useState<string | null>(profile?.budget_range ?? null);
+  const [tripTitle, setTripTitle] = useState(profile?.trip_title ?? '');
+  const [spots, setSpots] = useState(
+    profile?.spots_available !== null && profile?.spots_available !== undefined
+      ? String(profile.spots_available)
+      : '',
+  );
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const isGroup = profile?.profile_type === 'GROUP';
+
+  const toggle = (value: string, list: string[], setList: (next: string[]) => void) => {
+    setList(list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
+  };
+
+  const changePhoto = async () => {
+    if (!userId) return;
+    try {
+      const picked = await pickAvatar();
+      if (!picked) return;
+      setUploading(true);
+      setAvatarUrl(picked.uri);
+      setAvatarUrl(await uploadAvatar(userId, picked));
+    } catch (error) {
+      Alert.alert(
+        'Could not upload the photo',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
+      setAvatarUrl(profile?.avatar_url ?? null);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const save = async () => {
+    if (!userId) return;
+    if (fullName.trim().length < 2) {
+      Alert.alert('Add a name', 'Other travellers need something to call you.');
+      return;
+    }
+    if (uploading) {
+      Alert.alert('Hang on', 'Your photo is still uploading.');
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const parsedSpots = Number.parseInt(spots, 10);
+      const saved = await upsertProfile(userId, {
+        full_name: fullName.trim(),
+        bio: bio.trim() || null,
+        avatar_url: avatarUrl,
+        travel_styles: styles,
+        destinations,
+        budget_range: budget,
+        ...(isGroup
+          ? {
+              trip_title: tripTitle.trim() || null,
+              spots_available: Number.isFinite(parsedSpots) ? parsedSpots : null,
+            }
+          : {}),
+      });
+      setProfile(saved);
+      navigation.goBack();
+    } catch (error) {
+      Alert.alert(
+        'Could not save',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <SafeAreaView className="flex-1 bg-white" edges={['bottom']}>
+      <KeyboardAvoidingView
+        className="flex-1"
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <ScrollView
+          className="flex-1 px-5"
+          contentContainerStyle={{ paddingVertical: 20 }}
+          keyboardShouldPersistTaps="handled"
+        >
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Change profile photo"
+            onPress={changePhoto}
+            className="self-center"
+          >
+            <View className="h-28 w-28 items-center justify-center overflow-hidden rounded-full bg-brand-50">
+              {avatarUrl ? (
+                <Image
+                  accessibilityIgnoresInvertColors
+                  source={{ uri: avatarUrl }}
+                  className="h-full w-full"
+                />
+              ) : (
+                <Ionicons name="camera-outline" size={30} color={colors.brand} />
+              )}
+            </View>
+            <Text className="mt-2 text-center text-xs font-semibold text-brand-600">
+              {uploading ? 'Uploading…' : 'Change photo'}
+            </Text>
+          </Pressable>
+
+          <Text className="mb-2 mt-6 text-sm font-semibold text-ink-900">Name</Text>
+          <TextInput
+            value={fullName}
+            onChangeText={setFullName}
+            maxLength={60}
+            className="rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
+          />
+
+          {isGroup ? (
+            <>
+              <Text className="mb-2 mt-4 text-sm font-semibold text-ink-900">Trip name</Text>
+              <TextInput
+                value={tripTitle}
+                onChangeText={setTripTitle}
+                maxLength={80}
+                className="rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
+              />
+
+              <Text className="mb-2 mt-4 text-sm font-semibold text-ink-900">
+                Spots still open
+              </Text>
+              <TextInput
+                value={spots}
+                onChangeText={(value) => setSpots(value.replace(/[^0-9]/g, '').slice(0, 2))}
+                keyboardType="number-pad"
+                className="rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
+              />
+            </>
+          ) : null}
+
+          <Text className="mb-2 mt-4 text-sm font-semibold text-ink-900">Bio</Text>
+          <TextInput
+            value={bio}
+            onChangeText={(value) => setBio(value.slice(0, MAX_BIO_LENGTH))}
+            multiline
+            className="min-h-[110px] rounded-2xl border border-ink-200 px-4 py-3 text-base text-ink-900"
+            textAlignVertical="top"
+          />
+
+          <Text className="mb-3 mt-6 text-sm font-semibold text-ink-900">Travel styles</Text>
+          <View className="flex-row flex-wrap">
+            {TRAVEL_STYLES.map((style) => (
+              <Pill
+                key={style}
+                label={style}
+                selected={styles.includes(style)}
+                onPress={() => toggle(style, styles, setStyles)}
+              />
+            ))}
+          </View>
+
+          <Text className="mb-3 mt-4 text-sm font-semibold text-ink-900">Destinations</Text>
+          <View className="flex-row flex-wrap">
+            {[
+              ...destinations.filter(
+                (item) =>
+                  !POPULAR_DESTINATIONS.includes(item as (typeof POPULAR_DESTINATIONS)[number]),
+              ),
+              ...POPULAR_DESTINATIONS,
+            ].map((destination) => (
+              <Pill
+                key={destination}
+                label={destination}
+                selected={destinations.includes(destination)}
+                onPress={() => toggle(destination, destinations, setDestinations)}
+              />
+            ))}
+          </View>
+
+          <Text className="mb-3 mt-4 text-sm font-semibold text-ink-900">Budget range</Text>
+          <View className="flex-row flex-wrap">
+            {BUDGET_RANGES.map((option) => (
+              <Pill
+                key={option.value}
+                label={option.label}
+                selected={budget === option.value}
+                onPress={() => setBudget(option.value)}
+              />
+            ))}
+          </View>
+        </ScrollView>
+
+        <View className="border-t border-ink-100 px-5 pb-2 pt-4">
+          <Button label="Save changes" onPress={() => void save()} loading={saving} />
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}

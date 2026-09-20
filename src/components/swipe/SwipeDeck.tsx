@@ -1,0 +1,233 @@
+import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
+import React, { useCallback, useImperativeHandle, useMemo } from 'react';
+import { Dimensions, Pressable, Text, View } from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import Animated, {
+  Extrapolation,
+  interpolate,
+  runOnJS,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
+
+import { ProfileCard } from '@/components/swipe/ProfileCard';
+import { SWIPE_THRESHOLD_RATIO } from '@/constants/theme';
+import type { ProfileRow, SwipeDirection } from '@/types/database';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const SWIPE_THRESHOLD = SCREEN_WIDTH * SWIPE_THRESHOLD_RATIO;
+const FLING_VELOCITY = 800;
+
+const STAMP_BASE = { position: 'absolute', top: 80 } as const;
+const FILL = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const;
+
+export interface SwipeDeckHandle {
+  /** Drives a swipe from the Like / Pass buttons. */
+  swipe: (direction: SwipeDirection) => void;
+}
+
+interface SwipeDeckProps {
+  cards: ProfileRow[];
+  onSwipe: (profile: ProfileRow, direction: SwipeDirection) => void;
+  /** Called when the queue is running low so the next page can load. */
+  onLowOnCards?: () => void;
+  /** Opens the safety sheet for the card on top. */
+  onReport?: (profile: ProfileRow) => void;
+}
+
+/**
+ * Gesture-driven card deck.
+ *
+ * Right = Like (a request to join for group trips), left = Pass. Only the top
+ * card responds to gestures; the two behind it scale up as it leaves.
+ */
+export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(function SwipeDeck(
+  { cards, onSwipe, onLowOnCards, onReport },
+  ref,
+) {
+  const translateX = useSharedValue(0);
+  const translateY = useSharedValue(0);
+
+  const visible = useMemo(() => cards.slice(0, 3), [cards]);
+  const top = visible[0];
+
+  const reset = useCallback(() => {
+    translateX.value = 0;
+    translateY.value = 0;
+  }, [translateX, translateY]);
+
+  const commit = useCallback(
+    (direction: SwipeDirection) => {
+      if (!top) return;
+      void Haptics.impactAsync(
+        direction === 'LIKE'
+          ? Haptics.ImpactFeedbackStyle.Medium
+          : Haptics.ImpactFeedbackStyle.Light,
+      );
+      onSwipe(top, direction);
+      reset();
+
+      if (cards.length <= 4) onLowOnCards?.();
+    },
+    [top, onSwipe, reset, cards.length, onLowOnCards],
+  );
+
+  const flyOut = useCallback(
+    (direction: SwipeDirection) => {
+      if (!top) return;
+      const destination = direction === 'LIKE' ? SCREEN_WIDTH * 1.5 : -SCREEN_WIDTH * 1.5;
+      translateX.value = withTiming(destination, { duration: 220 }, (finished) => {
+        if (finished) runOnJS(commit)(direction);
+      });
+    },
+    [top, translateX, commit],
+  );
+
+  useImperativeHandle(ref, () => ({ swipe: flyOut }), [flyOut]);
+
+  const pan = useMemo(
+    () =>
+      Gesture.Pan()
+        .enabled(Boolean(top))
+        .onUpdate((event) => {
+          translateX.value = event.translationX;
+          translateY.value = event.translationY;
+        })
+        .onEnd((event) => {
+          const shouldSwipe =
+            Math.abs(event.translationX) > SWIPE_THRESHOLD ||
+            Math.abs(event.velocityX) > FLING_VELOCITY;
+
+          if (!shouldSwipe) {
+            translateX.value = withSpring(0, { damping: 18, stiffness: 180 });
+            translateY.value = withSpring(0, { damping: 18, stiffness: 180 });
+            return;
+          }
+
+          const direction: SwipeDirection = event.translationX > 0 ? 'LIKE' : 'PASS';
+          const destination = direction === 'LIKE' ? SCREEN_WIDTH * 1.5 : -SCREEN_WIDTH * 1.5;
+
+          translateY.value = withTiming(event.translationY, { duration: 200 });
+          translateX.value = withTiming(destination, { duration: 200 }, (finished) => {
+            if (finished) runOnJS(commit)(direction);
+          });
+        }),
+    [top, translateX, translateY, commit],
+  );
+
+  const topCardStyle = useAnimatedStyle(() => ({
+    transform: [
+      { translateX: translateX.value },
+      { translateY: translateY.value },
+      {
+        rotate: `${interpolate(
+          translateX.value,
+          [-SCREEN_WIDTH, 0, SCREEN_WIDTH],
+          [-12, 0, 12],
+          Extrapolation.CLAMP,
+        )}deg`,
+      },
+    ],
+  }));
+
+  const likeStampStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(translateX.value, [0, SWIPE_THRESHOLD], [0, 1], Extrapolation.CLAMP),
+  }));
+
+  const passStampStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(translateX.value, [-SWIPE_THRESHOLD, 0], [1, 0], Extrapolation.CLAMP),
+  }));
+
+  const secondCardStyle = useAnimatedStyle(() => {
+    const progress = interpolate(
+      Math.abs(translateX.value),
+      [0, SWIPE_THRESHOLD],
+      [0, 1],
+      Extrapolation.CLAMP,
+    );
+    return {
+      transform: [{ scale: 0.94 + progress * 0.06 }, { translateY: 14 - progress * 14 }],
+      opacity: 0.85 + progress * 0.15,
+    };
+  });
+
+  if (!top) return null;
+
+  return (
+    <View className="flex-1">
+      {/* Back cards, furthest first. */}
+      {visible
+        .slice(1)
+        .reverse()
+        .map((card, reversedIndex, array) => {
+          const isSecond = reversedIndex === array.length - 1;
+          return (
+            <Animated.View
+              key={card.id}
+              pointerEvents="none"
+              style={[
+                FILL,
+                { transform: [{ scale: 0.88 }, { translateY: 26 }], opacity: 0.7 },
+                isSecond ? secondCardStyle : undefined,
+              ]}
+            >
+              <ProfileCard profile={card} />
+            </Animated.View>
+          );
+        })}
+
+      <GestureDetector gesture={pan}>
+        <Animated.View style={[FILL, topCardStyle]}>
+          <ProfileCard profile={top}>
+            {/* Reporting has to be reachable wherever a profile is shown, not
+                only once a conversation exists (App Store Guideline 1.2). */}
+            {onReport ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Report or block ${top.full_name ?? 'this traveller'}`}
+                onPress={() => onReport(top)}
+                hitSlop={10}
+                className="absolute bottom-3 right-4 h-9 w-9 items-center justify-center rounded-full bg-ink-900/55"
+              >
+                <Ionicons name="flag-outline" size={16} color="#FFFFFF" />
+              </Pressable>
+            ) : null}
+
+            {/* Stamps keep their visuals on a plain View so Reanimated owns the
+                animated `style` prop outright. */}
+            <Animated.View
+              pointerEvents="none"
+              style={[
+                STAMP_BASE,
+                { left: 20, transform: [{ rotate: '-14deg' }] },
+                likeStampStyle,
+              ]}
+            >
+              <View className="rounded-xl border-4 border-brand-400 bg-brand-400/25 px-4 py-2">
+                <Text className="text-2xl font-extrabold tracking-widest text-brand-300">
+                  LIKE!
+                </Text>
+              </View>
+            </Animated.View>
+
+            <Animated.View
+              pointerEvents="none"
+              style={[
+                STAMP_BASE,
+                { right: 20, transform: [{ rotate: '14deg' }] },
+                passStampStyle,
+              ]}
+            >
+              <View className="rounded-xl border-4 border-pass bg-pass/25 px-4 py-2">
+                <Text className="text-2xl font-extrabold tracking-widest text-pass">PASS</Text>
+              </View>
+            </Animated.View>
+          </ProfileCard>
+        </Animated.View>
+      </GestureDetector>
+    </View>
+  );
+});

@@ -1,0 +1,29 @@
+import type { NavigatorScreenParams } from '@react-navigation/native';
+
+export type MainTabParamList = {
+  Discover: undefined;
+  Trips: undefined;
+  Messages: undefined;
+  Profile: undefined;
+};
+
+export type RootStackParamList = {
+  Login: undefined;
+  Onboarding: undefined;
+  Main: NavigatorScreenParams<MainTabParamList>;
+  Chat: {
+    matchId: string;
+    partnerId: string;
+    partnerName: string;
+    partnerAvatar: string | null;
+  };
+  EditProfile: undefined;
+  BlockedUsers: undefined;
+};
+
+declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
+  namespace ReactNavigation {
+    interface RootParamList extends RootStackParamList {}
+  }
+}

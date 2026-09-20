@@ -1,0 +1,180 @@
+/**
+ * Database types.
+ *
+ * Mirrors supabase/migrations. Regenerate with:
+ *   supabase gen types typescript --project-id <ref> --schema public > src/types/database.ts
+ */
+
+export type ProfileType = 'SOLO' | 'GROUP';
+export type SwipeDirection = 'LIKE' | 'PASS';
+export type ReportReason =
+  | 'HARASSMENT'
+  | 'SPAM_OR_SCAM'
+  | 'INAPPROPRIATE_CONTENT'
+  | 'FAKE_PROFILE'
+  | 'UNDERAGE'
+  | 'OTHER';
+export type ReportStatus = 'PENDING' | 'REVIEWED' | 'ACTIONED' | 'DISMISSED';
+
+export type ProfileRow = {
+  id: string;
+  full_name: string | null;
+  avatar_url: string | null;
+  bio: string | null;
+  age: number | null;
+  profile_type: ProfileType;
+  group_size: number | null;
+  travel_styles: string[];
+  destinations: string[];
+  budget_range: string | null;
+  is_onboarded: boolean;
+  created_at: string;
+  updated_at: string;
+  trip_title: string | null;
+  trip_start_date: string | null;
+  trip_end_date: string | null;
+  spots_available: number | null;
+  member_avatars: string[];
+};
+
+export type ProfileInsert = Partial<Omit<ProfileRow, 'id'>> & { id: string };
+export type ProfileUpdate = Partial<Omit<ProfileRow, 'id' | 'created_at'>>;
+
+export type SwipeRow = {
+  id: number;
+  swiper_id: string;
+  target_id: string;
+  direction: SwipeDirection;
+  created_at: string;
+};
+
+export type MatchRow = {
+  id: string;
+  user1_id: string;
+  user2_id: string;
+  created_at: string;
+};
+
+export type MessageRow = {
+  id: string;
+  match_id: string;
+  sender_id: string;
+  content: string;
+  created_at: string;
+};
+
+export type BlockRow = {
+  id: string;
+  blocker_id: string;
+  blocked_id: string;
+  created_at: string;
+};
+
+export type ReportRow = {
+  id: string;
+  reporter_id: string;
+  reported_id: string;
+  match_id: string | null;
+  reason: ReportReason;
+  details: string | null;
+  status: ReportStatus;
+  created_at: string;
+};
+
+export type BlockedProfileRow = {
+  id: string;
+  full_name: string | null;
+  avatar_url: string | null;
+  blocked_at: string;
+};
+
+export type ConversationRow = {
+  match_id: string;
+  matched_at: string;
+  other_id: string;
+  other_full_name: string | null;
+  other_avatar_url: string | null;
+  other_profile_type: ProfileType;
+  other_trip_title: string | null;
+  last_message: string | null;
+  last_message_at: string | null;
+  last_message_sender: string | null;
+};
+
+export type Database = {
+  public: {
+    Tables: {
+      profiles: {
+        Row: ProfileRow;
+        Insert: ProfileInsert;
+        Update: ProfileUpdate;
+        Relationships: [];
+      };
+      swipes: {
+        Row: SwipeRow;
+        Insert: Omit<SwipeRow, 'id' | 'created_at'> & { created_at?: string };
+        Update: Partial<SwipeRow>;
+        Relationships: [];
+      };
+      matches: {
+        Row: MatchRow;
+        Insert: Omit<MatchRow, 'id' | 'created_at'> & { id?: string; created_at?: string };
+        Update: Partial<MatchRow>;
+        Relationships: [];
+      };
+      messages: {
+        Row: MessageRow;
+        Insert: Omit<MessageRow, 'id' | 'created_at'> & { id?: string; created_at?: string };
+        Update: Partial<MessageRow>;
+        Relationships: [];
+      };
+      blocks: {
+        Row: BlockRow;
+        Insert: Omit<BlockRow, 'id' | 'created_at'> & { id?: string; created_at?: string };
+        Update: Partial<BlockRow>;
+        Relationships: [];
+      };
+      reports: {
+        Row: ReportRow;
+        Insert: Omit<ReportRow, 'id' | 'created_at' | 'status'> & {
+          id?: string;
+          created_at?: string;
+          status?: ReportStatus;
+        };
+        Update: Partial<ReportRow>;
+        Relationships: [];
+      };
+    };
+    Views: Record<never, never>;
+    Functions: {
+      discover_profiles: {
+        Args: {
+          p_profile_type: ProfileType;
+          p_limit?: number;
+          p_offset?: number;
+          p_destination?: string | null;
+        };
+        Returns: ProfileRow[];
+      };
+      list_conversations: {
+        Args: Record<never, never>;
+        Returns: ConversationRow[];
+      };
+      list_blocked_profiles: {
+        Args: Record<never, never>;
+        Returns: BlockedProfileRow[];
+      };
+      delete_my_account: {
+        Args: Record<never, never>;
+        Returns: undefined;
+      };
+    };
+    Enums: {
+      profile_type: ProfileType;
+      swipe_direction: SwipeDirection;
+      report_reason: ReportReason;
+      report_status: ReportStatus;
+    };
+    CompositeTypes: Record<never, never>;
+  };
+};

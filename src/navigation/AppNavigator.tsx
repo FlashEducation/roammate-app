@@ -1,0 +1,86 @@
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import React from 'react';
+import { ActivityIndicator, View } from 'react-native';
+
+import { colors } from '@/constants/theme';
+import { useAuth } from '@/context/AuthContext';
+import { MainTabNavigator } from '@/navigation/MainTabNavigator';
+import type { RootStackParamList } from '@/navigation/types';
+import { BlockedUsersScreen } from '@/screens/BlockedUsersScreen';
+import { ChatScreen } from '@/screens/ChatScreen';
+import { EditProfileScreen } from '@/screens/EditProfileScreen';
+import { LoginScreen } from '@/screens/LoginScreen';
+import { OnboardingScreen } from '@/screens/onboarding/OnboardingScreen';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+function SplashScreen() {
+  return (
+    <View className="flex-1 items-center justify-center bg-ink-900">
+      <ActivityIndicator size="large" color={colors.brandLight} />
+    </View>
+  );
+}
+
+/**
+ * Auth guard.
+ *
+ *   no session                    -> Login
+ *   session + is_onboarded false  -> Onboarding
+ *   session + is_onboarded true   -> Main tabs
+ *
+ * Only one branch is registered at a time, so there is no back gesture from the
+ * app into the login screen (or out of onboarding into a half-built profile).
+ */
+export function AppNavigator() {
+  const { session, profile, initializing, profileLoading } = useAuth();
+
+  // Wait for the profile row before deciding between Onboarding and Main,
+  // otherwise a signed-in user flashes the onboarding wizard on cold start.
+  if (initializing || (session && !profile && profileLoading)) {
+    return <SplashScreen />;
+  }
+
+  const signedIn = Boolean(session);
+  const onboarded = Boolean(profile?.is_onboarded);
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {!signedIn ? (
+          <Stack.Screen name="Login" component={LoginScreen} />
+        ) : !onboarded ? (
+          <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+        ) : (
+          <>
+            <Stack.Screen name="Main" component={MainTabNavigator} />
+            <Stack.Screen
+              name="Chat"
+              component={ChatScreen}
+              options={{ animation: 'slide_from_right' }}
+            />
+            <Stack.Screen
+              name="EditProfile"
+              component={EditProfileScreen}
+              options={{
+                headerShown: true,
+                title: 'Edit profile',
+                animation: 'slide_from_right',
+              }}
+            />
+            <Stack.Screen
+              name="BlockedUsers"
+              component={BlockedUsersScreen}
+              options={{
+                headerShown: true,
+                title: 'Blocked travellers',
+                animation: 'slide_from_right',
+              }}
+            />
+          </>
+        )}
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}

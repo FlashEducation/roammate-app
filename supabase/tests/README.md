@@ -1,0 +1,52 @@
+# Database tests
+
+`01_matching_test.sql` exercises the parts of the schema that the client trusts
+to be true: the match-making trigger, the block cascade, every RLS policy, the
+discovery RPC and account deletion. 22 assertions, each printing `t` when it
+passes.
+
+## Against a plain Postgres (no Supabase required)
+
+`00_local_shim.sql` creates the small slice of Supabase the migrations touch —
+the `auth` and `storage` schemas, `auth.users`, `auth.uid()`, the
+`authenticated` role and the realtime publication. `auth.uid()` reads the
+`app.current_user_id` setting, so a test can act as any user with
+`set app.current_user_id = '<uuid>'`.
+
+```bash
+createdb roammate
+psql -d roammate -v ON_ERROR_STOP=1 \
+  -f supabase/tests/00_local_shim.sql \
+  -f supabase/migrations/01_init.sql \
+  -f supabase/migrations/02_moderation_and_discovery.sql \
+  -f supabase/migrations/03_blocked_list_and_report_retention.sql \
+  -f supabase/tests/01_matching_test.sql
+```
+
+Every row should read `t`, and T5/T6 should print `passed=t`.
+
+## Against a local Supabase stack
+
+Skip the shim — `supabase start` provides all of it:
+
+```bash
+supabase db reset
+psql "$(supabase status -o env | grep DB_URL | cut -d= -f2-)" \
+  -f supabase/tests/01_matching_test.sql
+```
+
+## What each test covers
+
+| Tests | Area |
+| ----- | ---- |
+| T0 | `handle_new_user` creates a profile on sign-up |
+| T1–T4 | Match rules: solo→group instant, solo→solo reciprocal only, pass never matches |
+| T5–T6 | Groups cannot swipe; duplicate swipes are rejected |
+| T7–T8 | `discover_profiles` excludes self, already-swiped and the wrong profile type |
+| T9–T13 | RLS on matches and messages: participants only |
+| T14 | `list_conversations` preview and ordering |
+| T15–T17 | Blocking removes the match and hides both profiles |
+| T18–T19 | Reports are readable by the reporter only |
+| T22–T23 | `list_blocked_profiles` — the one read that has to bypass the profiles policy |
+| T20–T21 | `delete_my_account` removes profile, swipes and matches |
+| T24–T25 | A report outlives the deletion of the account it is about |
