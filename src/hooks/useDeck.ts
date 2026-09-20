@@ -98,6 +98,23 @@ export function useDeck(profileType: ProfileType, destination: string | null = n
     }));
   }, []);
 
+  /**
+   * Puts a card back on top.
+   *
+   * The deck removes a card the moment it is swiped so the gesture never waits
+   * on the network. When the write then fails there is nothing recorded
+   * server-side, so without this the traveller simply never sees that profile
+   * again — it is gone from the local queue while the RPC still considers it
+   * unswiped.
+   */
+  const restoreTop = useCallback((card: ProfileRow) => {
+    setState((prev) =>
+      prev.cards.some((existing) => existing.id === card.id)
+        ? prev
+        : { ...prev, cards: [card, ...prev.cards] },
+    );
+  }, []);
+
   const maybeLoadMore = useCallback(() => {
     if (loadingMore.current || state.exhausted || state.loading) return;
     loadingMore.current = true;
@@ -113,6 +130,7 @@ export function useDeck(profileType: ProfileType, destination: string | null = n
     error: state.error,
     exhausted: state.exhausted,
     consumeTop,
+    restoreTop,
     maybeLoadMore,
     refresh,
   };

@@ -50,7 +50,8 @@ export function HomeScreen() {
   const [blockTarget, setBlockTarget] = useState<ProfileRow | null>(null);
   const deckRef = useRef<SwipeDeckHandle>(null);
 
-  const { cards, loading, error, consumeTop, maybeLoadMore, refresh } = useDeck(filter);
+  const { cards, loading, error, consumeTop, restoreTop, maybeLoadMore, refresh } =
+    useDeck(filter);
 
   const handleSwipe = useCallback(
     async (target: ProfileRow, direction: SwipeDirection) => {
@@ -66,10 +67,18 @@ export function HomeScreen() {
           setMatch({ profile: target, matchId: result.matchId });
         }
       } catch (swipeError) {
-        if (__DEV__) console.warn('[swipe] failed', swipeError);
+        // The card was removed optimistically and the write did not land, so
+        // put it back rather than quietly dropping the profile from the deck.
+        restoreTop(target);
+        Alert.alert(
+          'That swipe did not save',
+          swipeError instanceof Error
+            ? swipeError.message
+            : 'Check your connection and try again.',
+        );
       }
     },
-    [userId, consumeTop],
+    [userId, consumeTop, restoreTop],
   );
 
   /**

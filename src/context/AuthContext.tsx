@@ -51,6 +51,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setProfileLoading(true);
     try {
       const row = await getProfile(userId);
+
+      if (!row) {
+        // `handle_new_user` creates a profile row as part of sign-up, so a
+        // signed-in user without one means the account was removed
+        // server-side. That session can never recover — every write fails the
+        // foreign key on profiles.id — and leaving it in place strands the
+        // traveller on onboarding, so end it.
+        const stillExists = await authService.getUser();
+        if (!stillExists) {
+          if (__DEV__) console.warn('[auth] session belongs to a deleted account; signing out');
+          await authService.signOut().catch(() => undefined);
+          if (mounted.current) {
+            setProfileState(null);
+            setSession(null);
+          }
+          return null;
+        }
+      }
+
       if (mounted.current) setProfileState(row);
       return row;
     } catch (error) {
