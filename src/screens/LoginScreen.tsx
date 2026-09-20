@@ -83,27 +83,64 @@ function GoogleG({ size = 22 }: { size?: number }) {
   );
 }
 
-/**
- * A flight path arcing off the top corner, the way the mockup suggests a map
- * without needing one. Faint on purpose: it is texture, not content.
- */
+/*
+  The flight path is a single quadratic arch, and the plane sits ON it: both
+  are computed from the same three points so they cannot drift apart. The arch
+  rises from behind the headline, peaks over Europe, and comes back down off
+  the right edge — a great circle, the way the design draws it.
+*/
+const ARCH_T = 0.38; // where along the arch the plane is, 0..1
+
+/*
+  Measured off the design: the arch begins just right of "solo.", peaks over
+  Europe a little below the wordmark's baseline, and leaves the screen at the
+  right edge at about the height it started — a short, high arc, not a sweep
+  across the whole header.
+*/
+function archPoints(width: number) {
+  return {
+    p0: { x: width * 0.56, y: 152 },
+    p1: { x: width * 0.84, y: 18 },
+    p2: { x: width * 1.1, y: 150 },
+  };
+}
+
+/** Position and heading of the plane at ARCH_T along the arch. */
+function planeOnArch(width: number) {
+  const { p0, p1, p2 } = archPoints(width);
+  const t = ARCH_T;
+  const u = 1 - t;
+  const x = u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x;
+  const y = u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y;
+  const dx = 2 * u * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
+  const dy = 2 * u * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
+  /*
+    The offset is measured, not assumed: Ionicons' airplane glyph does not
+    point 45° up-right at rest as its thumbnail suggests. With +45 the plane
+    flew the arch backwards, nose up-left on a path rising to the right.
+  */
+  const heading = (Math.atan2(dy, dx) * 180) / Math.PI;
+  return { x, y, rotate: heading + 150 };
+}
+
 function FlightPath({ width }: { width: number }) {
+  const { p0, p1, p2 } = archPoints(width);
   return (
     <Svg
       width={width}
-      height={260}
-      viewBox={`0 0 ${width} 260`}
+      height={320}
+      viewBox={`0 0 ${width} 320`}
       style={StyleSheet.absoluteFill}
       pointerEvents="none"
     >
       <Path
-        d={`M ${width * 0.66} 150 C ${width * 0.74} 96, ${width * 0.86} 54, ${width + 24} 26`}
-        stroke="rgba(255,255,255,0.26)"
-        strokeWidth={1.5}
-        strokeDasharray="4 7"
+        d={`M ${p0.x} ${p0.y} Q ${p1.x} ${p1.y} ${p2.x} ${p2.y}`}
+        stroke="rgba(160,200,235,0.42)"
+        strokeWidth={1.4}
+        strokeDasharray="3 6"
         fill="none"
       />
-      <Circle cx={width * 0.66} cy={150} r={3} fill="rgba(255,255,255,0.32)" />
+      <Circle cx={p0.x} cy={p0.y} r={3} fill="rgba(160,200,235,0.5)" />
     </Svg>
   );
 }
@@ -166,6 +203,7 @@ function ProviderButton({
 
 export function LoginScreen() {
   const { width, height } = useWindowDimensions();
+  const plane = planeOnArch(width);
   const [fontsLoaded] = useFonts({ Kalam_700Bold });
   const [pending, setPending] = useState<Provider | null>(null);
   const [appleAvailable, setAppleAvailable] = useState(false);
@@ -268,16 +306,17 @@ export function LoginScreen() {
         style={[
           styles.worldMap,
           /*
-            Twice the screen width, anchored so Europe (53% across the map)
-            lands at 61% of the screen beside the wordmark, which puts Africa
-            across the middle-right third at a size you can actually read —
-            the design's placement. The western hemisphere is then off to the
-            left and fades out before the logo tile.
+            The whole world at about the screen's width — measured off the
+            design, where Africa is ~12% of the width. Anchored so Europe and
+            Africa sit centre-right under the flight path, with Asia running off
+            the right edge and the Americas faint behind the wordmark. A larger
+            scale reads as a regional map of wherever happens to be in frame,
+            which is not what a world map is for here.
           */
           {
-            width: width * 2,
-            height: (width * 2) / WORLD_MAP_ASPECT,
-            right: -width * 0.55,
+            width: width * 0.96,
+            height: (width * 0.96) / WORLD_MAP_ASPECT,
+            right: -width * 0.15,
           },
         ]}
         pointerEvents="none"
@@ -288,17 +327,10 @@ export function LoginScreen() {
           style={styles.worldMapImage}
           resizeMode="stretch"
         />
-        {/* Downward: gone by the subtitle. Leftward: gone before the tile. */}
+        {/* Gone by the subtitle; the headline sits over Africa, as drawn. */}
         <LinearGradient
           colors={['rgba(10,27,46,0)', 'rgba(10,27,46,0)', PAGE_TOP]}
-          locations={[0, 0.5, 0.82]}
-          style={StyleSheet.absoluteFill}
-        />
-        <LinearGradient
-          colors={[PAGE_TOP, 'rgba(10,27,46,0)']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          locations={[0.3, 0.46]}
+          locations={[0, 0.62, 1]}
           style={StyleSheet.absoluteFill}
         />
       </View>
@@ -307,9 +339,16 @@ export function LoginScreen() {
         <FlightPath width={width} />
         <Ionicons
           name="airplane"
-          size={28}
-          color="rgba(255,255,255,0.32)"
-          style={styles.plane}
+          size={30}
+          color="rgba(150,195,235,0.88)"
+          style={[
+            styles.plane,
+            {
+              left: plane.x - 15,
+              top: plane.y - 15,
+              transform: [{ rotate: `${plane.rotate}deg` }],
+            },
+          ]}
         />
       </View>
 
@@ -427,8 +466,8 @@ const styles = StyleSheet.create({
   },
   worldMap: {
     position: 'absolute',
-    top: -104,
-    opacity: 0.16,
+    top: -22,
+    opacity: 0.12,
   },
   worldMapImage: {
     width: '100%',
@@ -443,16 +482,10 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    height: 260,
+    height: 320,
   },
   plane: {
-    // On the path, not beside it: the curve passes through roughly (w-58, 78)
-    // and climbs at about 35° there, so the plane sits at that point and
-    // banks to match.
     position: 'absolute',
-    right: 44,
-    top: 62,
-    transform: [{ rotate: '-35deg' }],
   },
   accent: {
     color: '#7FE7F5',
