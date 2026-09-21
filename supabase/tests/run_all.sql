@@ -36,6 +36,7 @@
 \i supabase/migrations/33_join_polls_in_group_chat.sql
 \i supabase/migrations/34_appoint_navigators.sql
 \i supabase/migrations/35_a_trip_is_not_an_account.sql
+\i supabase/migrations/36_invite_by_match_or_email.sql
 \i supabase/tests/00b_helpers.sql
 \i supabase/tests/01_matching_test.sql
 \i supabase/tests/02_trip_group_test.sql
@@ -55,3 +56,4 @@
 \i supabase/tests/16_join_polls_test.sql
 \i supabase/tests/17_navigators_test.sql
 \i supabase/tests/18_trip_ownership_test.sql
+\i supabase/tests/19_trip_invitations_test.sql

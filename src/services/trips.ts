@@ -242,3 +242,52 @@ export async function tripsIOrganize(): Promise<ProfileRow[]> {
   if (error) throw error;
   return data ?? [];
 }
+
+/** Somebody the organizer could invite: matched, not aboard, not already asked. */
+export type InvitableMatch = { id: string; full_name: string | null; avatar_url: string | null };
+
+export async function invitableMatches(groupId: string): Promise<InvitableMatch[]> {
+  const { data, error } = await supabase.rpc('invitable_matches', { p_group_id: groupId });
+  if (error) throw error;
+  return data ?? [];
+}
+
+/**
+ * Invite somebody you have matched with.
+ *
+ * Restricted to matches on purpose: an invitation from a stranger is just a
+ * message from a stranger, and "add anyone by id" is how an app becomes a way
+ * to pester people. A match already means both sides said yes.
+ *
+ * This creates the same proposal a trip's right swipe would, so the crew still
+ * votes under the trip's bar — being invited is not being waved through.
+ */
+export async function inviteToTrip(groupId: string, soloId: string): Promise<void> {
+  const { error } = await supabase.rpc('invite_to_trip', {
+    p_group_id: groupId,
+    p_solo_id: soloId,
+  });
+  if (error) throw error;
+}
+
+/**
+ * Invite somebody who is not on RoamSquad yet.
+ *
+ * Records the invitation and mints its token. Delivery needs an email
+ * provider, which this project does not have wired in yet — so the row exists
+ * and can be accepted, but nothing is sent until one is.
+ */
+export async function inviteToTripByEmail(groupId: string, email: string): Promise<void> {
+  const { error } = await supabase.rpc('invite_to_trip_by_email', {
+    p_group_id: groupId,
+    p_email: email,
+  });
+  if (error) throw error;
+}
+
+/** Redeem an emailed invitation. Returns the trip joined. */
+export async function acceptTripEmailInvite(token: string): Promise<string> {
+  const { data, error } = await supabase.rpc('accept_trip_email_invite', { p_token: token });
+  if (error) throw error;
+  return data as string;
+}

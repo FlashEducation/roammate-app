@@ -15,10 +15,14 @@ language plpgsql
 as $$
 declare
   v_prev text := coalesce(current_setting('app.current_user_id', true), '');
+  v_who  uuid;
   v_id   uuid;
   v_n    integer := 0;
 begin
-  perform set_config('app.current_user_id', p_group::text, false);
+  select coalesce(organizer_id, id) into v_who
+  from public.profiles where id = p_group;
+
+  perform set_config('app.current_user_id', coalesce(v_who, p_group)::text, false);
 
   for v_id in
     select id from public.trip_invites
@@ -40,10 +44,14 @@ language plpgsql
 as $$
 declare
   v_prev text := coalesce(current_setting('app.current_user_id', true), '');
+  v_who  uuid;
   v_id   uuid;
   v_n    integer := 0;
 begin
-  perform set_config('app.current_user_id', p_group::text, false);
+  select coalesce(organizer_id, id) into v_who
+  from public.profiles where id = p_group;
+
+  perform set_config('app.current_user_id', coalesce(v_who, p_group)::text, false);
 
   for v_id in
     select id from public.trip_invites

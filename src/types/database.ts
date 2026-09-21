@@ -485,6 +485,26 @@ export type Database = {
         Args: { p_invite_id: string; p_right: boolean };
         Returns: JoinPollRow['status'];
       };
+      invite_to_trip: {
+        Args: { p_group_id: string; p_solo_id: string };
+        Returns: string;
+      };
+      invitable_matches: {
+        Args: { p_group_id: string };
+        Returns: { id: string; full_name: string | null; avatar_url: string | null }[];
+      };
+      invite_to_trip_by_email: {
+        Args: { p_group_id: string; p_email: string };
+        Returns: string;
+      };
+      accept_trip_email_invite: {
+        Args: { p_token: string };
+        Returns: string;
+      };
+      have_matched: {
+        Args: { p_a: string; p_b: string };
+        Returns: boolean;
+      };
       create_trip: {
         Args: {
           p_title: string;
