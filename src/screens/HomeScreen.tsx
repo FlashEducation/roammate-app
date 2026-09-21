@@ -71,7 +71,9 @@ function swipeMessage(error: unknown): string {
 
 interface MatchState {
   profile: ProfileRow;
-  matchId: string;
+  /** Null while the crew has not swiped back yet, so there is no chat to open. */
+  matchId: string | null;
+  pending: boolean;
 }
 
 export function HomeScreen() {
@@ -118,28 +120,36 @@ export function HomeScreen() {
           userId,
         );
 
-        // A trip's like is a proposal until everybody aboard agrees, so the
-        // deck must not imply it landed.
+        // A trip's like is a proposal until the crew agrees, so the deck must
+        // not imply it landed.
         if (viewerIsGroup && direction === 'LIKE' && !result.matched) {
           track(EVENTS.tripInviteProposed, { solo_id: target.id }, userId);
           Alert.alert(
-            'Sent to your travelers',
-            `Everyone already on the trip has to agree before ${
-              target.full_name ?? 'they'
-            } can join.`,
+            'Sent to your crew',
+            `Your travelers swipe on ${
+              target.full_name ?? 'them'
+            } too. It is a match once enough of them say yes.`,
           );
+        }
+
+        // Swiping right on a trip no longer matches on the spot: the crew has
+        // to swipe back. Without this the card simply vanished and nothing
+        // told the traveler anything had happened at all.
+        if (!viewerIsGroup && direction === 'LIKE' && !result.matched
+            && target.profile_type === 'GROUP') {
+          setMatch({ profile: target, matchId: null, pending: true });
         }
 
         if (result.matched && result.matchId) {
           track(
             EVENTS.matched,
-            { target_type: target.profile_type, instant: target.profile_type === 'GROUP' },
+            { target_type: target.profile_type, instant: false },
             userId,
           );
           if (target.profile_type === 'GROUP') {
             track(EVENTS.tripJoined, { group_id: target.id }, userId);
           }
-          setMatch({ profile: target, matchId: result.matchId });
+          setMatch({ profile: target, matchId: result.matchId, pending: false });
         }
       } catch (swipeError) {
         // The card was removed optimistically and the write did not land, so
@@ -228,7 +238,9 @@ export function HomeScreen() {
   }, []);
 
   const openChat = () => {
-    if (!match) return;
+    // Nothing to open while the crew has not swiped back; the overlay offers
+    // no chat button in that state, so this is belt and braces.
+    if (!match?.matchId) return;
     const { profile: matched, matchId } = match;
     setMatch(null);
     navigation.navigate('Chat', {
@@ -414,6 +426,7 @@ export function HomeScreen() {
         visible={match !== null}
         me={profile}
         match={match?.profile ?? null}
+        pending={match?.pending ?? false}
         onOpenChat={openChat}
         onKeepExploring={() => setMatch(null)}
       />

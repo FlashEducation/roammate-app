@@ -13,6 +13,12 @@ interface MatchOverlayProps {
   visible: boolean;
   me: ProfileRow | null;
   match: ProfileRow | null;
+  /**
+   * A trip's half of the match has not landed yet: the crew still has to swipe
+   * back. Shown as the same moment, told honestly, rather than a celebration
+   * for something that has not happened.
+   */
+  pending?: boolean;
   onOpenChat: () => void;
   onKeepExploring: () => void;
 }
@@ -28,11 +34,12 @@ function CheckRow({ label }: { label: string }) {
   );
 }
 
-/** The celebration shown the moment a swipe produces a match. */
+/** The moment a swipe lands, whether it completed a match or started one. */
 export function MatchOverlay({
   visible,
   me,
   match,
+  pending = false,
   onOpenChat,
   onKeepExploring,
 }: MatchOverlayProps) {
@@ -50,10 +57,14 @@ export function MatchOverlay({
       <LinearGradient colors={['#0B1220', '#12263F']} className="flex-1 px-8 py-16">
         <View className="flex-1 items-center justify-center">
           <Text className="text-center text-4xl font-extrabold text-brand-300">
-            Trip Match!
+            {pending ? 'Swipe sent' : 'Trip Match!'}
           </Text>
           <Text className="mt-2 text-center text-base text-white/80">
-            {isGroup ? 'You matched with a trip!' : 'You matched with a traveler!'}
+            {pending
+              ? 'Now the crew swipes back. You will hear when it is a match.'
+              : isGroup
+                ? 'You matched with a trip!'
+                : 'You matched with a traveler!'}
           </Text>
 
           <View className="mt-10 flex-row items-center justify-center">
@@ -91,22 +102,38 @@ export function MatchOverlay({
           </View>
 
           <View className="mt-8 w-full">
-            <CheckRow
-              label={isGroup ? 'Solo traveler + group trip' : 'You both swiped right'}
-            />
-            <CheckRow label="Shared travel vibe" />
-            <CheckRow label="Ready to plan together" />
+            {pending ? (
+              <>
+                <CheckRow label="You swiped right" />
+                <CheckRow label="The crew decides together" />
+                <CheckRow label="Chat opens the moment it is a match" />
+              </>
+            ) : (
+              <>
+                <CheckRow
+                  label={isGroup ? 'Solo traveler + group trip' : 'You both swiped right'}
+                />
+                <CheckRow label="Shared travel vibe" />
+                <CheckRow label="Ready to plan together" />
+              </>
+            )}
           </View>
         </View>
 
         <View>
-          <Button
-            label={isGroup ? 'View Trip & Chat' : 'Say Hello'}
-            onPress={onOpenChat}
-            icon="chatbubble-ellipses"
-          />
-          <View className="h-3" />
-          <Button label="Keep Exploring" onPress={onKeepExploring} variant="ghost" />
+          {pending ? (
+            <Button label="Keep Swiping" onPress={onKeepExploring} />
+          ) : (
+            <>
+              <Button
+                label={isGroup ? 'View Trip & Chat' : 'Say Hello'}
+                onPress={onOpenChat}
+                icon="chatbubble-ellipses"
+              />
+              <View className="h-3" />
+              <Button label="Keep Exploring" onPress={onKeepExploring} variant="ghost" />
+            </>
+          )}
         </View>
       </LinearGradient>
     </Modal>
