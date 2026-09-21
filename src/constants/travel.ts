@@ -49,7 +49,7 @@ export const PROFILE_TYPE_COPY: Record<
 > = {
   SOLO: {
     title: 'Solo traveler',
-    subtitle: "I'm travelling on my own and want to join trips or meet buddies.",
+    subtitle: "I'm traveling on my own and want to join trips or meet buddies.",
     deckLabel: 'Travel Buddies',
     emptyLabel: 'No travel buddies left nearby',
   },

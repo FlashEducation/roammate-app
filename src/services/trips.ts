@@ -3,7 +3,6 @@ import { supabase } from '@/lib/supabase';
 import type {
   MyJoinRequestRow,
   MyTripRow,
-  ProfileRow,
   RosterMemberRow,
   TripBalanceRow,
   TripExpenseRow,
@@ -234,13 +233,6 @@ export async function createTrip(input: {
   });
   if (error) throw error;
   return data as string;
-}
-
-/** The trips this traveler runs, which is now a list rather than an account. */
-export async function tripsIOrganize(): Promise<ProfileRow[]> {
-  const { data, error } = await supabase.rpc('trips_i_organize');
-  if (error) throw error;
-  return data ?? [];
 }
 
 /** Somebody the organizer could invite: matched, not aboard, not already asked. */

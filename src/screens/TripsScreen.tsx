@@ -102,7 +102,7 @@ export function TripsScreen() {
         <EmptyState
           icon="map-outline"
           title="No trips joined yet"
-          description="Ask to join one in Discover, or start your own and invite the people you are travelling with."
+          description="Ask to join one in Discover, or start your own and invite the people you are traveling with."
           actionLabel="Start a trip"
           onAction={() => navigation.navigate('CreateTrip')}
         />

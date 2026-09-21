@@ -49,7 +49,7 @@ function Field({
 export function StepProfileType({ draft, update }: StepProfileTypeProps) {
   return (
     <View>
-      <Text className="text-2xl font-extrabold text-ink-900">How are you travelling?</Text>
+      <Text className="text-2xl font-extrabold text-ink-900">How are you traveling?</Text>
       <Text className="mt-1 text-sm text-ink-500">
         Solo travelers do the swiping — groups get discovered by travelers looking to join.
       </Text>

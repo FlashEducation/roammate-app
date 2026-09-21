@@ -13,7 +13,7 @@ import type { ProfileRow, RosterMemberRow } from '@/types/database';
 import { pluralize } from '@/utils/format';
 
 /**
- * Who you would actually be travelling with.
+ * Who you would actually be traveling with.
  *
  * A trip card showed a title, dates and an anonymous "+6". The decision being
  * made is whether to travel with these particular people, so this opens over
@@ -28,8 +28,10 @@ export function TripRosterSheet({
   onClose: () => void;
 }) {
   const { userId } = useAuth();
-  // Only the trip itself appoints, so the controls exist only for them.
-  const iAmOrganizer = Boolean(trip && userId && trip.id === userId);
+  // Only the traveler who runs the trip appoints. A trip is not an account,
+  // so that is its organizer_id — comparing against the trip's own id was the
+  // old model and is false for every trip started from Create Trip.
+  const iAmOrganizer = Boolean(trip && userId && trip.organizer_id === userId);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [members, setMembers] = useState<RosterMemberRow[]>([]);
   const [loading, setLoading] = useState(true);

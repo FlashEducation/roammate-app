@@ -19,6 +19,7 @@ import { ChatInput } from '@/components/chat/ChatInput';
 import { JoinPollCard } from '@/components/chat/JoinPollCard';
 import { MessageBubble } from '@/components/chat/MessageBubble';
 import { TripCosts } from '@/components/trip/TripCosts';
+import { TripInviteSheet } from '@/components/trip/TripInviteSheet';
 import { Avatar } from '@/components/ui/Avatar';
 import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { colors } from '@/constants/theme';
@@ -50,6 +51,7 @@ export function TripScreen() {
   const [members, setMembers] = useState<TripMemberRow[]>([]);
   const [loadingTrip, setLoadingTrip] = useState(true);
   const [showRoster, setShowRoster] = useState(false);
+  const [showInvite, setShowInvite] = useState(false);
   const [tab, setTab] = useState<'chat' | 'costs'>('chat');
   const listRef = useRef<FlatList>(null);
 
@@ -146,9 +148,11 @@ export function TripScreen() {
 
   const dates = formatTripDates(trip?.trip_start_date ?? null, trip?.trip_end_date ?? null);
 
-  // The organizer's GROUP profile id is the trip id, so "this is my trip" and
-  // "this is me" are the same comparison.
-  const isOrganizer = userId === params.groupId;
+  // A trip is not an account: it belongs to the traveler who runs it. Asking
+  // whether you *are* the trip was the old model, and since that changed it
+  // was false for every trip made with create_trip() — so the person who
+  // started the trip got a traveler's view of it.
+  const isOrganizer = Boolean(userId && trip?.organizer_id === userId);
 
   /**
    * Remove a traveler from the roster.
@@ -228,15 +232,40 @@ export function TripScreen() {
           </Text>
         </Pressable>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Leave trip"
-          onPress={confirmLeave}
-          className="h-10 w-10 items-center justify-center"
-        >
-          <Ionicons name="exit-outline" size={20} color={colors.muted} />
-        </Pressable>
+        {/* The organizer has no roster row to delete, so "leave" would do
+            nothing to them. Inviting is the thing they actually came here to
+            do, and it was reachable from nowhere at all. */}
+        {isOrganizer ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Invite a traveler to this trip"
+            onPress={() => setShowInvite(true)}
+            className="h-10 flex-row items-center justify-center rounded-full bg-brand-50 px-3"
+          >
+            <Ionicons name="person-add-outline" size={16} color={colors.brand} />
+            <Text className="ml-1 text-[13px] font-semibold text-brand-700">Invite</Text>
+          </Pressable>
+        ) : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Leave trip"
+            onPress={confirmLeave}
+            className="h-10 w-10 items-center justify-center"
+          >
+            <Ionicons name="exit-outline" size={20} color={colors.muted} />
+          </Pressable>
+        )}
       </View>
+
+      <TripInviteSheet
+        groupId={params.groupId}
+        tripTitle={params.title}
+        visible={showInvite}
+        onClose={() => setShowInvite(false)}
+        onInvited={() => {
+          void listTripMembers(params.groupId).then(setMembers).catch(() => {});
+        }}
+      />
 
       {/* Trip detail, and the roster on demand. */}
       {loadingTrip ? (

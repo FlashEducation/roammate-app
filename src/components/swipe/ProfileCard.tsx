@@ -181,7 +181,7 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
             accessibilityRole="button"
             accessibilityLabel={
               rosterIsEmpty
-                ? `Nobody has joined ${title} yet. See the organizer.`
+                ? `Nobody has joined ${title} yet. Meet the organizer.`
                 : `See who is going on ${title}`
             }
             onPress={() => onViewRoster?.(profile)}
@@ -192,7 +192,7 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
             {rosterIsEmpty ? (
               <View className="ml-2 h-[26px] justify-center">
                 <Text className="text-xs font-semibold text-ink-700">
-                  Be the first to join
+                  Meet the organizer
                 </Text>
               </View>
             ) : (

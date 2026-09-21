@@ -108,8 +108,18 @@ reset role;
 reset app.current_user_id;
 select 'O12 a trip cannot start a trip' as test, true as passed;
 
-select 'O13 trips_i_organize lists both' as test,
-       (select count(*) = 2 from (
-          select set_config('app.current_user_id','da100000-0000-0000-0000-00000000001a',false)
-        ) _, public.trips_i_organize()) as passed;
+-- One traveler, two trips, and both of them under "Your trips". This is the
+-- whole point of a trip not being an account: list_my_trips used to find the
+-- one you ran by asking whether you *were* it, so a trip made with
+-- create_trip() was invisible to the person who started it.
+set role authenticated;
+select set_config('app.current_user_id','da100000-0000-0000-0000-00000000001a',false);
+select 'O13 both trips I run show up under my trips' as test,
+       (select count(*) = 2 from public.list_my_trips() where is_organizer) as passed;
+select 'O14 the crew list names the organizer, not the trip' as test,
+       (select m.id = 'da100000-0000-0000-0000-00000000001a'::uuid
+        from public.list_trip_members(
+          (select group_id from public.list_my_trips() where is_organizer order by group_id limit 1)
+        ) m where m.is_organizer) as passed;
+reset role;
 reset app.current_user_id;

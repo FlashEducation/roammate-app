@@ -38,6 +38,7 @@
 \i supabase/migrations/35_a_trip_is_not_an_account.sql
 \i supabase/migrations/36_invite_by_match_or_email.sql
 \i supabase/migrations/37_id_verification_earns_the_badge.sql
+\i supabase/migrations/38_the_organizer_is_a_person.sql
 \i supabase/tests/00b_helpers.sql
 \i supabase/tests/01_matching_test.sql
 \i supabase/tests/02_trip_group_test.sql
