@@ -228,7 +228,7 @@ export function ProfileScreen() {
           </View>
         ) : null}
 
-        <Section title="RoamMate+">
+        <Section title="RoamSquad+">
           <Row
             icon="heart-outline"
             label="See who liked you"
@@ -236,7 +236,7 @@ export function ProfileScreen() {
           />
           <Row
             icon="sparkles-outline"
-            label="Upgrade to RoamMate+"
+            label="Upgrade to RoamSquad+"
             onPress={() => navigation.navigate('Paywall', undefined)}
           />
         </Section>
@@ -289,7 +289,7 @@ export function ProfileScreen() {
         </Section>
 
         <Text className="mt-8 text-center text-xs text-ink-400">
-          RoamMate · Travel Better, Together
+          RoamSquad · Travel Better, Together
         </Text>
       </ScrollView>
     </SafeAreaView>

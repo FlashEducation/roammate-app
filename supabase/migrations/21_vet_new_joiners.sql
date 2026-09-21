@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — a trip can ask to vet everyone who wants in, not only the people
+-- RoamSquad — a trip can ask to vet everyone who wants in, not only the people
 -- it went looking for.
 --
 -- 20 made an organizer's nomination need every traveler's agreement. A solo

@@ -18,6 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BlockModal } from '@/components/BlockModal';
 import { ChatInput } from '@/components/chat/ChatInput';
+import { JoinPollCard } from '@/components/chat/JoinPollCard';
 import { MessageBubble } from '@/components/chat/MessageBubble';
 import { ReportModal } from '@/components/ReportModal';
 import { Avatar } from '@/components/ui/Avatar';
@@ -248,18 +249,24 @@ export function ChatScreen() {
             data={messages}
             keyExtractor={(item) => item.id}
             contentContainerStyle={{ padding: 16, paddingBottom: 8 }}
-            renderItem={({ item }) => (
-              <Pressable
-                onLongPress={() => reportMessage(item)}
-                delayLongPress={350}
-                accessibilityRole="text"
-                accessibilityHint={
-                  item.sender_id === userId ? undefined : 'Long press to report this message'
-                }
-              >
-                <MessageBubble message={item} mine={item.sender_id === userId} />
-              </Pressable>
-            )}
+            renderItem={({ item }) =>
+              // A join poll is a row in the same thread, but nobody wrote it,
+              // so it is neither reportable nor a bubble.
+              item.invite_id ? (
+                <JoinPollCard inviteId={item.invite_id} />
+              ) : (
+                <Pressable
+                  onLongPress={() => reportMessage(item)}
+                  delayLongPress={350}
+                  accessibilityRole="text"
+                  accessibilityHint={
+                    item.sender_id === userId ? undefined : 'Long press to report this message'
+                  }
+                >
+                  <MessageBubble message={item} mine={item.sender_id === userId} />
+                </Pressable>
+              )
+            }
             onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
             // Older messages live above, so reaching the top loads history.
             onStartReached={() => void loadOlder()}

@@ -5,7 +5,7 @@
 
 _Last updated: {DATE}_
 
-## 1. Who can use RoamMate
+## 1. Who can use RoamSquad
 
 You must be at least 18 years old and able to enter a binding contract.
 
@@ -21,7 +21,7 @@ not:
 
 - harass, threaten or impersonate anyone;
 - post sexual, hateful, violent or illegal content;
-- use RoamMate for commercial solicitation, scams or fundraising;
+- use RoamSquad for commercial solicitation, scams or fundraising;
 - misrepresent a trip, a group, its costs or who is on it.
 
 Every user can report and block any other user. We review reports within 24
@@ -29,7 +29,7 @@ hours and may remove content or terminate accounts without notice.
 
 ## 4. Trips are between travelers
 
-RoamMate introduces travelers to one another. We are not a travel agency, tour
+RoamSquad introduces travelers to one another. We are not a travel agency, tour
 operator or payment processor. We do not organise, vet, insure, supervise or
 guarantee any trip, group or cost split. Arrangements — including money — are
 strictly between you and the people you meet. Meet in public, verify plans
@@ -37,7 +37,7 @@ independently, and use your judgement.
 
 ## 5. Content you post
 
-You keep ownership of your photos and text. You grant RoamMate a license to host
+You keep ownership of your photos and text. You grant RoamSquad a license to host
 and display them in the app so the product works.
 
 ## 6. Termination
@@ -47,7 +47,7 @@ We may suspend or terminate accounts that break these terms.
 
 ## 7. Disclaimers and liability
 
-RoamMate is provided "as is". To the fullest extent permitted by law we exclude
+RoamSquad is provided "as is". To the fullest extent permitted by law we exclude
 liability for anything that happens on, during or as a result of a trip.
 
 ## 8. Contact

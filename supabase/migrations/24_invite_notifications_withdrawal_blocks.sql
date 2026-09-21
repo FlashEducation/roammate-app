@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — three ways an invite failed the people involved in it.
+-- RoamSquad — three ways an invite failed the people involved in it.
 --
 -- 1. Nobody was told a vote was waiting. A proposal needs every traveler
 --    aboard before anybody can join, and the only way to discover one was to

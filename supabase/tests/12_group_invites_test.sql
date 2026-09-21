@@ -15,7 +15,12 @@ insert into auth.users (id, email) values
   ('8f000000-0000-0000-0000-000000000006','rival@t');
 
 update public.profiles set full_name='InviteCrew', profile_type='GROUP', trip_capacity=6,
-  trip_title='Invite Trip', is_onboarded=true where id='8a000000-0000-0000-0000-000000000001';
+  trip_title='Invite Trip', is_onboarded=true,
+  -- This file tests the unanimous end of the scale: everyone aboard has to
+  -- agree. The bar is clamped to the people who can answer, so a high number
+  -- simply means "all of them".
+  approvals_required=50
+  where id='8a000000-0000-0000-0000-000000000001';
 update public.profiles set full_name='RivalCrew', profile_type='GROUP', trip_capacity=4,
   trip_title='Rival Trip', is_onboarded=true where id='8f000000-0000-0000-0000-000000000006';
 update public.profiles set full_name='Member1', profile_type='SOLO', age=28, is_onboarded=true where id='8b000000-0000-0000-0000-000000000002';
@@ -29,7 +34,18 @@ update public.profiles set full_name='Other',   profile_type='SOLO', age=31, is_
 insert into public.swipes (swiper_id, target_id, direction)
 values ('8a000000-0000-0000-0000-000000000001','8e000000-0000-0000-0000-000000000005','LIKE');
 
-select 'I1 a trip with nobody aboard approves its own invite' as test,
+-- Since 32 the organizer is a Navigator of their own trip, so even an empty
+-- trip has somebody to ask: the invite waits for them rather than approving
+-- itself. That is the consent that used to be missing.
+select 'I1 an empty trip still waits for its organizer' as test,
+       (select status = 'PENDING' from public.trip_invites
+         where group_id='8a000000-0000-0000-0000-000000000001'
+           and solo_id='8e000000-0000-0000-0000-000000000005') as passed;
+
+select 'I1b the organizer settles it alone' as test,
+       (select public.test_trip_accepts('8a000000-0000-0000-0000-000000000001') >= 1) as passed;
+
+select 'I1c and it is approved' as test,
        (select status = 'APPROVED' from public.trip_invites
          where group_id='8a000000-0000-0000-0000-000000000001'
            and solo_id='8e000000-0000-0000-0000-000000000005') as passed;
@@ -54,6 +70,8 @@ select 'I3 the traveler swiping back joins them' as test,
 insert into public.swipes (swiper_id, target_id, direction) values
   ('8b000000-0000-0000-0000-000000000002','8a000000-0000-0000-0000-000000000001','LIKE'),
   ('8c000000-0000-0000-0000-000000000003','8a000000-0000-0000-0000-000000000001','LIKE');
+
+select public.test_trip_accepts('8a000000-0000-0000-0000-000000000001');
 
 -- The organizer proposes Wanted. Three travelers are aboard.
 insert into public.swipes (swiper_id, target_id, direction)
@@ -112,6 +130,13 @@ select public.vote_on_trip_invite(
   (select id from public.trip_invites where solo_id='8d000000-0000-0000-0000-000000000004'), true) into temp t3;
 reset role;
 
+select 'I8b three of four is still not everyone' as test,
+       (select status = 'PENDING' from public.trip_invites
+         where solo_id='8d000000-0000-0000-0000-000000000004') as passed;
+
+-- The organizer is the fourth voter, and a Navigator, so their yes settles it.
+select public.test_trip_accepts('8a000000-0000-0000-0000-000000000001');
+
 select 'I9 unanimous agreement approves the invite' as test,
        (select status = 'APPROVED' from public.trip_invites
          where solo_id='8d000000-0000-0000-0000-000000000004') as passed;
@@ -142,7 +167,21 @@ select public.vote_on_trip_invite(
   (select id from public.trip_invites where solo_id='89000000-0000-0000-0000-000000000007'), false) into temp t4;
 reset role;
 
-select 'I12 a single no settles it' as test,
+-- Since 32 a trip sets how many yeses it needs, so a single crew no cannot
+-- veto: if the bar is one, one yes is enough and one no must not outrank it.
+-- A Navigator's no is different — that is authority, not a vote.
+select 'I12 a crew no does not veto on its own' as test,
+       (select status = 'PENDING' from public.trip_invites
+         where solo_id='89000000-0000-0000-0000-000000000007') as passed;
+
+set role authenticated;
+set app.current_user_id = '8a000000-0000-0000-0000-000000000001';
+select public.vote_on_trip_invite(
+  (select id from public.trip_invites where solo_id='89000000-0000-0000-0000-000000000007'), false) into temp t4b;
+reset role;
+reset app.current_user_id;
+
+select 'I12b a Navigator no settles it' as test,
        (select status = 'DECLINED' from public.trip_invites
          where solo_id='89000000-0000-0000-0000-000000000007') as passed;
 -- The proposal's own swipe row stays: it is what keeps somebody the trip has
@@ -217,7 +256,22 @@ update public.profiles set full_name='Asker2', profile_type='SOLO', age=25, is_o
 insert into public.swipes (swiper_id, target_id, direction)
 values ('82000000-0000-0000-0000-000000000012','81000000-0000-0000-0000-000000000011','LIKE');
 
-select 'V1 with vetting off a right swipe still joins instantly' as test,
+-- 31 removed the instant path entirely: vet_new_joiners no longer decides
+-- whether the trip is asked, because the trip is always asked. A right swipe
+-- is a request whatever the flag says.
+select 'V1 vetting off no longer means instant joining' as test,
+       (select count(*) = 0 from public.trip_members
+         where group_id='81000000-0000-0000-0000-000000000011'
+           and member_id='82000000-0000-0000-0000-000000000012') as passed;
+
+select 'V1b the request is waiting on the trip' as test,
+       (select status = 'PENDING' from public.trip_invites
+         where group_id='81000000-0000-0000-0000-000000000011'
+           and solo_id='82000000-0000-0000-0000-000000000012') as passed;
+
+select public.test_trip_accepts('81000000-0000-0000-0000-000000000011');
+
+select 'V1c approving boards them' as test,
        (select count(*) = 1 from public.trip_members
          where group_id='81000000-0000-0000-0000-000000000011'
            and member_id='82000000-0000-0000-0000-000000000012') as passed;
@@ -277,7 +331,15 @@ update public.profiles set full_name='Late', profile_type='SOLO', age=24, is_onb
 insert into public.swipes (swiper_id, target_id, direction)
 values ('85000000-0000-0000-0000-000000000015','81000000-0000-0000-0000-000000000011','LIKE');
 
-select 'V7 turning vetting off restores instant joining' as test,
+-- Turning the flag off no longer restores instant joining; nothing does.
+select 'V7 vetting off still routes through the trip' as test,
+       (select count(*) = 0 from public.trip_members
+         where group_id='81000000-0000-0000-0000-000000000011'
+           and member_id='85000000-0000-0000-0000-000000000015') as passed;
+
+select public.test_trip_accepts('81000000-0000-0000-0000-000000000011');
+
+select 'V7b and approving boards them' as test,
        (select count(*) = 1 from public.trip_members
          where group_id='81000000-0000-0000-0000-000000000011'
            and member_id='85000000-0000-0000-0000-000000000015') as passed;

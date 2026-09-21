@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — two corrections to the moderation layer.
+-- RoamSquad — two corrections to the moderation layer.
 --
 -- 1. The "Blocked travelers" screen could never list anyone: the profiles
 --    SELECT policy hides exactly the rows a blocked list is made of, so the

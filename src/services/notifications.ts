@@ -57,7 +57,7 @@ export async function configureAndroidChannel(): Promise<void> {
  * simulator, a missing project id — and never throws: failing to register for
  * push is not a reason to break signing in.
  */
-export async function registerForPush(userId: string): Promise<string | null> {
+export async function registerForPush(): Promise<string | null> {
   try {
     await configureAndroidChannel();
 
@@ -86,15 +86,15 @@ export async function registerForPush(userId: string): Promise<string | null> {
     const token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
     if (!token) return null;
 
-    await supabase.from('push_tokens').upsert(
-      {
-        token,
-        profile_id: userId,
-        platform: Platform.OS === 'ios' ? 'ios' : 'android',
-        last_seen_at: new Date().toISOString(),
-      },
-      { onConflict: 'token' },
-    );
+    // Not a direct upsert: when this phone previously belonged to another
+    // account the row is theirs, the UPDATE arm fails the RLS policy, and the
+    // token stays attached to them — so they keep receiving this user's
+    // matches. register_push_token reassigns it instead.
+    const { error } = await supabase.rpc('register_push_token', {
+      p_token: token,
+      p_platform: Platform.OS === 'ios' ? 'ios' : 'android',
+    });
+    if (error) throw error;
 
     return token;
   } catch (error) {
@@ -116,14 +116,19 @@ export async function unregisterPush(): Promise<void> {
 
     const token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
     if (!token) return;
-    await supabase.from('push_tokens').delete().eq('token', token);
+    await supabase.rpc('unregister_push_token', { p_token: token });
   } catch (error) {
     if (__DEV__) console.warn('[push] unregister skipped', error);
   }
 }
 
 export type NotificationTarget =
-  | { screen: 'Chat'; matchId: string }
+  | {
+      screen: 'Chat';
+      matchId: string;
+      /** Absent on notifications queued before the deep-link payload landed. */
+      partner: { id: string; name: string; avatar: string | null } | null;
+    }
   | { screen: 'Trip'; groupId: string }
   | { screen: 'TripVotes' }
   | { screen: 'Matches' };
@@ -134,7 +139,17 @@ export function targetFromNotification(data: unknown): NotificationTarget | null
   const payload = data as Record<string, unknown>;
 
   if (payload.screen === 'Chat' && typeof payload.matchId === 'string') {
-    return { screen: 'Chat', matchId: payload.matchId };
+    // Older queued notifications carry only the match id; those still route to
+    // the Messages list rather than failing to open anything.
+    const partner =
+      typeof payload.partnerId === 'string'
+        ? {
+            id: payload.partnerId,
+            name: typeof payload.partnerName === 'string' ? payload.partnerName : 'Traveller',
+            avatar: typeof payload.partnerAvatar === 'string' ? payload.partnerAvatar : null,
+          }
+        : null;
+    return { screen: 'Chat', matchId: payload.matchId, partner };
   }
   if (payload.screen === 'Trip' && typeof payload.groupId === 'string') {
     return { screen: 'Trip', groupId: payload.groupId };

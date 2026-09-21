@@ -398,7 +398,7 @@ export function EmailAuthSheet({
               hitSlop={8}
             >
               <Text className="text-sm text-ink-500">
-                {signup ? 'Already have an account? ' : 'New to RoamMate? '}
+                {signup ? 'Already have an account? ' : 'New to RoamSquad? '}
                 <Text className="font-semibold text-brand-700">
                   {signup ? 'Log in' : 'Create an account'}
                 </Text>
@@ -465,7 +465,7 @@ function friendlyAuthError(caught: unknown, signup: boolean): string {
     return 'Too many attempts. Give it a minute and try again.';
   }
   if (m.includes('network') || m.includes('fetch')) {
-    return 'Could not reach RoamMate. Check your connection and try again.';
+    return 'Could not reach RoamSquad. Check your connection and try again.';
   }
   return signup ? 'Could not create your account. Please try again.' : 'Could not log you in. Please try again.';
 }

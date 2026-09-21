@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — the paid tier.
+-- RoamSquad — the paid tier.
 --
 -- Entitlement is decided server-side and enforced in the database. A client
 -- that decides for itself whether it is subscribed is a client that can be
@@ -101,7 +101,7 @@ begin
 
   if public.likes_used_today(new.swiper_id) >= public.daily_like_allowance() then
     raise exception 'DAILY_LIKE_LIMIT'
-      using hint = 'Upgrade to RoamMate+ for unlimited likes';
+      using hint = 'Upgrade to RoamSquad+ for unlimited likes';
   end if;
 
   return new;

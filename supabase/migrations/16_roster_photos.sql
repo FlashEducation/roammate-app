@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — a roster member's photos, not just their thumbnail.
+-- RoamSquad — a roster member's photos, not just their thumbnail.
 --
 -- trip_roster_preview returned one avatar per person, so "Who's going" showed
 -- a 46pt circle and nothing else however many pictures somebody had uploaded.

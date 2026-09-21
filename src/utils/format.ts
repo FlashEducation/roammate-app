@@ -78,10 +78,11 @@ export function formatClockTime(value: string | null): string {
   return `${hour12}:${minutes} ${suffix}`;
 }
 
+/** Avatar fallback. An unnamed profile gets a neutral mark, not a character. */
 export function initialsFor(name: string | null): string {
-  if (!name) return '🌍';
+  if (!name) return '\u2014';
   const parts = name.trim().split(/\s+/).slice(0, 2);
-  return parts.map((part) => part.charAt(0).toUpperCase()).join('') || '🌍';
+  return parts.map((part) => part.charAt(0).toUpperCase()).join('') || '\u2014';
 }
 
 export function pluralize(count: number, singular: string, plural = `${singular}s`): string {

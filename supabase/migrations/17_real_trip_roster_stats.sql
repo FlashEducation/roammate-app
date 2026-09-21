@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — a trip card's numbers stop being decoration.
+-- RoamSquad — a trip card's numbers stop being decoration.
 --
 -- `member_avatars`, `group_size` and `spots_available` were three columns
 -- anybody could write and nothing kept true. The seed filled the first with

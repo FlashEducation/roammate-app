@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — see who is on a trip before joining it.
+-- RoamSquad — see who is on a trip before joining it.
 --
 -- The deck showed a trip's title, dates and an anonymous "+6" stack. But the
 -- decision a solo traveler is actually making is whether to travel with these

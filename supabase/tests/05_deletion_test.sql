@@ -22,6 +22,9 @@ insert into public.swipes (swiper_id, target_id, direction) values
   ('bbbb2222-0000-0000-0000-000000000002','aaaa1111-0000-0000-0000-000000000001','LIKE'),
   ('cccc3333-0000-0000-0000-000000000003','aaaa1111-0000-0000-0000-000000000001','LIKE');
 
+-- Since 31 the trip has to agree before anyone is aboard.
+select public.test_trip_accepts('aaaa1111-0000-0000-0000-000000000001');
+
 set role authenticated;
 set app.current_user_id = 'bbbb2222-0000-0000-0000-000000000002';
 select public.add_trip_expense('aaaa1111-0000-0000-0000-000000000001','Ferry',3000,

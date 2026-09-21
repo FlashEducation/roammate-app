@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 /**
- * The RoamMate mark: a cyan suitcase carrying a plane, inside a navy disc.
+ * The RoamSquad mark: a cyan suitcase carrying a plane, inside a navy disc.
  *
  * Drawn as vector rather than shipped as a bitmap so it stays sharp at every
  * size the app uses it — a 28pt header tile and a 96pt login lockup come from
@@ -79,7 +79,7 @@ export function Logo({
     <View className="flex-row items-center">
       <LogoMark size={mark} />
       <View className="ml-3">
-        <Text className={`${title} font-extrabold tracking-tight ${titleColor}`}>RoamMate</Text>
+        <Text className={`${title} font-extrabold tracking-tight ${titleColor}`}>RoamSquad</Text>
         {showTagline ? (
           <Text className={`text-xs font-medium ${taglineColor}`}>Travel Better, Together</Text>
         ) : null}

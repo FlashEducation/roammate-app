@@ -43,7 +43,10 @@ export type ProfileRow = {
   /** Total travelers the trip is for, organizer included. The one an organizer sets. */
   trip_capacity: number | null;
   /** GROUP only. When on, a right swipe becomes a request the trip votes on. */
+  /** Vestigial since 31: a trip is always asked. Kept so old rows read. */
   vet_new_joiners: boolean;
+  /** GROUP only: yeses a join request needs, clamped to who can answer. */
+  approvals_required: number;
   /** SOLO only: when this traveler is free. Used to rank the deck by fit. */
   available_from: string | null;
   available_to: string | null;
@@ -76,12 +79,37 @@ export type MessageRow = {
   /** Exactly one of match_id / group_id is set. */
   match_id: string | null;
   group_id: string | null;
-  sender_id: string;
+  /** Null on a join poll: nobody wrote it. */
+  sender_id: string | null;
   content: string;
   /** Set when the sender took the message back; content is then empty. */
   deleted_at: string | null;
+  /**
+   * Set when this row is a join poll rather than something somebody wrote.
+   * Render it from `join_poll(invite_id)` so the tally stays live.
+   */
+  invite_id: string | null;
   created_at: string;
 };
+
+export type JoinPollRow = {
+  invite_id: string;
+  group_id: string;
+  solo_id: string;
+  solo_name: string | null;
+  solo_avatar: string | null;
+  status: 'PENDING' | 'APPROVED' | 'DECLINED' | 'EXPIRED' | 'CANCELLED';
+  /** Yeses so far from people still aboard. */
+  approvals: number;
+  /** Yeses needed, already clamped to the people who can answer. */
+  bar: number;
+  /** This viewer's own answer, or null if they have not voted. */
+  my_vote: boolean | null;
+  can_vote: boolean;
+  is_navigator: boolean;
+};
+
+export type TripMemberRole = 'CREW' | 'NAVIGATOR';
 
 export type TripMemberLinkRow = {
   group_id: string;
@@ -124,6 +152,8 @@ export type TripMemberRow = {
   avatar_url: string | null;
   phone_verified: boolean;
   is_organizer: boolean;
+  /** Settles join requests alone. The organizer always is one. */
+  is_navigator: boolean;
   joined_at: string;
 };
 
@@ -138,6 +168,8 @@ export type RosterMemberRow = {
   destinations: string[];
   phone_verified: boolean;
   is_organizer: boolean;
+  /** Settles join requests alone. The organizer always is one. */
+  is_navigator: boolean;
   joined_at: string;
 };
 
@@ -253,10 +285,13 @@ export type Database = {
       };
       messages: {
         Row: MessageRow;
-        Insert: Omit<MessageRow, 'id' | 'created_at' | 'deleted_at'> & {
+        // invite_id is omitted on everything the app sends: a poll is posted by
+        // a database trigger, never by a client.
+        Insert: Omit<MessageRow, 'id' | 'created_at' | 'deleted_at' | 'invite_id'> & {
           id?: string;
           created_at?: string;
           deleted_at?: string | null;
+          invite_id?: string | null;
         };
         Update: Partial<MessageRow>;
         Relationships: [];
@@ -435,6 +470,26 @@ export type Database = {
       };
       delete_my_account: {
         Args: Record<never, never>;
+        Returns: undefined;
+      };
+      join_poll: {
+        Args: { p_invite_id: string };
+        Returns: JoinPollRow[];
+      };
+      swipe_join_poll: {
+        Args: { p_invite_id: string; p_right: boolean };
+        Returns: JoinPollRow['status'];
+      };
+      set_trip_member_role: {
+        Args: { p_group_id: string; p_member_id: string; p_navigator: boolean };
+        Returns: TripMemberRole;
+      };
+      register_push_token: {
+        Args: { p_token: string; p_platform: 'ios' | 'android' };
+        Returns: undefined;
+      };
+      unregister_push_token: {
+        Args: { p_token: string };
         Returns: undefined;
       };
     };

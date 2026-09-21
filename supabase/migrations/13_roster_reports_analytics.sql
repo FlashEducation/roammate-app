@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — three gaps that only show up once a trip has people in it.
+-- RoamSquad — three gaps that only show up once a trip has people in it.
 --
 --   * an organizer could not remove anyone from their own trip, so the first
 --     time a trip went wrong there was nothing to do about it;

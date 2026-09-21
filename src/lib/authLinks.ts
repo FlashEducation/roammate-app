@@ -8,7 +8,7 @@ import { supabase } from '@/lib/supabase';
  * Supabase sends recovery and confirmation links as `roammate://reset#...`,
  * with the tokens in the URL *fragment* rather than the query — deliberately,
  * so they never reach a server's logs. Nothing in the app read them, so the
- * link opened RoamMate and then sat there: signed out, with the tokens on the
+ * link opened RoamSquad and then sat there: signed out, with the tokens on the
  * doorstep.
  *
  * Both shapes are handled. Older projects send `access_token` and

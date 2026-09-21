@@ -71,8 +71,8 @@ export function PendingVotesBanner() {
         </Text>
         <Text className="mt-0.5 text-xs text-ink-500">
           {mine
-            ? 'Nobody joins until everyone aboard has agreed.'
-            : 'Your trip cannot add them until everyone aboard agrees.'}
+            ? 'Nobody joins until your trip has enough yeses.'
+            : 'Answer in the trip chat — your yes counts toward letting them in.'}
         </Text>
       </View>
       <Ionicons name="chevron-forward" size={18} color={colors.muted} />

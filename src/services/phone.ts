@@ -30,7 +30,7 @@ function friendlyMessage(message: string): string {
     return 'Too many attempts. Wait a minute before asking for another code.';
   }
   if (text.includes('already registered') || text.includes('already been')) {
-    return 'That number is already on another RoamMate account.';
+    return 'That number is already on another RoamSquad account.';
   }
   if (text.includes('invalid') && text.includes('phone')) {
     return 'That does not look like a number we can text. Check the country code.';

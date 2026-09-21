@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — Boost stops being self-service.
+-- RoamSquad — Boost stops being self-service.
 --
 -- The same mistake as the Verified badge, found by grepping for the shape of
 -- it after 18. 08 wrote:

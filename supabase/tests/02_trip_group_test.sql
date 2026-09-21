@@ -21,10 +21,20 @@ update public.profiles set full_name='Solo1', profile_type='SOLO', age=30, is_on
 update public.profiles set full_name='Solo2', profile_type='SOLO', age=31, is_onboarded=true where id='cccccccc-0000-0000-0000-000000000003';
 update public.profiles set full_name='Solo3', profile_type='SOLO', age=32, is_onboarded=true where id='dddddddd-0000-0000-0000-000000000004';
 
--- Two of them join the trip.
+-- Two of them ask to join, and the organizer lets them in. Since 31 a swipe
+-- alone does not put anybody on a roster: the trip has to agree first, and the
+-- organizer is a Navigator of their own trip, so one yes settles each request.
 insert into public.swipes (swiper_id, target_id, direction) values
   ('bbbbbbbb-0000-0000-0000-000000000002','aaaaaaaa-0000-0000-0000-000000000001','LIKE'),
   ('cccccccc-0000-0000-0000-000000000003','aaaaaaaa-0000-0000-0000-000000000001','LIKE');
+
+set role authenticated;
+set app.current_user_id = 'aaaaaaaa-0000-0000-0000-000000000001';
+select public.vote_on_trip_invite(id, true)
+from public.trip_invites
+where group_id = 'aaaaaaaa-0000-0000-0000-000000000001' and status = 'PENDING';
+reset role;
+reset app.current_user_id;
 
 select 'G1 joining the trip adds both to the roster' as test,
        (select count(*) = 2 from public.trip_members where group_id='aaaaaaaa-0000-0000-0000-000000000001') as passed;
@@ -42,7 +52,9 @@ values ('aaaaaaaa-0000-0000-0000-000000000001','bbbbbbbb-0000-0000-0000-00000000
 
 set app.current_user_id = 'cccccccc-0000-0000-0000-000000000003';
 select 'G4 another member reads the group message' as test,
-       (select count(*) = 1 from public.messages where group_id='aaaaaaaa-0000-0000-0000-000000000001') as passed;
+       (select count(*) = 1 from public.messages
+         where group_id='aaaaaaaa-0000-0000-0000-000000000001'
+           and invite_id is null) as passed;
 
 set app.current_user_id = 'dddddddd-0000-0000-0000-000000000004';
 select 'G5 a non-member cannot read the trip thread' as test,

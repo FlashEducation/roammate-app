@@ -54,6 +54,9 @@ select 'F5 destination search stays free' as test,
 reset role;
 insert into public.swipes (swiper_id, target_id, direction)
 values ('d3d3d3d3-0000-0000-0000-000000000004','d0d0d0d0-0000-0000-0000-000000000001','LIKE');
+
+-- Since 31 the trip has to agree before anyone is aboard.
+select public.test_trip_accepts('d0d0d0d0-0000-0000-0000-000000000001');
 set role authenticated;
 
 set app.current_user_id = 'd1d1d1d1-0000-0000-0000-000000000002';
@@ -83,6 +86,9 @@ reset role;
 insert into public.swipes (swiper_id, target_id, direction)
 values ('d1d1d1d1-0000-0000-0000-000000000002','d2d2d2d2-0000-0000-0000-000000000003','LIKE'),
        ('d2d2d2d2-0000-0000-0000-000000000003','d1d1d1d1-0000-0000-0000-000000000002','LIKE');
+
+-- Since 31 the trip has to agree before anyone is aboard.
+select public.test_trip_accepts('d0d0d0d0-0000-0000-0000-000000000001');
 set role authenticated;
 set app.current_user_id = 'd2d2d2d2-0000-0000-0000-000000000003';
 insert into public.messages (match_id, sender_id, content)

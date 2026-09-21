@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — the app prices in dollars.
+-- RoamSquad — the app prices in dollars.
 --
 -- Expenses defaulted to EUR. Only the default changes here; existing rows keep
 -- whatever currency they were recorded in, because relabelling an amount that

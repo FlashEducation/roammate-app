@@ -1,7 +1,7 @@
 /**
  * Calling codes for the phone-verification step.
  *
- * Not an exhaustive list of every country — it covers the places RoamMate's
+ * Not an exhaustive list of every country — it covers the places RoamSquad's
  * travelers come from and go to, and the picker lets anyone type a code that
  * is not here. `flag` is the regional-indicator pair, which renders as the flag
  * emoji on both platforms without shipping any images.

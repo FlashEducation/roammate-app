@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — shared costs.
+-- RoamSquad — shared costs.
 --
 -- "Split the costs" is the tagline, but there was no way to split anything, so
 -- the moment a group needed to settle up they left for Splitwise or WhatsApp.

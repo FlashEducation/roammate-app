@@ -4,7 +4,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 /**
- * What RoamMate ships that it did not make.
+ * What RoamSquad ships that it did not make.
  *
  * Not decoration: the world map behind the sign-in header is CC BY 4.0, and
  * that licence requires the credit to reach the people who see the map. This
@@ -36,7 +36,7 @@ export function CreditsScreen() {
     <SafeAreaView className="flex-1 bg-white" edges={['bottom']}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
         <Text className="text-sm leading-5 text-ink-500">
-          RoamMate is built on work by other people. This is theirs.
+          RoamSquad is built on work by other people. This is theirs.
         </Text>
 
         {CREDITS.map((c) => (

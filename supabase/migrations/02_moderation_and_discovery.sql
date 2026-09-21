@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — moderation (block / report) and discovery helpers.
+-- RoamSquad — moderation (block / report) and discovery helpers.
 -- App Store Guideline 1.2 requires blocking, reporting and the ability to
 -- remove your own account; the tables here back the first two.
 -- ============================================================================

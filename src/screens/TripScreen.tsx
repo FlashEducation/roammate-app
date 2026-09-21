@@ -16,6 +16,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ChatInput } from '@/components/chat/ChatInput';
+import { JoinPollCard } from '@/components/chat/JoinPollCard';
 import { MessageBubble } from '@/components/chat/MessageBubble';
 import { TripCosts } from '@/components/trip/TripCosts';
 import { Avatar } from '@/components/ui/Avatar';
@@ -350,6 +351,13 @@ export function TripScreen() {
               keyExtractor={(item) => item.id}
               contentContainerStyle={{ padding: 16, paddingBottom: 8 }}
               renderItem={({ item }) => {
+                // A join request posts itself into this thread. Nobody wrote
+                // it, so it is not a bubble, has no author line, and cannot be
+                // retracted.
+                if (item.invite_id) {
+                  return <JoinPollCard inviteId={item.invite_id} />;
+                }
+
                 const mine = item.sender_id === userId;
                 return (
                   <Pressable

@@ -21,7 +21,7 @@ We do not sell personal data and we do not run third-party advertising SDKs.
 ## What is public
 
 Your name, age, photo, bio, travel styles, destinations and budget range are
-visible to other signed-in RoamMate users. Your email address is not.
+visible to other signed-in RoamSquad users. Your email address is not.
 
 ## Retention and deletion
 
@@ -37,7 +37,7 @@ erase your data. Contact {SUPPORT_EMAIL}.
 
 ## Children
 
-RoamMate is for people 18 and over. We do not knowingly collect data from anyone
+RoamSquad is for people 18 and over. We do not knowingly collect data from anyone
 under 18; accounts found to be underage are removed.
 
 ## Contact

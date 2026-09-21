@@ -39,7 +39,19 @@ function NotificationRouter() {
       if (!target) return;
 
       if (target.screen === 'Chat') {
-        navigation.navigate('Main', { screen: 'Messages' });
+        // The whole point of a message notification is to land the reader back
+        // in the conversation, so go straight there when the payload carries
+        // who it is with. Older notifications without that fall back to the list.
+        if (target.partner) {
+          navigation.navigate('Chat', {
+            matchId: target.matchId,
+            partnerId: target.partner.id,
+            partnerName: target.partner.name,
+            partnerAvatar: target.partner.avatar,
+          });
+        } else {
+          navigation.navigate('Main', { screen: 'Messages' });
+        }
         return;
       }
       if (target.screen === 'Trip') {
@@ -63,7 +75,25 @@ function NotificationRouter() {
       if (response) goTo(response.notification.request.content.data);
     });
 
-    return () => subscription.remove();
+    // A message for the chat already on screen is redundant: useChat renders
+    // it live, so the banner would cover the very thread it points at.
+    const activeMatchId = (): string | null => {
+      let route: any = navigation.getState?.();
+      while (route?.routes) route = route.routes[route.index ?? 0];
+      return route?.name === 'Chat' ? (route.params?.matchId ?? null) : null;
+    };
+
+    const received = Notifications.addNotificationReceivedListener((notification) => {
+      const target = targetFromNotification(notification.request.content.data);
+      if (target?.screen === 'Chat' && target.matchId === activeMatchId()) {
+        void Notifications.dismissNotificationAsync(notification.request.identifier);
+      }
+    });
+
+    return () => {
+      subscription.remove();
+      received.remove();
+    };
   }, [navigation]);
 
   return null;

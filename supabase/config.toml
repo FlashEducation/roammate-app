@@ -53,6 +53,17 @@ enable_confirmations = false
 enable_signup = true
 enable_confirmations = true
 
+# The message people actually receive. Supabase's default is a bare
+# "Your code is 123456" with no brand anywhere in it — which is worse than it
+# looks: a recipient with several apps open cannot tell which one sent it, and
+# carriers filter unbranded A2P traffic more readily. It must also match the
+# sample messages registered with the A2P campaign, because carriers compare
+# real traffic against those samples.
+#
+# Set the same string in the dashboard: Authentication -> Providers -> Phone.
+# This key only configures the local stack.
+template = "Your RoamSquad verification code is {{ .Code }}. Never share it with anyone."
+
 # GoTrue disables phone auth outright unless *some* provider is configured, even
 # when every number in use is a test number. These credentials are deliberately
 # fake: with [auth.sms.test_otp] set, the codes below are matched locally and

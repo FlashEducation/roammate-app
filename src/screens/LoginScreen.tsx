@@ -377,7 +377,7 @@ export function LoginScreen() {
           </View>
           <View className="ml-4">
             <Text className="text-[34px] font-extrabold leading-[38px] text-white">
-              RoamMate
+              RoamSquad
             </Text>
             <Text className="text-[15px] text-white/85">Travel Better, Together</Text>
           </View>
@@ -486,7 +486,7 @@ export function LoginScreen() {
             >
               Privacy Policy
             </Text>
-            . RoamMate is 18+.
+            . RoamSquad is 18+.
           </Text>
         </View>
       </SafeAreaView>

@@ -93,7 +93,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Only once there is a profile — registering for a half-built account
       // would notify somebody who cannot yet be matched with.
       if (row?.is_onboarded) {
-        void registerForPush(userId);
+        void registerForPush();
       }
 
       return row;

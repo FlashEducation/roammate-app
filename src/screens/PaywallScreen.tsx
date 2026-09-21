@@ -63,7 +63,7 @@ export function PaywallScreen() {
     // Store Connect and Play Console, which cannot be stubbed here.
     Alert.alert(
       'Not connected yet',
-      `In-app purchase needs the RoamMate+ product set up in App Store Connect and a receipt-validation endpoint. Until then, entitlements are granted server-side.\n\nQuestions: ${SUPPORT_EMAIL}`,
+      `In-app purchase needs the RoamSquad+ product set up in App Store Connect and a receipt-validation endpoint. Until then, entitlements are granted server-side.\n\nQuestions: ${SUPPORT_EMAIL}`,
     );
   };
 
@@ -81,10 +81,10 @@ export function PaywallScreen() {
         </View>
 
         <ScrollView contentContainerStyle={{ paddingHorizontal: 28, paddingBottom: 16 }}>
-          <Text className="mt-2 text-4xl font-extrabold text-white">RoamMate+</Text>
+          <Text className="mt-2 text-4xl font-extrabold text-white">RoamSquad+</Text>
           <Text className="mt-2 text-base leading-6 text-white/70">
             {params?.reason === 'likes'
-              ? "You're out of likes for today. RoamMate+ removes the limit."
+              ? "You're out of likes for today. RoamSquad+ removes the limit."
               : 'Travel further, match faster.'}
           </Text>
 

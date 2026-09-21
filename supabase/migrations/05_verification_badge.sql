@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — surface phone verification without leaking phone numbers.
+-- RoamSquad — surface phone verification without leaking phone numbers.
 --
 -- Every traveler verifies a phone number before reaching the deck, but that
 -- fact lives in auth.users, which only the owner and the service role can

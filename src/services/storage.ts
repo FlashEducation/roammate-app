@@ -60,7 +60,7 @@ function toPicked(asset: ImagePicker.ImagePickerAsset): PickedImage {
 export async function pickAvatar(): Promise<PickedImage | null> {
   const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!permission.granted) {
-    throw new Error('RoamMate needs photo access to set your profile picture.');
+    throw new Error('RoamSquad needs photo access to set your profile picture.');
   }
 
   const result = await ImagePicker.launchImageLibraryAsync({
@@ -84,7 +84,7 @@ export async function pickAvatar(): Promise<PickedImage | null> {
 export async function pickPhotos(limit: number): Promise<PickedImage[]> {
   const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!permission.granted) {
-    throw new Error('RoamMate needs photo access to add pictures to your profile.');
+    throw new Error('RoamSquad needs photo access to add pictures to your profile.');
   }
 
   const result = await ImagePicker.launchImageLibraryAsync({

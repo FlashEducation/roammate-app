@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — initial schema
+-- RoamSquad — initial schema
 -- Profiles, swipes, matches, messages + RLS + the match-making trigger.
 -- ============================================================================
 
@@ -167,7 +167,7 @@ $$;
 -- ---------------------------------------------------------------------------
 -- Match-making trigger
 --
---   SOLO -> GROUP : a right swipe is a request to join, and RoamMate treats it
+--   SOLO -> GROUP : a right swipe is a request to join, and RoamSquad treats it
 --                   as an instant match so the traveler can talk to the crew.
 --   SOLO -> SOLO  : a match is created only when the like is reciprocated.
 --   GROUP -> *    : rejected. Groups never swipe; solos initiate.

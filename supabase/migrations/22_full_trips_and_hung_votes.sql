@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — a full trip stays full, a vote cannot hang, and the organizer
+-- RoamSquad — a full trip stays full, a vote cannot hang, and the organizer
 -- runs their trip.
 --
 -- Three things, each proved on a throwaway database before this was written:

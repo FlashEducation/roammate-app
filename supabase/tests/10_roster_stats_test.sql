@@ -34,6 +34,9 @@ insert into public.swipes (swiper_id, target_id, direction) values
   ('5b5b5b5b-0000-0000-0000-000000000002','5a5a5a5a-0000-0000-0000-000000000001','LIKE'),
   ('5c5c5c5c-0000-0000-0000-000000000003','5a5a5a5a-0000-0000-0000-000000000001','LIKE');
 
+-- Since 31 the trip has to agree before anyone is aboard.
+select public.test_trip_accepts('5a5a5a5a-0000-0000-0000-000000000001');
+
 select 'S2 the stack is the real members, in joining order' as test,
        (select member_avatars = array['https://x/one.jpg','https://x/two.jpg']
           from public.profiles where id='5a5a5a5a-0000-0000-0000-000000000001') as passed;

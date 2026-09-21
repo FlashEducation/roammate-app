@@ -8,7 +8,9 @@ insert into auth.users (id,email) values
   ('f3000000-0000-0000-0000-000000000003','fb@t'),
   ('f4000000-0000-0000-0000-000000000004','fc@t'),
   ('f5000000-0000-0000-0000-000000000005','fd@t');
-update public.profiles set full_name='FullCrew',profile_type='GROUP',trip_capacity=2,trip_title='Full Trip',is_onboarded=true where id='f1000000-0000-0000-0000-000000000001';
+-- A hung vote only exists when the bar is everyone, so this trip asks for
+-- unanimity. The bar is clamped to the people who can answer.
+update public.profiles set full_name='FullCrew',profile_type='GROUP',trip_capacity=2,trip_title='Full Trip',is_onboarded=true,approvals_required=50 where id='f1000000-0000-0000-0000-000000000001';
 update public.profiles set full_name='FA',profile_type='SOLO',age=30,is_onboarded=true where id='f2000000-0000-0000-0000-000000000002';
 update public.profiles set full_name='FB',profile_type='SOLO',age=30,is_onboarded=true where id='f3000000-0000-0000-0000-000000000003';
 update public.profiles set full_name='FC',profile_type='SOLO',age=30,is_onboarded=true where id='f4000000-0000-0000-0000-000000000004';
@@ -16,6 +18,9 @@ update public.profiles set full_name='FD',profile_type='SOLO',age=30,is_onboarde
 
 -- One seat beside the organizer. FA takes it.
 insert into public.swipes(swiper_id,target_id,direction) values ('f2000000-0000-0000-0000-000000000002','f1000000-0000-0000-0000-000000000001','LIKE');
+
+-- The trip has to agree before a seat is taken.
+select public.test_trip_accepts('f1000000-0000-0000-0000-000000000001');
 select 'F1 the last seat is taken' as test,
        (select spots_available = 0 from public.profiles where id='f1000000-0000-0000-0000-000000000001') as passed;
 
@@ -45,8 +50,12 @@ begin
     if sqlerrm <> 'This trip is full' then raise; end if;
   end;
 end $$;
+-- Scoped to the traveler just proposed: since 31 an ordinary join leaves an
+-- approved invite behind, so "no invites at all" is no longer the question.
 select 'F4 a full trip cannot propose anyone either' as test,
-       (select count(*) = 0 from public.trip_invites where group_id='f1000000-0000-0000-0000-000000000001') as passed;
+       (select count(*) = 0 from public.trip_invites
+         where group_id='f1000000-0000-0000-0000-000000000001'
+           and solo_id='f4000000-0000-0000-0000-000000000004') as passed;
 
 -- A seat frees; the trip is back in the deck and joinable.
 update public.profiles set trip_capacity = 4 where id='f1000000-0000-0000-0000-000000000001';
@@ -55,6 +64,9 @@ select 'F5 freeing a seat puts the trip back in the deck' as test,
        (select count(*) = 1 from public.discover_profiles('GROUP',50,0) where id='f1000000-0000-0000-0000-000000000001') as passed;
 reset role;
 insert into public.swipes(swiper_id,target_id,direction) values ('f3000000-0000-0000-0000-000000000003','f1000000-0000-0000-0000-000000000001','LIKE');
+
+-- The trip has to agree before a seat is taken.
+select public.test_trip_accepts('f1000000-0000-0000-0000-000000000001');
 select 'F6 and the join goes through' as test,
        (select count(*) = 2 from public.trip_members where group_id='f1000000-0000-0000-0000-000000000001') as passed;
 
@@ -62,19 +74,29 @@ select 'F6 and the join goes through' as test,
 -- Hung votes. Two aboard (FA, FB). Organizer proposes FC.
 -- ---------------------------------------------------------------------------
 insert into public.swipes(swiper_id,target_id,direction) values ('f1000000-0000-0000-0000-000000000001','f4000000-0000-0000-0000-000000000004','LIKE');
+
 set role authenticated; set app.current_user_id='f2000000-0000-0000-0000-000000000002';
 select public.vote_on_trip_invite((select id from public.trip_invites where solo_id='f4000000-0000-0000-0000-000000000004'),true) into temp hv1;
 reset role;
 select 'H1 one of two yeses: still pending' as test,
        (select status='PENDING' from public.trip_invites where solo_id='f4000000-0000-0000-0000-000000000004') as passed;
 
--- FB, who never voted, leaves. Everyone remaining has agreed.
+-- FB, who never voted, leaves. Every traveler remaining has agreed — but since
+-- 32 the organizer counts too, so the question is theirs to close.
 delete from public.trip_members where member_id='f3000000-0000-0000-0000-000000000003';
-select 'H2 the last non-voter leaving settles the vote' as test,
+select 'H2 a non-voter leaving is not enough on its own' as test,
+       (select status='PENDING' from public.trip_invites where solo_id='f4000000-0000-0000-0000-000000000004') as passed;
+
+set role authenticated; set app.current_user_id='f1000000-0000-0000-0000-000000000001';
+select public.vote_on_trip_invite((select id from public.trip_invites where solo_id='f4000000-0000-0000-0000-000000000004'), true) into temp hv2;
+reset role; reset app.current_user_id;
+
+select 'H2b the organizer closes it' as test,
        (select status='APPROVED' from public.trip_invites where solo_id='f4000000-0000-0000-0000-000000000004') as passed;
 
 -- The organizer can withdraw a proposal; nobody else can.
 insert into public.swipes(swiper_id,target_id,direction) values ('f1000000-0000-0000-0000-000000000001','f5000000-0000-0000-0000-000000000005','LIKE');
+
 set role authenticated; set app.current_user_id='f2000000-0000-0000-0000-000000000002';
 do $$
 begin
@@ -92,8 +114,13 @@ reset role;
 select 'H4 the organizer can' as test,
        (select status='CANCELLED' from public.trip_invites where solo_id='f5000000-0000-0000-0000-000000000005') as passed;
 
--- A proposal nobody answers lapses instead of blocking the trip forever.
-insert into public.swipes(swiper_id,target_id,direction) values ('f1000000-0000-0000-0000-000000000001','f3000000-0000-0000-0000-000000000003','LIKE');
+-- A proposal nobody answers lapses instead of blocking the trip forever. FB
+-- left above, so the trip reopens the question — the earlier swipe row is
+-- still there, so the invite is recreated directly rather than re-swiped.
+delete from public.trip_invites where solo_id='f3000000-0000-0000-0000-000000000003';
+insert into public.trip_invites (group_id, solo_id)
+values ('f1000000-0000-0000-0000-000000000001','f3000000-0000-0000-0000-000000000003');
+
 update public.trip_invites set expires_at = now() - interval '1 minute' where solo_id='f3000000-0000-0000-0000-000000000003' and status='PENDING';
 set role authenticated; set app.current_user_id='f2000000-0000-0000-0000-000000000002';
 select 'H5 a lapsed proposal is not shown as something to decide' as test,

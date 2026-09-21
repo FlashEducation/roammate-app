@@ -43,9 +43,24 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'Function is not configured' }, 500);
   }
 
-  // The queue is service-role only, so the caller must present that key.
-  const auth = req.headers.get('Authorization') ?? '';
-  if (!auth.includes(serviceRoleKey)) {
+  // Who may ask for the queue to be drained.
+  //
+  // DRAIN_SECRET is the credential the scheduler uses. It is preferred over
+  // the service-role key for two reasons: the platform injects a different
+  // value as SUPABASE_SERVICE_ROLE_KEY depending on whether the project is on
+  // legacy or new-style API keys, so matching it from outside is guesswork;
+  // and a scheduler that only needs to say "drain now" should not be carrying
+  // a key that grants full database access if it ever leaks.
+  //
+  // The service-role key still works, so an operator can invoke this by hand.
+  const drainSecret = Deno.env.get('DRAIN_SECRET');
+  const presented = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim();
+
+  const authorized =
+    (drainSecret != null && drainSecret !== '' && presented === drainSecret) ||
+    presented === serviceRoleKey;
+
+  if (!authorized) {
     return json({ error: 'Forbidden' }, 403);
   }
 

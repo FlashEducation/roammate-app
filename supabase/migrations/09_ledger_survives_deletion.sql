@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — a shared ledger has to survive someone leaving.
+-- RoamSquad — a shared ledger has to survive someone leaving.
 --
 -- Both sides of an expense cascaded on profile deletion, which quietly
 -- rewrote history for everyone still on the trip:

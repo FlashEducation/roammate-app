@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — give the discovery feed a deterministic order.
+-- RoamSquad — give the discovery feed a deterministic order.
 --
 -- `discover_profiles` sorted on `created_at` alone. That column is not unique:
 -- every profile created in the same transaction shares a timestamp (the seed

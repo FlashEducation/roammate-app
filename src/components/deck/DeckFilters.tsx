@@ -51,7 +51,7 @@ const MONTHS = [
  * Deck filters.
  *
  * Destination search is free — it is how anyone finds anything. Dates and
- * budget are the RoamMate+ filters the paywall advertises, so they are shown
+ * budget are the RoamSquad+ filters the paywall advertises, so they are shown
  * to everyone but locked until the traveler has the tier; the database
  * enforces the same rule, and a free client sending them simply gets the
  * unfiltered deck.
@@ -149,7 +149,7 @@ export function DeckFilters({
                 >
                   <Ionicons name="sparkles" size={11} color={colors.brand} />
                   <Text className="ml-1 text-[10px] font-bold uppercase tracking-wider text-brand-700">
-                    RoamMate+
+                    RoamSquad+
                   </Text>
                 </Pressable>
               ) : null}
@@ -178,7 +178,7 @@ export function DeckFilters({
                 >
                   <Ionicons name="sparkles" size={11} color={colors.brand} />
                   <Text className="ml-1 text-[10px] font-bold uppercase tracking-wider text-brand-700">
-                    RoamMate+
+                    RoamSquad+
                   </Text>
                 </Pressable>
               ) : null}

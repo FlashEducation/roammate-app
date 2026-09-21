@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — the Verified badge stops being self-service.
+-- RoamSquad — the Verified badge stops being self-service.
 --
 -- 05 maintained `profiles.phone_verified` from `auth.users` with a trigger and
 -- then wrote:

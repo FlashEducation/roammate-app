@@ -7,7 +7,8 @@ import { galleryFor, PhotoGallery } from '@/components/ui/PhotoGallery';
 import { Pill } from '@/components/ui/Pill';
 import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { colors } from '@/constants/theme';
-import { tripRosterPreview } from '@/services/trips';
+import { useAuth } from '@/context/AuthContext';
+import { setTripMemberRole, tripRosterPreview } from '@/services/trips';
 import type { ProfileRow, RosterMemberRow } from '@/types/database';
 import { pluralize } from '@/utils/format';
 
@@ -26,6 +27,10 @@ export function TripRosterSheet({
   trip: ProfileRow | null;
   onClose: () => void;
 }) {
+  const { userId } = useAuth();
+  // Only the trip itself appoints, so the controls exist only for them.
+  const iAmOrganizer = Boolean(trip && userId && trip.id === userId);
+  const [busyId, setBusyId] = useState<string | null>(null);
   const [members, setMembers] = useState<RosterMemberRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -137,7 +142,11 @@ export function TripRosterSheet({
                         </View>
 
                         <Text className="mt-0.5 text-xs text-ink-400">
-                          {member.is_organizer ? 'Organizing this trip' : 'Joined'}
+                          {member.is_organizer
+                            ? 'Organizing this trip'
+                            : member.is_navigator
+                              ? 'Navigator · can admit travellers'
+                              : 'Joined'}
                         </Text>
                       </View>
 
@@ -152,6 +161,37 @@ export function TripRosterSheet({
 
                     {open ? (
                       <View className="mt-3 border-t border-brand-200 pt-3">
+                        {iAmOrganizer && !member.is_organizer ? (
+                          <Pressable
+                            accessibilityRole="button"
+                            disabled={busyId === member.id}
+                            onPress={() => {
+                              setBusyId(member.id);
+                              void setTripMemberRole(trip!.id, member.id, !member.is_navigator)
+                                .then(() =>
+                                  setMembers((rows) =>
+                                    rows.map((r) =>
+                                      r.id === member.id
+                                        ? { ...r, is_navigator: !r.is_navigator }
+                                        : r,
+                                    ),
+                                  ),
+                                )
+                                .finally(() => setBusyId(null));
+                            }}
+                            className="mb-3 flex-row items-center justify-center rounded-xl border border-brand-300 py-2.5"
+                          >
+                            <Ionicons
+                              name={member.is_navigator ? 'remove-circle-outline' : 'compass-outline'}
+                              size={16}
+                              color={colors.brand}
+                            />
+                            <Text className="ml-2 text-sm font-semibold text-brand-700">
+                              {member.is_navigator ? 'Stand down as Navigator' : 'Make Navigator'}
+                            </Text>
+                          </Pressable>
+                        ) : null}
+
                         {/*
                           Faces first: the strip is the reason to open the row,
                           and a 46pt circle was never enough to judge by. The

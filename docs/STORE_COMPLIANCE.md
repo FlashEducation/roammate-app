@@ -1,6 +1,6 @@
 # Store compliance checklist
 
-RoamMate carries user-generated content (profiles, photos, chat), so both stores
+RoamSquad carries user-generated content (profiles, photos, chat), so both stores
 apply their UGC rules. This is what is already implemented and what still needs
 a human before submission.
 

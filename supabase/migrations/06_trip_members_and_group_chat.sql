@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — turn a matched trip into a group people actually join.
+-- RoamSquad — turn a matched trip into a group people actually join.
 --
 -- Matching is pairwise: a solo traveler who joins a six-person trip gets a
 -- 1:1 thread with the organizer and never meets the other five. Six travelers

@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — more than one photo, and control over your own messages.
+-- RoamSquad — more than one photo, and control over your own messages.
 --
 --   * a swipe app with one photo per profile gives people almost nothing to
 --     decide on, and the roster made faces matter more still;

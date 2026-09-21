@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — a trip can invite a traveler, and the trip has to agree.
+-- RoamSquad — a trip can invite a traveler, and the trip has to agree.
 --
 -- Until now a GROUP profile could not swipe at all: handle_swipe raised
 -- 'Group profiles cannot swipe'. Discover rendered the deck for everybody

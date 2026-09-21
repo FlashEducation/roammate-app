@@ -74,7 +74,7 @@ export function WhoLikedYouScreen() {
           <Text className="mt-2 text-center text-sm leading-5 text-ink-500">
             {waiting === 0
               ? 'Keep swiping — likes show up here as they arrive.'
-              : 'RoamMate+ shows you who they are, so you can match straight back.'}
+              : 'RoamSquad+ shows you who they are, so you can match straight back.'}
           </Text>
 
           {waiting > 0 ? (

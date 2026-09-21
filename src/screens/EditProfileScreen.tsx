@@ -31,6 +31,13 @@ import { upsertProfile } from '@/services/profiles';
 import { pickAvatar, pickPhotos, uploadAvatar, uploadPhotos } from '@/services/storage';
 import { pluralize } from '@/utils/format';
 
+const APPROVAL_CHOICES = [
+  { value: 1, label: '1' },
+  { value: 2, label: '2' },
+  { value: 3, label: '3' },
+  { value: 50, label: 'Everyone' },
+];
+
 export function EditProfileScreen() {
   const navigation = useNavigation();
   const { userId, profile, setProfile } = useAuth();
@@ -44,7 +51,9 @@ export function EditProfileScreen() {
   const [tripTitle, setTripTitle] = useState(profile?.trip_title ?? '');
   const [tripStart, setTripStart] = useState(profile?.trip_start_date ?? '');
   const [tripEnd, setTripEnd] = useState(profile?.trip_end_date ?? '');
-  const [vetJoiners, setVetJoiners] = useState(profile?.vet_new_joiners ?? false);
+  // 50 stands for "everyone": the database clamps the bar to the number of
+  // people who could answer, so any number past the roster means all of them.
+  const [approvalsRequired, setApprovalsRequired] = useState(profile?.approvals_required ?? 1);
   const [availableFrom, setAvailableFrom] = useState(profile?.available_from ?? '');
   const [availableTo, setAvailableTo] = useState(profile?.available_to ?? '');
   const [capacity, setCapacity] = useState(
@@ -143,7 +152,7 @@ export function EditProfileScreen() {
               // Spots left and the traveler count are counted from the roster
               // against this, in the database — never sent from here.
               trip_capacity: Number.isFinite(parsedCapacity) ? parsedCapacity : null,
-              vet_new_joiners: vetJoiners,
+              approvals_required: approvalsRequired,
               // Only write a complete date; a half-typed one is not a change.
               trip_start_date: /^\d{4}-\d{2}-\d{2}$/.test(tripStart) ? tripStart : null,
               trip_end_date: /^\d{4}-\d{2}-\d{2}$/.test(tripEnd) ? tripEnd : null,
@@ -277,37 +286,42 @@ export function EditProfileScreen() {
               </Text>
 
               {/*
-                Whether the trip vets arrivals as well as invitations. An
-                organizer's own nomination always needs everyone's agreement;
-                this decides whether a traveler swiping right is an arrival or
-                a request.
+                How many yeses a request needs before somebody is aboard. The
+                database clamps this to the people who can actually answer, so
+                a bar higher than the roster simply means everyone.
               */}
-              <Pressable
-                accessibilityRole="switch"
-                accessibilityState={{ checked: vetJoiners }}
-                onPress={() => setVetJoiners((v) => !v)}
-                className="mt-5 flex-row items-center rounded-2xl border border-ink-200 p-4"
-              >
-                <View className="flex-1 pr-3">
-                  <Text className="text-sm font-semibold text-ink-900">
-                    Everyone approves new joiners
-                  </Text>
-                  <Text className="mt-1 text-xs leading-4 text-ink-500">
-                    {vetJoiners
-                      ? 'A right swipe becomes a request your travelers vote on. One no turns it down.'
-                      : 'Travelers join instantly while there are spots left. People you invite still need everyone to agree.'}
-                  </Text>
-                </View>
-                <View
-                  className={`h-7 w-12 justify-center rounded-full px-0.5 ${
-                    vetJoiners ? 'bg-brand-400' : 'bg-ink-200'
-                  }`}
-                >
-                  <View
-                    className={`h-6 w-6 rounded-full bg-white ${vetJoiners ? 'self-end' : 'self-start'}`}
-                  />
-                </View>
-              </Pressable>
+              <Text className="mb-2 mt-6 text-sm font-semibold text-ink-900">
+                Yeses needed to let someone in
+              </Text>
+              <View className="flex-row">
+                {APPROVAL_CHOICES.map((choice) => {
+                  const active = approvalsRequired === choice.value;
+                  return (
+                    <Pressable
+                      key={choice.value}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: active }}
+                      onPress={() => setApprovalsRequired(choice.value)}
+                      className={`mr-2 flex-1 items-center rounded-xl border py-3 ${
+                        active ? 'border-brand-500 bg-brand-50' : 'border-ink-200'
+                      }`}
+                    >
+                      <Text
+                        className={`text-[15px] font-semibold ${
+                          active ? 'text-brand-700' : 'text-ink-500'
+                        }`}
+                      >
+                        {choice.label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+              <Text className="mt-2 text-xs leading-4 text-ink-500">
+                {approvalsRequired >= 50
+                  ? 'Everyone aboard has to agree before a traveller joins.'
+                  : `${approvalsRequired === 1 ? 'One traveller' : `${approvalsRequired} travellers`} saying yes is enough. A Navigator can settle it alone either way.`}
+              </Text>
 
               <View className="mt-4">
                 <DateField label="Start date" value={tripStart} onChange={setTripStart} />

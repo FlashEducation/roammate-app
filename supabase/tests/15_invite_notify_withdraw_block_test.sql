@@ -20,6 +20,10 @@ insert into public.swipes(swiper_id,target_id,direction) values
   ('c5000000-0000-0000-0000-000000000002','c5000000-0000-0000-0000-000000000001','LIKE'),
   ('c5000000-0000-0000-0000-000000000003','c5000000-0000-0000-0000-000000000001','LIKE');
 
+-- Since 31 those swipes are requests, so the trip has to accept before either
+-- traveler is aboard and has a vote to be asked for.
+select public.test_trip_accepts('c5000000-0000-0000-0000-000000000001');
+
 -- ---------------------------------------------------------------------------
 -- 1. Everyone whose agreement is needed is actually asked.
 -- ---------------------------------------------------------------------------
@@ -48,10 +52,20 @@ select 'N4 a trip with nobody aboard notifies nobody' as test,
          where nq.kind = 'TRIP_INVITE'
            and nq.data->>'inviteId' = i.id::text) as passed;
 
--- The organizer hears the outcome, since they have no vote to cast.
+-- The organizer hears the outcome. Since 32 a crew no does not settle anything
+-- on its own -- the bar is a count of yeses, so a single no cannot outrank it --
+-- and it is the organizer, as a Navigator, whose no closes the question.
 set role authenticated; set app.current_user_id='c5000000-0000-0000-0000-000000000002';
 select public.vote_on_trip_invite((select id from public.trip_invites where solo_id='c5000000-0000-0000-0000-000000000004'), false) into temp nv1;
 reset role;
+
+select 'N4b a crew no leaves it open' as test,
+       (select status='PENDING' from public.trip_invites
+         where solo_id='c5000000-0000-0000-0000-000000000004') as passed;
+
+set role authenticated; set app.current_user_id='c5000000-0000-0000-0000-000000000001';
+select public.vote_on_trip_invite((select id from public.trip_invites where solo_id='c5000000-0000-0000-0000-000000000004'), false) into temp nv1b;
+reset role; reset app.current_user_id;
 select 'N5 the organizer is told how the vote went' as test,
        (select count(*) = 1 from public.notification_queue
          where kind='TRIP_INVITE_SETTLED'

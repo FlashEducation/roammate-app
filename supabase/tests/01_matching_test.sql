@@ -21,11 +21,34 @@ update public.profiles set full_name='Greek Crew', profile_type='GROUP', group_s
 update public.profiles set full_name='Solo C', age=26, profile_type='SOLO', is_onboarded=true
   where id='44444444-4444-4444-4444-444444444444';
 
--- T1: solo -> group like is an instant match.
+-- T1: a solo's like on a trip is a request, not a match. The trip has to agree
+-- before anything happens, which is the whole point of the change in 31.
 insert into public.swipes (swiper_id, target_id, direction)
 values ('11111111-1111-1111-1111-111111111111','33333333-3333-3333-3333-333333333333','LIKE');
 
-select 'T1 solo->group instant match' as test, (select count(*) = 1 from public.matches
+select 'T1 solo->group is a request, not a match' as test, (select count(*) = 0 from public.matches
+  where user1_id = least('11111111-1111-1111-1111-111111111111'::uuid,'33333333-3333-3333-3333-333333333333'::uuid)
+    and user2_id = greatest('11111111-1111-1111-1111-111111111111'::uuid,'33333333-3333-3333-3333-333333333333'::uuid)) as passed;
+
+select 'T1b the request is waiting on the trip' as test, exists (
+  select 1 from public.trip_invites
+  where group_id = '33333333-3333-3333-3333-333333333333'
+    and solo_id = '11111111-1111-1111-1111-111111111111'
+    and status = 'PENDING') as passed;
+
+-- The organizer is a Navigator of their own trip, so one yes settles it, and
+-- the solo already swiped right — so the match forms on approval.
+set role authenticated;
+set app.current_user_id = '33333333-3333-3333-3333-333333333333';
+select public.vote_on_trip_invite(
+  (select id from public.trip_invites
+    where group_id = '33333333-3333-3333-3333-333333333333'
+      and solo_id = '11111111-1111-1111-1111-111111111111'
+      and status = 'PENDING'), true);
+reset role;
+reset app.current_user_id;
+
+select 'T1c the trip agreeing creates the match' as test, (select count(*) = 1 from public.matches
   where user1_id = least('11111111-1111-1111-1111-111111111111'::uuid,'33333333-3333-3333-3333-333333333333'::uuid)
     and user2_id = greatest('11111111-1111-1111-1111-111111111111'::uuid,'33333333-3333-3333-3333-333333333333'::uuid)) as passed;
 
@@ -103,7 +126,7 @@ where user1_id = least('11111111-1111-1111-1111-111111111111'::uuid,'33333333-33
   and user2_id = greatest('11111111-1111-1111-1111-111111111111'::uuid,'33333333-3333-3333-3333-333333333333'::uuid);
 
 select 'T12 participant can send + read messages' as test,
-       (select count(*) = 1 from public.messages) as passed;
+       (select count(*) = 1 from public.messages where invite_id is null) as passed;
 
 set app.current_user_id = '44444444-4444-4444-4444-444444444444';
 select 'T13 outsider cannot read those messages' as test,

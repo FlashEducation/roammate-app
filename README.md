@@ -1,4 +1,4 @@
-# RoamMate
+# RoamSquad
 
 **Travel Better, Together.** A swipe-and-match travel app for solo travelers who
 want to join group trips — or find another solo traveler to split costs with.

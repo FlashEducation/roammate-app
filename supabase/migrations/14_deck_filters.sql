@@ -1,10 +1,10 @@
 -- ============================================================================
--- RoamMate — the filters the paywall was already selling.
+-- RoamSquad — the filters the paywall was already selling.
 --
 -- discover_profiles took a destination and nothing passed it; dates and budget
 -- were advertised on the paywall and did not exist at all.
 --
--- Filtering is a RoamMate+ feature, so the gate lives here rather than in the
+-- Filtering is a RoamSquad+ feature, so the gate lives here rather than in the
 -- screen that draws the controls: a free traveler who sends filter arguments
 -- gets the unfiltered deck, not an error, because a stale client is not a
 -- reason to break somebody's deck.

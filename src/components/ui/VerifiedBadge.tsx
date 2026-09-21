@@ -8,7 +8,7 @@ import { colors } from '@/constants/theme';
  * Shown wherever a traveler is presented to someone else.
  *
  * Verification is the one thing that separates a real traveler from a throwaway
- * account, and RoamMate requires it of everybody — but until this badge existed
+ * account, and RoamSquad requires it of everybody — but until this badge existed
  * the deck gave no sign of it, so the work bought no trust.
  */
 export function VerifiedBadge({

@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — the person running the trip can find it.
+-- RoamSquad — the person running the trip can find it.
 --
 -- list_my_trips reads `trip_members`, and an organizer has no roster row for
 -- their own trip: the roster is the travelers who joined. So a GROUP account

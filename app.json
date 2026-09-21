@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "RoamMate",
+    "name": "RoamSquad",
     "slug": "roammate",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -20,12 +20,15 @@
       "bundleIdentifier": "com.roammate.app",
       "usesAppleSignIn": true,
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "RoamMate needs access to your photos so you can set a profile picture for your travel profile.",
-        "NSCameraUsageDescription": "RoamMate needs camera access so you can take a profile picture for your travel profile.",
+        "NSPhotoLibraryUsageDescription": "RoamSquad needs access to your photos so you can set a profile picture for your travel profile.",
+        "NSCameraUsageDescription": "RoamSquad needs camera access so you can take a profile picture for your travel profile.",
         "ITSAppUsesNonExemptEncryption": false,
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
-        }
+        },
+        "UIBackgroundModes": [
+          "remote-notification"
+        ]
       },
       "entitlements": {
         "aps-environment": "development"
@@ -38,8 +41,9 @@
         "backgroundColor": "#0B1220"
       },
       "permissions": [
-        "READ_EXTERNAL_STORAGE",
-        "CAMERA"
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.CAMERA",
+        "POST_NOTIFICATIONS"
       ]
     },
     "plugins": [
@@ -48,7 +52,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "RoamMate needs access to your photos so you can set a profile picture."
+          "photosPermission": "RoamSquad needs access to your photos so you can set a profile picture.",
+          "microphonePermission": false
         }
       ],
       [
@@ -73,17 +78,19 @@
         "expo-notifications",
         {
           "color": "#22D3EE",
-          "defaultChannel": "default"
+          "defaultChannel": "default",
+          "icon": "./assets/notification-icon.png"
         }
       ]
     ],
     "extra": {
       "eas": {
-        "projectId": "REPLACE_WITH_EAS_PROJECT_ID"
+        "projectId": "161596ac-9a18-41f9-91d4-6ce64db9e929"
       }
     },
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "owner": "lbalogun"
   }
 }

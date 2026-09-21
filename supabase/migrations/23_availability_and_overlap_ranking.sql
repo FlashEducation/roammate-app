@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — the deck ranks on whether the trip and the traveler actually fit.
+-- RoamSquad — the deck ranks on whether the trip and the traveler actually fit.
 --
 -- An organizer's "Find travelers" deck was ordered by boost, then newest
 -- first, and nothing else. A trip to Santorini in October was shown the same

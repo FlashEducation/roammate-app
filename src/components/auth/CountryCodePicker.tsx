@@ -75,12 +75,12 @@ export function CountryCodePicker({
                 code: 'XX',
                 name: `Country code +${typedDial}`,
                 dial: `+${typedDial}`,
-                flag: '🌍',
+                flag: '',
               })
             }
             className="mx-5 mb-2 flex-row items-center rounded-2xl border border-brand-300 bg-brand-50 px-4 py-4"
           >
-            <Text className="text-xl">🌍</Text>
+            <Ionicons name="globe-outline" size={20} color={colors.brand} />
             <Text className="ml-3 flex-1 text-base text-ink-900">
               Use country code +{typedDial}
             </Text>

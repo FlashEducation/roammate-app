@@ -15,7 +15,7 @@ import type {
  * Trips a traveler has joined.
  *
  * A GROUP profile is the trip, and `trip_members` records who joined it. The
- * roster and the thread are the reason a matched group stays in RoamMate
+ * roster and the thread are the reason a matched group stays in RoamSquad
  * instead of moving to WhatsApp the day it forms.
  */
 export async function listMyTrips(): Promise<MyTripRow[]> {
@@ -184,5 +184,26 @@ export async function myJoinRequests(): Promise<MyJoinRequestRow[]> {
 /** Takes back a request, and the like with it. */
 export async function withdrawJoinRequest(groupId: string): Promise<void> {
   const { error } = await supabase.rpc('withdraw_join_request', { p_group_id: groupId });
+  if (error) throw error;
+}
+
+/**
+ * Appoint or stand down a Navigator.
+ *
+ * Only the organizer may call this. A Navigator settles a join request on
+ * their own, so letting Navigators appoint each other would make the roster
+ * capturable — a few people who agree could promote each other and then admit
+ * whoever they liked.
+ */
+export async function setTripMemberRole(
+  groupId: string,
+  memberId: string,
+  navigator: boolean,
+): Promise<void> {
+  const { error } = await supabase.rpc('set_trip_member_role', {
+    p_group_id: groupId,
+    p_member_id: memberId,
+    p_navigator: navigator,
+  });
   if (error) throw error;
 }

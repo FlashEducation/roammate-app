@@ -1,6 +1,6 @@
 # Third-party credits
 
-Everything RoamMate ships that it did not make, and the terms it ships under.
+Everything RoamSquad ships that it did not make, and the terms it ships under.
 
 ## In the app
 

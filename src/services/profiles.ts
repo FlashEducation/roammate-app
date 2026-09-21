@@ -65,7 +65,7 @@ export async function fetchDeck(options: {
     p_destination: destination && destination.trim().length > 0 ? destination.trim() : null,
     p_start_after: startAfter,
     p_end_before: endBefore,
-    // The date and budget filters are RoamMate+; the database ignores them for
+    // The date and budget filters are RoamSquad+; the database ignores them for
     // everyone else rather than erroring, so sending them is always safe.
     p_budgets: budgets && budgets.length > 0 ? budgets : null,
   });

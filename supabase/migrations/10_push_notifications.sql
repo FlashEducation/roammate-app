@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamMate — push notifications.
+-- RoamSquad — push notifications.
 --
 -- A match or a message that arrives while the app is closed was invisible.
 -- In a matching app retention is largely a function of whether people hear

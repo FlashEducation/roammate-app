@@ -199,7 +199,7 @@ export function PhoneVerificationScreen() {
                 Verify your number
               </Text>
               <Text className="mt-2 text-base leading-6 text-ink-500">
-                Every traveler on RoamMate verifies a phone number. It keeps fake profiles out
+                Every traveler on RoamSquad verifies a phone number. It keeps fake profiles out
                 of the deck — your number is never shown to anyone you match with.
               </Text>
 
@@ -237,8 +237,11 @@ export function PhoneVerificationScreen() {
                 />
               </View>
 
+              {/* Ties consent to the tap, which is what an A2P 10DLC reviewer
+                  looks for when they ask how end users opt in. */}
               <Text className="mt-2 text-xs text-ink-400">
-                Standard message rates apply. We text you a {CODE_LENGTH}-digit code.
+                By tapping Send code you agree to receive a {CODE_LENGTH}-digit verification code
+                by SMS. Standard message rates apply.
               </Text>
             </>
           ) : (

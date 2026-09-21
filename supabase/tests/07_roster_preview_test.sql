@@ -24,6 +24,9 @@ insert into public.swipes (swiper_id, target_id, direction) values
   ('c1c1c1c1-0000-0000-0000-000000000002','c0c0c0c0-0000-0000-0000-000000000001','LIKE'),
   ('c3c3c3c3-0000-0000-0000-000000000004','c0c0c0c0-0000-0000-0000-000000000001','LIKE');
 
+-- Since 31 the trip has to agree before anyone is aboard.
+select public.test_trip_accepts('c0c0c0c0-0000-0000-0000-000000000001');
+
 set role authenticated;
 set app.current_user_id = 'c2c2c2c2-0000-0000-0000-000000000003';
 
