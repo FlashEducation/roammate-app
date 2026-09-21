@@ -37,6 +37,18 @@ enable_signup = true
 enable_signup = true
 enable_confirmations = false
 
+# ===========================================================================
+#  DO NOT RUN `supabase config push` AGAINST A HOSTED PROJECT.
+#
+#  It sends this whole auth block, and the two sections below are
+#  development-only: placeholder Twilio credentials, and four phone numbers
+#  whose one-time code is fixed at 123456. Pushed to production they would
+#  become a permanent sign-in bypass for anyone who knows those numbers.
+#
+#  Hosted auth settings are changed in the dashboard, one at a time, on
+#  purpose. This file configures `supabase start` and nothing else.
+# ===========================================================================
+
 [auth.sms]
 enable_signup = true
 enable_confirmations = true

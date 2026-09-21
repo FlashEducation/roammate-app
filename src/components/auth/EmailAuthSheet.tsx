@@ -418,13 +418,36 @@ export function EmailAuthSheet({
  * holding the phone, and they never say whether an address is registered.
  */
 function friendlyAuthError(caught: unknown, signup: boolean): string {
-  const raw =
-    caught instanceof Error
-      ? caught.message
-      : typeof caught === 'object' && caught && 'message' in caught
-        ? String((caught as { message: unknown }).message)
-        : '';
+  /*
+    Read every field Supabase might put the reason in. `message` is what
+    supabase-js normally normalises to, but the API's own body uses `msg` and
+    carries a machine-readable `error_code` — and it is the code, not the
+    prose, that separates a user typing too fast from a project-wide quota.
+  */
+  const shape = (caught ?? {}) as {
+    message?: unknown;
+    msg?: unknown;
+    error_code?: unknown;
+    code?: unknown;
+  };
+  const raw = [shape.message, shape.msg]
+    .filter((v): v is string => typeof v === 'string')
+    .join(' ');
+  const code = [shape.error_code, shape.code]
+    .filter((v): v is string => typeof v === 'string')
+    .join(' ')
+    .toLowerCase();
   const m = raw.toLowerCase();
+
+  /*
+    The project has run out of outbound email, not the person. Supabase's
+    built-in SMTP allows only a couple of messages an hour, so this fires for
+    somebody who has done nothing wrong — and telling them to "try again in a
+    minute" would be a lie they would act on and be failed by twice.
+  */
+  if (code.includes('over_email_send_rate_limit') || m.includes('email rate limit')) {
+    return 'We cannot send email right now. Please try again a little later, or use Apple or Google to sign in.';
+  }
 
   if (m.includes('invalid login credentials')) {
     return 'That email and password do not match.';
