@@ -47,6 +47,11 @@ export type ProfileRow = {
   vet_new_joiners: boolean;
   /** GROUP only: yeses a join request needs, clamped to who can answer. */
   approvals_required: number;
+  /**
+   * GROUP only: the traveller who runs this trip. A trip has no login, so it
+   * is reached through its organizer, never by signing in as it.
+   */
+  organizer_id: string | null;
   /** SOLO only: when this traveler is free. Used to rank the deck by fit. */
   available_from: string | null;
   available_to: string | null;
@@ -479,6 +484,25 @@ export type Database = {
       swipe_join_poll: {
         Args: { p_invite_id: string; p_right: boolean };
         Returns: JoinPollRow['status'];
+      };
+      create_trip: {
+        Args: {
+          p_title: string;
+          p_destinations?: string[];
+          p_capacity?: number | null;
+          p_start_date?: string | null;
+          p_end_date?: string | null;
+          p_approvals?: number;
+        };
+        Returns: string;
+      };
+      trips_i_organize: {
+        Args: Record<never, never>;
+        Returns: ProfileRow[];
+      };
+      acts_for_trip: {
+        Args: { p_group_id: string; p_user_id?: string | null };
+        Returns: boolean;
       };
       set_trip_member_role: {
         Args: { p_group_id: string; p_member_id: string; p_navigator: boolean };
