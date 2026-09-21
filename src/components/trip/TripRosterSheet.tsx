@@ -134,7 +134,7 @@ export function TripRosterSheet({
                             {name}
                             {member.age ? `, ${member.age}` : ''}
                           </Text>
-                          {member.phone_verified ? (
+                          {member.id_verified_at ? (
                             <View className="ml-2">
                               <VerifiedBadge verified size="sm" />
                             </View>
@@ -145,7 +145,7 @@ export function TripRosterSheet({
                           {member.is_organizer
                             ? 'Organizing this trip'
                             : member.is_navigator
-                              ? 'Navigator · can admit travellers'
+                              ? 'Navigator · can admit travelers'
                               : 'Joined'}
                         </Text>
                       </View>

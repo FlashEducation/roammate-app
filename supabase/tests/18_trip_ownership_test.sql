@@ -1,5 +1,5 @@
 -- ============================================================================
--- A traveller runs trips without becoming one.
+-- A traveler runs trips without becoming one.
 --
 -- Before 35 this whole file was impossible: a trip was an account, so running
 -- one meant giving up your own profile, and a second trip meant a second login.
@@ -25,7 +25,7 @@ select public.create_trip('Lisbon in March', array['Portugal'], 6, null, null, 2
 select public.create_trip('Iceland Ring Road', array['Iceland'], 4, null, null, 1) as t2 \gset
 reset role;
 
-select 'O1 a traveller can start a trip' as test,
+select 'O1 a traveler can start a trip' as test,
        (select count(*) = 1 from public.profiles
          where id = :'t1' and profile_type='GROUP' and trip_title='Lisbon in March') as passed;
 
@@ -33,7 +33,7 @@ select 'O2 and more than one' as test,
        (select count(*) = 2 from public.profiles
          where organizer_id = 'da100000-0000-0000-0000-00000000001a') as passed;
 
-select 'O3 the organizer is still a traveller' as test,
+select 'O3 the organizer is still a traveler' as test,
        (select profile_type = 'SOLO' and full_name = 'Ana' from public.profiles
          where id = 'da100000-0000-0000-0000-00000000001a') as passed;
 

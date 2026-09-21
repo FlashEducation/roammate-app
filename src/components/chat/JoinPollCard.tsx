@@ -8,7 +8,12 @@ import { answerJoinPoll, fetchJoinPoll } from '@/services/joinPolls';
 import type { JoinPollRow } from '@/types/database';
 
 /**
- * A traveler asking to join, shown in the trip's chat.
+ * A traveler who swiped right on this trip, shown in its chat.
+ *
+ * Nobody is applying to anything: this is the other half of a match, the same
+ * as a solo swiping back, except the yes comes from a crew rather than one
+ * person. The copy says so, because "request" makes a traveler a supplicant
+ * and the trip a committee.
  *
  * It sits in the timeline like any other message because that is where the
  * crew already is; a request parked on a separate screen is a request nobody
@@ -26,7 +31,7 @@ export function JoinPollCard({ inviteId }: { inviteId: string }) {
     try {
       setPoll(await fetchJoinPoll(inviteId));
     } catch {
-      setError('Could not load this request.');
+      setError('Could not load this match.');
     } finally {
       setLoading(false);
     }
@@ -61,12 +66,12 @@ export function JoinPollCard({ inviteId }: { inviteId: string }) {
     );
   }
 
-  // Not aboard this trip, so there is nothing to show. The database hides the
-  // poll from everyone else, including the traveler being discussed.
+  // Not aboard this trip, so there is nothing to show. The database hides it
+  // from everyone else, including the traveler being considered.
   if (!poll) return null;
 
   const settled = poll.status !== 'PENDING';
-  const name = poll.solo_name ?? 'A traveller';
+  const name = poll.solo_name ?? 'A traveler';
 
   return (
     <View className="mb-3 self-center w-full max-w-[92%] rounded-2xl border border-ink-200 bg-white px-4 py-4">
@@ -74,7 +79,7 @@ export function JoinPollCard({ inviteId }: { inviteId: string }) {
         <Avatar uri={poll.solo_avatar} name={poll.solo_name} size={40} />
         <View className="ml-3 flex-1">
           <Text className="text-[15px] font-semibold text-ink-900">
-            {name} asked to join
+            {name} swiped right on this trip
           </Text>
           <Text className="mt-0.5 text-[13px] text-ink-500">
             {settled ? outcomeLine(poll) : `${poll.approvals} of ${poll.bar} needed`}
@@ -138,11 +143,11 @@ export function JoinPollCard({ inviteId }: { inviteId: string }) {
 function outcomeLine(poll: JoinPollRow): string {
   switch (poll.status) {
     case 'APPROVED':
-      return 'Aboard';
+      return 'Matched · aboard';
     case 'DECLINED':
       return 'Turned down';
     case 'EXPIRED':
-      return 'Nobody answered in time';
+      return 'No match · nobody answered in time';
     case 'CANCELLED':
       return 'Withdrawn';
     default:

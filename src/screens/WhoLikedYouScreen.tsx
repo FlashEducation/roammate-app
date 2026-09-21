@@ -121,7 +121,7 @@ export function WhoLikedYouScreen() {
                     <Text className="text-base font-bold text-ink-900" numberOfLines={1}>
                       {name}
                     </Text>
-                    {item.phone_verified ? (
+                    {item.id_verified_at ? (
                       <View className="ml-2">
                         <VerifiedBadge verified size="sm" />
                       </View>

@@ -33,7 +33,7 @@ const COMPLETE_DATE = /^\d{4}-\d{2}-\d{2}$/;
 /**
  * Starting a trip.
  *
- * A trip belongs to the traveller who runs it rather than being an account of
+ * A trip belongs to the traveler who runs it rather than being an account of
  * its own, so this creates something alongside your profile instead of turning
  * you into one — and you can run more than one.
  *
@@ -114,7 +114,7 @@ export function CreateTripScreen() {
 
           <Text className="mt-5 text-3xl font-extrabold text-ink-900">Start a trip</Text>
           <Text className="mt-2 text-base leading-6 text-ink-500">
-            Travellers will see this in the deck and ask to join. You keep your own profile —
+            Travelers will see this in the deck and ask to join. You keep your own profile —
             a trip belongs to you, it is not an account.
           </Text>
 
@@ -187,7 +187,7 @@ export function CreateTripScreen() {
           </View>
           <Text className="mt-2 text-xs leading-4 text-ink-500">
             {approvals >= 50
-              ? 'Everyone aboard has to agree before a traveller joins.'
+              ? 'Everyone aboard has to agree before a traveler joins.'
               : `${approvals === 1 ? 'One yes' : `${approvals} yeses`} from the crew is enough. You can settle any request on your own, and appoint Navigators who can too.`}
           </Text>
         </ScrollView>

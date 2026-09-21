@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamSquad — push tokens must follow the signed-in traveller.
+-- RoamSquad — push tokens must follow the signed-in traveler.
 --
 -- Expo issues one token per install, not per account. The client upserted it
 -- directly, which works until a second person signs in on the same phone: the

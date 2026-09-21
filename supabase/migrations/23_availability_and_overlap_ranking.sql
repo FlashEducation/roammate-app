@@ -51,7 +51,7 @@ begin
   end if;
 
   -- A trip's dates live in trip_start_date/trip_end_date, not in the
-  -- traveller-side availability window.
+  -- traveler-side availability window.
   new.available_from := null;
   new.available_to   := null;
 

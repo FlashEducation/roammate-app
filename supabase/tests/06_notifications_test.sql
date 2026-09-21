@@ -99,12 +99,12 @@ reset role;
 -- ---------------------------------------------------------------------------
 -- Device handover.
 --
--- Expo issues one token per install. When a second traveller signs in on the
+-- Expo issues one token per install. When a second traveler signs in on the
 -- same phone the row already belongs to somebody else, and a plain upsert
 -- fails the RLS update check — leaving the token with the previous account,
 -- which then keeps receiving the new user's matches.
 --
--- Ownership is asserted with `reset role`, not as the signed-in traveller:
+-- Ownership is asserted with `reset role`, not as the signed-in traveler:
 -- the SELECT policy hides other people's tokens, so a row that is merely
 -- invisible would otherwise read as a row that was deleted.
 -- ---------------------------------------------------------------------------

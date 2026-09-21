@@ -319,8 +319,8 @@ export function EditProfileScreen() {
               </View>
               <Text className="mt-2 text-xs leading-4 text-ink-500">
                 {approvalsRequired >= 50
-                  ? 'Everyone aboard has to agree before a traveller joins.'
-                  : `${approvalsRequired === 1 ? 'One traveller' : `${approvalsRequired} travellers`} saying yes is enough. A Navigator can settle it alone either way.`}
+                  ? 'Everyone aboard has to agree before a traveler joins.'
+                  : `${approvalsRequired === 1 ? 'One traveler' : `${approvalsRequired} travelers`} saying yes is enough. A Navigator can settle it alone either way.`}
               </Text>
 
               <View className="mt-4">

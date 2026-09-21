@@ -68,12 +68,12 @@ select 'E4b the trip agreeing is only the trip''s half' as test,
        (select count(*) = 0 from public.trip_members
          where group_id = :'ht' and member_id='ea200000-0000-0000-0000-00000000002a') as passed;
 
--- Being wanted by a trip is not the same as joining one, so the traveller
+-- Being wanted by a trip is not the same as joining one, so the traveler
 -- still says yes for themselves. Their right swipe completes it.
 insert into public.swipes (swiper_id, target_id, direction)
 values ('ea200000-0000-0000-0000-00000000002a', :'ht', 'LIKE');
 
-select 'E4c and the traveller accepting boards them' as test,
+select 'E4c and the traveler accepting boards them' as test,
        (select count(*) = 1 from public.trip_members
          where group_id = :'ht' and member_id='ea200000-0000-0000-0000-00000000002a') as passed;
 

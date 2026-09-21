@@ -8,7 +8,8 @@ import { myJoinRequests, withdrawJoinRequest } from '@/services/trips';
 import type { MyJoinRequestRow } from '@/types/database';
 
 /**
- * Trips this traveler has asked to join, and the way back out.
+ * Trips this traveler swiped right on and is waiting on a match for, and
+ * the way back out.
  *
  * A trip that vets its joiners turns a right swipe into a request its
  * travelers vote on. That left somebody waiting on a group decision with no

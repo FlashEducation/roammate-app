@@ -62,7 +62,7 @@ begin
       'screen',        'Chat',
       'matchId',       new.match_id,
       'partnerId',     v_sender.id,
-      'partnerName',   coalesce(v_sender.full_name, 'Traveller'),
+      'partnerName',   coalesce(v_sender.full_name, 'Traveler'),
       'partnerAvatar', v_sender.avatar_url
     )
   from public.matches m

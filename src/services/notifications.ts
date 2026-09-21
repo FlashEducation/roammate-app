@@ -145,7 +145,7 @@ export function targetFromNotification(data: unknown): NotificationTarget | null
       typeof payload.partnerId === 'string'
         ? {
             id: payload.partnerId,
-            name: typeof payload.partnerName === 'string' ? payload.partnerName : 'Traveller',
+            name: typeof payload.partnerName === 'string' ? payload.partnerName : 'Traveler',
             avatar: typeof payload.partnerAvatar === 'string' ? payload.partnerAvatar : null,
           }
         : null;

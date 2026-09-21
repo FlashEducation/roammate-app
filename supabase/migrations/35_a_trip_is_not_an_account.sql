@@ -2,7 +2,7 @@
 -- RoamSquad — a trip stops being an account.
 --
 -- A trip was a profile row, and a profile was one-to-one with a login. So the
--- only way to run a trip was to BE one: you stopped existing as a traveller,
+-- only way to run a trip was to BE one: you stopped existing as a traveler,
 -- and a second trip meant a second account. Which made the thing organizers
 -- actually need — start a trip, invite the people you are travelling with,
 -- keep your own profile — impossible to build.
@@ -20,7 +20,7 @@
 --   before   trip.id = the organizer's auth user
 --   after    trip.organizer_id -> the organizer's profile
 --
--- Now one traveller can run several trips and still be a person, and the rows
+-- Now one traveler can run several trips and still be a person, and the rows
 -- that made a trip work yesterday still work today.
 -- ============================================================================
 
@@ -70,7 +70,7 @@ alter table public.profiles
   );
 
 comment on column public.profiles.organizer_id is
-  'GROUP rows only: the traveller who runs this trip. A trip has no login of its own.';
+  'GROUP rows only: the traveler who runs this trip. A trip has no login of its own.';
 
 -- ---------------------------------------------------------------------------
 -- The one question everything else asks.
@@ -152,7 +152,7 @@ begin
   returning role into v_role;
 
   if v_role is null then
-    raise exception 'That traveller is not on this trip';
+    raise exception 'That traveler is not on this trip';
   end if;
 
   return v_role;
@@ -269,7 +269,7 @@ begin
     raise exception 'A trip needs a name';
   end if;
 
-  -- Only a real, onboarded traveller runs a trip; a trip cannot run a trip.
+  -- Only a real, onboarded traveler runs a trip; a trip cannot run a trip.
   if not exists (
     select 1 from public.profiles
     where id = v_me and profile_type = 'SOLO' and is_onboarded
@@ -295,7 +295,7 @@ $$;
 
 grant execute on function public.create_trip(text, text[], integer, date, date, integer) to authenticated;
 
--- Trips this traveller runs, which is now a list rather than a single account.
+-- Trips this traveler runs, which is now a list rather than a single account.
 create or replace function public.trips_i_organize()
 returns setof public.profiles
 language sql

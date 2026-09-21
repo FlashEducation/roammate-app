@@ -135,7 +135,7 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
               </Text>
             </View>
 
-            {profile.phone_verified ? (
+            {profile.id_verified_at ? (
               <View className="ml-2">
                 <VerifiedBadge verified size="sm" tone="dark" />
               </View>

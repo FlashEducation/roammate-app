@@ -40,7 +40,7 @@ begin
   returning role into v_role;
 
   if v_role is null then
-    raise exception 'That traveller is not on this trip';
+    raise exception 'That traveler is not on this trip';
   end if;
 
   return v_role;

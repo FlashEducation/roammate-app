@@ -157,7 +157,7 @@ export function TripVotesScreen() {
                         {name}
                         {invite.age ? `, ${invite.age}` : ''}
                       </Text>
-                      {invite.phone_verified ? (
+                      {invite.id_verified_at ? (
                         <View className="ml-2">
                           <VerifiedBadge verified size="sm" />
                         </View>

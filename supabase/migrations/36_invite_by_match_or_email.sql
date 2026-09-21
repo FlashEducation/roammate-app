@@ -55,11 +55,11 @@ declare
   v_invite uuid;
 begin
   if not public.acts_for_trip(p_group_id) then
-    raise exception 'Only the trip can invite travellers';
+    raise exception 'Only the trip can invite travelers';
   end if;
 
   if not public.have_matched(v_me, p_solo_id) then
-    raise exception 'You can only invite travellers you have matched with';
+    raise exception 'You can only invite travelers you have matched with';
   end if;
 
   if exists (select 1 from public.trip_members where group_id = p_group_id and member_id = p_solo_id) then
@@ -161,7 +161,7 @@ declare
   v_id uuid;
 begin
   if not public.acts_for_trip(p_group_id) then
-    raise exception 'Only the trip can invite travellers';
+    raise exception 'Only the trip can invite travelers';
   end if;
 
   if btrim(coalesce(p_email, '')) = '' or position('@' in p_email) < 2 then

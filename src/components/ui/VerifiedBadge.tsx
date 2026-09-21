@@ -7,9 +7,10 @@ import { colors } from '@/constants/theme';
 /**
  * Shown wherever a traveler is presented to someone else.
  *
- * Verification is the one thing that separates a real traveler from a throwaway
- * account, and RoamSquad requires it of everybody — but until this badge existed
- * the deck gave no sign of it, so the work bought no trust.
+ * The badge means ID verification and nothing else. Phone verification is
+ * required of everybody, so a badge for it appeared on every profile and told
+ * a reader nothing — a mark that cannot be absent carries no information.
+ * ID checks are optional, so this one actually distinguishes somebody.
  */
 export function VerifiedBadge({
   verified,
@@ -27,7 +28,7 @@ export function VerifiedBadge({
 
   return (
     <View
-      accessibilityLabel="Phone verified"
+      accessibilityLabel="Identity verified"
       className={`flex-row items-center rounded-full ${
         onDark ? 'bg-white/20' : 'bg-brand-50'
       } ${small ? 'px-2 py-0.5' : 'px-2.5 py-1'}`}

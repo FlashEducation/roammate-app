@@ -295,7 +295,7 @@ export function TripScreen() {
                           ? 'You'
                           : (member.full_name ?? 'Traveler')}
                     </Text>
-                    {member.phone_verified ? (
+                    {member.id_verified_at ? (
                       <View className="mt-0.5">
                         <VerifiedBadge verified size="sm" />
                       </View>

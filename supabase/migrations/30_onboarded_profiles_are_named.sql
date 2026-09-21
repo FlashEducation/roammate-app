@@ -1,5 +1,5 @@
 -- ============================================================================
--- RoamSquad — an onboarded traveller always has a name.
+-- RoamSquad — an onboarded traveler always has a name.
 --
 -- `full_name` was nullable with nothing enforcing it. Onboarding asks for a
 -- name, but that is a client rule, and the client is not where a rule like this
@@ -8,7 +8,7 @@
 --
 -- A profile is deliberately nameless for one short window — `handle_new_user`
 -- creates the row at sign-up, before onboarding has asked anything — so the
--- constraint applies from the moment the traveller is onboarded and visible to
+-- constraint applies from the moment the traveler is onboarded and visible to
 -- anyone else, not before.
 -- ============================================================================
 

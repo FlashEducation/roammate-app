@@ -63,16 +63,16 @@ export function PendingVotesBanner() {
         <Text className="text-sm font-bold text-ink-900">
           {mine
             ? count === 1
-              ? 'Your travelers are voting'
-              : `Your travelers are voting on ${count} people`
+              ? 'A match waiting on your crew'
+              : `${count} matches waiting on your crew`
             : count === 1
-              ? 'Someone wants to join'
-              : `${count} travelers want to join`}
+              ? 'Someone swiped right on your trip'
+              : `${count} travelers swiped right on your trip`}
         </Text>
         <Text className="mt-0.5 text-xs text-ink-500">
           {mine
-            ? 'Nobody joins until your trip has enough yeses.'
-            : 'Answer in the trip chat — your yes counts toward letting them in.'}
+            ? 'It is a match once your trip has enough yeses.'
+            : 'Swipe back in the trip chat. Your yes counts toward the match.'}
         </Text>
       </View>
       <Ionicons name="chevron-forward" size={18} color={colors.muted} />

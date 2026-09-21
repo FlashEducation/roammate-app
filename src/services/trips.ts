@@ -212,7 +212,7 @@ export async function setTripMemberRole(
 /**
  * Start a trip.
  *
- * A trip is not an account: it belongs to the traveller who runs it, so one
+ * A trip is not an account: it belongs to the traveler who runs it, so one
  * person can run several and still have their own profile. Returns the new
  * trip's id, which is what the deck, the roster and the group chat key off.
  */
@@ -236,7 +236,7 @@ export async function createTrip(input: {
   return data as string;
 }
 
-/** The trips this traveller runs, which is now a list rather than an account. */
+/** The trips this traveler runs, which is now a list rather than an account. */
 export async function tripsIOrganize(): Promise<ProfileRow[]> {
   const { data, error } = await supabase.rpc('trips_i_organize');
   if (error) throw error;

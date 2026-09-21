@@ -80,6 +80,8 @@ export interface Admirer {
   profile_type: ProfileType;
   trip_title: string | null;
   phone_verified: boolean;
+  /** Null unless an identity provider confirmed them. Drives the badge. */
+  id_verified_at: string | null;
   liked_at: string;
 }
 

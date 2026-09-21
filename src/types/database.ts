@@ -34,7 +34,14 @@ export type ProfileRow = {
   /** Set by the service role when a boost is purchased. */
   boosted_until: string | null;
   /** Mirrored from auth.users by a trigger; the number itself never leaves auth. */
+  /** Required of everybody, so it earns no badge. Table stakes, not a signal. */
   phone_verified: boolean;
+  /**
+   * When an identity provider confirmed this traveler, or null. This is what
+   * the verified badge means; it is optional, which is what makes it worth
+   * showing. Set by the provider's callback, never by a client.
+   */
+  id_verified_at: string | null;
   created_at: string;
   updated_at: string;
   trip_title: string | null;
@@ -48,7 +55,7 @@ export type ProfileRow = {
   /** GROUP only: yeses a join request needs, clamped to who can answer. */
   approvals_required: number;
   /**
-   * GROUP only: the traveller who runs this trip. A trip has no login, so it
+   * GROUP only: the traveler who runs this trip. A trip has no login, so it
    * is reached through its organizer, never by signing in as it.
    */
   organizer_id: string | null;
@@ -156,6 +163,8 @@ export type TripMemberRow = {
   full_name: string | null;
   avatar_url: string | null;
   phone_verified: boolean;
+  /** Null unless an identity provider confirmed them. */
+  id_verified_at: string | null;
   is_organizer: boolean;
   /** Settles join requests alone. The organizer always is one. */
   is_navigator: boolean;
@@ -172,6 +181,8 @@ export type RosterMemberRow = {
   travel_styles: string[];
   destinations: string[];
   phone_verified: boolean;
+  /** Null unless an identity provider confirmed them. */
+  id_verified_at: string | null;
   is_organizer: boolean;
   /** Settles join requests alone. The organizer always is one. */
   is_navigator: boolean;
@@ -192,6 +203,8 @@ export type TripInviteRow = {
   travel_styles: string[];
   destinations: string[];
   phone_verified: boolean;
+  /** Null unless an identity provider confirmed them. */
+  id_verified_at: string | null;
   approvals: number;
   required: number;
   /** This viewer's own vote, or null if they have not voted yet. */
@@ -504,6 +517,15 @@ export type Database = {
       have_matched: {
         Args: { p_a: string; p_b: string };
         Returns: boolean;
+      };
+      discover_profiles_ranked: {
+        Args: {
+          p_profile_type: ProfileType;
+          p_limit?: number;
+          p_offset?: number;
+          p_destination?: string | null;
+        };
+        Returns: ProfileRow[];
       };
       create_trip: {
         Args: {

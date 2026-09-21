@@ -72,7 +72,7 @@ select 'K5 a traveler sees the trip their window fits' as test,
          where full_name = 'RankCrew') as passed;
 reset role;
 
--- A trip has trip dates, never a traveller availability window.
+-- A trip has trip dates, never a traveler availability window.
 update public.profiles set available_from = current_date, available_to = current_date + 5
   where id='e0000000-0000-0000-0000-000000000001';
 select 'K6 a trip cannot carry a traveler availability window' as test,

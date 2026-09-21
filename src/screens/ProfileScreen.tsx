@@ -158,7 +158,7 @@ export function ProfileScreen() {
             {profile?.age ? `, ${profile.age}` : ''}
           </Text>
 
-          {profile?.phone_verified ? (
+          {profile?.id_verified_at ? (
             <View className="mt-2">
               <VerifiedBadge verified />
             </View>
