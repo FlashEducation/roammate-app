@@ -59,13 +59,28 @@ export function TripsScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top']}>
-      <View className="px-5 pb-2 pt-2">
-        <Text className="text-3xl font-extrabold text-ink-900">Your trips</Text>
-        <Text className="mt-1 text-sm text-ink-500">
-          {trips.some((t) => t.is_organizer)
-            ? 'The trip you run, and trips you have joined'
-            : 'Trips you have joined'}
-        </Text>
+      <View className="flex-row items-start px-5 pb-2 pt-2">
+        <View className="flex-1 pr-3">
+          <Text className="text-3xl font-extrabold text-ink-900">Your trips</Text>
+          <Text className="mt-1 text-sm text-ink-500">
+            {trips.some((t) => t.is_organizer)
+              ? 'Trips you run, and trips you have joined'
+              : 'Trips you have joined'}
+          </Text>
+        </View>
+
+        {/* A trip belongs to you rather than being an account, so starting one
+            is an ordinary action here, and you can start more than one. */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Start a trip"
+          onPress={() => navigation.navigate('CreateTrip')}
+          hitSlop={8}
+          className="mt-1 flex-row items-center rounded-full bg-brand-500 px-4 py-2"
+        >
+          <Ionicons name="add" size={17} color="#fff" />
+          <Text className="ml-1 text-sm font-semibold text-white">Start</Text>
+        </Pressable>
       </View>
 
       {/* A vote your trip is waiting on outranks the list itself. */}
@@ -87,9 +102,9 @@ export function TripsScreen() {
         <EmptyState
           icon="map-outline"
           title="No trips joined yet"
-          description="Swipe right on a group trip in Discover. You join the trip and meet everyone already on it."
-          actionLabel="Find a trip"
-          onAction={() => navigation.navigate('Main', { screen: 'Discover' })}
+          description="Ask to join one in Discover, or start your own and invite the people you are travelling with."
+          actionLabel="Start a trip"
+          onAction={() => navigation.navigate('CreateTrip')}
         />
       ) : (
         <FlatList

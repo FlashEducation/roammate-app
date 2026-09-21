@@ -10,6 +10,7 @@ import { MainTabNavigator } from '@/navigation/MainTabNavigator';
 import type { RootStackParamList } from '@/navigation/types';
 import { BlockedUsersScreen } from '@/screens/BlockedUsersScreen';
 import { ChatScreen } from '@/screens/ChatScreen';
+import { CreateTripScreen } from '@/screens/CreateTripScreen';
 import { CreditsScreen } from '@/screens/CreditsScreen';
 import { EditProfileScreen } from '@/screens/EditProfileScreen';
 import { LoginScreen } from '@/screens/LoginScreen';
@@ -165,6 +166,7 @@ export function AppNavigator() {
               component={PaywallScreen}
               options={{ animation: 'slide_from_bottom', presentation: 'modal' }}
             />
+            <Stack.Screen name="CreateTrip" component={CreateTripScreen} options={{ animation: 'slide_from_right' }} />
             <Stack.Screen
               name="Trip"
               component={TripScreen}

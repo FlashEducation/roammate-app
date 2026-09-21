@@ -19,6 +19,7 @@ export type RootStackParamList = {
     partnerAvatar: string | null;
   };
   Trip: { groupId: string; title: string };
+  CreateTrip: undefined;
   WhoLikedYou: undefined;
   Paywall: { reason?: 'likes' | 'who-liked-you' | 'filters' } | undefined;
   EditProfile: undefined;
