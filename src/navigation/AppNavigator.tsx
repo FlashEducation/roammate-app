@@ -159,7 +159,14 @@ export function AppNavigator() {
             <Stack.Screen
               name="WhoLikedYou"
               component={WhoLikedYouScreen}
-              options={{ headerShown: true, title: 'Likes you', animation: 'slide_from_right' }}
+              options={{
+                headerShown: true,
+                title: 'Likes you',
+                // Without this the back button reads "Main", which is the
+                // route's name in the navigator and nothing a traveler knows.
+                headerBackTitle: 'Back',
+                animation: 'slide_from_right',
+              }}
             />
             <Stack.Screen
               name="Paywall"
@@ -183,6 +190,7 @@ export function AppNavigator() {
               options={{
                 headerShown: true,
                 title: 'Edit profile',
+                headerBackTitle: 'Back',
                 animation: 'slide_from_right',
               }}
             />
@@ -192,6 +200,7 @@ export function AppNavigator() {
               options={{
                 headerShown: true,
                 title: 'Who joins the trip',
+                headerBackTitle: 'Back',
                 animation: 'slide_from_right',
               }}
             />
@@ -200,7 +209,8 @@ export function AppNavigator() {
               component={CreditsScreen}
               options={{
                 headerShown: true,
-                title: 'Licences & credits',
+                title: 'Licenses & credits',
+                headerBackTitle: 'Back',
                 animation: 'slide_from_right',
               }}
             />
@@ -210,6 +220,7 @@ export function AppNavigator() {
               options={{
                 headerShown: true,
                 title: 'Blocked travelers',
+                headerBackTitle: 'Back',
                 animation: 'slide_from_right',
               }}
             />

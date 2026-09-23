@@ -267,7 +267,7 @@ export function ProfileScreen() {
           />
           <Row
             icon="ribbon-outline"
-            label="Licences & credits"
+            label="Licenses & credits"
             onPress={() => navigation.navigate('Credits')}
           />
           <Row

@@ -337,7 +337,7 @@ export function EditProfileScreen() {
               </Text>
               <Text className="mb-2 text-xs text-ink-400">
                 Optional. Trips running while you are free come first in your
-                deck, and organisers see you first too.
+                deck, and organizers see you first too.
               </Text>
               <View className="mt-2">
                 <DateField

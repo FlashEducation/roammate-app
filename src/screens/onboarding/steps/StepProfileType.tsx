@@ -95,7 +95,7 @@ export function StepProfileType({ draft, update }: StepProfileTypeProps) {
           <Text className="text-base font-bold text-ink-900">When are you free?</Text>
           <Text className="mt-1 text-xs text-ink-500">
             Optional, and it only helps you: trips happening while you are free
-            come first in your deck, and organisers see you first too.
+            come first in your deck, and organizers see you first too.
           </Text>
           <View className="mt-4">
             <DateField
