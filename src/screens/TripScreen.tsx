@@ -314,16 +314,23 @@ export function TripScreen() {
                     className="mr-4 w-16 items-center"
                   >
                     <Avatar uri={member.avatar_url} name={member.full_name} size={44} />
+                    {/* The organizer used to be the trip's own row, so it had
+                        no name worth showing and this said "Organizer". It is
+                        a traveler now, and who they are matters more than what
+                        they are — the role goes underneath. Navigators are
+                        named here too, or appointing one is invisible in the
+                        one place the crew actually looks at each other. */}
                     <Text
                       className="mt-1 text-center text-[11px] text-ink-700"
                       numberOfLines={1}
                     >
-                      {member.is_organizer
-                        ? 'Organizer'
-                        : self
-                          ? 'You'
-                          : (member.full_name ?? 'Traveler')}
+                      {self ? 'You' : (member.full_name ?? 'Traveler')}
                     </Text>
+                    {member.is_organizer || member.is_navigator ? (
+                      <Text className="text-center text-[10px] text-brand-600" numberOfLines={1}>
+                        {member.is_organizer ? 'Organizer' : 'Navigator'}
+                      </Text>
+                    ) : null}
                     {member.id_verified_at ? (
                       <View className="mt-0.5">
                         <VerifiedBadge verified size="sm" />

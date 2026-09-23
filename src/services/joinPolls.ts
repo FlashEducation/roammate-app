@@ -1,3 +1,5 @@
+import type { RealtimeChannel } from '@supabase/supabase-js';
+
 import { supabase } from '@/lib/supabase';
 import type { JoinPollRow } from '@/types/database';
 
@@ -34,4 +36,30 @@ export async function answerJoinPoll(
   });
   if (error) throw error;
   return data as JoinPollRow['status'];
+}
+
+/**
+ * Tells the caller when this poll has moved.
+ *
+ * A vote changes `trip_invite_votes`, and reaching the bar changes the
+ * invite's own status — the message row the card hangs off never changes at
+ * all, so the thread's subscription cannot carry any of it. Without this a
+ * member watching the chat sees the tally they arrived with: the crew votes
+ * around them, the traveler comes aboard, and their card still offers Pass
+ * and Welcome on a decision that is already settled.
+ */
+export function subscribeToJoinPoll(inviteId: string, onChange: () => void): RealtimeChannel {
+  return supabase
+    .channel(`join-poll:${inviteId}`)
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'trip_invite_votes', filter: `invite_id=eq.${inviteId}` },
+      onChange,
+    )
+    .on(
+      'postgres_changes',
+      { event: 'UPDATE', schema: 'public', table: 'trip_invites', filter: `id=eq.${inviteId}` },
+      onChange,
+    )
+    .subscribe();
 }

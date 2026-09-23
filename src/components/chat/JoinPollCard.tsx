@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 
 import { Avatar } from '@/components/ui/Avatar';
 import { colors } from '@/constants/theme';
-import { answerJoinPoll, fetchJoinPoll } from '@/services/joinPolls';
+import { answerJoinPoll, fetchJoinPoll, subscribeToJoinPoll } from '@/services/joinPolls';
 import type { JoinPollRow } from '@/types/database';
 
 /**
@@ -40,6 +40,15 @@ export function JoinPollCard({ inviteId }: { inviteId: string }) {
   useEffect(() => {
     void load();
   }, [load]);
+
+  // The crew votes from their own phones, so the tally moves without this
+  // viewer touching anything.
+  useEffect(() => {
+    const channel = subscribeToJoinPoll(inviteId, () => void load());
+    return () => {
+      void channel.unsubscribe();
+    };
+  }, [inviteId, load]);
 
   const answer = useCallback(
     async (approve: boolean) => {
