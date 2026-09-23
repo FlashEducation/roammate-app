@@ -40,6 +40,7 @@
 \i supabase/migrations/37_id_verification_earns_the_badge.sql
 \i supabase/migrations/38_the_organizer_is_a_person.sql
 \i supabase/migrations/39_a_poll_moves_for_everyone.sql
+\i supabase/migrations/40_a_poll_is_not_an_empty_line.sql
 \i supabase/tests/00b_helpers.sql
 \i supabase/tests/01_matching_test.sql
 \i supabase/tests/02_trip_group_test.sql
