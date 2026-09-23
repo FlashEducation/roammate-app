@@ -164,7 +164,12 @@ export function AppNavigator() {
             <Stack.Screen
               name="Paywall"
               component={PaywallScreen}
-              options={{ animation: 'slide_from_bottom', presentation: 'modal' }}
+              // Not `presentation: 'modal'`. On react-native-screens 3.31 the
+              // modally presented controller comes up with no size: the screen
+              // mounts and renders, and the traveler sees nothing happen at
+              // all — which is what every route to RoamSquad+ did. A pushed
+              // screen sliding up from the bottom reads the same and works.
+              options={{ animation: 'slide_from_bottom' }}
             />
             <Stack.Screen name="CreateTrip" component={CreateTripScreen} options={{ animation: 'slide_from_right' }} />
             <Stack.Screen

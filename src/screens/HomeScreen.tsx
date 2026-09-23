@@ -373,6 +373,7 @@ export function HomeScreen() {
       <DeckFilters
         visible={filtersOpen}
         value={filters}
+        applyLabel={filter === 'GROUP' ? 'Show trips' : 'Show travelers'}
         onApply={(next) => {
           setFilters(next);
           setFiltersOpen(false);

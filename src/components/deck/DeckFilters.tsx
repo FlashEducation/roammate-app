@@ -62,12 +62,15 @@ const MONTHS = [
 export function DeckFilters({
   visible,
   value,
+  applyLabel = 'Show trips',
   onApply,
   onClose,
   onUpgrade,
 }: {
   visible: boolean;
   value: DeckFilterValues;
+  /** The deck being filtered — trips on one tab, travelers on the other. */
+  applyLabel?: string;
   onApply: (next: DeckFilterValues) => void;
   onClose: () => void;
   onUpgrade: () => void;
@@ -197,7 +200,7 @@ export function DeckFilters({
           </ScrollView>
 
           <View className="mt-5">
-            <Button label="Show trips" onPress={() => onApply(draft)} icon="search" />
+            <Button label={applyLabel} onPress={() => onApply(draft)} icon="search" />
             <View className="h-2" />
             <Button
               label="Clear filters"
