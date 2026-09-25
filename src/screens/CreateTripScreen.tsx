@@ -188,7 +188,7 @@ export function CreateTripScreen() {
           <Text className="mt-2 text-xs leading-4 text-ink-500">
             {approvals >= 50
               ? 'Everyone aboard has to agree before a traveler joins.'
-              : `${approvals === 1 ? 'One yes' : `${approvals} yeses`} from the crew is enough. You can settle any request on your own, and appoint Navigators who can too.`}
+              : `${approvals === 1 ? 'One yes' : `${approvals} yeses`} from the crew is enough. You can settle any match on your own, and appoint Navigators who can too.`}
           </Text>
         </ScrollView>
 
