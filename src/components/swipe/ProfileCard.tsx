@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useMemo, useState } from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AvatarStack } from '@/components/ui/Avatar';
 import { Pill } from '@/components/ui/Pill';
@@ -85,10 +85,26 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
           <LinearGradient colors={['#22D3EE', '#0891B2']} className="h-full w-full" />
         )}
 
-        {/* Tap targets for paging, and the progress bars that say how many. */}
+        {/* The scrim comes first so it is underneath the paging halves.
+            Ordering rather than pointerEvents: this is a third-party view, and
+            a decoration that happens to be drawn last had been swallowing
+            every tap meant for the photo gallery — you could not reach a
+            traveler's second photo at all. */}
+        <LinearGradient
+          pointerEvents="none"
+          colors={['rgba(11,18,32,0.55)', 'transparent', 'rgba(11,18,32,0.25)']}
+          className="absolute inset-0"
+        />
+
+        {/* Tap targets for paging, and the bars that say how many there are. */}
         {gallery.length > 1 ? (
           <>
-            <View className="absolute inset-0 flex-row">
+            <View
+              style={[StyleSheet.absoluteFill, { flexDirection: 'row' }]}
+              // A registered absolute fill rather than utility classes: these
+              // two halves are the whole gallery control, and if they lay out
+              // with no height there is nothing to tap and nothing to see.
+            >
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Previous photo"
@@ -103,26 +119,35 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
               />
             </View>
 
-            <View className="absolute left-4 right-4 top-2 flex-row">
+            {/* White on white is nothing on a bright photo, and these are the
+                only sign that there is more than one. The unfilled segments
+                carry a dark wash so the row reads on any image. */}
+            <View pointerEvents="none" className="absolute left-4 right-4 top-2 flex-row">
               {gallery.map((url, i) => (
                 <View
-                  key={url}
-                  className={`mr-1 h-1 flex-1 rounded-full ${
-                    i === index ? 'bg-white' : 'bg-white/35'
+                  key={`${url}-${i}`}
+                  className={`mr-1 h-1 flex-1 overflow-hidden rounded-full ${
+                    i === index ? 'bg-white' : 'bg-ink-900/45'
                   }`}
+                  style={
+                    i === index
+                      ? {
+                          shadowColor: '#0B1220',
+                          shadowOpacity: 0.5,
+                          shadowRadius: 2,
+                          shadowOffset: { width: 0, height: 1 },
+                        }
+                      : undefined
+                  }
                 />
               ))}
             </View>
           </>
         ) : null}
 
-        <LinearGradient
-          colors={['rgba(11,18,32,0.55)', 'transparent', 'rgba(11,18,32,0.25)']}
-          className="absolute inset-0"
-        />
-
         {/* Type + availability badges */}
         <View
+          pointerEvents="none"
           className={`absolute left-4 right-4 flex-row items-center justify-between ${
             gallery.length > 1 ? 'top-6' : 'top-4'
           }`}
