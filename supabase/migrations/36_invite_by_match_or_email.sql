@@ -131,7 +131,14 @@ create table if not exists public.trip_email_invites (
   group_id    uuid not null references public.profiles (id) on delete cascade,
   invited_by  uuid not null references public.profiles (id) on delete cascade,
   email       text not null check (position('@' in email) > 1),
-  token       text not null unique default encode(gen_random_bytes(24), 'hex'),
+  -- Two v4 UUIDs rather than gen_random_bytes: that one lives in pgcrypto,
+  -- which is not on the search path of a hosted Supabase project, and this
+  -- migration failed there because of it. gen_random_uuid() is core Postgres
+  -- and needs no extension. 64 hex characters, ~244 bits of randomness, for a
+  -- token that is single-use and expires anyway.
+  token       text not null unique
+                default replace(gen_random_uuid()::text, '-', '')
+                     || replace(gen_random_uuid()::text, '-', ''),
   status      public.email_invite_status not null default 'PENDING',
   accepted_by uuid references public.profiles (id) on delete set null,
   created_at  timestamptz not null default now(),
