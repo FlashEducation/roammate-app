@@ -20,7 +20,8 @@
       "autoIncrement": true,
       "env": {
         "APP_ENV": "production"
-      }
+      },
+      "environment": "production"
     },
     "demo": {
       "extends": "preview",
@@ -29,7 +30,8 @@
       "env": {
         "APP_ENV": "preview",
         "EXPO_PUBLIC_DEMO_BUILD": "1"
-      }
+      },
+      "environment": "production"
     }
   },
   "submit": {
