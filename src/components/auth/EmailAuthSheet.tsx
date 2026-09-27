@@ -13,6 +13,7 @@ import {
   View,
 } from 'react-native';
 
+import { DEMO_BUILD } from '@/constants/config';
 import { colors } from '@/constants/theme';
 import { sendPasswordReset, signInWithEmail, signUpWithEmail } from '@/services/auth';
 
@@ -215,7 +216,9 @@ export function EmailAuthSheet({
                   {confirming
                     ? 'If you ever forget your password, this is the only way back into your account.'
                     : signup
-                      ? 'You will verify your phone next, so travelers know you are real.'
+                      ? DEMO_BUILD
+                        ? 'This is a demo build, so there is no phone step — you go straight to your profile.'
+                        : 'You will verify your phone next, so travelers know you are real.'
                       : 'Log in with the email you signed up with.'}
                 </Text>
               </View>

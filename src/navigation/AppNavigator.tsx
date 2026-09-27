@@ -2,8 +2,9 @@ import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import * as Notifications from 'expo-notifications';
 import React, { useEffect } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Text, View } from 'react-native';
 
+import { DEMO_BUILD } from '@/constants/config';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { MainTabNavigator } from '@/navigation/MainTabNavigator';
@@ -109,17 +110,42 @@ function SplashScreen() {
 }
 
 /**
+ * A demo build wears a badge, permanently.
+ *
+ * This build skips the phone gate and offers email sign-in, so it must never
+ * be mistaken for the App Store one — by a tester, by somebody looking over
+ * their shoulder, or by whoever picks the binary up in six months.
+ */
+function DemoBadge() {
+  if (!DEMO_BUILD) return null;
+  return (
+    <View
+      pointerEvents="none"
+      className="absolute bottom-0 left-0 right-0 z-50 items-center pb-7"
+    >
+      <View className="rounded-full bg-amber-400/90 px-3 py-0.5">
+        <Text className="text-[10px] font-bold uppercase tracking-widest text-ink-900">
+          Demo build
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+/**
  * Auth guard.
  *
  *   recovery link opened             -> SetNewPassword
  *   no session                       -> Login
- *   session + phone unverified       -> PhoneVerification
+ *   session + phone unverified       -> PhoneVerification (skipped in a demo build)
  *   session + verified + !onboarded  -> Onboarding
  *   session + verified + onboarded   -> Main tabs
  *
  * Only one branch is registered at a time, so there is no back gesture from the
  * app into the login screen (or out of onboarding into a half-built profile),
- * and no way around the phone gate short of signing out.
+ * and no way around the phone gate short of signing out — except in a demo
+ * build, which lifts it deliberately. Nothing in the database ever consulted
+ * `phone_verified`, so that gate was only ever a client-side one.
  */
 export function AppNavigator() {
   const { session, profile, phoneVerified, initializing, profileLoading, recovering } =
@@ -136,6 +162,7 @@ export function AppNavigator() {
 
   return (
     <NavigationContainer>
+      <DemoBadge />
       {signedIn ? <NotificationRouter /> : null}
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {signedIn && recovering ? (
@@ -144,7 +171,7 @@ export function AppNavigator() {
           <Stack.Screen name="SetNewPassword" component={SetNewPasswordScreen} />
         ) : !signedIn ? (
           <Stack.Screen name="Login" component={LoginScreen} />
-        ) : !phoneVerified ? (
+        ) : !phoneVerified && !DEMO_BUILD ? (
           <Stack.Screen name="PhoneVerification" component={PhoneVerificationScreen} />
         ) : !onboarded ? (
           <Stack.Screen name="Onboarding" component={OnboardingScreen} />

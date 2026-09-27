@@ -47,3 +47,17 @@ export const DECK_PAGE_SIZE = 20;
 
 /** Including the primary one, so the gallery holds five more. */
 export const MAX_PROFILE_PHOTOS = 6;
+
+/**
+ * A demo build: email sign-in is offered and the phone gate is skipped.
+ *
+ * Set by the `demo` EAS profile and by nothing else. It has to be the exact
+ * string "1", it is baked in at build time, and the production profile does
+ * not set it — so a production binary cannot be talked into this at runtime.
+ *
+ * The phone gate it lifts is a client-side one. No policy or function in the
+ * database has ever consulted `phone_verified`; it is a badge, not a key. So
+ * a demo tester sees the real app against the real data, with the same row
+ * level security as everybody else.
+ */
+export const DEMO_BUILD = process.env.EXPO_PUBLIC_DEMO_BUILD === '1';
