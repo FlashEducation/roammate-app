@@ -20,7 +20,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import { DevSignIn } from '@/components/auth/DevSignIn';
 import { EmailAuthSheet, type EmailAuthMode } from '@/components/auth/EmailAuthSheet';
 import { LogoMark } from '@/components/ui/Logo';
-import { PRIVACY_POLICY_URL, TERMS_URL } from '@/constants/config';
+import { GOOGLE_WEB_CLIENT_ID, PRIVACY_POLICY_URL, TERMS_URL } from '@/constants/config';
 import { AuthCanceledError, signInWithApple, signInWithGoogle } from '@/services/auth';
 
 type Provider = 'google' | 'apple';
@@ -426,12 +426,18 @@ export function LoginScreen() {
           className="pb-1"
           onLayout={(event) => setStackHeight(event.nativeEvent.layout.height)}
         >
-          <ProviderButton
-            label="Continue with Google"
-            leading={<GoogleG size={20} />}
-            onPress={() => handle('google')}
-            disabled={pending !== null}
-          />
+          {/* Apple's button is already gated on the device supporting it, and
+              Google's needs the same treatment for a different reason: without
+              an OAuth client this throws the moment it is tapped. A build that
+              has no Google credentials should not offer the door. */}
+          {GOOGLE_WEB_CLIENT_ID ? (
+            <ProviderButton
+              label="Continue with Google"
+              leading={<GoogleG size={20} />}
+              onPress={() => handle('google')}
+              disabled={pending !== null}
+            />
+          ) : null}
 
           {appleAvailable ? (
             <ProviderButton
