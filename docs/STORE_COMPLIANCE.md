@@ -54,6 +54,16 @@ function before shipping so the auth record goes too.
 - All table access goes through row level security; the client never holds a
   service-role key.
 
+### Guideline 2.1 — RoamSquad+ is withdrawn from v1
+
+The purchase button could not complete a purchase, which is a 2.1 rejection on
+its own. Rather than ship untested StoreKit code, the tier is switched off:
+`PLUS_ENABLED = false` in `src/constants/config.ts` removes every upsell entry
+point, and migration 47 lifts the daily like cap and ungates requests to join
+so nothing is left enforcing a tier that is no longer sold. `PaywallScreen`,
+`subscriptions` and `is_plus()` are untouched, so 1.1 restores the tier with
+the flag, a real purchase flow, and migration 47 reversed.
+
 ## Still needs a human before submission
 
 - [ ] Publish real Privacy Policy and Terms URLs and set

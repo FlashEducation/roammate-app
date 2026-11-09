@@ -42,6 +42,27 @@ export const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'support@r
  */
 export const DEFAULT_CURRENCY = 'USD';
 
+/**
+ * RoamSquad+, the paid tier.
+ *
+ * Off for the first release. The purchase button never worked — it raised an
+ * alert saying the product was not configured — and an app that offers a
+ * purchase it cannot complete is rejected under Guideline 2.1 before anything
+ * else about it is looked at. Wiring StoreKit needs products in App Store
+ * Connect, a receipt-validation endpoint and sandbox testers, and shipping
+ * untested purchase code earns the same rejection a second time.
+ *
+ * With this off there is no upsell anywhere, the deck filters are free, and
+ * requests to join are visible to the trip they are addressed to. The daily
+ * like limit is lifted in migration 47 as well — lifting it in one layer only
+ * would leave Postgres refusing a swipe and pointing at a product the app no
+ * longer sells.
+ *
+ * Nothing is deleted. PaywallScreen, `subscriptions` and `is_plus()` all stay,
+ * so 1.1 is this flag, the real purchase flow, and migration 47 reversed.
+ */
+export const PLUS_ENABLED = false;
+
 export const AVATAR_BUCKET = 'avatars';
 export const DECK_PAGE_SIZE = 20;
 
@@ -61,3 +82,20 @@ export const MAX_PROFILE_PHOTOS = 6;
  * level security as everybody else.
  */
 export const DEMO_BUILD = process.env.EXPO_PUBLIC_DEMO_BUILD === '1';
+
+/**
+ * Solo-to-solo matching: one traveler pairing up with another.
+ *
+ * On, and staying on for the first release. A solo traveler can swipe trips
+ * or other travelers, and squad members can swipe solos too — finding one
+ * person to go with is a real reason people open this app, not a lesser
+ * version of joining a squad.
+ *
+ * The cost is known and accepted: this half is what App Review is most
+ * likely to read as Guideline 4.3(b), a swipe deck the store already has
+ * plenty of. The answer is not to cut the feature but to make sure the
+ * trip-coordination layer is what a reviewer meets first — see
+ * docs/APP_STORE_SUBMISSION.md for how the listing and the review notes
+ * carry that argument. Turning this off is one edit if 4.3(b) ever lands.
+ */
+export const BUDDY_MATCHING_ENABLED = true;

@@ -9,6 +9,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
+import { PLUS_ENABLED } from '@/constants/config';
 import { colors } from '@/constants/theme';
 import type { RootStackParamList } from '@/navigation/types';
 import { type Admirer, isPlus, likesWaitingCount, whoLikedMe } from '@/services/billing';
@@ -36,7 +37,9 @@ export function WhoLikedYouScreen() {
         likesWaitingCount(),
         whoLikedMe(),
       ]);
-      setPlus(entitled);
+      // Migration 47 makes who_liked_me() answer everybody, so the screen
+      // has rows to show and no tier to check.
+      setPlus(PLUS_ENABLED ? entitled : true);
       setWaiting(count);
       setAdmirers(rows);
     } finally {

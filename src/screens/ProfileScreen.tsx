@@ -12,6 +12,7 @@ import { Pill } from '@/components/ui/Pill';
 import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import {
   MAX_PROFILE_PHOTOS,
+  PLUS_ENABLED,
   PRIVACY_POLICY_URL,
   SUPPORT_EMAIL,
   TERMS_URL,
@@ -168,7 +169,11 @@ export function ProfileScreen() {
             <Ionicons name={isGroup ? 'people' : 'person'} size={14} color={colors.brand} />
             <Text className="ml-1.5 text-xs font-semibold text-brand-700">
               {isGroup
-                ? `Group trip${profile?.group_size ? ` · ${pluralize(profile.group_size, 'traveler')}` : ''}`
+                // group_size is "1 organizer + joined travelers" (migration 17),
+                // so on an empty trip this read "1 traveler" while My Trips read
+                // "0 travelers joined". Both were right; the word was doing two
+                // jobs. "aboard" counts the organizer without contradicting it.
+                ? `Group trip${profile?.group_size ? ` · ${profile.group_size} aboard` : ''}`
                 : 'Solo traveler'}
             </Text>
           </View>
@@ -228,17 +233,22 @@ export function ProfileScreen() {
           </View>
         ) : null}
 
-        <Section title="RoamSquad+">
+        {/* Requests to join are the trip's inbox, not a perk — they stay
+            whatever the tier is doing. The upgrade row is the only part
+            that depends on there being something to sell. */}
+        <Section title={PLUS_ENABLED ? 'RoamSquad+' : 'Requests'}>
           <Row
-            icon="heart-outline"
-            label="See who liked you"
+            icon="enter-outline"
+            label="Requests to join"
             onPress={() => navigation.navigate('WhoLikedYou')}
           />
-          <Row
-            icon="sparkles-outline"
-            label="Upgrade to RoamSquad+"
-            onPress={() => navigation.navigate('Paywall', undefined)}
-          />
+          {PLUS_ENABLED ? (
+            <Row
+              icon="sparkles-outline"
+              label="Upgrade to RoamSquad+"
+              onPress={() => navigation.navigate('Paywall', undefined)}
+            />
+          ) : null}
         </Section>
 
         <Section title="Your profile">

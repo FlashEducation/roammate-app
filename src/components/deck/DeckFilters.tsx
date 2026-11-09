@@ -4,6 +4,7 @@ import { Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-nativ
 
 import { Button } from '@/components/ui/Button';
 import { Pill } from '@/components/ui/Pill';
+import { PLUS_ENABLED } from '@/constants/config';
 import { colors } from '@/constants/theme';
 import { BUDGET_RANGES } from '@/constants/travel';
 import { isPlus } from '@/services/billing';
@@ -76,11 +77,14 @@ export function DeckFilters({
   onUpgrade: () => void;
 }) {
   const [draft, setDraft] = useState<DeckFilterValues>(value);
-  const [plus, setPlus] = useState(false);
+  // With the tier withdrawn nobody is locked out, so the entitlement is not
+  // worth a round trip: everyone has every filter.
+  const [plus, setPlus] = useState(!PLUS_ENABLED);
 
   useEffect(() => {
     if (!visible) return;
     setDraft(value);
+    if (!PLUS_ENABLED) return;
     void isPlus()
       .then(setPlus)
       .catch(() => setPlus(false));
