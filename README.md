@@ -119,6 +119,39 @@ test codes so the gate can be walked without sending a real message:
 | ----------- | ---- |
 | +1 555 555 0100 – 0103 | `123456` |
 
+### 3c. Email invitations
+
+A trip's crew comes from two places: travelers the organizer has matched with,
+and people invited by email. The second is the one a group that already exists
+needs, and it only works once a provider is wired in.
+
+```bash
+supabase secrets set RESEND_API_KEY=re_...
+supabase secrets set INVITE_FROM="RoamSquad <invites@yourdomain>"
+supabase secrets set DRAIN_SECRET=<the value the push drain already uses>
+supabase functions deploy send-invite-emails
+```
+
+Then, in the SQL editor, so the values never leave the dashboard:
+
+```sql
+select vault.create_secret(
+  'https://<project-ref>.functions.supabase.co/send-invite-emails',
+  'roammate_email_function_url');
+select vault.create_secret('https://<your-app-domain>/invite',
+  'roammate_invite_base_url');
+```
+
+`roammate_invite_base_url` is what the link in the email points at, and it has
+to be a page you control that redirects to `roammate://invite/<token>` — or an
+Apple App Site Association domain, if you set up universal links. Without that
+secret nothing is queued at all, rather than an email going out with a broken
+link in it.
+
+Migration 48 enqueues an invitation on insert and `private.drain_emails()`
+sends it once a minute, the same shape as the push queue. Unsent rows stay in
+`public.email_queue` with their `last_error`, and five failures retire one.
+
 ### 4. Run
 
 ```bash
@@ -162,6 +195,7 @@ supabase/
 ├── migrations/02_moderation_and_discovery.sql  blocks, reports, discovery RPCs
 ├── migrations/03_blocked_list_and_...sql       blocked-list RPC, report retention
 ├── functions/delete-account/                   account deletion edge function
+├── functions/send-invite-emails/               email invitation delivery
 ├── tests/                                      26 SQL assertions over the schema
 └── seed.sql                                    local sample data
 ```

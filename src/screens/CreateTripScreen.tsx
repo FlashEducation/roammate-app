@@ -18,7 +18,7 @@ import { Button } from '@/components/ui/Button';
 import { DateField } from '@/components/ui/DateField';
 import { colors } from '@/constants/theme';
 import type { RootStackParamList } from '@/navigation/types';
-import { createTrip } from '@/services/trips';
+import { createTrip, inviteToTripByEmail } from '@/services/trips';
 
 /** How many yeses a join request needs. 50 stands for "everyone". */
 const APPROVAL_CHOICES = [
@@ -29,6 +29,7 @@ const APPROVAL_CHOICES = [
 ];
 
 const COMPLETE_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const LOOKS_LIKE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Starting a trip.
@@ -51,8 +52,28 @@ export function CreateTripScreen() {
   const [endDate, setEndDate] = useState('');
   const [approvals, setApprovals] = useState(1);
   const [busy, setBusy] = useState(false);
+  const [squad, setSquad] = useState<string[]>([]);
+  const [squadEmail, setSquadEmail] = useState('');
 
   const canCreate = title.trim().length > 0 && !busy;
+
+  /**
+   * Everyone the organizer means to bring, including an address they typed
+   * but did not press Add on — losing it to a missed tap would be silent and
+   * the invitation would simply never arrive.
+   */
+  const squadToInvite = (): string[] => {
+    const typed = squadEmail.trim().toLowerCase();
+    const all = typed && LOOKS_LIKE_EMAIL.test(typed) ? [...squad, typed] : squad;
+    return [...new Set(all)];
+  };
+
+  const addToSquad = () => {
+    const candidate = squadEmail.trim().toLowerCase();
+    if (!LOOKS_LIKE_EMAIL.test(candidate)) return;
+    setSquad((current) => (current.includes(candidate) ? current : [...current, candidate]));
+    setSquadEmail('');
+  };
 
   const submit = async () => {
     if (!canCreate) return;
@@ -70,6 +91,25 @@ export function CreateTripScreen() {
         endDate: COMPLETE_DATE.test(endDate) ? endDate : null,
         approvalsRequired: approvals,
       });
+
+      // The invitations go out after the trip exists, and a failure among
+      // them must not undo it: the trip is the thing that was asked for, and
+      // an address that bounced can be retried from the trip itself.
+      const failed: string[] = [];
+      for (const email of squadToInvite()) {
+        try {
+          await inviteToTripByEmail(groupId, email);
+        } catch {
+          failed.push(email);
+        }
+      }
+
+      if (failed.length > 0) {
+        Alert.alert(
+          failed.length === 1 ? 'One invitation did not send' : 'Some invitations did not send',
+          `${failed.join(', ')}\n\nThe trip is made. Invite them again from the trip.`,
+        );
+      }
 
       // Straight into the trip: there is nothing to do on this screen again,
       // and the first thing anybody wants is to look at what they made.
@@ -105,7 +145,7 @@ export function CreateTripScreen() {
 
         <ScrollView
           className="flex-1 px-6"
-          contentContainerStyle={{ paddingTop: 12, paddingBottom: 28 }}
+          contentContainerStyle={{ paddingTop: 12, paddingBottom: 48 }}
           keyboardShouldPersistTaps="handled"
         >
           <View className="h-14 w-14 items-center justify-center rounded-2xl bg-brand-50">
@@ -159,7 +199,7 @@ export function CreateTripScreen() {
           </View>
 
           <Text className="mb-2 mt-7 text-sm font-semibold text-ink-900">
-            Yeses needed to let someone in
+            How many of the crew must say yes
           </Text>
           <View className="flex-row">
             {APPROVAL_CHOICES.map((choice) => {
@@ -190,6 +230,69 @@ export function CreateTripScreen() {
               ? 'Everyone aboard has to agree before a traveler joins.'
               : `${approvals === 1 ? 'One yes' : `${approvals} yeses`} from the crew is enough. You can settle any match on your own, and appoint Navigators who can too.`}
           </Text>
+          {/* Bringing a group that already exists.
+              The in-app invitation needs a prior match, which friends who
+              decided to travel together have no reason to have — so for the
+              commonest way a trip starts, email is the only road, and asking
+              here means the trip is born with its crew instead of acquiring
+              one. */}
+          <Text className="mb-2 mt-8 text-sm font-semibold text-ink-900">
+            Bring your squad (optional)
+          </Text>
+          <Text className="mb-3 text-xs leading-4 text-ink-500">
+            Already travelling with people? Invite them by email and they join straight
+            away — no vote, because you asked for them by name.
+          </Text>
+
+          <View className="flex-row items-center">
+            <TextInput
+              value={squadEmail}
+              onChangeText={setSquadEmail}
+              onSubmitEditing={addToSquad}
+              placeholder="friend@email.com"
+              placeholderTextColor={colors.mutedLight}
+              autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="email-address"
+              returnKeyType="done"
+              className="flex-1 rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
+            />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Add to the squad"
+              onPress={addToSquad}
+              disabled={!LOOKS_LIKE_EMAIL.test(squadEmail.trim().toLowerCase())}
+              className={`ml-2 h-12 w-12 items-center justify-center rounded-2xl ${
+                LOOKS_LIKE_EMAIL.test(squadEmail.trim().toLowerCase())
+                  ? 'bg-brand-400'
+                  : 'bg-ink-100'
+              }`}
+            >
+              <Ionicons name="add" size={24} color={colors.ink} />
+            </Pressable>
+          </View>
+
+          {squad.length > 0 ? (
+            <View className="mt-3 flex-row flex-wrap">
+              {squad.map((email) => (
+                <Pressable
+                  key={email}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Remove ${email}`}
+                  onPress={() => setSquad((current) => current.filter((e) => e !== email))}
+                  className="mb-2 mr-2 flex-row items-center rounded-full bg-brand-50 py-1.5 pl-3 pr-2"
+                >
+                  <Text className="text-xs font-semibold text-brand-700">{email}</Text>
+                  <Ionicons
+                    name="close"
+                    size={14}
+                    color={colors.brand}
+                    style={{ marginLeft: 4 }}
+                  />
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
         </ScrollView>
 
         <View className="border-t border-ink-100 px-6 pb-2 pt-3">

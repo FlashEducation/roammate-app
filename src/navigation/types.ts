@@ -20,6 +20,7 @@ export type RootStackParamList = {
   };
   Trip: { groupId: string; title: string };
   CreateTrip: undefined;
+  AcceptInvite: { token: string };
   WhoLikedYou: undefined;
   Paywall: { reason?: 'likes' | 'who-liked-you' | 'filters' } | undefined;
   EditProfile: undefined;

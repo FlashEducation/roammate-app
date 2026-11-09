@@ -191,6 +191,8 @@ export type RosterMemberRow = {
 
 /** A traveler the trip is deciding on, with everything a swipe would show. */
 export type TripInviteRow = {
+  /** 'TRIP' when the organizer proposed them, 'SOLO' when they asked to join. */
+  initiated_by: 'TRIP' | 'SOLO';
   invite_id: string;
   group_id: string;
   trip_title: string | null;
@@ -513,6 +515,15 @@ export type Database = {
       accept_trip_email_invite: {
         Args: { p_token: string };
         Returns: string;
+      };
+      peek_trip_email_invite: {
+        Args: { p_token: string };
+        Returns: {
+          trip_title: string;
+          invited_by: string;
+          status: 'PENDING' | 'ACCEPTED' | 'REVOKED' | 'EXPIRED';
+          expires_at: string;
+        }[];
       };
       have_matched: {
         Args: { p_a: string; p_b: string };
