@@ -100,3 +100,9 @@ verify_jwt = true
 # Called by a scheduler with the service-role key, not by a signed-in user.
 [functions.send-notifications]
 verify_jwt = false
+
+# Drained on a schedule with DRAIN_SECRET, which is not a JWT. Left at the
+# default the gateway would reject every drain with 401 before the function
+# ran, and the invitation queue would fill up in silence.
+[functions.send-invite-emails]
+verify_jwt = false
