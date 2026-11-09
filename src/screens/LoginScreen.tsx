@@ -385,10 +385,10 @@ export function LoginScreen() {
 
         <View className="mt-7">
           <Text className="text-[40px] font-extrabold leading-[46px] text-white">
-            Swipe solo.
+            Join real trips.
           </Text>
           <Text className="text-[40px] font-extrabold leading-[46px] text-white">
-            Join <Text style={styles.accent}>group trips.</Text>
+            <Text style={styles.accent}>Squads pick you.</Text>
           </Text>
 
           <View style={styles.scriptTopRight} className="absolute -right-1 -top-7 items-end">
@@ -411,13 +411,13 @@ export function LoginScreen() {
         </View>
 
         <Text className="mt-3 pr-2 text-[16px] leading-[22px] text-white/85">
-          Meet travel groups and like-minded travelers — split costs, keep the freedom.
+          Every squad votes on who comes along. Split the costs, keep the freedom.
         </Text>
 
         <View className="mt-5 flex-row">
-          <Feature icon="people" label={'Swipe\ngroup trips'} />
-          <Feature icon="person" label={'Find travel\nbuddies'} />
-          <Feature icon="airplane" label={'Make real\nconnections'} />
+          <Feature icon="people" label={'Browse real\ntrips'} />
+          <Feature icon="checkmark-done" label={'The squad\nvotes you in'} />
+          <Feature icon="airplane" label={'Split costs,\nkeep freedom'} />
         </View>
 
         <View className="flex-1" />

@@ -26,8 +26,10 @@ import { SwipeActions } from '@/components/swipe/SwipeActions';
 import { SwipeDeck, type SwipeDeckHandle } from '@/components/swipe/SwipeDeck';
 import { OrganizerHome } from '@/components/trip/OrganizerHome';
 import { TripRosterSheet } from '@/components/trip/TripRosterSheet';
+import { VoteRuleExplainer } from '@/components/trip/VoteRuleExplainer';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Logo } from '@/components/ui/Logo';
+import { BUDDY_MATCHING_ENABLED, PLUS_ENABLED } from '@/constants/config';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { useDeck } from '@/hooks/useDeck';
@@ -41,8 +43,11 @@ import type { ProfileRow, ProfileType, ReportReason, SwipeDirection } from '@/ty
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
 
 const FILTERS: { value: ProfileType; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { value: 'GROUP', label: 'Group Trips', icon: 'people' },
-  { value: 'SOLO', label: 'Travel Buddies', icon: 'person' },
+  { value: 'GROUP', label: 'Trips', icon: 'people' },
+  // Withdrawn for the first release — see constants/config.ts.
+  ...(BUDDY_MATCHING_ENABLED
+    ? [{ value: 'SOLO' as ProfileType, label: 'Travelers', icon: 'person' as keyof typeof Ionicons.glyphMap }]
+    : []),
 ];
 
 /** The same two slots, meaning something else when the viewer is the trip. */
@@ -121,15 +126,12 @@ export function HomeScreen() {
         );
 
         // A trip's like is a proposal until the crew agrees, so the deck must
-        // not imply it landed.
+        // not imply it landed. This used to be an Alert.alert while the solo
+        // side got the designed overlay — the weaker treatment sitting on the
+        // one moment that makes this app not a dating app. Same component now.
         if (viewerIsGroup && direction === 'LIKE' && !result.matched) {
           track(EVENTS.tripInviteProposed, { solo_id: target.id }, userId);
-          Alert.alert(
-            'Sent to your crew',
-            `Your travelers swipe on ${
-              target.full_name ?? 'them'
-            } too. It is a match once enough of them say yes.`,
-          );
+          setMatch({ profile: target, matchId: null, pending: true });
         }
 
         // Swiping right on a trip no longer matches on the spot: the crew has
@@ -159,8 +161,17 @@ export function HomeScreen() {
         // Running out of likes is not a failure to apologize for — it is the
         // moment the upgrade is worth something.
         if (isDailyLikeLimit(swipeError)) {
-          track(EVENTS.paywallShown, { reason: 'likes' }, userId);
-          navigation.navigate('Paywall', { reason: 'likes' });
+          // Migration 47 put this bar out of reach, so reaching it means a
+          // script, not a traveler. There is nothing to upsell either way.
+          if (PLUS_ENABLED) {
+            track(EVENTS.paywallShown, { reason: 'likes' }, userId);
+            navigation.navigate('Paywall', { reason: 'likes' });
+            return;
+          }
+          Alert.alert(
+            "That's a lot of swiping",
+            'You have hit the daily limit. It resets tomorrow.',
+          );
           return;
         }
 
@@ -286,8 +297,13 @@ export function HomeScreen() {
         </View>
       </View>
 
-      {/* Group trips vs travel buddies — or, for a trip, its own trip vs people */}
-      <View className="mx-5 mb-3 flex-row rounded-full bg-white p-1">
+      {/* Group trips vs travel buddies — or, for a trip, its own trip vs people.
+          With buddy matching withdrawn a solo traveler has one option, and a
+          switcher with one tab reads as a broken control. */}
+      <View
+        className="mx-5 mb-3 flex-row rounded-full bg-white p-1"
+        style={(viewerIsGroup ? ORGANIZER_TABS : FILTERS).length < 2 ? { display: 'none' } : undefined}
+      >
         {(viewerIsGroup ? ORGANIZER_TABS : FILTERS).map((option) => {
           const active = filter === option.value;
           return (
@@ -316,6 +332,12 @@ export function HomeScreen() {
       </View>
 
       <View className="flex-1 px-5">
+        {/* A reviewer — and a first-time traveler — meets the deck before
+            they meet a trip. Without this the crew vote is invisible until
+            somebody has already joined something. */}
+        {!viewerIsGroup && filter === 'GROUP' && !loading && !error && cards.length > 0 ? (
+          <VoteRuleExplainer dismissible variant="joiner" />
+        ) : null}
         {viewerIsGroup && filter === 'GROUP' && profile ? (
           <OrganizerHome
             profile={profile}
@@ -364,7 +386,9 @@ export function HomeScreen() {
       {!loading && cards.length > 0 && !(viewerIsGroup && filter === 'GROUP') ? (
         <SwipeActions
           onPress={(direction) => deckRef.current?.swipe(direction)}
-          likeHint={filter === 'GROUP' ? 'Swipe Right to Join' : 'Swipe Right to Like'}
+          likeHint={filter === 'GROUP' ? 'Swipe Right to Join' : 'Swipe Right to Propose'}
+          likeIcon={filter === 'GROUP' ? 'checkmark' : 'person-add'}
+          likeLabel={filter === 'GROUP' ? 'Join this trip' : 'Propose this traveler'}
         />
       ) : (
         <View className="h-24" />

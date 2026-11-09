@@ -70,10 +70,26 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
     0,
   );
   const rosterIsEmpty = profile.member_avatars.length === 0;
+  /**
+   * How many of the people already aboard have to say yes. The database
+   * takes least(approvals_required, eligible voters) when it counts, so a
+   * threshold of 3 on a trip of 2 is really 2 — mirror that here rather
+   * than promising a card a bar the trip cannot reach.
+   */
+  const crewSize = profile.group_size ?? profile.member_avatars.length;
+  const votesNeeded = Math.min(profile.approvals_required ?? 1, crewSize);
 
   return (
     <View className="flex-1 overflow-hidden rounded-card bg-white shadow-lg shadow-ink-900/20">
+      {/* The gradient sits behind the photo rather than only replacing a
+          missing one. Remote covers take a second or two, and an <Image/>
+          with nothing behind it renders as a white rectangle — so every
+          swipe flashed a blank card before the picture arrived. */}
       <View className="relative flex-[1.35]">
+        <LinearGradient
+          colors={['#22D3EE', '#0891B2']}
+          className="absolute h-full w-full"
+        />
         {photo ? (
           <Image
             accessibilityIgnoresInvertColors
@@ -206,7 +222,7 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
             accessibilityRole="button"
             accessibilityLabel={
               rosterIsEmpty
-                ? `Nobody has joined ${title} yet. Meet the organizer.`
+                ? `Nobody has joined ${title} yet. See the trip organizer.`
                 : `See who is going on ${title}`
             }
             onPress={() => onViewRoster?.(profile)}
@@ -217,7 +233,7 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
             {rosterIsEmpty ? (
               <View className="ml-2 h-[26px] justify-center">
                 <Text className="text-xs font-semibold text-ink-700">
-                  Meet the organizer
+                  Trip organizer
                 </Text>
               </View>
             ) : (
@@ -235,6 +251,21 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
               style={{ marginLeft: 2 }}
             />
           </Pressable>
+        ) : null}
+
+        {/* The mechanic that makes this a trip rather than a match: the
+            people already aboard decide. It belongs on the card because it
+            is what a traveler agrees to by swiping right, and because
+            nothing else in the deck ever says it out loud. */}
+        {isGroup ? (
+          <View className="mt-3 flex-row items-center rounded-card bg-brand-50 px-3 py-2">
+            <Ionicons name="people-circle-outline" size={16} color={colors.brand} />
+            <Text className="ml-2 flex-1 text-[11px] font-semibold leading-4 text-ink-800">
+              {crewSize > 1
+                ? `The crew votes you in — ${votesNeeded} of ${crewSize} must approve`
+                : 'The organizer approves every request to join'}
+            </Text>
+          </View>
         ) : null}
 
         {profile.bio ? (

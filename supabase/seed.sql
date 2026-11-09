@@ -4,7 +4,10 @@
 -- both filters and leave plenty left after a long swiping session.
 --
 -- PHOTOS ARE PLACEHOLDERS FROM THIRD-PARTY SERVICES (picsum.photos for the
--- trip covers, pravatar.cc for faces). They exist so the deck and the trip
+-- trip covers, randomuser.me for faces). randomuser.me splits its portraits
+-- into women/ and men/ pools, so each face can be chosen to suit the name it
+-- sits under — pravatar.cc returns an arbitrary face per index, which is how
+-- "Freya" ended up as a bearded man holding a camera. They exist so the deck and the trip
 -- roster look like the real thing while developing. They are not licensed as
 -- your marketing material and the faces are not your users, so never ship them
 -- in App Store screenshots or anywhere they would read as real travelers.
@@ -101,24 +104,24 @@ join (
     (10, 'Thailand Island Hop', 'Full moon party then somewhere much quieter to recover.', null::int, 'GROUP', 6, array['Beaches','Nightlife','Budget'], array['Koh Phangan','Koh Tao','Krabi'], '$', 'Thai Island Hopping', current_date + 40, current_date + 55, 5, 'https://picsum.photos/seed/roammate-krabi-longtail/900/800'),
     (11, 'Colombia Coffee Run', 'Medellin, Salento and every finca in between.', null::int, 'GROUP', 5, array['Foodie','Local Culture','Budget'], array['Medellin','Salento','Cartagena'], '$$', 'Colombia Coffee Trail', current_date + 65, current_date + 78, 3, 'https://picsum.photos/seed/roammate-salento-valley/900/800'),
     (12, 'Italy Amalfi Crew', 'Boats, lemons and far too much pasta.', null::int, 'GROUP', 6, array['Beaches','Foodie','Luxury'], array['Naples','Positano','Capri'], '$$$', 'Amalfi Coast Summer', current_date + 50, current_date + 58, 2, 'https://picsum.photos/seed/roammate-amalfi-cliffs/900/800'),
-    (13, 'Alex', 'Solo traveler, 3 continents this year. Always up for a sunrise hike.', 28, 'SOLO', null, array['Backpacking','Budget','Adventure'], array['Greece','Croatia','Albania'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=51'),
-    (14, 'Maya', 'Photographer chasing good light and better street food.', 31, 'SOLO', null, array['Foodie','Local Culture','Luxury'], array['Japan','Vietnam','Portugal'], '$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=52'),
-    (15, 'Sam', 'Remote worker splitting long stays. Looking for people to share costs with.', 26, 'SOLO', null, array['Budget','Backpacking','Nightlife'], array['Mexico','Colombia','Portugal'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=53'),
-    (16, 'Priya', 'Climber and coffee snob. Will detour for good bouldering.', 29, 'SOLO', null, array['Adventure','Hiking','Foodie'], array['Spain','Greece','Thailand'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=54'),
-    (17, 'Tom', 'Two weeks off a year and I intend to use them properly.', 34, 'SOLO', null, array['Luxury','Beaches','Foodie'], array['Italy','Croatia','Greece'], '$$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=55'),
-    (18, 'Yuki', 'First big solo trip. Nervous but going anyway.', 25, 'SOLO', null, array['Budget','Local Culture','Nature'], array['Vietnam','Thailand','Indonesia'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=56'),
-    (19, 'Lena', 'Diving instructor between contracts. Ask me about wrecks.', 30, 'SOLO', null, array['Beaches','Adventure','Nature'], array['Indonesia','Philippines','Egypt'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=57'),
-    (20, 'Marco', 'Chef. I plan trips entirely around markets.', 27, 'SOLO', null, array['Foodie','Local Culture','Nightlife'], array['Peru','Mexico','Japan'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=58'),
-    (21, 'Aisha', 'Slow travel only. One city, one month, no rush.', 32, 'SOLO', null, array['Local Culture','Budget','Foodie'], array['Morocco','Turkey','Portugal'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=59'),
-    (22, 'Ben', 'Just finished uni, have a rail pass and no plan.', 24, 'SOLO', null, array['Backpacking','Budget','Nightlife'], array['Germany','Czechia','Poland'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=60'),
-    (23, 'Sofia', 'Trail runner. Happiest at altitude.', 33, 'SOLO', null, array['Hiking','Nature','Adventure'], array['Peru','Nepal','Norway'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=61'),
-    (24, 'Kwame', 'Music festivals across three continents this year.', 29, 'SOLO', null, array['Nightlife','Social Vibes','Budget'], array['Spain','Netherlands','Brazil'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=62'),
-    (25, 'Elena', 'Architect. I travel for buildings and stay for the food.', 35, 'SOLO', null, array['Local Culture','Foodie','Luxury'], array['Italy','Japan','Spain'], '$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=63'),
-    (26, 'Diego', 'Surf, sleep, repeat. Cheapest possible everything.', 22, 'SOLO', null, array['Beaches','Budget','Backpacking'], array['Portugal','Morocco','Indonesia'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=64'),
-    (27, 'Hannah', 'Wildlife vet. Safaris are work but I never say no.', 28, 'SOLO', null, array['Nature','Adventure','Local Culture'], array['Kenya','South Africa','Namibia'], '$$$', null, null, null, null, 'https://i.pravatar.cc/400?img=65'),
-    (28, 'Omar', 'Long distance cyclist. Panniers, not suitcases.', 31, 'SOLO', null, array['Adventure','Budget','Nature'], array['Turkey','Georgia','Iran'], '$', null, null, null, null, 'https://i.pravatar.cc/400?img=66'),
-    (29, 'Freya', 'Yoga teacher doing retreats and cheap flights.', 26, 'SOLO', null, array['Nature','Beaches','Social Vibes'], array['India','Thailand','Greece'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=67'),
-    (30, 'Luca', 'Ski bum in winter, island hopper in summer.', 30, 'SOLO', null, array['Adventure','Beaches','Nightlife'], array['Austria','Greece','Croatia'], '$$', null, null, null, null, 'https://i.pravatar.cc/400?img=68')
+    (13, 'Alex', 'Solo traveler, 3 continents this year. Always up for a sunrise hike.', 28, 'SOLO', null, array['Backpacking','Budget','Adventure'], array['Greece','Croatia','Albania'], '$', null, null, null, null, 'https://randomuser.me/api/portraits/men/11.jpg'),
+    (14, 'Maya', 'Photographer chasing good light and better street food.', 31, 'SOLO', null, array['Foodie','Local Culture','Luxury'], array['Japan','Vietnam','Portugal'], '$$$', null, null, null, null, 'https://randomuser.me/api/portraits/women/12.jpg'),
+    (15, 'Sam', 'Remote worker splitting long stays. Looking for people to share costs with.', 26, 'SOLO', null, array['Budget','Backpacking','Nightlife'], array['Mexico','Colombia','Portugal'], '$', null, null, null, null, 'https://randomuser.me/api/portraits/men/13.jpg'),
+    (16, 'Priya', 'Climber and coffee snob. Will detour for good bouldering.', 29, 'SOLO', null, array['Adventure','Hiking','Foodie'], array['Spain','Greece','Thailand'], '$$', null, null, null, null, 'https://randomuser.me/api/portraits/women/14.jpg'),
+    (17, 'Tom', 'Two weeks off a year and I intend to use them properly.', 34, 'SOLO', null, array['Luxury','Beaches','Foodie'], array['Italy','Croatia','Greece'], '$$$$', null, null, null, null, 'https://randomuser.me/api/portraits/men/15.jpg'),
+    (18, 'Yuki', 'First big solo trip. Nervous but going anyway.', 25, 'SOLO', null, array['Budget','Local Culture','Nature'], array['Vietnam','Thailand','Indonesia'], '$', null, null, null, null, 'https://randomuser.me/api/portraits/women/16.jpg'),
+    (19, 'Lena', 'Diving instructor between contracts. Ask me about wrecks.', 30, 'SOLO', null, array['Beaches','Adventure','Nature'], array['Indonesia','Philippines','Egypt'], '$$', null, null, null, null, 'https://randomuser.me/api/portraits/women/17.jpg'),
+    (20, 'Marco', 'Chef. I plan trips entirely around markets.', 27, 'SOLO', null, array['Foodie','Local Culture','Nightlife'], array['Peru','Mexico','Japan'], '$$', null, null, null, null, 'https://randomuser.me/api/portraits/men/18.jpg'),
+    (21, 'Aisha', 'Slow travel only. One city, one month, no rush.', 32, 'SOLO', null, array['Local Culture','Budget','Foodie'], array['Morocco','Turkey','Portugal'], '$$', null, null, null, null, 'https://randomuser.me/api/portraits/women/19.jpg'),
+    (22, 'Ben', 'Just finished uni, have a rail pass and no plan.', 24, 'SOLO', null, array['Backpacking','Budget','Nightlife'], array['Germany','Czechia','Poland'], '$', null, null, null, null, 'https://randomuser.me/api/portraits/men/20.jpg'),
+    (23, 'Sofia', 'Trail runner. Happiest at altitude.', 33, 'SOLO', null, array['Hiking','Nature','Adventure'], array['Peru','Nepal','Norway'], '$$', null, null, null, null, 'https://randomuser.me/api/portraits/women/21.jpg'),
+    (24, 'Kwame', 'Music festivals across three continents this year.', 29, 'SOLO', null, array['Nightlife','Social Vibes','Budget'], array['Spain','Netherlands','Brazil'], '$$', null, null, null, null, 'https://randomuser.me/api/portraits/men/22.jpg'),
+    (25, 'Elena', 'Architect. I travel for buildings and stay for the food.', 35, 'SOLO', null, array['Local Culture','Foodie','Luxury'], array['Italy','Japan','Spain'], '$$$', null, null, null, null, 'https://randomuser.me/api/portraits/women/23.jpg'),
+    (26, 'Diego', 'Surf, sleep, repeat. Cheapest possible everything.', 22, 'SOLO', null, array['Beaches','Budget','Backpacking'], array['Portugal','Morocco','Indonesia'], '$', null, null, null, null, 'https://randomuser.me/api/portraits/men/24.jpg'),
+    (27, 'Hannah', 'Wildlife vet. Safaris are work but I never say no.', 28, 'SOLO', null, array['Nature','Adventure','Local Culture'], array['Kenya','South Africa','Namibia'], '$$$', null, null, null, null, 'https://randomuser.me/api/portraits/women/25.jpg'),
+    (28, 'Omar', 'Long distance cyclist. Panniers, not suitcases.', 31, 'SOLO', null, array['Adventure','Budget','Nature'], array['Turkey','Georgia','Iran'], '$', null, null, null, null, 'https://randomuser.me/api/portraits/men/26.jpg'),
+    (29, 'Freya', 'Yoga teacher doing retreats and cheap flights.', 26, 'SOLO', null, array['Nature','Beaches','Social Vibes'], array['India','Thailand','Greece'], '$$', null, null, null, null, 'https://randomuser.me/api/portraits/women/27.jpg'),
+    (30, 'Luca', 'Ski bum in winter, island hopper in summer.', 30, 'SOLO', null, array['Adventure','Beaches','Nightlife'], array['Austria','Greece','Croatia'], '$$', null, null, null, null, 'https://randomuser.me/api/portraits/men/28.jpg')
 ) as v (n, full_name, bio, age, profile_type, group_size, travel_styles, destinations, budget_range, trip_title, trip_start_date, trip_end_date, spots_available, avatar_url)
   on v.n = r.n
 where p.id = r.id;
@@ -139,9 +142,9 @@ from (values
   ('Trekking in Croatia',     'Croatia'),
   ('Japan in Bloom',          'Japan'),
   ('Iceland Ring Road',       'Iceland'),
-  ('Vietnam Street Food',     'Vietnam'),
-  ('Morocco Desert Crossing', 'Morocco'),
-  ('Peru & Machu Picchu',     'Peru'),
+  ('Vietnam Coast to Coast', 'Vietnam'),
+  ('Sahara & Souks',         'Morocco'),
+  ('Inca Trail Trek',        'Peru'),
   ('Lisbon Food Week',        'Portugal'),
   ('Fjords & Northern Lights','Norway'),
   ('Thai Island Hopping',     'Thailand'),
@@ -174,21 +177,85 @@ where p.id = r.id and r.n % 7 <> 0;
 --
 -- The avatar stack on a trip card, its traveler count and its spots left are
 -- all counted from `trip_members`, so a demo with an empty membership table
--- shows every trip as empty however many faces the fixture claimed. These join
--- by swiping right, which is the only way in for a real user too, and lets the
--- seed exercise the same triggers the app depends on.
+-- shows every trip as empty however many faces the fixture claimed.
+--
+-- This used to join people by inserting a right swipe, on the grounds that it
+-- exercised the same triggers a real user does. That stopped being true. A
+-- solo swiping right on a trip now opens a join poll (migrations 20, 21, 33)
+-- instead of joining them, and the poll waits on the crew — so the swipes
+-- produced 41 pending invites and nobody aboard, which is exactly the empty
+-- roster this block exists to prevent. There is no way for a fixture to clear
+-- the poll either: the only eligible voter on a fresh trip is the organizer,
+-- and acting as them needs an auth context a seed does not have.
+--
+-- So membership is written directly, and the invite path is left to the app.
+-- Two other things this gets right that the old block did not:
+--
+--   * it selects trips by title rather than by row_number(). The old version
+--     numbered every GROUP profile in the table, so once seed_bulk.sql added
+--     seventy more trips the numbers pointed at the wrong rows and the twelve
+--     trips below — the ones the deck shows first, being newest — were the
+--     only ones left empty.
+--   * it leaves at least one seat free on every trip, so each card reads
+--     "N spots left" rather than "Trip full".
 -- ---------------------------------------------------------------------------
-with trips as (
-  select id, row_number() over (order by trip_title) as t
-  from public.profiles where profile_type = 'GROUP'
+with showcase as (
+  select p.id, p.trip_capacity, row_number() over (order by p.trip_title) as t
+  from public.profiles p
+  where p.profile_type = 'GROUP'
+    and p.trip_title = any (array[
+      'Greek Islands Adventure','Trekking in Croatia','Lisbon Food Week',
+      'Iceland Ring Road','Sahara & Souks','Japan in Bloom',
+      'Vietnam Coast to Coast','Inca Trail Trek','Fjords & Northern Lights',
+      'Thai Island Hopping','Colombia Coffee Trail','Amalfi Coast Summer'])
 ),
 travelers as (
-  select id, row_number() over (order by full_name) as s
-  from public.profiles where profile_type = 'SOLO'
+  -- Keyed on the seeded sign-in addresses rather than on a window over every
+  -- SOLO profile, for the same reason as above: bulk data must not shift it.
+  select p.id, row_number() over (order by u.email) as s, count(*) over () as total
+  from public.profiles p
+  join auth.users u on u.id = p.id
+  where p.profile_type = 'SOLO' and u.email like 'seed%@roammate.test'
 )
-insert into public.swipes (swiper_id, target_id, direction)
-select tr.id, t.id, 'LIKE'
-from (values (1, 1), (1, 2), (1, 3), (2, 4), (2, 5), (3, 6), (4, 7)) as j (trip_n, solo_n)
-join trips t      on t.t = j.trip_n
-join travelers tr on tr.s = j.solo_n
+insert into public.trip_members (group_id, member_id)
+select sc.id, picked.id
+from showcase sc
+cross join lateral (
+  -- Rotated by trip so no two trips show the same four faces.
+  select tv.id from travelers tv
+  order by (tv.s + sc.t * 5) % tv.total, tv.s
+  limit least(greatest(sc.trip_capacity - 2, 2), 5)
+) as picked
 on conflict do nothing;
+
+-- ---------------------------------------------------------------------------
+-- Trip cover photos — the one place to change before App Store screenshots.
+--
+-- Everything above ships picsum.photos covers, which are fine for development
+-- and must never appear in a store listing: they are not licensed as your
+-- marketing material, and they are random, so a trekking trip is as likely to
+-- be illustrated by a close-up of gravel as by a mountain. A reviewer reading
+-- a listing illustrated that way sees an unfinished app, which is the
+-- impression Guideline 4.3 punishes.
+--
+-- Replace the URLs below with your own licensed images — anything publicly
+-- reachable works, including a public Supabase Storage bucket — and re-run
+-- this file. Leave a row out and that trip keeps its placeholder.
+-- ---------------------------------------------------------------------------
+update public.profiles p
+set photos = array[c.cover] || coalesce(array_remove(p.photos, c.cover), '{}')
+from (values
+  ('Greek Islands Adventure',  null::text),
+  ('Trekking in Croatia',      null),
+  ('Lisbon Food Week',         null),
+  ('Iceland Ring Road',        null),
+  ('Sahara & Souks',           null),
+  ('Japan in Bloom',           null),
+  ('Vietnam Coast to Coast',   null),
+  ('Inca Trail Trek',          null),
+  ('Fjords & Northern Lights', null),
+  ('Thai Island Hopping',      null),
+  ('Colombia Coffee Trail',    null),
+  ('Amalfi Coast Summer',      null)
+) as c (title, cover)
+where p.trip_title = c.title and c.cover is not null;
