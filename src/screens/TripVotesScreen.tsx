@@ -34,7 +34,7 @@ function expiryNote(expiresAt: string): string {
 }
 
 export function TripVotesScreen() {
-  const { userId } = useAuth();
+  const { userId, refreshProfile } = useAuth();
   const [invites, setInvites] = useState<TripInviteRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -95,6 +95,14 @@ export function TripVotesScreen() {
 
       // Drop the card either way: this viewer has had their say.
       setInvites((prev) => prev.filter((i) => i.invite_id !== invite.invite_id));
+
+      // An approval changes group_size and spots_available, and the trip home
+      // reads those from the cached profile in AuthContext. Without this the
+      // organizer goes back to a roster that still shows the old count until
+      // the app is restarted.
+      if (status === 'APPROVED') {
+        await refreshProfile();
+      }
 
       const name = invite.full_name ?? 'That traveler';
       if (status === 'APPROVED') {
@@ -164,7 +172,7 @@ export function TripVotesScreen() {
                       ) : null}
                     </View>
                     <Text className="mt-0.5 text-xs text-ink-400" numberOfLines={1}>
-                      {invite.group_id === userId
+                      {invite.initiated_by === 'TRIP' && invite.group_id === userId
                         ? `You proposed them for ${invite.trip_title ?? 'your trip'}`
                         : `Wants to join ${invite.trip_title ?? 'your trip'}`}
                     </Text>
@@ -205,10 +213,15 @@ export function TripVotesScreen() {
                   </Text>
 
                   {/*
-                    The organizer proposed this person, so proposing was their
-                    yes; the database refuses their vote. They watch it land.
+                    Only a proposal the organizer made themselves is already
+                    their yes — migration 41 records it with the invite, so
+                    there is nothing left for them to press but Withdraw.
+                    This used to test `group_id === userId`, which is true for
+                    the organizer on every invite for their trip, so a
+                    traveler who asked to join was shown "You proposed them"
+                    and no way to accept them.
                   */}
-                  {invite.group_id === userId ? (
+                  {invite.initiated_by === 'TRIP' && invite.group_id === userId ? (
                     <>
                       <Text className="mt-3 text-sm text-ink-500">
                         Waiting on your travelers. You will see them join the

@@ -34,7 +34,13 @@ export function OrganizerHome({
 }) {
   const title = profile.trip_title ?? profile.full_name ?? 'Your trip';
   const dates = formatTripDates(profile.trip_start_date, profile.trip_end_date);
-  const joined = Math.max((profile.group_size ?? 1) - 1, 0);
+  // Everyone on the trip, organizer included. This used to subtract the
+  // organizer and call the rest "travelers joined", which read as a group of
+  // nobody on a trip that plainly had someone on it — and the two tiles then
+  // failed to add up to the trip's capacity, because the missing person was
+  // the one reading the screen.
+  const aboard = profile.group_size ?? 1;
+  const joined = Math.max(aboard - 1, 0);
   const spots = profile.spots_available;
   const full = spots === 0;
   const avatars = profile.member_avatars.slice(0, 5);
@@ -70,9 +76,9 @@ export function OrganizerHome({
         {/* The two numbers an organizer actually checks. */}
         <View className="mt-5 flex-row">
           <View className="flex-1 rounded-2xl bg-brand-50 px-4 py-3">
-            <Text className="text-2xl font-extrabold text-brand-700">{joined}</Text>
+            <Text className="text-2xl font-extrabold text-brand-700">{aboard}</Text>
             <Text className="mt-0.5 text-xs font-semibold text-ink-500">
-              {joined === 1 ? 'traveler joined' : 'travelers joined'}
+              {aboard === 1 ? 'traveler aboard' : 'travelers aboard'}
             </Text>
           </View>
           <View className="ml-3 flex-1 rounded-2xl bg-ink-100 px-4 py-3">
@@ -88,7 +94,7 @@ export function OrganizerHome({
         {joined > 0 ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`See the ${pluralize(joined, 'traveler')} who joined`}
+            accessibilityLabel={`See the ${pluralize(aboard, 'traveler')} on this trip`}
             onPress={onViewRoster}
             className="mt-4 flex-row items-center self-start rounded-full bg-ink-100 py-1 pl-1 pr-3"
           >
@@ -124,12 +130,12 @@ export function OrganizerHome({
         <Ionicons name="information-circle-outline" size={20} color={colors.brand} />
         <View className="ml-3 flex-1">
           <Text className="text-sm font-semibold text-ink-900">
-            Travelers come to you
+            Nobody joins without a vote
           </Text>
           <Text className="mt-1 text-sm leading-5 text-ink-500">
             {full
               ? 'Your trip is full, so it has stopped appearing in the deck. Free a spot and it comes straight back.'
-              : 'Solo travelers swipe on your trip and join instantly while there are spots left. There is nothing to swipe on from this side.'}
+              : 'Solo travelers swipe on your trip and ask to join, and you can propose travelers yourself from Find travelers. Either way the crew votes before anyone comes aboard.'}
           </Text>
         </View>
       </View>

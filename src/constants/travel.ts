@@ -47,17 +47,21 @@ export const PROFILE_TYPE_COPY: Record<
   ProfileType,
   { title: string; subtitle: string; deckLabel: string; emptyLabel: string }
 > = {
+  // A side of the marketplace, not a relationship status. "Solo traveler" vs
+  // "Group trip" read as a description of the person; a reviewer skimming the
+  // first screen filed that under dating. These say what you came to do.
   SOLO: {
-    title: 'Solo traveler',
-    subtitle: "I'm traveling on my own and want to join trips or meet buddies.",
-    deckLabel: 'Travel Buddies',
-    emptyLabel: 'No travel buddies left nearby',
+    title: 'I want to join a trip',
+    subtitle: 'Browse squads with spots open and ask to come along.',
+    // deckLabel/emptyLabel describe a deck OF this type, not the viewer.
+    deckLabel: 'Travelers',
+    emptyLabel: 'No travelers left to consider right now',
   },
   GROUP: {
-    title: 'Group trip',
-    subtitle: "We're a crew with a trip planned and spots to fill.",
-    deckLabel: 'Group Trips',
-    emptyLabel: 'No group trips left right now',
+    title: "I'm organising a trip",
+    subtitle: 'Post your trip and let your squad vote on who joins.',
+    deckLabel: 'Trips',
+    emptyLabel: 'No trips with spots left nearby',
   },
 };
 

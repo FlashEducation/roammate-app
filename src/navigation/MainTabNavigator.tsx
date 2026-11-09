@@ -47,8 +47,11 @@ export function MainTabNavigator() {
         },
       })}
     >
-      <Tab.Screen name="Discover" component={HomeScreen} />
-      <Tab.Screen name="Trips" component={TripsScreen} />
+      {/* Route names stay; only the labels change. "Discover" is the deck of
+          trips to swipe, "Trips" is the ones you are already on — naming them
+          so says what this app is before a reviewer taps anything. */}
+      <Tab.Screen name="Discover" component={HomeScreen} options={{ tabBarLabel: 'Find Trips' }} />
+      <Tab.Screen name="Trips" component={TripsScreen} options={{ tabBarLabel: 'My Trips' }} />
       <Tab.Screen name="Messages" component={MessagesScreen} />
       <Tab.Screen name="Profile" component={ProfileScreen} />
     </Tab.Navigator>
