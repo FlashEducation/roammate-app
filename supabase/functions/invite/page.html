@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your RoamSquad invitation</title>
+<meta name="robots" content="noindex">
+<!--
+  The page an emailed invitation lands on.
+
+  Someone arriving here has a token and probably nothing else: no account, and
+  often not the app. So it tells them what the invitation is before asking for
+  anything, and hands the token to the app only when they tap.
+
+  It deliberately does NOT redirect on load. A custom scheme that nobody can
+  open raises "Safari cannot open the page", which is a bad first impression
+  and, while RoamSquad is not on the App Store yet, the common case.
+
+  Two placeholders are filled in by whatever serves this file:
+  __SUPABASE_URL__ and __SUPABASE_ANON_KEY__. The anon key is meant to be
+  public — it is in the app bundle too — and peek_trip_email_invite is granted
+  to `anon` precisely so this page can run before anybody signs in.
+-->
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --line: #dfe5ee;
+    --fg: #0b1220;
+    --fg-soft: #5a6678;
+    --fg-faint: #8995a8;
+    --brand: #0e7490;
+    --brand-bright: #22d3ee;
+    --warn: #c2410c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #141c2b;
+      --line: #263349;
+      --fg: #eef3fa;
+      --fg-soft: #9fadc2;
+      --fg-faint: #6f7f96;
+      --brand: #22d3ee;
+      --brand-bright: #67e8f9;
+      --warn: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+             max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    width: 100%;
+    max-width: 26rem;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(11,18,32,.06), 0 12px 32px rgba(11,18,32,.08);
+  }
+  .mark {
+    width: 56px; height: 56px;
+    margin: 0 auto 1.25rem;
+    border-radius: 14px;
+    background: linear-gradient(145deg, var(--brand-bright), var(--brand));
+    display: grid; place-items: center;
+    font-size: 26px;
+  }
+  .eyebrow {
+    font-size: .78rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .09em;
+    color: var(--brand); margin: 0 0 .5rem;
+  }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .75rem; text-wrap: balance; }
+  p.sub { color: var(--fg-soft); font-size: .95rem; margin: 0; }
+  p.fine { color: var(--fg-faint); font-size: .82rem; margin: 1.25rem 0 0; }
+  .btn {
+    display: block; width: 100%;
+    margin-top: 1.5rem; padding: .95rem 1rem;
+    background: var(--brand-bright); color: #0b1220;
+    font: inherit; font-weight: 700; font-size: 1rem;
+    border: 0; border-radius: 12px; cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .ghost {
+    display: inline-block; margin-top: .9rem;
+    color: var(--brand); font-size: .9rem; font-weight: 600; text-decoration: none;
+  }
+  .skeleton {
+    height: 1.1rem; border-radius: 6px;
+    background: var(--line); margin: .5rem auto; max-width: 14rem;
+  }
+  [hidden] { display: none !important; }
+  .warn { color: var(--warn); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true">🧳</div>
+
+    <div id="loading">
+      <p class="eyebrow">RoamSquad</p>
+      <h1>Checking your invitation</h1>
+      <div class="skeleton"></div>
+      <div class="skeleton" style="max-width:9rem"></div>
+    </div>
+
+    <div id="ready" hidden>
+      <p class="eyebrow" id="who">You have been invited</p>
+      <h1 id="trip">A trip on RoamSquad</h1>
+      <p class="sub">You were asked for by name, so there is no vote to wait on. Open the
+        app to accept and you are on the trip, in the group chat, and on the roster.</p>
+      <a class="btn" id="open" href="#">Open in RoamSquad</a>
+      <a class="ghost" id="store" href="https://roammate.app" hidden>Don't have the app yet?</a>
+      <p class="fine" id="expiry"></p>
+    </div>
+
+    <div id="problem" hidden>
+      <p class="eyebrow warn">RoamSquad</p>
+      <h1 id="problem-title">That invitation is not valid</h1>
+      <p class="sub" id="problem-detail">The link may have been mistyped or cut short by an
+        email app. Ask whoever invited you to send it again.</p>
+      <a class="ghost" href="https://roammate.app">About RoamSquad</a>
+    </div>
+  </main>
+
+<script>
+(function () {
+  var SUPABASE_URL = "__SUPABASE_URL__";
+  var SUPABASE_ANON_KEY = "__SUPABASE_ANON_KEY__";
+  // Set this once RoamSquad is on the App Store; until then the fallback link
+  // is hidden rather than pointing somewhere that cannot install anything.
+  var APP_STORE_URL = "";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function show(which) {
+    $("loading").hidden = which !== "loading";
+    $("ready").hidden = which !== "ready";
+    $("problem").hidden = which !== "problem";
+  }
+
+  function problem(title, detail) {
+    $("problem-title").textContent = title;
+    if (detail) $("problem-detail").textContent = detail;
+    show("problem");
+  }
+
+  // /invite/<token>, /<token>, or ?token=<token> — email clients rewrite links
+  // in all sorts of ways, so accept the shapes that actually turn up.
+  function readToken() {
+    var q = new URLSearchParams(location.search).get("token");
+    if (q && q.trim()) return q.trim();
+    var parts = location.pathname.split("/").filter(Boolean);
+    var at = parts.indexOf("invite");
+    if (at >= 0 && parts[at + 1]) return parts[at + 1];
+    if (parts.length) return parts[parts.length - 1];
+    return "";
+  }
+
+  var token = readToken();
+  if (!token || !/^[A-Za-z0-9_-]{8,128}$/.test(token)) {
+    problem("That invitation is not valid");
+    return;
+  }
+
+  $("open").setAttribute("href", "roammate://invite/" + encodeURIComponent(token));
+  if (APP_STORE_URL) {
+    $("store").setAttribute("href", APP_STORE_URL);
+    $("store").hidden = false;
+  }
+
+  var DEAD = {
+    ACCEPTED: ["That invitation has been used",
+               "If it was you who used it, the trip is already in My Trips."],
+    REVOKED:  ["That invitation was withdrawn",
+               "Ask whoever invited you to send a new one."],
+    EXPIRED:  ["That invitation has expired",
+               "Invitations last fourteen days. Ask for a fresh one."]
+  };
+
+  // The page still works without this — the button does not depend on it — so a
+  // failure here downgrades to a generic invitation rather than an error.
+  fetch(SUPABASE_URL + "/rest/v1/rpc/peek_trip_email_invite", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY },
+    body: JSON.stringify({ p_token: token })
+  })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rows) {
+      var row = rows && rows.length ? rows[0] : null;
+      if (!row) { problem("That invitation is not valid"); return; }
+
+      if (row.status && row.status !== "PENDING") {
+        var d = DEAD[row.status];
+        if (d) { problem(d[0], d[1]); return; }
+        problem("That invitation is no longer valid");
+        return;
+      }
+
+      $("who").textContent = (row.invited_by || "Someone") + " invited you to";
+      $("trip").textContent = row.trip_title || "a trip on RoamSquad";
+
+      if (row.expires_at) {
+        var days = Math.ceil((new Date(row.expires_at) - Date.now()) / 86400000);
+        if (days > 0) {
+          $("expiry").textContent = "This invitation expires in " +
+            days + (days === 1 ? " day." : " days.");
+        }
+      }
+      show("ready");
+    })
+    .catch(function () {
+      // Offline, blocked, or the project is unreachable. The token is still
+      // good and the app can still redeem it, so offer the button anyway.
+      show("ready");
+    });
+})();
+</script>
+</body>
+</html>
