@@ -16,10 +16,14 @@
   open raises "Safari cannot open the page", which is a bad first impression
   and, while RoamSquad is not on the App Store yet, the common case.
 
-  Two placeholders are filled in by whatever serves this file:
-  __SUPABASE_URL__ and __SUPABASE_ANON_KEY__. The anon key is meant to be
-  public — it is in the app bundle too — and peek_trip_email_invite is granted
-  to `anon` precisely so this page can run before anybody signs in.
+  Two placeholders are filled in when the page is published
+  (scripts/publish-invite-page.sh): __SUPABASE_URL__ and
+  __SUPABASE_ANON_KEY__. The anon key is meant to be public — it is in the app
+  bundle too — and peek_trip_email_invite is granted to `anon` precisely so
+  this page can run before anybody signs in.
+
+  It is a static file on a static host because Supabase rewrites HTML served
+  from an edge function to plain text on its default domain.
 -->
 <style>
   :root {

@@ -106,8 +106,3 @@ verify_jwt = false
 # ran, and the invitation queue would fill up in silence.
 [functions.send-invite-emails]
 verify_jwt = false
-
-# The page an emailed invitation lands on. Its whole audience is people with
-# no account, so it cannot be behind the gateway's JWT check.
-[functions.invite]
-verify_jwt = false
