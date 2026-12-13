@@ -10,16 +10,16 @@
       "distribution": "internal",
       "env": {
         "APP_ENV": "preview",
-        "EXPO_PUBLIC_PRIVACY_POLICY_URL": "https://flasheducation.github.io/roammate-app/privacy.html",
-        "EXPO_PUBLIC_TERMS_URL": "https://flasheducation.github.io/roammate-app/terms.html"
+        "EXPO_PUBLIC_PRIVACY_POLICY_URL": "https://roamsquad.app/privacy.html",
+        "EXPO_PUBLIC_TERMS_URL": "https://roamsquad.app/terms.html"
       }
     },
     "production": {
       "autoIncrement": true,
       "env": {
         "APP_ENV": "production",
-        "EXPO_PUBLIC_PRIVACY_POLICY_URL": "https://flasheducation.github.io/roammate-app/privacy.html",
-        "EXPO_PUBLIC_TERMS_URL": "https://flasheducation.github.io/roammate-app/terms.html"
+        "EXPO_PUBLIC_PRIVACY_POLICY_URL": "https://roamsquad.app/privacy.html",
+        "EXPO_PUBLIC_TERMS_URL": "https://roamsquad.app/terms.html"
       }
     }
   },

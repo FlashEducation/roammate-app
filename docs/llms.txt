@@ -19,9 +19,9 @@ RoamMate+ is the paid upgrade. It adds unlimited likes, swipe rewind, and seeing
 
 ## Pages
 
-- Landing page: https://flasheducation.github.io/roammate-app/
-- Privacy Policy: https://flasheducation.github.io/roammate-app/privacy.html
-- Terms of Service: https://flasheducation.github.io/roammate-app/terms.html
+- Landing page: https://roamsquad.app/
+- Privacy Policy: https://roamsquad.app/privacy.html
+- Terms of Service: https://roamsquad.app/terms.html
 
 ## Contact
 
