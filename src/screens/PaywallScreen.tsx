@@ -9,9 +9,17 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/ui/Button';
 import { SUPPORT_EMAIL } from '@/constants/config';
 import { colors } from '@/constants/theme';
+import { useAuth } from '@/context/AuthContext';
 import type { RootStackParamList } from '@/navigation/types';
 import { EVENTS, track } from '@/services/analytics';
 import { likesWaitingCount } from '@/services/billing';
+import {
+  getPlusProducts,
+  purchasePlus,
+  restorePurchases,
+  type PlusPlan,
+  type PlusProduct,
+} from '@/services/purchases';
 
 type PaywallRoute = RouteProp<RootStackParamList, 'Paywall'>;
 
@@ -48,24 +56,84 @@ const BENEFITS: { icon: keyof typeof Ionicons.glyphMap; title: string; detail: s
 export function PaywallScreen() {
   const navigation = useNavigation();
   const { params } = useRoute<PaywallRoute>();
+  const { refreshProfile } = useAuth();
   const [waiting, setWaiting] = useState<number | null>(null);
+  const [products, setProducts] = useState<PlusProduct[]>([]);
+  const [plan, setPlan] = useState<PlusPlan>('yearly');
+  const [buying, setBuying] = useState(false);
+  const [restoring, setRestoring] = useState(false);
 
   useEffect(() => {
     track(EVENTS.paywallShown, { reason: params?.reason ?? 'profile' });
     void likesWaitingCount()
       .then(setWaiting)
       .catch(() => setWaiting(null));
+    // Products come from the store itself; if the store has none configured
+    // yet the screen still explains Plus, and Continue explains the gap.
+    void getPlusProducts()
+      .then(setProducts)
+      .catch(() => setProducts([]));
   }, [params?.reason]);
 
   const purchase = () => {
-    // The entitlement itself is granted server-side from a verified store
-    // receipt. Wiring the native purchase needs products configured in App
-    // Store Connect and Play Console, which cannot be stubbed here.
-    Alert.alert(
-      'Not connected yet',
-      `In-app purchase needs the RoamMate+ product set up in App Store Connect and a receipt-validation endpoint. Until then, entitlements are granted server-side.\n\nQuestions: ${SUPPORT_EMAIL}`,
-    );
+    if (products.length === 0) {
+      Alert.alert(
+        'Not available yet',
+        `RoamMate+ is not on sale in the store yet. Questions: ${SUPPORT_EMAIL}`,
+      );
+      return;
+    }
+
+    setBuying(true);
+    const detach = purchasePlus(plan, (state) => {
+      detach();
+      setBuying(false);
+
+      if (state.kind === 'verified') {
+        void refreshProfile();
+        Alert.alert('Welcome to RoamMate+', 'Your subscription is active.', [
+          { text: 'Start exploring', onPress: () => navigation.goBack() },
+        ]);
+      } else if (state.kind === 'pending') {
+        Alert.alert(
+          'Purchase pending',
+          'The store has your purchase but has not confirmed it yet. RoamMate+ turns on as soon as it does.',
+        );
+      } else if (state.kind === 'failed') {
+        Alert.alert('Purchase did not go through', state.message);
+      }
+      // Cancelled is the traveler's own choice; nothing to say about it.
+    });
   };
+
+  const restore = () => {
+    setRestoring(true);
+    void (async () => {
+      try {
+        const restored = await restorePurchases();
+        if (restored > 0) {
+          await refreshProfile();
+          Alert.alert('Subscription restored', 'RoamMate+ is active on this account.', [
+            { text: 'Done', onPress: () => navigation.goBack() },
+          ]);
+        } else {
+          Alert.alert(
+            'Nothing to restore',
+            'No active RoamMate+ subscription was found on this store account.',
+          );
+        }
+      } catch (error) {
+        Alert.alert(
+          'Restore did not work',
+          error instanceof Error ? error.message : 'Please try again.',
+        );
+      } finally {
+        setRestoring(false);
+      }
+    })();
+  };
+
+  const selected = products.find((product) => product.plan === plan);
 
   return (
     <LinearGradient colors={['#0B1220', '#12263F', '#0E7490']} className="flex-1">
@@ -85,7 +153,9 @@ export function PaywallScreen() {
           <Text className="mt-2 text-base leading-6 text-white/70">
             {params?.reason === 'likes'
               ? "You're out of likes for today. RoamMate+ removes the limit."
-              : 'Travel further, match faster.'}
+              : params?.reason === 'rewind'
+                ? 'Rewind is a RoamMate+ benefit. Take back the swipe you regret.'
+                : 'Travel further, match faster.'}
           </Text>
 
           {waiting !== null && waiting > 0 ? (
@@ -121,12 +191,63 @@ export function PaywallScreen() {
           </View>
         </ScrollView>
 
+        {products.length > 0 ? (
+          <View className="px-7 pb-1">
+            <View className="flex-row">
+              {(['monthly', 'yearly'] as PlusPlan[]).map((value) => {
+                const product = products.find((entry) => entry.plan === value);
+                if (!product) return null;
+                const active = plan === value;
+                return (
+                  <Pressable
+                    key={value}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: active }}
+                    onPress={() => setPlan(value)}
+                    className={`flex-1 rounded-2xl border px-4 py-3 ${
+                      value === 'yearly' ? 'ml-2' : ''
+                    } ${active ? 'border-brand-300 bg-white/15' : 'border-white/15 bg-white/5'}`}
+                  >
+                    <Text className="text-sm font-bold text-white">
+                      {value === 'yearly' ? 'Yearly' : 'Monthly'}
+                    </Text>
+                    <Text className="mt-0.5 text-lg font-extrabold text-white">
+                      {product.price}
+                    </Text>
+                    <Text className="text-xs text-white/60">
+                      {value === 'yearly' ? 'per year' : 'per month'}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+        ) : null}
+
         <View className="px-7 pb-3">
-          <Button label="Continue" onPress={purchase} icon="sparkles" />
+          <Button
+            label={
+              selected ? `Continue · ${selected.price}` : 'Continue'
+            }
+            onPress={purchase}
+            icon="sparkles"
+            loading={buying}
+            disabled={buying || restoring}
+          />
+          <Pressable
+            accessibilityRole="button"
+            onPress={restore}
+            disabled={buying || restoring}
+            className="mt-3 py-1"
+          >
+            <Text className="text-center text-sm font-semibold text-white/70">
+              {restoring ? 'Restoring...' : 'Restore purchases'}
+            </Text>
+          </Pressable>
           <Pressable
             accessibilityRole="button"
             onPress={() => navigation.goBack()}
-            className="mt-3 py-2"
+            className="py-2"
           >
             <Text className="text-center text-sm font-semibold text-white/60">Not now</Text>
           </Pressable>

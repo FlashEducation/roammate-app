@@ -57,3 +57,7 @@ psql "$(supabase status -o env | grep DB_URL | cut -d= -f2-)" \
 | K1–K6 | The deck ranks on fit: availability first (a date clash is fatal), then shared destinations, then budget — above the paid boost |
 | I1–I16, V1–V8 | Trip invites: an organizer's right swipe is a proposal; every traveler aboard must agree, one no settles it; a declined traveler cannot walk in by swiping back; the per-trip "vet new joiners" switch turns arrivals into requests and approval finishes the join |
 | S1–S13 | Derived trip numbers: the avatar stack, traveler count and spots left all follow `trip_members`; seats return on removal; the Verified badge cannot be self-awarded |
+| M1–M16 | Trips as their own rows: a solo traveler organizes, one organizer runs several trips, a traveler is a member of several trips at once (including a legacy group trip), capacity and discovery on trips that are not profiles |
+| I1–I18 | Personal invitations: organizer only, invitee inbox and notification, accept/decline, vetting vote on accept, accepting a second trip while on a first, revoke, expiry, capacity rechecked at acceptance, blocks close invitations |
+| L1–L12 | Invite links: only the hash is stored, preview and redeem, use caps, revocation, expiry, a link cannot oversell a full trip, redemption into a vetting trip starts the vote |
+| R1–R9 | Rewind: Plus-gated, matched and unmatched likes, a trip seat returned by rewinding the joining swipe, a pass, and the empty case |

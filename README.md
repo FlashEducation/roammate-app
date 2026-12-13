@@ -44,20 +44,48 @@ Built with React Native (Expo SDK 51), TypeScript, NativeWind and Supabase.
 
 ## Matching rules
 
-Matching happens entirely through swipe gestures — there is no separate
-"request" button anywhere in the app.
-
 | Swiper | Target | Swipe right means | Result |
 | ------ | ------ | ----------------- | ------ |
-| Solo   | Group  | Request to join the trip | **Instant match** — the chat opens right away |
+| Solo   | Group  | Request to join the trip | **Instant match**, unless the trip vets new joiners, in which case the travelers aboard vote first |
 | Solo   | Solo   | Like | Match **only** when the like is reciprocated |
-| Group  | anyone | — | Groups never swipe; solos initiate. The database rejects it |
+| Group  | Solo   | Propose this traveler | The travelers already aboard vote; one no settles it, unanimity seats them |
 
 `Swipe Right` = Like / Request to Join · `Swipe Left` = Pass.
 
 All of this is enforced in `public.handle_swipe()` (see
-`supabase/migrations/01_init.sql`), not in the client, so the rules hold no
-matter what calls the API.
+`supabase/migrations/01_init.sql` and the invite machinery in migrations
+20-24), not in the client, so the rules hold no matter what calls the API.
+
+## Trips and invitations
+
+A trip is its own row (`public.trips`, migration 26), not a kind of profile.
+Any traveler, solo profile included, can organize a trip from the Trips tab
+without giving up their own profile, and can run several at once. Being a
+member works the same way: a traveler can belong to several trips at the
+same time, organized and joined in any mix. Trips created the original way
+(a GROUP profile from onboarding) keep working unchanged; their profile id
+is also their trip id.
+
+Trips that are not profiles cannot be swiped on, so they are discovered and
+joined in the Trips tab through `discover_trips()` / `join_trip()`, which
+apply the same rules as a right swipe: full trips refuse, a trip that voted
+a traveler down stays silent, and a vetting trip turns the join into the
+same unanimous member vote.
+
+Invitations (migration 27) come in two forms, both expiring and revocable:
+
+* **Personal invitations** name one traveler. They land in the invitee's
+  Trips tab with the trip's details; accepting runs through the same
+  vetting, capacity and block rules as joining, and the organizer can
+  revoke a pending invitation.
+* **Invite links** (`roammate://invite/<code>`) carry a random code whose
+  SHA-256 hash is all the database stores, so a database read cannot mint
+  working links. A link can be capped and revoked; redeeming one follows
+  the same join rules.
+
+RoamMate+ members can also **rewind** their last swipe (migration 28): the
+swipe is deleted and whatever it caused is undone, including the match and
+the trip seat.
 
 ---
 
@@ -74,8 +102,8 @@ cp .env.example .env     # then fill it in
 
 ```bash
 supabase start                  # local stack, or use a hosted project
-supabase db push                # applies supabase/migrations/*
-supabase functions deploy delete-account
+supabase db push                # applies supabase/migrations/* (01 to 29)
+npm run fn:deploy               # delete-account, send-notifications, validate-receipt
 supabase secrets set SERVICE_ROLE_KEY=<service-role-key>
 ```
 
@@ -85,6 +113,21 @@ match-making trigger, the `avatars` storage bucket and its policies, and add
 
 `supabase/seed.sql` fills a local database with three group trips and three solo
 travelers so the deck has something in it.
+
+**Push scheduling.** Migration 29 schedules the `send-notifications` edge
+function every minute through pg_cron + pg_net. It reads the function URL
+and service role key from Supabase Vault secrets named
+`send_notifications_url` and `service_role_key`; where pg_cron is
+unavailable or the secrets are unset it is a no-op with a notice, so the
+migration chain applies everywhere.
+
+**RoamMate+ purchases.** The paywall sells `roammate_plus_monthly` and
+`roammate_plus_yearly` through react-native-iap. Products must exist in App
+Store Connect and Play Console under those ids. Every purchase is verified
+by the `validate-receipt` edge function with the store itself before it
+writes the `subscriptions` row, using `APPLE_SHARED_SECRET` and
+`GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` from the function environment (see
+`.env.example`).
 
 ### 3. Auth providers
 
@@ -150,20 +193,24 @@ src/
 ├── screens/
 │   ├── onboarding/      4-step wizard + step components
 │   ├── PhoneVerificationScreen  SMS gate: number entry, OTP, resend cooldown
-│   ├── LoginScreen, HomeScreen (Discover), TripsScreen,
-│   ├── MatchesScreen (Messages), ChatScreen,
-│   └── ProfileScreen, EditProfileScreen, BlockedUsersScreen
-├── services/            auth, profiles, swipes, matches, messages, storage, moderation
+│   ├── LoginScreen, HomeScreen (Discover, with rewind), TripsScreen,
+│   ├── CreateTripScreen (organize or edit a trip, outside onboarding),
+│   ├── MatchesScreen (Messages), ChatScreen, TripScreen (roster, chat,
+│   │   costs, and the organizer's invitation desk),
+│   └── ProfileScreen, EditProfileScreen, BlockedUsersScreen, PaywallScreen
+├── services/            auth, profiles, swipes, matches, messages, storage,
+│                        moderation, trips (incl. invitations), billing, purchases
 ├── types/               database types (regenerate with supabase gen types)
 └── utils/               date/time formatting helpers
 
 supabase/
-├── migrations/01_init.sql                      schema, RLS, match trigger, storage
-├── migrations/02_moderation_and_discovery.sql  blocks, reports, discovery RPCs
-├── migrations/03_blocked_list_and_...sql       blocked-list RPC, report retention
-├── functions/delete-account/                   account deletion edge function
-├── tests/                                      26 SQL assertions over the schema
-└── seed.sql                                    local sample data
+├── migrations/          01 to 29: schema, RLS, matching, trips, invitations,
+│                        rewind, push scheduling (see each file's header)
+├── functions/delete-account/     account deletion edge function
+├── functions/send-notifications/ drains the push notification queue
+├── functions/validate-receipt/   verifies store purchases, writes subscriptions
+├── tests/                        218 SQL assertions over the schema
+└── seed.sql                      local sample data
 ```
 
 ### Navigation flow
@@ -209,7 +256,7 @@ See `docs/STORE_COMPLIANCE.md` for the submission checklist.
 | `npm run lint` | ESLint |
 | `npm run db:push` | Apply migrations |
 | `npm run db:test` | Run the SQL test suite against a plain Postgres (see `supabase/tests/README.md`) |
-| `npm run fn:deploy` | Deploy the account-deletion function |
+| `npm run fn:deploy` | Deploy all three edge functions |
 | `npm run format` | Prettier over the repo |
 
 ### A note on Watchman

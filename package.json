@@ -1,7 +1,7 @@
 {
   "name": "roammate",
   "version": "1.0.0",
-  "description": "RoamMate — Travel Better, Together. Swipe-and-match travel app for solo travelers joining group trips.",
+  "description": "RoamMate \u2014 Travel Better, Together. Swipe-and-match travel app for solo travelers joining group trips.",
   "main": "index.ts",
   "private": true,
   "scripts": {
@@ -13,8 +13,8 @@
     "lint": "eslint . --ext .ts,.tsx",
     "db:reset": "supabase db reset",
     "db:push": "supabase db push",
-    "fn:deploy": "supabase functions deploy delete-account && supabase functions deploy send-notifications",
-    "db:test": "psql -v ON_ERROR_STOP=1 -f supabase/tests/00_local_shim.sql -f supabase/migrations/01_init.sql -f supabase/migrations/02_moderation_and_discovery.sql -f supabase/migrations/03_blocked_list_and_report_retention.sql -f supabase/migrations/04_stable_deck_order.sql -f supabase/migrations/05_verification_badge.sql -f supabase/migrations/06_trip_members_and_group_chat.sql -f supabase/migrations/07_trip_expenses.sql -f supabase/migrations/08_subscriptions_and_boost.sql -f supabase/migrations/09_ledger_survives_deletion.sql -f supabase/migrations/10_push_notifications.sql -f supabase/migrations/11_default_currency_usd.sql -f supabase/migrations/12_trip_roster_preview.sql -f supabase/migrations/13_roster_reports_analytics.sql -f supabase/migrations/14_deck_filters.sql -f supabase/migrations/15_photos_and_message_authorship.sql -f supabase/tests/01_matching_test.sql -f supabase/tests/02_trip_group_test.sql -f supabase/tests/03_expenses_test.sql -f supabase/tests/04_monetization_test.sql -f supabase/tests/05_deletion_test.sql -f supabase/tests/06_notifications_test.sql -f supabase/tests/07_roster_preview_test.sql -f supabase/tests/08_filters_moderation_analytics_test.sql -f supabase/tests/09_photos_and_retraction_test.sql",
+    "fn:deploy": "supabase functions deploy delete-account && supabase functions deploy send-notifications && supabase functions deploy validate-receipt",
+    "db:test": "psql -v ON_ERROR_STOP=1 -f supabase/tests/00_local_shim.sql -f supabase/migrations/01_init.sql -f supabase/migrations/02_moderation_and_discovery.sql -f supabase/migrations/03_blocked_list_and_report_retention.sql -f supabase/migrations/04_stable_deck_order.sql -f supabase/migrations/05_verification_badge.sql -f supabase/migrations/06_trip_members_and_group_chat.sql -f supabase/migrations/07_trip_expenses.sql -f supabase/migrations/08_subscriptions_and_boost.sql -f supabase/migrations/09_ledger_survives_deletion.sql -f supabase/migrations/10_push_notifications.sql -f supabase/migrations/11_default_currency_usd.sql -f supabase/migrations/12_trip_roster_preview.sql -f supabase/migrations/13_roster_reports_analytics.sql -f supabase/migrations/14_deck_filters.sql -f supabase/migrations/15_photos_and_message_authorship.sql -f supabase/migrations/16_roster_photos.sql -f supabase/migrations/17_real_trip_roster_stats.sql -f supabase/migrations/18_verified_badge_is_not_writable.sql -f supabase/migrations/19_boost_is_not_self_service.sql -f supabase/migrations/20_group_invites_and_consent.sql -f supabase/migrations/21_vet_new_joiners.sql -f supabase/migrations/22_full_trips_and_hung_votes.sql -f supabase/migrations/23_availability_and_overlap_ranking.sql -f supabase/migrations/24_invite_notifications_withdrawal_blocks.sql -f supabase/migrations/25_organizer_sees_own_trip.sql -f supabase/migrations/26_trips_are_their_own_thing.sql -f supabase/migrations/27_trip_invitations.sql -f supabase/migrations/28_rewind_a_swipe.sql -f supabase/migrations/29_push_notification_schedule.sql -f supabase/tests/01_matching_test.sql -f supabase/tests/02_trip_group_test.sql -f supabase/tests/03_expenses_test.sql -f supabase/tests/04_monetization_test.sql -f supabase/tests/05_deletion_test.sql -f supabase/tests/06_notifications_test.sql -f supabase/tests/07_roster_preview_test.sql -f supabase/tests/08_filters_moderation_analytics_test.sql -f supabase/tests/09_photos_and_retraction_test.sql -f supabase/tests/10_roster_stats_test.sql -f supabase/tests/11_privilege_columns_test.sql -f supabase/tests/12_group_invites_test.sql -f supabase/tests/13_full_trips_and_hung_votes_test.sql -f supabase/tests/14_overlap_ranking_test.sql -f supabase/tests/15_invite_notify_withdraw_block_test.sql -f supabase/tests/16_trips_and_multi_membership_test.sql -f supabase/tests/17_trip_invitations_test.sql -f supabase/tests/18_invite_links_and_rewind_test.sql",
     "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\""
   },
   "dependencies": {
@@ -48,6 +48,7 @@
     "react": "18.2.0",
     "react-native": "0.74.5",
     "react-native-gesture-handler": "~2.16.1",
+    "react-native-iap": "^12.15.3",
     "react-native-reanimated": "~3.10.1",
     "react-native-safe-area-context": "4.10.5",
     "react-native-screens": "3.31.1",
