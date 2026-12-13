@@ -55,7 +55,7 @@
       [
         "@react-native-google-signin/google-signin",
         {
-          "iosUrlScheme": "com.googleusercontent.apps.REPLACE_WITH_REVERSED_CLIENT_ID"
+          "iosUrlScheme": "com.googleusercontent.apps.781266820994-dkgdonh9n014r65k5nv41c2au0a9ph20"
         }
       ],
       [
