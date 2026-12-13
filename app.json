@@ -38,8 +38,9 @@
         "backgroundColor": "#0B1220"
       },
       "permissions": [
-        "READ_EXTERNAL_STORAGE",
-        "CAMERA"
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "plugins": [
@@ -79,11 +80,12 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "REPLACE_WITH_EAS_PROJECT_ID"
+        "projectId": "161596ac-9a18-41f9-91d4-6ce64db9e929"
       }
     },
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "owner": "lbalogun"
   }
 }
