@@ -5,8 +5,10 @@ import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { DiscoverTrips } from '@/components/trip/DiscoverTrips';
 import { PendingJoinRequests } from '@/components/trip/PendingJoinRequests';
 import { PendingVotesBanner } from '@/components/trip/PendingVotesBanner';
+import { TripInviteInbox } from '@/components/trip/TripInviteInbox';
 import { VoteRuleExplainer } from '@/components/trip/VoteRuleExplainer';
 import { Avatar } from '@/components/ui/Avatar';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -60,18 +62,32 @@ export function TripsScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top']}>
       <View className="px-5 pb-2 pt-2">
-        <Text className="text-3xl font-extrabold text-ink-900">Your trips</Text>
-        <Text className="mt-1 text-sm text-ink-500">
-          {trips.some((t) => t.is_organizer)
-            ? 'The trip you run, and trips you have joined'
-            : 'Trips you have joined'}
-        </Text>
+        <View className="flex-row items-start justify-between">
+          <View className="flex-1">
+            <Text className="text-3xl font-extrabold text-ink-900">Your trips</Text>
+            <Text className="mt-1 text-sm text-ink-500">
+              {trips.some((t) => t.is_organizer)
+                ? 'Trips you run, and trips you have joined'
+                : 'Trips you have joined'}
+            </Text>
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Organize a new trip"
+            onPress={() => navigation.navigate('CreateTrip')}
+            className="ml-3 flex-row items-center rounded-full bg-brand-400 px-3.5 py-2"
+          >
+            <Ionicons name="add" size={16} color={colors.ink} />
+            <Text className="ml-1 text-sm font-bold text-ink-900">Organize a trip</Text>
+          </Pressable>
+        </View>
       </View>
 
       {/* A vote your trip is waiting on outranks the list itself. */}
       <View className="px-5">
         <PendingVotesBanner />
         <PendingJoinRequests />
+        <TripInviteInbox />
         {trips.length > 0 ? <VoteRuleExplainer dismissible /> : null}
       </View>
 
@@ -84,18 +100,22 @@ export function TripsScreen() {
           onAction={() => void load()}
         />
       ) : trips.length === 0 ? (
-        <EmptyState
-          icon="map-outline"
-          title="No trips joined yet"
-          description="Swipe right on a group trip in Discover. You join the trip and meet everyone already on it."
-          actionLabel="Find a trip"
-          onAction={() => navigation.navigate('Main', { screen: 'Discover' })}
-        />
+        <>
+          <EmptyState
+            icon="map-outline"
+            title="No trips joined yet"
+            description="Swipe right on a group trip in Discover, or organize your own. You join the trip and meet everyone already on it."
+            actionLabel="Find a trip"
+            onAction={() => navigation.navigate('Main', { screen: 'Discover' })}
+          />
+          <DiscoverTrips />
+        </>
       ) : (
         <FlatList
           data={trips}
           keyExtractor={(item) => item.group_id}
           contentContainerStyle={{ paddingBottom: 24 }}
+          ListFooterComponent={<DiscoverTrips />}
           renderItem={({ item }) => {
             const title = item.trip_title ?? 'Group trip';
             // A trip you run and a trip you joined are both "yours", but only

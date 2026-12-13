@@ -35,7 +35,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { EVENTS, track } from '@/services/analytics';
 import { isDailyLikeLimit } from '@/services/billing';
 import { blockUser, reportAndBlock, reportUser } from '@/services/moderation';
-import { recordSwipe } from '@/services/swipes';
+import { recordSwipe, rewindLastSwipe } from '@/services/swipes';
 import type { ProfileRow, ProfileType, ReportReason, SwipeDirection } from '@/types/database';
 
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
@@ -195,6 +195,30 @@ export function HomeScreen() {
     setBlockTarget(null);
   }, [userId, blockTarget, consumeTop]);
 
+  /**
+   * Rewind: the Plus benefit the paywall advertises. The database undoes the
+   * swipe and whatever it caused; the deck is then re-dealt, which is what
+   * puts the card back on top.
+   */
+  const handleRewind = useCallback(async () => {
+    if (!userId) return;
+
+    try {
+      const result = await rewindLastSwipe();
+      track(EVENTS.swipe, { direction: 'REWIND', matched: result.had_match }, userId);
+      refresh();
+      Alert.alert('Swipe rewound', 'That card is back at the top of your deck.');
+    } catch (rewindError) {
+      const message = swipeMessage(rewindError);
+      if (message.includes('RoamMate+')) {
+        track(EVENTS.paywallShown, { reason: 'rewind' }, userId);
+        navigation.navigate('Paywall', { reason: 'rewind' });
+        return;
+      }
+      Alert.alert('Nothing to rewind', message);
+    }
+  }, [userId, refresh, navigation]);
+
   /** Report / block menu for the card on top, mirroring the one in Chat. */
   const openSafetySheet = useCallback((profile: ProfileRow) => {
     const name =
@@ -247,6 +271,17 @@ export function HomeScreen() {
       <View className="flex-row items-center justify-between px-5 pb-3 pt-1">
         <Logo size="md" />
         <View className="flex-row items-center">
+          {!(viewerIsGroup && filter === 'GROUP') ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Rewind last swipe"
+              onPress={() => void handleRewind()}
+              className="mr-2 h-10 w-10 items-center justify-center rounded-full bg-white"
+            >
+              <Ionicons name="arrow-undo" size={19} color={colors.ink} />
+            </Pressable>
+          ) : null}
+
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Refresh deck"

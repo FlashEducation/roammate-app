@@ -17,6 +17,7 @@ import {
   consumeInitialAuthLink,
   handleAuthLink,
 } from '@/lib/authLinks';
+import { consumeInitialInviteLink, handleInviteLink } from '@/lib/inviteLinks';
 import { supabase } from '@/lib/supabase';
 import * as authService from '@/services/auth';
 import { registerForPush, unregisterPush } from '@/services/notifications';
@@ -173,7 +174,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
 
     void consumeInitialAuthLink().then(settle);
+    void consumeInitialInviteLink();
     const subscription = Linking.addEventListener('url', ({ url }) => {
+      // An invite link is not an auth link; route it and stop there.
+      if (handleInviteLink(url)) return;
       void handleAuthLink(url).then(settle);
     });
 

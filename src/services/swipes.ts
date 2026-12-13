@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase';
-import type { ProfileRow, SwipeDirection } from '@/types/database';
+import type { ProfileRow, RewindResult, SwipeDirection } from '@/types/database';
 import type { SwipeResult } from '@/types/models';
 
 /**
@@ -47,6 +47,23 @@ export async function recordSwipe(params: {
     matchId: match?.id ?? null,
     target,
   };
+}
+
+/**
+ * Takes back the last swipe (migration 28), a RoamMate+ benefit.
+ *
+ * The database deletes the swipe and undoes what it caused: a match it made
+ * is removed, a trip seat it took is given back, a vote it opened is
+ * withdrawn. Because decks are dealt from "not yet swiped", the card returns
+ * on the next fetch. Throws with the database's message, including the
+ * not-Plus refusal the paywall keys off.
+ */
+export async function rewindLastSwipe(): Promise<RewindResult> {
+  const { data, error } = await supabase.rpc('rewind_last_swipe');
+  if (error) throw error;
+  const row = data?.[0];
+  if (!row) throw new Error('There is no swipe to rewind');
+  return row;
 }
 
 export async function hasSwiped(swiperId: string, targetId: string): Promise<boolean> {

@@ -18,6 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChatInput } from '@/components/chat/ChatInput';
 import { MessageBubble } from '@/components/chat/MessageBubble';
 import { TripCosts } from '@/components/trip/TripCosts';
+import { TripInviteManager } from '@/components/trip/TripInviteManager';
 import { Avatar } from '@/components/ui/Avatar';
 import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { colors } from '@/constants/theme';
@@ -26,8 +27,8 @@ import { useChat } from '@/hooks/useChat';
 import type { RootStackParamList } from '@/navigation/types';
 import { EVENTS, track } from '@/services/analytics';
 import { retractMessage, type Thread } from '@/services/messages';
-import { getTrip, leaveTrip, listTripMembers, removeTripMember } from '@/services/trips';
-import type { ProfileRow, TripMemberRow } from '@/types/database';
+import { getTripDetail, leaveTrip, listTripMembers, removeTripMember } from '@/services/trips';
+import type { TripDetailRow, TripMemberRow } from '@/types/database';
 import { formatTripDates, pluralize } from '@/utils/format';
 
 type TripRoute = RouteProp<RootStackParamList, 'Trip'>;
@@ -45,7 +46,7 @@ export function TripScreen() {
   const { params } = useRoute<TripRoute>();
   const { userId } = useAuth();
 
-  const [trip, setTrip] = useState<ProfileRow | null>(null);
+  const [trip, setTrip] = useState<TripDetailRow | null>(null);
   const [members, setMembers] = useState<TripMemberRow[]>([]);
   const [loadingTrip, setLoadingTrip] = useState(true);
   const [showRoster, setShowRoster] = useState(false);
@@ -65,7 +66,7 @@ export function TripScreen() {
     void (async () => {
       try {
         const [tripRow, roster] = await Promise.all([
-          getTrip(params.groupId),
+          getTripDetail(params.groupId),
           listTripMembers(params.groupId),
         ]);
         if (!active) return;
@@ -143,11 +144,14 @@ export function TripScreen() {
     );
   };
 
-  const dates = formatTripDates(trip?.trip_start_date ?? null, trip?.trip_end_date ?? null);
+  const dates = formatTripDates(trip?.start_date ?? null, trip?.end_date ?? null);
 
-  // The organizer's GROUP profile id is the trip id, so "this is my trip" and
-  // "this is me" are the same comparison.
-  const isOrganizer = userId === params.groupId;
+  // The trip says who runs it. For a legacy trip that is the GROUP profile
+  // itself, so this still reduces to the old comparison there; for a trip a
+  // traveler organized, it is their own id, which the roster also flags.
+  const isOrganizer = trip
+    ? trip.organizer_id === userId
+    : members.some((member) => member.id === userId && member.is_organizer);
 
   /**
    * Remove a traveler from the roster.
@@ -306,6 +310,23 @@ export function TripScreen() {
           ) : null}
         </View>
       )}
+
+      {/* The organizer's invitation desk: personal invites and links. */}
+      {!loadingTrip && isOrganizer ? (
+        <TripInviteManager tripId={params.groupId} tripTitle={params.title} />
+      ) : null}
+
+      {!loadingTrip && isOrganizer && trip && !trip.is_legacy ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Edit trip details"
+          onPress={() => navigation.navigate('CreateTrip', { tripId: params.groupId })}
+          className="flex-row items-center border-b border-ink-100 px-5 py-3"
+        >
+          <Ionicons name="create-outline" size={18} color={colors.brand} />
+          <Text className="ml-2 text-sm font-bold text-ink-900">Edit trip details</Text>
+        </Pressable>
+      ) : null}
 
       {/* Chat is where the trip gets planned; Costs is where it gets settled. */}
       <View className="flex-row border-b border-ink-100 px-5">

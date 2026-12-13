@@ -194,6 +194,134 @@ export type MyTripRow = {
   joined_at: string;
   last_message: string | null;
   last_message_at: string | null;
+  /** Who runs the trip. For a legacy trip this equals group_id. */
+  organizer_id: string;
+};
+
+/**
+ * A trip as its own row (migration 26). Legacy trips have a GROUP profile
+ * with the same id; trips organized from a traveler account exist only here.
+ */
+export type TripRow = {
+  id: string;
+  organizer_id: string;
+  title: string | null;
+  avatar_url: string | null;
+  destinations: string[];
+  travel_styles: string[];
+  budget_range: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  capacity: number | null;
+  vet_new_joiners: boolean;
+  member_avatars: string[];
+  group_size: number | null;
+  spots_available: number | null;
+  created_at: string;
+  updated_at: string;
+};
+
+/** One trip in full, from get_trip: the trip plus who runs it. */
+export type TripDetailRow = {
+  trip_id: string;
+  organizer_id: string;
+  organizer_name: string | null;
+  title: string | null;
+  avatar_url: string | null;
+  destinations: string[];
+  travel_styles: string[];
+  budget_range: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  capacity: number | null;
+  group_size: number | null;
+  spots_available: number | null;
+  member_avatars: string[];
+  vet_new_joiners: boolean;
+  is_legacy: boolean;
+  created_at: string;
+};
+
+/** A trip in discovery, from discover_trips. Legacy and new trips together. */
+export type DiscoverTripRow = TripDetailRow & {
+  organizer_name: string | null;
+};
+
+export type TripJoinStatus = 'JOINED' | 'PENDING_VOTE' | 'ALREADY_MEMBER' | 'NOT_JOINED';
+
+export type TripJoinResult = {
+  status: TripJoinStatus;
+  match_id: string | null;
+};
+
+export type PersonalInviteStatus =
+  | 'PENDING'
+  | 'ACCEPTED'
+  | 'DECLINED'
+  | 'REVOKED'
+  | 'EXPIRED';
+
+/** An invitation addressed to this traveler, with the trip attached. */
+export type MyTripInviteRow = {
+  invite_id: string;
+  trip_id: string;
+  trip_title: string | null;
+  avatar_url: string | null;
+  destinations: string[];
+  start_date: string | null;
+  end_date: string | null;
+  organizer_id: string;
+  organizer_name: string | null;
+  group_size: number | null;
+  spots_available: number | null;
+  vet_new_joiners: boolean;
+  message: string | null;
+  status: PersonalInviteStatus;
+  created_at: string;
+  expires_at: string;
+};
+
+/** An invitation the organizer sent, for the trip screen's invite list. */
+export type TripPersonalInviteRow = {
+  invite_id: string;
+  invitee_id: string;
+  full_name: string | null;
+  avatar_url: string | null;
+  status: PersonalInviteStatus;
+  message: string | null;
+  created_at: string;
+  expires_at: string;
+  decided_at: string | null;
+};
+
+export type TripInviteLinkRow = {
+  link_id: string;
+  max_uses: number | null;
+  uses: number;
+  created_at: string;
+  expires_at: string;
+  revoked_at: string | null;
+  is_live: boolean;
+};
+
+/** What an invite code points at, shown before anyone commits to it. */
+export type TripInviteLinkPreviewRow = {
+  trip_id: string;
+  trip_title: string | null;
+  avatar_url: string | null;
+  destinations: string[];
+  start_date: string | null;
+  end_date: string | null;
+  organizer_name: string | null;
+  group_size: number | null;
+  spots_available: number | null;
+  vet_new_joiners: boolean;
+};
+
+export type RewindResult = {
+  target_id: string;
+  direction: SwipeDirection;
+  had_match: boolean;
 };
 
 export type TripExpenseRow = {
@@ -282,6 +410,56 @@ export type Database = {
         Row: TripMemberLinkRow;
         Insert: Omit<TripMemberLinkRow, 'joined_at'> & { joined_at?: string };
         Update: Partial<TripMemberLinkRow>;
+        Relationships: [];
+      };
+      trips: {
+        Row: TripRow;
+        Insert: Partial<TripRow> & { organizer_id: string };
+        Update: Partial<TripRow>;
+        Relationships: [];
+      };
+      trip_personal_invites: {
+        Row: {
+          id: string;
+          trip_id: string;
+          invitee_id: string;
+          invited_by: string;
+          status: PersonalInviteStatus;
+          message: string | null;
+          created_at: string;
+          expires_at: string;
+          decided_at: string | null;
+        };
+        Insert: {
+          trip_id: string;
+          invitee_id: string;
+          invited_by: string;
+          status?: PersonalInviteStatus;
+          message?: string | null;
+        };
+        Update: Partial<{ status: PersonalInviteStatus; decided_at: string | null }>;
+        Relationships: [];
+      };
+      trip_invite_links: {
+        Row: {
+          id: string;
+          trip_id: string;
+          code_hash: string;
+          created_by: string;
+          max_uses: number | null;
+          uses: number;
+          created_at: string;
+          expires_at: string;
+          revoked_at: string | null;
+        };
+        Insert: {
+          trip_id: string;
+          code_hash: string;
+          created_by: string;
+          max_uses?: number | null;
+          expires_at?: string;
+        };
+        Update: Partial<{ uses: number; revoked_at: string | null }>;
         Relationships: [];
       };
       trip_expenses: {
@@ -424,6 +602,102 @@ export type Database = {
       list_my_trips: {
         Args: Record<never, never>;
         Returns: MyTripRow[];
+      };
+      create_trip: {
+        Args: {
+          p_title: string;
+          p_destinations?: string[];
+          p_travel_styles?: string[];
+          p_budget_range?: string | null;
+          p_start_date?: string | null;
+          p_end_date?: string | null;
+          p_capacity?: number | null;
+          p_vet_new_joiners?: boolean;
+          p_avatar_url?: string | null;
+        };
+        Returns: string;
+      };
+      update_trip: {
+        Args: {
+          p_trip_id: string;
+          p_title: string;
+          p_destinations?: string[];
+          p_travel_styles?: string[];
+          p_budget_range?: string | null;
+          p_start_date?: string | null;
+          p_end_date?: string | null;
+          p_capacity?: number | null;
+          p_vet_new_joiners?: boolean;
+          p_avatar_url?: string | null;
+        };
+        Returns: undefined;
+      };
+      get_trip: {
+        Args: { p_trip_id: string };
+        Returns: TripDetailRow[];
+      };
+      discover_trips: {
+        Args: {
+          p_limit?: number;
+          p_offset?: number;
+          p_destination?: string | null;
+          p_start_after?: string | null;
+          p_end_before?: string | null;
+          p_budgets?: string[] | null;
+        };
+        Returns: DiscoverTripRow[];
+      };
+      join_trip: {
+        Args: { p_trip_id: string };
+        Returns: TripJoinResult[];
+      };
+      pass_trip: {
+        Args: { p_trip_id: string };
+        Returns: undefined;
+      };
+      invite_to_trip: {
+        Args: { p_trip_id: string; p_invitee_id: string; p_message?: string | null };
+        Returns: string;
+      };
+      my_trip_invites: {
+        Args: Record<never, never>;
+        Returns: MyTripInviteRow[];
+      };
+      respond_to_trip_invite: {
+        Args: { p_invite_id: string; p_accept: boolean };
+        Returns: string;
+      };
+      revoke_trip_invite: {
+        Args: { p_invite_id: string };
+        Returns: undefined;
+      };
+      list_trip_personal_invites: {
+        Args: { p_trip_id: string };
+        Returns: TripPersonalInviteRow[];
+      };
+      create_trip_invite_link: {
+        Args: { p_trip_id: string; p_max_uses?: number | null; p_expires_in?: string };
+        Returns: { link_id: string; code: string; expires_at: string }[];
+      };
+      list_trip_invite_links: {
+        Args: { p_trip_id: string };
+        Returns: TripInviteLinkRow[];
+      };
+      revoke_trip_invite_link: {
+        Args: { p_link_id: string };
+        Returns: undefined;
+      };
+      preview_trip_invite_link: {
+        Args: { p_code: string };
+        Returns: TripInviteLinkPreviewRow[];
+      };
+      redeem_trip_invite_link: {
+        Args: { p_code: string };
+        Returns: { status: TripJoinStatus; match_id: string | null; trip_id: string }[];
+      };
+      rewind_last_swipe: {
+        Args: Record<never, never>;
+        Returns: RewindResult[];
       };
       list_conversations: {
         Args: Record<never, never>;

@@ -1,15 +1,17 @@
 import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import * as Notifications from 'expo-notifications';
-import React, { useEffect } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { ActivityIndicator, Alert, View } from 'react-native';
 
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
+import { subscribeInviteLinks } from '@/lib/inviteLinks';
 import { MainTabNavigator } from '@/navigation/MainTabNavigator';
 import type { RootStackParamList } from '@/navigation/types';
 import { BlockedUsersScreen } from '@/screens/BlockedUsersScreen';
 import { ChatScreen } from '@/screens/ChatScreen';
+import { CreateTripScreen } from '@/screens/CreateTripScreen';
 import { CreditsScreen } from '@/screens/CreditsScreen';
 import { EditProfileScreen } from '@/screens/EditProfileScreen';
 import { LoginScreen } from '@/screens/LoginScreen';
@@ -21,6 +23,8 @@ import { TripScreen } from '@/screens/TripScreen';
 import { TripVotesScreen } from '@/screens/TripVotesScreen';
 import { WhoLikedYouScreen } from '@/screens/WhoLikedYouScreen';
 import { targetFromNotification } from '@/services/notifications';
+import { previewTripInviteLink, redeemTripInviteLink } from '@/services/trips';
+import { formatTripDates } from '@/utils/format';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -50,6 +54,10 @@ function NotificationRouter() {
         navigation.navigate('TripVotes');
         return;
       }
+      if (target.screen === 'Trips') {
+        navigation.navigate('Main', { screen: 'Trips' });
+        return;
+      }
       navigation.navigate('Main', { screen: 'Messages' });
     };
 
@@ -64,6 +72,97 @@ function NotificationRouter() {
     });
 
     return () => subscription.remove();
+  }, [navigation]);
+
+  return null;
+}
+
+/**
+ * Invite links (roammate://invite/<code>) land here.
+ *
+ * The code is shown before it is spent: the traveler sees which trip it
+ * points at and confirms, because a link can be forwarded to anyone and
+ * redeeming it is asking to join. Mounted only on the signed-in branch, like
+ * the notification router; a link opened signed-out is re-read on the next
+ * cold start, and the code stays valid until it expires or is revoked.
+ */
+function InviteLinkRouter() {
+  const navigation = useNavigation<any>();
+  const asking = useRef<string | null>(null);
+
+  useEffect(() => {
+    const unsubscribe = subscribeInviteLinks((code) => {
+      if (asking.current === code) return;
+      asking.current = code;
+
+      void (async () => {
+        try {
+          const preview = await previewTripInviteLink(code);
+          if (!preview) {
+            Alert.alert(
+              'That invite link is not valid anymore',
+              'It may have expired, been revoked, or already been used up.',
+            );
+            return;
+          }
+
+          const dates = formatTripDates(preview.start_date, preview.end_date);
+          const where = preview.destinations.length
+            ? preview.destinations.join(', ')
+            : 'Somewhere';
+          Alert.alert(
+            `Join ${preview.trip_title ?? 'this trip'}?`,
+            `${where}${dates ? `\n${dates}` : ''}\nOrganized by ${preview.organizer_name ?? 'a traveler'}${
+              preview.vet_new_joiners
+                ? '\nThis trip approves new travelers, so joining may wait on a vote.'
+                : ''
+            }`,
+            [
+              { text: 'Not now', style: 'cancel' },
+              {
+                text: 'Join trip',
+                onPress: () => {
+                  void (async () => {
+                    try {
+                      const result = await redeemTripInviteLink(code);
+                      if (result.status === 'JOINED' || result.status === 'ALREADY_MEMBER') {
+                        navigation.navigate('Trip', {
+                          groupId: result.tripId,
+                          title: preview.trip_title ?? 'Your trip',
+                        });
+                      } else if (result.status === 'PENDING_VOTE') {
+                        Alert.alert(
+                          'Request sent',
+                          'Everyone already on the trip has to agree. You will find the trip here once they do.',
+                        );
+                      } else {
+                        Alert.alert(
+                          'You could not join this trip',
+                          'The trip could not take you right now.',
+                        );
+                      }
+                    } catch (redeemError) {
+                      Alert.alert(
+                        'Could not join',
+                        redeemError instanceof Error
+                          ? redeemError.message
+                          : 'Please try again.',
+                      );
+                    }
+                  })();
+                },
+              },
+            ],
+          );
+        } catch {
+          Alert.alert('Could not open that invite', 'Please check your connection and try again.');
+        } finally {
+          asking.current = null;
+        }
+      })();
+    });
+
+    return unsubscribe;
   }, [navigation]);
 
   return null;
@@ -106,6 +205,7 @@ export function AppNavigator() {
   return (
     <NavigationContainer>
       {signedIn ? <NotificationRouter /> : null}
+      {signedIn ? <InviteLinkRouter /> : null}
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {signedIn && recovering ? (
           // Ahead of the phone gate: the link's whole purpose is the password,
@@ -138,6 +238,11 @@ export function AppNavigator() {
             <Stack.Screen
               name="Trip"
               component={TripScreen}
+              options={{ animation: 'slide_from_right' }}
+            />
+            <Stack.Screen
+              name="CreateTrip"
+              component={CreateTripScreen}
               options={{ animation: 'slide_from_right' }}
             />
             <Stack.Screen
