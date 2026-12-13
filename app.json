@@ -17,7 +17,7 @@
     ],
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.roammate.app",
+      "bundleIdentifier": "com.flasheducation.roammate",
       "usesAppleSignIn": true,
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "RoamMate needs access to your photos so you can set a profile picture for your travel profile.",
