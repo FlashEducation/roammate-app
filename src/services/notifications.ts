@@ -74,8 +74,12 @@ export async function registerForPush(userId: string): Promise<string | null> {
     const projectId = easProjectId();
     if (!projectId) {
       // Nothing to register against yet; say so once rather than throwing an
-      // inferred-projectId deprecation on every sign-in.
-      if (__DEV__) console.warn('[push] no EAS projectId configured — skipping registration');
+      // inferred-projectId deprecation on every sign-in, and name the
+      // feature: push is off until the placeholder in app.json is replaced.
+      if (__DEV__)
+        console.warn(
+          '[push] Push notifications are disabled: no EAS projectId configured (app.json still holds a placeholder), skipping registration',
+        );
       return null;
     }
 
@@ -126,6 +130,7 @@ export type NotificationTarget =
   | { screen: 'Chat'; matchId: string }
   | { screen: 'Trip'; groupId: string }
   | { screen: 'TripVotes' }
+  | { screen: 'Trips' }
   | { screen: 'Matches' };
 
 /** Reads where a tapped notification wants to go, ignoring anything malformed. */
@@ -142,6 +147,8 @@ export function targetFromNotification(data: unknown): NotificationTarget | null
   // A vote does not need its id to be useful: the screen lists everything
   // waiting, and by the time somebody taps, another may have arrived too.
   if (payload.screen === 'TripVotes') return { screen: 'TripVotes' };
+  // A personal invitation lands on the Trips tab, where the invite inbox is.
+  if (payload.screen === 'Trips') return { screen: 'Trips' };
   if (payload.screen === 'Matches') return { screen: 'Matches' };
   return null;
 }

@@ -10,6 +10,7 @@ import './global.css';
 import '@/lib/nativewind';
 
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { warnOnPlaceholderConfig } from '@/constants/config';
 import { AuthProvider } from '@/context/AuthContext';
 import { AppNavigator } from '@/navigation/AppNavigator';
 
@@ -19,8 +20,12 @@ import { AppNavigator } from '@/navigation/AppNavigator';
  * genuine warnings and every error still surface.
  */
 if (__DEV__) {
+  // Placeholder config gets named once at launch (push, Google Sign-In),
+  // instead of failing silently inside those features later.
+  warnOnPlaceholderConfig();
+
   LogBox.ignoreLogs([
-    '[push] no EAS projectId configured',
+    '[push] Push notifications are disabled',
     '[push] unregister skipped',
     '[auth] session belongs to a deleted account',
     /*

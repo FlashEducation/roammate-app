@@ -1,8 +1,10 @@
+import Constants from 'expo-constants';
+
 /**
  * Environment-backed configuration.
  *
  * Everything here comes from EXPO_PUBLIC_* variables, which Expo inlines into
- * the bundle at build time — so only publishable values belong in this file.
+ * the bundle at build time, so only publishable values belong in this file.
  */
 
 function required(name: string, value: string | undefined): string {
@@ -44,6 +46,41 @@ export const DEFAULT_CURRENCY = 'USD';
 
 export const AVATAR_BUCKET = 'avatars';
 export const DECK_PAGE_SIZE = 20;
+
+/**
+ * Placeholder configuration, named out loud in development.
+ *
+ * Two values in app.json ship as REPLACE_ placeholders, and both fail
+ * silently in the features that need them: push registration skips itself,
+ * and Google Sign-In on iOS has no reversed client ID to come back to. A
+ * release build must never break over a placeholder, so this only warns,
+ * only in development, and names the feature each placeholder disables.
+ */
+export function warnOnPlaceholderConfig(): void {
+  if (!__DEV__) return;
+
+  try {
+    const projectId = Constants.expoConfig?.extra?.eas?.projectId;
+    if (typeof projectId === 'string' && projectId.startsWith('REPLACE_')) {
+      console.warn(
+        '[config] Push notifications are disabled: the EAS project ID in app.json is still a placeholder. Set extra.eas.projectId to the real EAS project ID.',
+      );
+    }
+
+    const plugins = Constants.expoConfig?.plugins ?? [];
+    for (const entry of plugins) {
+      const props = Array.isArray(entry) ? entry[1] : undefined;
+      const scheme = (props as { iosUrlScheme?: unknown } | undefined)?.iosUrlScheme;
+      if (typeof scheme === 'string' && scheme.includes('REPLACE')) {
+        console.warn(
+          '[config] Google Sign-In is disabled on iOS: the reversed client ID in app.json is still a placeholder. Set the Google plugin iosUrlScheme to the real reversed client ID.',
+        );
+      }
+    }
+  } catch {
+    // Reading config must never be the thing that breaks a launch.
+  }
+}
 
 /** Including the primary one, so the gallery holds five more. */
 export const MAX_PROFILE_PHOTOS = 6;
