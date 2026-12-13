@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoamMate - Travel Solo, Together</title>
+<meta name="description" content="RoamMate matches solo travelers with people heading the same way. Form trips, chat, split shared costs, and explore together.">
+<meta name="keywords" content="solo travel, travel buddies, trip matching, travel companions, group trips, RoamMate">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://flasheducation.github.io/roammate-app/">
+<meta property="og:title" content="RoamMate - Travel Solo, Together">
+<meta property="og:description" content="Match with solo travelers, form trips, chat, split shared costs, and explore together.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flasheducation.github.io/roammate-app/">
+<meta property="og:image" content="https://flasheducation.github.io/roammate-app/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RoamMate - Travel Solo, Together">
+<meta name="twitter:description" content="Match with solo travelers, form trips, chat, split shared costs, and explore together.">
+<meta name="twitter:image" content="https://flasheducation.github.io/roammate-app/hero.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RoamMate",
+  "operatingSystem": "iOS",
+  "applicationCategory": "TravelApplication",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Flash Education LLC" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #121922;
+    --line: #223041;
+    --text: #eef3f7;
+    --muted: #9db0bf;
+    --accent: linear-gradient(120deg, #ff7a59, #ffb347);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .wordmark { font-size: 24px; font-weight: 800; letter-spacing: 0.4px; text-decoration: none; }
+  .wordmark span { background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav ul { display: flex; gap: 26px; list-style: none; }
+  nav a { text-decoration: none; color: var(--text); font-size: 15px; opacity: 0.9; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+  .hero { position: relative; padding: 190px 0 150px; background: url("hero.jpg") center/cover no-repeat; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,12,0.62), rgba(5,8,12,0.82)); }
+  .hero .wrap { position: relative; }
+  .hero h1 { font-size: 58px; line-height: 1.08; font-weight: 800; max-width: 640px; }
+  .hero h1 .grad { background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin-top: 22px; font-size: 20px; color: #d7e1e9; max-width: 560px; }
+  .badge { display: inline-block; margin-top: 34px; padding: 13px 26px; border-radius: 999px; background: var(--accent); color: #16100a; font-weight: 700; font-size: 16px; }
+  section { padding: 84px 0; }
+  h2 { font-size: 34px; font-weight: 800; margin-bottom: 14px; }
+  .lede { color: var(--muted); max-width: 620px; margin-bottom: 42px; font-size: 17px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .step-num { display: inline-block; width: 38px; height: 38px; line-height: 38px; text-align: center; border-radius: 50%; background: var(--accent); color: #16100a; font-weight: 800; margin-bottom: 16px; }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .plus { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .price { font-size: 20px; margin-top: 10px; }
+  .price strong { background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 26px; }
+  footer { padding: 46px 0 54px; color: var(--muted); font-size: 14px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 28px; }
+  footer a { color: var(--muted); }
+  .credit { margin-top: 16px; font-size: 12.5px; opacity: 0.75; }
+  @media (max-width: 640px) {
+    .hero { padding: 140px 0 100px; }
+    .hero h1 { font-size: 40px; }
+    nav ul { gap: 16px; }
+    nav a { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="./">Roam<span>Mate</span></a>
+    <nav>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#plus">RoamMate+</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Travel solo, <span class="grad">together.</span></h1>
+    <p>RoamMate matches you with solo travelers heading the same way, so you can form trips, plan together, and explore side by side instead of alone.</p>
+    <span class="badge">Coming soon to the App Store</span>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede">Four steps between opening the app and standing in a new city with people you already know.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="step-num">1</span>
+        <h3>Create your profile</h3>
+        <p>Add your photos, where you want to go, and how you like to travel.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">2</span>
+        <h3>Discover travelers and trips</h3>
+        <p>Browse solo travelers and open trips that match your dates and destinations.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">3</span>
+        <h3>Match and chat</h3>
+        <p>When the interest is mutual, say hello and start shaping the trip together.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">4</span>
+        <h3>Plan the trip together</h3>
+        <p>Coordinate in the group chat and split shared costs fairly inside the trip.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Features</h2>
+    <p class="lede">Built for the way solo travelers actually plan, from the first swipe to the last shared taxi.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Multiple trips at once</h3>
+        <p>Organize your own trips and join others at the same time. One trip per person was never how travel works.</p>
+      </div>
+      <div class="card">
+        <h3>Personal invites and invite links</h3>
+        <p>Invite specific travelers, or share a private invite link that expires when you say it does.</p>
+      </div>
+      <div class="card">
+        <h3>Trip voting</h3>
+        <p>On trips with vetting turned on, current members vote on who joins next.</p>
+      </div>
+      <div class="card">
+        <h3>Shared expense splitting</h3>
+        <p>Log shared costs in the trip ledger and keep who owes what clear for everyone.</p>
+      </div>
+      <div class="card">
+        <h3>Safety tools</h3>
+        <p>Block and report are always one tap away, and reports are reviewed within 24 hours.</p>
+      </div>
+      <div class="card">
+        <h3>Push notifications</h3>
+        <p>Matches, messages, votes, and invite updates reach you the moment they happen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plus" class="plus">
+  <div class="wrap">
+    <h2>RoamMate+</h2>
+    <p class="lede">For travelers who want more of everything: unlimited likes, swipe rewind when you pass too fast, and a look at who already liked you.</p>
+    <p class="price"><strong>$7.99</strong> per month, or <strong>$79.99</strong> per year</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>Support: <a href="mailto:lbalogun16@gmail.com">lbalogun16@gmail.com</a></div>
+      <div><a href="privacy.html">Privacy Policy</a> &nbsp; <a href="terms.html">Terms of Service</a></div>
+      <div>© 2026 Flash Education LLC</div>
+    </div>
+    <p class="credit">Hero photo: "Koh Mak (island), Thailand, Sunset on the beach with palms" by Vyacheslav Argenberg, licensed under CC BY 4.0, via Wikimedia Commons.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# RoamMate
+
+RoamMate is an iPhone app by Flash Education LLC that matches solo travelers with each other. Travelers create a profile, discover other solo travelers and open trips, match and chat, and then plan trips together with group chat and shared expense splitting.
+
+## What it does
+
+- Swipe based discovery of solo travelers and trips, with mutual matches
+- Trips as their own thing: a traveler can organize trips and be a member of several trips at once
+- Personal trip invitations, plus shareable invite links that are hashed, expiring, and revocable
+- Trip join voting on trips where the organizer turns vetting on
+- Realtime chat for matches and trip groups
+- A shared expense ledger inside each trip
+- Safety tools: blocking and reporting, with reports reviewed within 24 hours
+- Push notifications for matches, messages, votes, and invites
+
+## RoamMate+
+
+RoamMate+ is the paid upgrade. It adds unlimited likes, swipe rewind, and seeing who liked you. It costs $7.99 per month or $79.99 per year through the App Store.
+
+## Pages
+
+- Landing page: https://flasheducation.github.io/roammate-app/
+- Privacy Policy: https://flasheducation.github.io/roammate-app/privacy.html
+- Terms of Service: https://flasheducation.github.io/roammate-app/terms.html
+
+## Contact
+
+Support: lbalogun16@gmail.com
