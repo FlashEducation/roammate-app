@@ -6,10 +6,16 @@
 // it. A message insert must not be able to fail or hang because a push
 // provider is slow, so triggers only enqueue and this drains.
 //
-// Run it on a schedule (pg_cron or an external scheduler):
-//   select cron.schedule('push', '* * * * *',
-//     $$select net.http_post('https://<ref>.functions.supabase.co/send-notifications',
-//       headers => '{"Authorization":"Bearer <service-role-key>"}'::jsonb)$$);
+// Caller auth: the scheduled drain (pg_cron, migration 30) presents a
+// dedicated drain secret in the x-drain-secret header. The secret value is
+// generated once, stored in Vault as `notification_drain_secret`, and set
+// as the NOTIFICATION_DRAIN_SECRET function secret. A dedicated secret is
+// used because on projects with Supabase's newer API key system the edge
+// runtime's injected service key is a platform-managed sb_ secret whose
+// value cannot be retrieved anywhere, so no obtainable API key can match
+// it from a database-side caller. Presenting the project service key (in
+// Authorization, or as the apikey header) is also accepted for manual
+// operations where that key is presentable.
 //
 //   supabase functions deploy send-notifications
 //
@@ -43,9 +49,14 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'Function is not configured' }, 500);
   }
 
-  // The queue is service-role only, so the caller must present that key.
+  // The queue is service-role only, so the caller must prove it holds a
+  // service-level secret: the dedicated drain secret, or the service key.
   const auth = req.headers.get('Authorization') ?? '';
-  if (!auth.includes(serviceRoleKey)) {
+  const apiKeyHeader = req.headers.get('apikey') ?? '';
+  const drainSecret = Deno.env.get('NOTIFICATION_DRAIN_SECRET') ?? '';
+  const presentedDrain = req.headers.get('x-drain-secret') ?? '';
+  const drainOk = drainSecret.length > 0 && presentedDrain === drainSecret;
+  if (!drainOk && !auth.includes(serviceRoleKey) && apiKeyHeader !== serviceRoleKey) {
     return json({ error: 'Forbidden' }, 403);
   }
 
