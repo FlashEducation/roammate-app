@@ -27,7 +27,7 @@
         "EXPO_PUBLIC_TERMS_URL": "https://roamsquad.app/terms.html"
       },
       "ios": {
-        "image": "latest"
+        "image": "macos-sonoma-14.5-xcode-16.2"
       }
     }
   },
