@@ -89,3 +89,7 @@ verify_jwt = true
 # Called by a scheduler with the service-role key, not by a signed-in user.
 [functions.send-notifications]
 verify_jwt = false
+
+# Called by a database trigger with a dedicated secret, not by a user.
+[functions.send-invite-email]
+verify_jwt = false
