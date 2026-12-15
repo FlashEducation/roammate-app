@@ -95,3 +95,11 @@ export function isPhoneVerified(session: Session | null): boolean {
   if (!user) return false;
   return Boolean(user.phone_confirmed_at && user.phone);
 }
+
+/**
+ * Whether phone verification is a hard gate before entering the app.
+ * Temporarily false while the Twilio A2P campaign is in review and SMS
+ * codes cannot be delivered reliably. Flip back to true once A2P is
+ * approved so new travelers verify a number again.
+ */
+export const PHONE_VERIFICATION_REQUIRED = false;

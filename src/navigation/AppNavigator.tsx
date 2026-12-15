@@ -18,6 +18,7 @@ import { LoginScreen } from '@/screens/LoginScreen';
 import { OnboardingScreen } from '@/screens/onboarding/OnboardingScreen';
 import { PaywallScreen } from '@/screens/PaywallScreen';
 import { PhoneVerificationScreen } from '@/screens/PhoneVerificationScreen';
+import { PHONE_VERIFICATION_REQUIRED } from '@/services/phone';
 import { SetNewPasswordScreen } from '@/screens/SetNewPasswordScreen';
 import { TripScreen } from '@/screens/TripScreen';
 import { TripVotesScreen } from '@/screens/TripVotesScreen';
@@ -213,7 +214,7 @@ export function AppNavigator() {
           <Stack.Screen name="SetNewPassword" component={SetNewPasswordScreen} />
         ) : !signedIn ? (
           <Stack.Screen name="Login" component={LoginScreen} />
-        ) : !phoneVerified ? (
+        ) : PHONE_VERIFICATION_REQUIRED && !phoneVerified ? (
           <Stack.Screen name="PhoneVerification" component={PhoneVerificationScreen} />
         ) : !onboarded ? (
           <Stack.Screen name="Onboarding" component={OnboardingScreen} />
