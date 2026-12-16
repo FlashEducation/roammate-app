@@ -76,7 +76,8 @@
           "color": "#22D3EE",
           "defaultChannel": "default"
         }
-      ]
+      ],
+      "./plugins/withPodDeploymentTarget.js"
     ],
     "extra": {
       "eas": {

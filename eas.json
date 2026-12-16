@@ -27,7 +27,7 @@
         "EXPO_PUBLIC_TERMS_URL": "https://roamsquad.app/terms.html"
       },
       "ios": {
-        "image": "macos-sequoia-15.3-xcode-16.2"
+        "image": "latest"
       }
     }
   },
