@@ -29,7 +29,7 @@
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_sCwlCtwl8dBDcaOgMhbQJw_khIEoANA"
       },
       "ios": {
-        "image": "latest"
+        "image": "macos-tahoe-26.5-xcode-26.6"
       }
     }
   },
