@@ -24,7 +24,9 @@
       "env": {
         "APP_ENV": "production",
         "EXPO_PUBLIC_PRIVACY_POLICY_URL": "https://roamsquad.app/privacy.html",
-        "EXPO_PUBLIC_TERMS_URL": "https://roamsquad.app/terms.html"
+        "EXPO_PUBLIC_TERMS_URL": "https://roamsquad.app/terms.html",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://byangzcqvhoqmscsfflt.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_sCwlCtwl8dBDcaOgMhbQJw_khIEoANA"
       },
       "ios": {
         "image": "latest"
