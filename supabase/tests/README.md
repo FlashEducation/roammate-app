@@ -61,3 +61,5 @@ psql "$(supabase status -o env | grep DB_URL | cut -d= -f2-)" \
 | I1–I18 | Personal invitations: organizer only, invitee inbox and notification, accept/decline, vetting vote on accept, accepting a second trip while on a first, revoke, expiry, capacity rechecked at acceptance, blocks close invitations |
 | L1–L12 | Invite links: only the hash is stored, preview and redeem, use caps, revocation, expiry, a link cannot oversell a full trip, redemption into a vetting trip starts the vote |
 | R1–R9 | Rewind: Plus-gated, matched and unmatched likes, a trip seat returned by rewinding the joining swipe, a pass, and the empty case |
+| E1–E22 | The organizer votes on who joins; a block reaches shared trips; a report keeps the conversation it is about |
+| T1–T6 | A phone's push token follows whoever is signed in on it; nobody can claim one while signed out or pass off something that is not a token |

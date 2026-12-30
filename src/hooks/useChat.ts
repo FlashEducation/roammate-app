@@ -1,5 +1,6 @@
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 
 import { EVENTS, track } from '@/services/analytics';
 import {
@@ -54,10 +55,40 @@ export function useChat(thread: Thread, senderId: string | null) {
       }
     })();
 
-    channelRef.current = subscribeToMessages(thread, appendUnique);
+    // Fetches what arrived while the connection was down or the app was in the
+    // background; realtime does not replay it.
+    const catchUp = async () => {
+      try {
+        const page = await fetchMessages(thread, { limit: MESSAGE_PAGE_SIZE });
+        if (!active) return;
+        setError(null);
+        setMessages((prev) => {
+          const fresh = new Map(page.messages.map((message) => [message.id, message]));
+          const overlaps = prev.some((message) => fresh.has(message.id));
+          // More than a page behind: start again from the newest page rather
+          // than leave a silent hole in the middle of the thread.
+          if (!overlaps && page.hasMore) return page.messages;
+          const kept = prev.filter((message) => !fresh.has(message.id));
+          return [...kept, ...page.messages].sort(
+            (a, b) => Date.parse(a.created_at) - Date.parse(b.created_at),
+          );
+        });
+        // Only ever turns on. If the start of the thread was already reached,
+        // the cost is one more request for an empty page.
+        setHasMore((prev) => prev || page.hasMore);
+      } catch (err) {
+        if (__DEV__) console.info('[chat] could not catch up', err);
+      }
+    };
+
+    channelRef.current = subscribeToMessages(thread, appendUnique, () => void catchUp());
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void catchUp();
+    });
 
     return () => {
       active = false;
+      appState.remove();
       void unsubscribe(channelRef.current);
       channelRef.current = null;
     };
@@ -126,5 +157,21 @@ export function useChat(thread: Thread, senderId: string | null) {
     );
   }, []);
 
-  return { messages, loading, sending, error, send, hasMore, loadingMore, loadOlder, retract };
+  /** Drops one traveler's messages, after they have been blocked. */
+  const hideSender = useCallback((hiddenId: string) => {
+    setMessages((prev) => prev.filter((message) => message.sender_id !== hiddenId));
+  }, []);
+
+  return {
+    messages,
+    loading,
+    sending,
+    error,
+    send,
+    hasMore,
+    loadingMore,
+    loadOlder,
+    retract,
+    hideSender,
+  };
 }

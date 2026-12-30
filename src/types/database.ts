@@ -101,6 +101,8 @@ export type ReportRow = {
   reporter_id: string;
   reported_id: string;
   match_id: string | null;
+  /** The trip whose thread the report came from, if any. */
+  trip_id?: string | null;
   reason: ReportReason;
   details: string | null;
   /** Set when the report is about one message rather than a person. */
@@ -698,6 +700,10 @@ export type Database = {
       rewind_last_swipe: {
         Args: Record<never, never>;
         Returns: RewindResult[];
+      };
+      claim_push_token: {
+        Args: { p_token: string; p_platform: string };
+        Returns: undefined;
       };
       list_conversations: {
         Args: Record<never, never>;

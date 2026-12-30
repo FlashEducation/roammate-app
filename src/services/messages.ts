@@ -101,6 +101,21 @@ export async function sendMessage(params: {
 }
 
 /**
+ * Calls back when a channel comes back after dropping, not when it first joins.
+ *
+ * Nothing sent while the connection was down is replayed, so the caller has to
+ * fetch what it missed.
+ */
+export function whenRejoined(onRejoin: () => void): (status: string) => void {
+  let joined = false;
+  return (status) => {
+    if (status !== 'SUBSCRIBED') return;
+    if (joined) onRejoin();
+    joined = true;
+  };
+}
+
+/**
  * Live messages for one conversation.
  *
  * Postgres changes are filtered server-side by match_id, so a subscriber only
@@ -109,6 +124,7 @@ export async function sendMessage(params: {
 export function subscribeToMessages(
   thread: Thread,
   onInsert: (message: MessageRow) => void,
+  onRejoin: () => void,
 ): RealtimeChannel {
   const channel = supabase
     .channel(`messages:${threadKey(thread)}`)
@@ -122,7 +138,7 @@ export function subscribeToMessages(
       },
       (payload) => onInsert(payload.new as MessageRow),
     )
-    .subscribe();
+    .subscribe(whenRejoined(onRejoin));
 
   return channel;
 }

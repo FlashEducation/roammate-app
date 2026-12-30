@@ -33,6 +33,9 @@ export const GOOGLE_IOS_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID
 export const PRIVACY_POLICY_URL =
   process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL ?? 'https://roammate.app/privacy';
 export const TERMS_URL = process.env.EXPO_PUBLIC_TERMS_URL ?? 'https://roammate.app/terms';
+/** The page an invite link opens; see docs/invite.html. */
+export const INVITE_PAGE_URL =
+  process.env.EXPO_PUBLIC_INVITE_PAGE_URL ?? 'https://roamsquad.app/invite.html';
 export const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'support@roammate.app';
 
 /**

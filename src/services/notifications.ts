@@ -57,7 +57,7 @@ export async function configureAndroidChannel(): Promise<void> {
  * simulator, a missing project id — and never throws: failing to register for
  * push is not a reason to break signing in.
  */
-export async function registerForPush(userId: string): Promise<string | null> {
+export async function registerForPush(): Promise<string | null> {
   try {
     await configureAndroidChannel();
 
@@ -90,15 +90,13 @@ export async function registerForPush(userId: string): Promise<string | null> {
     const token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
     if (!token) return null;
 
-    await supabase.from('push_tokens').upsert(
-      {
-        token,
-        profile_id: userId,
-        platform: Platform.OS === 'ios' ? 'ios' : 'android',
-        last_seen_at: new Date().toISOString(),
-      },
-      { onConflict: 'token' },
-    );
+    // Not a plain upsert: if the last person to use this phone never signed out
+    // properly the row is still theirs, and RLS will not let us move it.
+    const { error } = await supabase.rpc('claim_push_token', {
+      p_token: token,
+      p_platform: Platform.OS === 'ios' ? 'ios' : 'android',
+    });
+    if (error) throw error;
 
     return token;
   } catch (error) {

@@ -244,6 +244,10 @@ set role authenticated;
 set app.current_user_id = '82000000-0000-0000-0000-000000000012';
 select public.vote_on_trip_invite(
   (select id from public.trip_invites where solo_id='83000000-0000-0000-0000-000000000013'), true) into temp v1;
+-- They asked; the trip did not. So the organizer has to agree too (32).
+set app.current_user_id = '81000000-0000-0000-0000-000000000011';
+select public.vote_on_trip_invite(
+  (select id from public.trip_invites where solo_id='83000000-0000-0000-0000-000000000013'), true);
 reset role;
 
 select 'V4 approving a request puts the traveler aboard' as test,

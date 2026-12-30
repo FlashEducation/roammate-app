@@ -44,7 +44,9 @@ export function BlockModal({ visible, subjectName, onClose, onConfirm }: BlockMo
           </Text>
           <Text className="mt-2 text-center text-sm leading-5 text-ink-500">
             You will not see each other in Discover again, your match will be removed and the
-            conversation will be deleted. You can unblock from your profile settings.
+            conversation will be deleted. If one of you organizes a trip the other is on, that
+            person is taken off it. On anyone else's trip you stop getting each other's messages.
+            You can unblock from your profile settings.
           </Text>
 
           <View className="mt-6">

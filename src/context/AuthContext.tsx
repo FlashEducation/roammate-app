@@ -25,6 +25,8 @@ import { isPhoneVerified } from '@/services/phone';
 import { getProfile } from '@/services/profiles';
 import type { ProfileRow } from '@/types/database';
 
+type ProfileGap = 'unknown' | 'missing' | 'failed';
+
 interface AuthContextValue {
   /** null while the stored session is still being read. */
   session: Session | null;
@@ -35,6 +37,12 @@ interface AuthContextValue {
   /** True until the first session + profile read settles. */
   initializing: boolean;
   profileLoading: boolean;
+  /**
+   * Why there is no `profile` for the current session. `missing` is an answer
+   * from the server (nothing saved yet, so onboard); `failed` means the server
+   * could not be asked, and must never be treated as a new traveler.
+   */
+  profileGap: ProfileGap;
   refreshProfile: () => Promise<ProfileRow | null>;
   /** Re-reads the session, e.g. right after a phone number is confirmed. */
   refreshSession: () => Promise<void>;
@@ -51,6 +59,18 @@ interface AuthContextValue {
   endRecovery: () => void;
 }
 
+/**
+ * Hands the live-message connection the session's token.
+ *
+ * supabase-js does this for a new sign-in and a token refresh but not for a
+ * session restored at launch, so chats opened after a restart subscribed as an
+ * anonymous visitor and row level security sent them nothing. Must run before
+ * `setSession`, which is what mounts the screens that subscribe.
+ */
+function authorizeRealtime(session: Session | null) {
+  if (session) void supabase.realtime.setAuth(session.access_token);
+}
+
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -58,12 +78,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfileState] = useState<ProfileRow | null>(null);
   const [initializing, setInitializing] = useState(true);
   const [profileLoading, setProfileLoading] = useState(false);
+  const [profileGap, setProfileGap] = useState<ProfileGap>('unknown');
   const [recovering, setRecovering] = useState(false);
+  /** Whose profile is loaded, readable from the auth listener. */
+  const loadedFor = useRef<string | null>(null);
   const mounted = useRef(true);
 
   const loadProfile = useCallback(async (userId: string | null) => {
     if (!userId) {
+      loadedFor.current = null;
       setProfileState(null);
+      setProfileGap('unknown');
       return null;
     }
 
@@ -89,17 +114,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
       }
 
-      if (mounted.current) setProfileState(row);
+      if (mounted.current) {
+        loadedFor.current = row ? userId : null;
+        setProfileGap(row ? 'unknown' : 'missing');
+        setProfileState(row);
+      }
 
       // Only once there is a profile — registering for a half-built account
       // would notify somebody who cannot yet be matched with.
       if (row?.is_onboarded) {
-        void registerForPush(userId);
+        void registerForPush();
       }
 
       return row;
     } catch (error) {
       if (__DEV__) console.warn('[auth] failed to load profile', error);
+      if (mounted.current) setProfileGap('failed');
       return null;
     } finally {
       if (mounted.current) setProfileLoading(false);
@@ -114,6 +144,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       try {
         const restored = await authService.getSession();
         if (!mounted.current) return;
+        authorizeRealtime(restored);
         setSession(restored);
         await loadProfile(restored?.user.id ?? null);
       } finally {
@@ -124,10 +155,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // 2. Then follow sign-in / sign-out / token refresh.
     const { data: subscription } = supabase.auth.onAuthStateChange((event, nextSession) => {
       if (!mounted.current) return;
+      authorizeRealtime(nextSession);
       setSession(nextSession);
 
       if (event === 'SIGNED_OUT' || !nextSession) {
+        loadedFor.current = null;
         setProfileState(null);
+        setProfileGap('unknown');
         setRecovering(false);
         return;
       }
@@ -135,8 +169,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Fired when a recovery link establishes the session.
       if (event === 'PASSWORD_RECOVERY') setRecovering(true);
 
-      // A token refresh does not change the profile, so skip the round trip.
-      if (event === 'TOKEN_REFRESHED') return;
+      // A token refresh does not change the profile, so skip the round trip —
+      // unless there is none yet, as when the app opened offline and this
+      // refresh is the first time the session worked.
+      if (event === 'TOKEN_REFRESHED' && loadedFor.current === nextSession.user.id) return;
 
       void loadProfile(nextSession.user.id);
     });
@@ -193,6 +229,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const setProfile = useCallback((next: ProfileRow) => {
+    loadedFor.current = next.id;
     setProfileState(next);
   }, []);
 
@@ -224,6 +261,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       phoneVerified: isPhoneVerified(session),
       initializing,
       profileLoading,
+      profileGap,
       refreshProfile,
       refreshSession,
       setProfile,
@@ -237,6 +275,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       profile,
       initializing,
       profileLoading,
+      profileGap,
       recovering,
       endRecovery,
       refreshProfile,

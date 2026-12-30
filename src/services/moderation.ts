@@ -12,7 +12,9 @@ export const REPORT_REASONS: { value: ReportReason; label: string }[] = [
 
 /**
  * Blocking hides both profiles from each other and the `handle_block` trigger
- * deletes the match and its messages.
+ * deletes the match and its messages. On a trip one of them organizes, the
+ * other is taken off it; on anybody else's trip they stop getting each other's
+ * messages (migration 32).
  */
 export async function blockUser(blockerId: string, blockedId: string): Promise<void> {
   const { error } = await supabase
@@ -50,6 +52,8 @@ export interface ReportParams {
   reporterId: string;
   reportedId: string;
   matchId?: string | null;
+  /** Set when the report was made from a trip's group thread. */
+  tripId?: string | null;
   reason: ReportReason;
   details?: string;
   /** Set when the report is about one message rather than the person. */
@@ -67,6 +71,8 @@ export async function reportUser(params: ReportParams): Promise<void> {
     reporter_id: params.reporterId,
     reported_id: params.reportedId,
     match_id: params.matchId ?? null,
+    // Left out when unset, so filing a report never depends on a newer column.
+    ...(params.tripId ? { trip_id: params.tripId } : {}),
     reason: params.reason,
     details: params.details?.trim() || null,
     message_id: params.messageId ?? null,

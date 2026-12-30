@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AppState } from 'react-native';
 
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { listConversations } from '@/services/matches';
-import { subscribeToMatches, unsubscribe } from '@/services/messages';
+import { subscribeToMatches, unsubscribe, whenRejoined } from '@/services/messages';
 import type { ConversationRow } from '@/types/database';
 
 /** The Matches tab: every match with its most recent message, kept live. */
@@ -48,9 +49,15 @@ export function useConversations() {
         { event: 'INSERT', schema: 'public', table: 'messages' },
         () => void load(),
       )
-      .subscribe();
+      .subscribe(whenRejoined(() => void load()));
+
+    // Realtime does not replay what happened while the app was in the background.
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void load();
+    });
 
     return () => {
+      appState.remove();
       void unsubscribe(matchChannel);
       void unsubscribe(messageChannel);
     };

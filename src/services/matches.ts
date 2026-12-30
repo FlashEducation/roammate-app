@@ -7,6 +7,14 @@ export async function listConversations(): Promise<ConversationRow[]> {
   return data ?? [];
 }
 
+/** What to call the other side of a conversation. */
+export function conversationName(conversation: ConversationRow): string {
+  if (conversation.other_profile_type === 'GROUP') {
+    return conversation.other_trip_title ?? conversation.other_full_name ?? 'Group trip';
+  }
+  return conversation.other_full_name ?? 'Traveler';
+}
+
 export async function getMatch(matchId: string): Promise<MatchRow | null> {
   const { data, error } = await supabase
     .from('matches')

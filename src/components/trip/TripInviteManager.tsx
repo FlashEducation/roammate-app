@@ -13,6 +13,7 @@ import {
 
 import { Avatar } from '@/components/ui/Avatar';
 import { colors } from '@/constants/theme';
+import { inviteShareUrl } from '@/lib/inviteLinks';
 import { listConversations } from '@/services/matches';
 import {
   createTripInviteLink,
@@ -105,7 +106,7 @@ export function TripInviteManager({ tripId, tripTitle }: { tripId: string; tripT
     setBusy(true);
     try {
       const { code, expiresAt } = await createTripInviteLink(tripId);
-      const url = `roammate://invite/${code}`;
+      const url = inviteShareUrl(code);
       void load();
       Alert.alert(
         'Invite link created',

@@ -3,11 +3,11 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
-import { SUPPORT_EMAIL } from '@/constants/config';
+import { PRIVACY_POLICY_URL, SUPPORT_EMAIL, TERMS_URL } from '@/constants/config';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import type { RootStackParamList } from '@/navigation/types';
@@ -251,6 +251,33 @@ export function PaywallScreen() {
           >
             <Text className="text-center text-sm font-semibold text-white/60">Not now</Text>
           </Pressable>
+
+          {/* Guideline 3.1.2: length, price, renewal and both links, where you buy. */}
+          <Text className="mt-1 text-center text-[11px] leading-4 text-white/70">
+            {selected
+              ? `RoamMate+ is ${selected.price} per ${plan === 'yearly' ? 'year' : 'month'}. `
+              : 'RoamMate+ is a monthly or yearly subscription. '}
+            Payment is charged to your Apple Account. It renews automatically unless you cancel at
+            least 24 hours before the period ends, in your App Store account settings.
+          </Text>
+          <View className="mt-1 flex-row justify-center">
+            <Pressable
+              accessibilityRole="link"
+              onPress={() => void Linking.openURL(TERMS_URL)}
+              hitSlop={8}
+              className="px-3 py-1"
+            >
+              <Text className="text-xs font-semibold text-white underline">Terms of Service</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="link"
+              onPress={() => void Linking.openURL(PRIVACY_POLICY_URL)}
+              hitSlop={8}
+              className="px-3 py-1"
+            >
+              <Text className="text-xs font-semibold text-white underline">Privacy Policy</Text>
+            </Pressable>
+          </View>
         </View>
       </SafeAreaView>
     </LinearGradient>

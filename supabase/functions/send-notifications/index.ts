@@ -24,6 +24,10 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 
 const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 const BATCH = 100;
+/** The most messages Expo accepts in one request. */
+const EXPO_CHUNK = 100;
+/** How long to keep retrying while Expo cannot be reached. */
+const RETRY_FOR_MS = 15 * 60 * 1000;
 
 interface QueueRow {
   id: number;
@@ -31,6 +35,7 @@ interface QueueRow {
   title: string;
   body: string;
   data: Record<string, unknown>;
+  created_at: string;
 }
 
 function json(body: unknown, status = 200): Response {
@@ -66,7 +71,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: pending, error } = await admin
     .from('notification_queue')
-    .select('id, recipient_id, title, body, data')
+    .select('id, recipient_id, title, body, data, created_at')
     .is('sent_at', null)
     .order('created_at', { ascending: true })
     .limit(BATCH);
@@ -76,10 +81,14 @@ Deno.serve(async (req: Request) => {
 
   // One lookup for every recipient in the batch rather than per notification.
   const recipients = [...new Set(pending.map((row: QueueRow) => row.recipient_id))];
-  const { data: tokens } = await admin
+  const { data: tokens, error: tokensError } = await admin
     .from('push_tokens')
     .select('token, profile_id')
     .in('profile_id', recipients);
+
+  // Without this every recipient would look like somebody with no device, and
+  // the whole batch would be marked done unsent.
+  if (tokensError) return json({ error: tokensError.message }, 500);
 
   const tokensFor = new Map<string, string[]>();
   for (const row of tokens ?? []) {
@@ -88,8 +97,8 @@ Deno.serve(async (req: Request) => {
     tokensFor.set(row.profile_id, list);
   }
 
-  const messages: any[] = [];
-  const deliverable: number[] = [];
+  const messages: { rowId: number; push: any }[] = [];
+  const deliverable: QueueRow[] = [];
   // A recipient with no device is not a failure; it is someone who has not
   // enabled push. Mark it done rather than retrying it forever.
   const undeliverable: number[] = [];
@@ -100,14 +109,17 @@ Deno.serve(async (req: Request) => {
       undeliverable.push(row.id);
       continue;
     }
-    deliverable.push(row.id);
+    deliverable.push(row);
     for (const token of deviceTokens) {
       messages.push({
-        to: token,
-        title: row.title,
-        body: row.body,
-        data: row.data,
-        sound: 'default',
+        rowId: row.id,
+        push: {
+          to: token,
+          title: row.title,
+          body: row.body,
+          data: row.data,
+          sound: 'default',
+        },
       });
     }
   }
@@ -115,34 +127,77 @@ Deno.serve(async (req: Request) => {
   let delivered = 0;
   const stale: string[] = [];
 
-  if (messages.length > 0) {
-    const response = await fetch(EXPO_PUSH_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(messages),
-    });
+  // What happened to each notification: accepted for at least one device,
+  // refused by Expo, or never answered because Expo could not be reached.
+  const accepted = new Set<number>();
+  const refused = new Map<number, string>();
+  const unanswered = new Map<number, string>();
 
-    const result = await response.json().catch(() => null);
-    const tickets: any[] = result?.data ?? [];
+  for (let start = 0; start < messages.length; start += EXPO_CHUNK) {
+    const chunk = messages.slice(start, start + EXPO_CHUNK);
+    let tickets: any[] | null = null;
+    let problem = '';
 
-    tickets.forEach((ticket, index) => {
-      if (ticket?.status === 'ok') {
-        delivered += 1;
+    try {
+      const response = await fetch(EXPO_PUSH_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(chunk.map((message) => message.push)),
+        signal: AbortSignal.timeout(15_000),
+      });
+      const result = await response.json().catch(() => null);
+      if (response.ok && Array.isArray(result?.data)) tickets = result.data;
+      else problem = `Expo ${response.status}: ${result?.errors?.[0]?.message ?? 'no tickets'}`;
+    } catch (cause) {
+      problem = `Expo unreachable: ${cause instanceof Error ? cause.message : cause}`;
+    }
+
+    chunk.forEach((message, index) => {
+      if (!tickets) {
+        unanswered.set(message.rowId, problem);
         return;
       }
+      const ticket = tickets[index];
+      if (ticket?.status === 'ok') {
+        delivered += 1;
+        accepted.add(message.rowId);
+        return;
+      }
+      refused.set(
+        message.rowId,
+        ticket?.details?.error ?? ticket?.message ?? 'No ticket returned',
+      );
       // Expo tells us when a token no longer belongs to an install; keeping it
       // would mean retrying a dead device forever.
-      if (ticket?.details?.error === 'DeviceNotRegistered') {
-        const target = messages[index]?.to;
-        if (typeof target === 'string') stale.push(target);
-      }
+      if (ticket?.details?.error === 'DeviceNotRegistered') stale.push(message.push.to);
     });
   }
 
   const now = new Date().toISOString();
-  const done = [...deliverable, ...undeliverable];
+  const done = [...undeliverable];
+  const failed = new Map<string, number[]>();
+  let retrying = 0;
+
+  for (const row of deliverable) {
+    // One device is enough: trying again would repeat it there.
+    if (accepted.has(row.id)) {
+      done.push(row.id);
+      continue;
+    }
+    const noAnswer = unanswered.get(row.id);
+    if (noAnswer && Date.now() - Date.parse(row.created_at) < RETRY_FOR_MS) {
+      retrying += 1; // Still pending, so the next run picks it up.
+      continue;
+    }
+    const reason = (noAnswer ?? refused.get(row.id) ?? 'Not sent').slice(0, 500);
+    failed.set(reason, [...(failed.get(reason) ?? []), row.id]);
+  }
+
   if (done.length > 0) {
     await admin.from('notification_queue').update({ sent_at: now }).in('id', done);
+  }
+  for (const [reason, ids] of failed) {
+    await admin.from('notification_queue').update({ sent_at: now, error: reason }).in('id', ids);
   }
   if (stale.length > 0) {
     await admin.from('push_tokens').delete().in('token', stale);
@@ -152,6 +207,8 @@ Deno.serve(async (req: Request) => {
     queued: pending.length,
     pushed: messages.length,
     delivered,
+    retrying,
+    failed: [...failed.values()].flat().length,
     skipped_no_device: undeliverable.length,
     pruned_tokens: stale.length,
   });

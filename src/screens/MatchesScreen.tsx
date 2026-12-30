@@ -11,6 +11,7 @@ import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { useConversations } from '@/hooks/useConversations';
 import type { RootStackParamList } from '@/navigation/types';
+import { conversationName } from '@/services/matches';
 import type { ConversationRow, ProfileType } from '@/types/database';
 import { formatRelativeTime } from '@/utils/format';
 
@@ -21,13 +22,6 @@ interface MatchesScreenProps {
   filter?: ProfileType;
   title?: string;
   subtitle?: string;
-}
-
-function displayName(conversation: ConversationRow): string {
-  if (conversation.other_profile_type === 'GROUP') {
-    return conversation.other_trip_title ?? conversation.other_full_name ?? 'Group trip';
-  }
-  return conversation.other_full_name ?? 'Traveler';
 }
 
 export function MatchesScreen({
@@ -52,7 +46,7 @@ export function MatchesScreen({
     navigation.navigate('Chat', {
       matchId: conversation.match_id,
       partnerId: conversation.other_id,
-      partnerName: displayName(conversation),
+      partnerName: conversationName(conversation),
       partnerAvatar: conversation.other_avatar_url,
     });
   };
@@ -114,7 +108,7 @@ export function MatchesScreen({
                       <View className="rounded-full border-2 border-brand-400 p-0.5">
                         <Avatar
                           uri={item.other_avatar_url}
-                          name={displayName(item)}
+                          name={conversationName(item)}
                           size={62}
                         />
                       </View>
@@ -122,7 +116,7 @@ export function MatchesScreen({
                         className="mt-1.5 text-center text-xs text-ink-700"
                         numberOfLines={1}
                       >
-                        {displayName(item)}
+                        {conversationName(item)}
                       </Text>
                     </Pressable>
                   )}
@@ -143,12 +137,12 @@ export function MatchesScreen({
                 onPress={() => openChat(item)}
                 className="flex-row items-center px-5 py-3"
               >
-                <Avatar uri={item.other_avatar_url} name={displayName(item)} size={56} />
+                <Avatar uri={item.other_avatar_url} name={conversationName(item)} size={56} />
 
                 <View className="ml-3 flex-1">
                   <View className="flex-row items-center">
                     <Text className="flex-1 text-base font-bold text-ink-900" numberOfLines={1}>
-                      {displayName(item)}
+                      {conversationName(item)}
                     </Text>
                     <Text className="ml-2 text-xs text-ink-400">
                       {formatRelativeTime(item.last_message_at ?? item.matched_at)}

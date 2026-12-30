@@ -1,7 +1,13 @@
 import * as Linking from 'expo-linking';
 
+import { INVITE_PAGE_URL } from '@/constants/config';
+
 /**
  * Trip invite links: roammate://invite/<code>.
+ *
+ * What gets shared is a web page (docs/invite.html) that opens that link, since
+ * messaging apps do not make custom schemes tappable and somebody without the
+ * app needs to land somewhere.
  *
  * The code is the whole credential, so it is long, random, and only ever
  * stored hashed on the server (migration 27). Here it is only routed: the
@@ -14,8 +20,21 @@ type InviteLinkListener = (code: string) => void;
 
 const listeners = new Set<InviteLinkListener>();
 
+/** A code that arrived before anyone was listening: cold start, or signed out. */
+let waitingCode: string | null = null;
+
+/** After the # so the code never reaches the web server's logs. */
+export function inviteShareUrl(code: string): string {
+  return `${INVITE_PAGE_URL}#${code}`;
+}
+
 export function subscribeInviteLinks(listener: InviteLinkListener): () => void {
   listeners.add(listener);
+  if (waitingCode) {
+    const code = waitingCode;
+    waitingCode = null;
+    listener(code);
+  }
   return () => {
     listeners.delete(listener);
   };
@@ -27,11 +46,17 @@ export function inviteCodeFromUrl(url: string): string | null {
   return match?.[1] ?? null;
 }
 
+/** Hands a code to whoever is listening, or keeps it until somebody is. */
+export function openInviteCode(code: string): void {
+  if (listeners.size === 0) waitingCode = code;
+  for (const listener of listeners) listener(code);
+}
+
 /** Routes an inbound URL to invite listeners. Returns true when it was one. */
 export function handleInviteLink(url: string): boolean {
   const code = inviteCodeFromUrl(url);
   if (!code) return false;
-  for (const listener of listeners) listener(code);
+  openInviteCode(code);
   return true;
 }
 

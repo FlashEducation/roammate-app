@@ -160,7 +160,13 @@ export async function getSession(): Promise<Session | null> {
 
 export async function getUser(): Promise<User | null> {
   const { data, error } = await supabase.auth.getUser();
-  if (error) return null;
+  if (error) {
+    // Only the server refusing the session means the account is gone. A dropped
+    // connection says nothing about it, and callers sign the person out on null.
+    const refused = error.status === 401 || error.status === 403 || error.status === 404;
+    if (refused || error.name === 'AuthSessionMissingError') return null;
+    throw error;
+  }
   return data.user;
 }
 

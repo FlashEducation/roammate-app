@@ -6,7 +6,7 @@ import { ActivityIndicator, Alert, View } from 'react-native';
 
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
-import { subscribeInviteLinks } from '@/lib/inviteLinks';
+import { openInviteCode, subscribeInviteLinks } from '@/lib/inviteLinks';
 import { MainTabNavigator } from '@/navigation/MainTabNavigator';
 import type { RootStackParamList } from '@/navigation/types';
 import { BlockedUsersScreen } from '@/screens/BlockedUsersScreen';
@@ -19,10 +19,12 @@ import { OnboardingScreen } from '@/screens/onboarding/OnboardingScreen';
 import { PaywallScreen } from '@/screens/PaywallScreen';
 import { PhoneVerificationScreen } from '@/screens/PhoneVerificationScreen';
 import { PHONE_VERIFICATION_REQUIRED } from '@/services/phone';
+import { ProfileUnavailableScreen } from '@/screens/ProfileUnavailableScreen';
 import { SetNewPasswordScreen } from '@/screens/SetNewPasswordScreen';
 import { TripScreen } from '@/screens/TripScreen';
 import { TripVotesScreen } from '@/screens/TripVotesScreen';
 import { WhoLikedYouScreen } from '@/screens/WhoLikedYouScreen';
+import { conversationName, listConversations } from '@/services/matches';
 import { targetFromNotification } from '@/services/notifications';
 import { previewTripInviteLink, redeemTripInviteLink } from '@/services/trips';
 import { formatTripDates } from '@/utils/format';
@@ -32,23 +34,42 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 /**
  * Sends a tapped notification to the thread it is about.
  *
- * Mounted inside the navigator so it can navigate, and only on the signed-in
- * branch — a notification tapped while signed out has nowhere to go.
+ * Mounted inside the navigator so it can navigate, and only once there is a
+ * finished profile — before that, the screens it opens do not exist.
  */
 function NotificationRouter() {
   const navigation = useNavigation<any>();
 
   useEffect(() => {
-    const goTo = (data: unknown) => {
+    let active = true;
+
+    const openConversation = async (matchId: string) => {
+      const rows = await listConversations().catch(() => []);
+      const conversation = rows.find((row) => row.match_id === matchId);
+      if (!active || !conversation) return;
+      navigation.navigate('Chat', {
+        matchId,
+        partnerId: conversation.other_id,
+        partnerName: conversationName(conversation),
+        partnerAvatar: conversation.other_avatar_url,
+      });
+    };
+
+    const goTo = ({ data, title }: Notifications.NotificationContent) => {
       const target = targetFromNotification(data);
       if (!target) return;
 
       if (target.screen === 'Chat') {
+        // The list first, so it is what "back" returns to and what is left if
+        // the conversation cannot be opened (unmatched since, or offline).
         navigation.navigate('Main', { screen: 'Messages' });
+        void openConversation(target.matchId);
         return;
       }
       if (target.screen === 'Trip') {
-        navigation.navigate('Trip', { groupId: target.groupId, title: 'Your trip' });
+        // A trip message is titled with the trip's name.
+        navigation.navigate('Main', { screen: 'Trips' });
+        navigation.navigate('Trip', { groupId: target.groupId, title: title || 'Your trip' });
         return;
       }
       if (target.screen === 'TripVotes') {
@@ -64,15 +85,18 @@ function NotificationRouter() {
 
     // Tapped while the app was running.
     const subscription = Notifications.addNotificationResponseReceivedListener((response) => {
-      goTo(response.notification.request.content.data);
+      goTo(response.notification.request.content);
     });
 
     // Tapped while the app was closed: the response is waiting at launch.
     void Notifications.getLastNotificationResponseAsync().then((response) => {
-      if (response) goTo(response.notification.request.content.data);
+      if (active && response) goTo(response.notification.request.content);
     });
 
-    return () => subscription.remove();
+    return () => {
+      active = false;
+      subscription.remove();
+    };
   }, [navigation]);
 
   return null;
@@ -83,9 +107,9 @@ function NotificationRouter() {
  *
  * The code is shown before it is spent: the traveler sees which trip it
  * points at and confirms, because a link can be forwarded to anyone and
- * redeeming it is asking to join. Mounted only on the signed-in branch, like
- * the notification router; a link opened signed-out is re-read on the next
- * cold start, and the code stays valid until it expires or is revoked.
+ * redeeming it is asking to join. Mounted only once there is a finished profile
+ * to join with; a link opened before that (signed out, onboarding, or at launch)
+ * waits in inviteLinks.ts until this subscribes.
  */
 function InviteLinkRouter() {
   const navigation = useNavigation<any>();
@@ -156,7 +180,10 @@ function InviteLinkRouter() {
             ],
           );
         } catch {
-          Alert.alert('Could not open that invite', 'Please check your connection and try again.');
+          Alert.alert('Could not open that invite', 'Please check your connection and try again.', [
+            { text: 'Not now', style: 'cancel' },
+            { text: 'Try again', onPress: () => openInviteCode(code) },
+          ]);
         } finally {
           asking.current = null;
         }
@@ -182,6 +209,7 @@ function SplashScreen() {
  *
  *   recovery link opened             -> SetNewPassword
  *   no session                       -> Login
+ *   session, profile not loadable    -> ProfileUnavailable (try again)
  *   session + phone unverified       -> PhoneVerification
  *   session + verified + !onboarded  -> Onboarding
  *   session + verified + onboarded   -> Main tabs
@@ -191,13 +219,14 @@ function SplashScreen() {
  * and no way around the phone gate short of signing out.
  */
 export function AppNavigator() {
-  const { session, profile, phoneVerified, initializing, profileLoading, recovering } =
-    useAuth();
+  const { session, profile, phoneVerified, initializing, profileGap, recovering } = useAuth();
 
-  // Wait for the profile row before deciding between Onboarding and Main,
-  // otherwise a signed-in user flashes the onboarding wizard on cold start.
-  if (initializing || (session && !profile && profileLoading)) {
-    return <SplashScreen />;
+  // Onboarding overwrites the profile, so it is only for somebody the server
+  // says has none finished. While that is unknown, wait; if it could not be
+  // found out, say so and offer another try.
+  if (initializing) return <SplashScreen />;
+  if (session && !profile && !recovering && profileGap !== 'missing') {
+    return profileGap === 'failed' ? <ProfileUnavailableScreen /> : <SplashScreen />;
   }
 
   const signedIn = Boolean(session);
@@ -205,8 +234,8 @@ export function AppNavigator() {
 
   return (
     <NavigationContainer>
-      {signedIn ? <NotificationRouter /> : null}
-      {signedIn ? <InviteLinkRouter /> : null}
+      {signedIn && onboarded ? <NotificationRouter /> : null}
+      {signedIn && onboarded ? <InviteLinkRouter /> : null}
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {signedIn && recovering ? (
           // Ahead of the phone gate: the link's whole purpose is the password,

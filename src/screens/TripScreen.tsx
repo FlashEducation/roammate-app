@@ -15,8 +15,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BlockModal } from '@/components/BlockModal';
 import { ChatInput } from '@/components/chat/ChatInput';
 import { MessageBubble } from '@/components/chat/MessageBubble';
+import { ReportModal } from '@/components/ReportModal';
 import { TripCosts } from '@/components/trip/TripCosts';
 import { TripInviteManager } from '@/components/trip/TripInviteManager';
 import { Avatar } from '@/components/ui/Avatar';
@@ -27,8 +29,9 @@ import { useChat } from '@/hooks/useChat';
 import type { RootStackParamList } from '@/navigation/types';
 import { EVENTS, track } from '@/services/analytics';
 import { retractMessage, type Thread } from '@/services/messages';
+import { blockUser, reportAndBlock, reportUser } from '@/services/moderation';
 import { getTripDetail, leaveTrip, listTripMembers, removeTripMember } from '@/services/trips';
-import type { TripDetailRow, TripMemberRow } from '@/types/database';
+import type { MessageRow, ReportReason, TripDetailRow, TripMemberRow } from '@/types/database';
 import { formatTripDates, pluralize } from '@/utils/format';
 
 type TripRoute = RouteProp<RootStackParamList, 'Trip'>;
@@ -57,8 +60,26 @@ export function TripScreen() {
     () => ({ kind: 'trip', groupId: params.groupId }),
     [params.groupId],
   );
-  const { messages, loading, sending, error, send, hasMore, loadingMore, loadOlder, retract } =
-    useChat(thread, userId);
+  const {
+    messages,
+    loading,
+    sending,
+    error,
+    send,
+    hasMore,
+    loadingMore,
+    loadOlder,
+    retract,
+    hideSender,
+  } = useChat(thread, userId);
+
+  /** Who a report or block is about, and the message that prompted it. */
+  const [reporting, setReporting] = useState<{
+    id: string;
+    name: string;
+    message: MessageRow | null;
+  } | null>(null);
+  const [blocking, setBlocking] = useState<{ id: string; name: string } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -200,6 +221,69 @@ export function TripScreen() {
     );
   };
 
+  /** The database has already applied the block; bring the screen in line. */
+  const afterBlock = async (blockedId: string) => {
+    track(EVENTS.blockCreated, { from: 'trip' }, userId);
+    // Blocking the organizer takes you off their trip.
+    if (trip?.organizer_id === blockedId) {
+      navigation.goBack();
+      return;
+    }
+    hideSender(blockedId);
+    try {
+      setMembers(await listTripMembers(params.groupId));
+    } catch {
+      // The block itself went through; the roster catches up next time.
+    }
+  };
+
+  const handleReport = async (reason: ReportReason, details: string, alsoBlock: boolean) => {
+    if (!userId || !reporting) return;
+    const payload = {
+      reporterId: userId,
+      reportedId: reporting.id,
+      tripId: params.groupId,
+      reason,
+      details,
+      messageId: reporting.message?.id ?? null,
+      reportedText: reporting.message?.content ?? null,
+    };
+
+    if (alsoBlock) await reportAndBlock(payload);
+    else await reportUser(payload);
+
+    track(
+      EVENTS.reportFiled,
+      { reason, about_message: Boolean(reporting.message), blocked: alsoBlock },
+      userId,
+    );
+    if (alsoBlock) await afterBlock(reporting.id);
+  };
+
+  /** Report, block and, for the organizer, remove. */
+  const openSafetyMenu = (id: string, message: MessageRow | null) => {
+    const member = members.find((entry) => entry.id === id);
+    const name = member?.full_name ?? 'this traveler';
+
+    Alert.alert(name, undefined, [
+      {
+        text: message ? 'Report message' : 'Report',
+        onPress: () => setReporting({ id, name, message }),
+      },
+      { text: 'Block', style: 'destructive', onPress: () => setBlocking({ id, name }) },
+      ...(!message && member && isOrganizer
+        ? [
+            {
+              text: 'Remove from trip',
+              style: 'destructive' as const,
+              onPress: () => confirmRemove(member),
+            },
+          ]
+        : []),
+      { text: 'Cancel', style: 'cancel' },
+    ]);
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-white" edges={['top', 'bottom']}>
       <View className="flex-row items-center border-b border-ink-100 px-4 pb-3 pt-1">
@@ -224,10 +308,8 @@ export function TripScreen() {
             {params.title}
           </Text>
           <Text className="text-xs text-brand-600">
-            {pluralize(members.length, 'traveler')} · tap to see who
-            {showRoster && (isOrganizer || members.some((m) => m.id === userId))
-              ? ' · hold to remove'
-              : ''}
+            {pluralize(members.length, 'traveler')} ·{' '}
+            {showRoster ? 'tap someone for options' : 'tap to see who'}
           </Text>
         </Pressable>
 
@@ -269,22 +351,25 @@ export function TripScreen() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mt-3">
               {members.map((member) => {
                 const self = member.id === userId;
-                // You can always leave; an organizer can also remove others.
-                const removable = !member.is_organizer && (self || isOrganizer);
+                // Your own face offers leaving; anyone else's, report and block.
+                const actionable = !self || !member.is_organizer;
 
                 return (
                   <Pressable
                     key={member.id}
-                    accessibilityRole={removable ? 'button' : 'none'}
+                    accessibilityRole={actionable ? 'button' : 'none'}
                     accessibilityLabel={
-                      removable
+                      actionable
                         ? self
                           ? 'Leave this trip'
-                          : `Remove ${member.full_name ?? 'traveler'} from the trip`
+                          : `Options for ${member.full_name ?? 'traveler'}`
                         : undefined
                     }
-                    onLongPress={() => removable && confirmRemove(member)}
-                    delayLongPress={350}
+                    onPress={() => {
+                      if (!actionable) return;
+                      if (self) confirmRemove(member);
+                      else openSafetyMenu(member.id, null);
+                    }}
                     className="mr-4 w-16 items-center"
                   >
                     <Avatar uri={member.avatar_url} name={member.full_name} size={44} />
@@ -373,22 +458,39 @@ export function TripScreen() {
               renderItem={({ item }) => {
                 const mine = item.sender_id === userId;
                 return (
-                  <Pressable
-                    onLongPress={() => mine && !item.deleted_at && confirmRetract(item.id)}
-                    delayLongPress={350}
-                    accessibilityRole="text"
-                    accessibilityHint={
-                      mine ? 'Long press to take this message back' : undefined
-                    }
-                  >
+                  <View>
                     {/* In a group thread you need to know who is talking. */}
                     {mine ? null : (
-                      <Text className="mb-0.5 ml-2 text-[11px] font-semibold text-ink-400">
-                        {nameFor(item.sender_id)}
-                      </Text>
+                      <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel={`Report or block ${nameFor(item.sender_id)}`}
+                        onPress={() => openSafetyMenu(item.sender_id, item)}
+                        hitSlop={8}
+                        className="mb-0.5 ml-2 flex-row items-center self-start"
+                      >
+                        <Text className="mr-1 text-[11px] font-semibold text-ink-400">
+                          {nameFor(item.sender_id)}
+                        </Text>
+                        <Ionicons name="ellipsis-horizontal" size={14} color={colors.muted} />
+                      </Pressable>
                     )}
-                    <MessageBubble message={item} mine={mine} />
-                  </Pressable>
+                    <Pressable
+                      onLongPress={() => {
+                        if (item.deleted_at) return;
+                        if (mine) confirmRetract(item.id);
+                        else openSafetyMenu(item.sender_id, item);
+                      }}
+                      delayLongPress={350}
+                      accessibilityRole="text"
+                      accessibilityHint={
+                        mine
+                          ? 'Long press to take this message back'
+                          : 'Long press to report this message or block its sender'
+                      }
+                    >
+                      <MessageBubble message={item} mine={mine} />
+                    </Pressable>
+                  </View>
                 );
               }}
               onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
@@ -428,6 +530,24 @@ export function TripScreen() {
           <ChatInput onSend={(content) => void send(content)} sending={sending} />
         </KeyboardAvoidingView>
       )}
+
+      <ReportModal
+        visible={reporting !== null}
+        subjectName={reporting?.name ?? 'this traveler'}
+        quotedMessage={reporting?.message?.content ?? null}
+        onClose={() => setReporting(null)}
+        onSubmit={handleReport}
+      />
+      <BlockModal
+        visible={blocking !== null}
+        subjectName={blocking?.name ?? 'this traveler'}
+        onClose={() => setBlocking(null)}
+        onConfirm={async () => {
+          if (!userId || !blocking) return;
+          await blockUser(userId, blocking.id);
+          await afterBlock(blocking.id);
+        }}
+      />
     </SafeAreaView>
   );
 }

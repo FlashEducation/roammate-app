@@ -129,11 +129,23 @@ select 'L10 an expired link cannot be redeemed' as test,
 set app.current_user_id='d3000000-0000-0000-0000-000000000002';
 select public.join_trip((select v from l_ctx where k='vet'));
 set app.current_user_id='d3000000-0000-0000-0000-000000000001';
+-- Even the first to ask waits for the organizer (32).
+select public.vote_on_trip_invite(
+  (select id from public.trip_invites
+    where group_id = (select v from l_ctx where k='vet')
+      and solo_id = 'd3000000-0000-0000-0000-000000000002' and status = 'PENDING'),
+  true);
 insert into l_codes select 'c6', code from public.create_trip_invite_link((select v from l_ctx where k='vet'));
 set app.current_user_id='d3000000-0000-0000-0000-000000000004';
 select 'L11 redeeming a vetting trip link starts the vote' as test,
        (select status = 'PENDING_VOTE' from public.redeem_trip_invite_link((select v from l_codes where k='c6'))) as passed;
 set app.current_user_id='d3000000-0000-0000-0000-000000000002';
+select public.vote_on_trip_invite(
+  (select id from public.trip_invites
+    where group_id = (select v from l_ctx where k='vet')
+      and solo_id = 'd3000000-0000-0000-0000-000000000004' and status = 'PENDING'),
+  true);
+set app.current_user_id='d3000000-0000-0000-0000-000000000001';
 select public.vote_on_trip_invite(
   (select id from public.trip_invites
     where group_id = (select v from l_ctx where k='vet')

@@ -137,7 +137,7 @@ export function ReportModal({
                 color={alsoBlock ? colors.brand : colors.mutedLight}
               />
               <Text className="ml-3 flex-1 text-sm text-ink-700">
-                Also block {subjectName} so you stop seeing each other
+                Also block {subjectName} so you stop getting each other's messages
               </Text>
             </Pressable>
 
