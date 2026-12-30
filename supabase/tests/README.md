@@ -63,4 +63,5 @@ psql "$(supabase status -o env | grep DB_URL | cut -d= -f2-)" \
 | R1–R9 | Rewind: Plus-gated, matched and unmatched likes, a trip seat returned by rewinding the joining swipe, a pass, and the empty case |
 | E1–E22 | The organizer votes on who joins; a block reaches shared trips; a report keeps the conversation it is about |
 | B1–B17 | A like on a trip is a request: no match and no seat until the trip likes back, from the deck and the Trips tab; a no, who may answer, the last seat, invite links, and starting over after leaving |
+| D1–D7 | Sample travelers and trips are offered to the demo account only, real ones to everyone else, and no client can change sides |
 | T1–T6 | A phone's push token follows whoever is signed in on it; nobody can claim one while signed out or pass off something that is not a token |

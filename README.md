@@ -46,7 +46,7 @@ Built with React Native (Expo SDK 51), TypeScript, NativeWind and Supabase.
 
 | Swiper | Target | Swipe right means | Result |
 | ------ | ------ | ----------------- | ------ |
-| Solo   | Group  | Request to join the trip | Match and seat **only** when the group likes back: the organizer alone, or everyone aboard if the trip approves new travelers (migration 34) |
+| Solo   | Group  | Request to join the trip | Match and seat **only** when the group likes back: the organizer alone, or everyone aboard if the trip approves new travelers (migration 35) |
 | Solo   | Solo   | Like | Match **only** when the like is reciprocated |
 | Group  | Solo   | Propose this traveler | The travelers already aboard vote; one no settles it, unanimity seats them |
 

@@ -57,7 +57,7 @@ $$;
 
 create publication supabase_realtime;
 
--- Joining takes the trip's like as well (migration 34). Suites that only need
+-- Joining takes the trip's like as well (migration 35). Suites that only need
 -- somebody aboard call this after the swipe: every organizer whose answer is
 -- the only one missing says yes.
 create schema if not exists test_support;
