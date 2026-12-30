@@ -198,7 +198,7 @@ export function TripRosterSheet({
           )}
 
           <Text className="px-6 pt-3 text-center text-xs text-ink-400">
-            Swipe right on the trip to join and meet everyone here.
+            Swipe right on the trip. If they like you back, you are in.
           </Text>
         </View>
       </View>

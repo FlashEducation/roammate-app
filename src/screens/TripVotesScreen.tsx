@@ -19,9 +19,9 @@ import type { TripInviteRow } from '@/types/database';
 /**
  * The travelers your trip is deciding on.
  *
- * Nobody joins on one person's say-so: an invite becomes the group's like only
- * when everybody already aboard agrees, and a single no settles it. That makes
- * this a real decision rather than a notification, so it shows what a swipe
+ * Somebody who liked the trip is waiting to be liked back. Where the trip
+ * approves new travelers everybody aboard has to agree and a single no settles
+ * it; otherwise the organizer answers alone (`required` is 1). That makes this a real decision rather than a notification, so it shows what a swipe
  * would have shown — photos, bio, styles, destinations — rather than a name and
  * a thumbnail. You are deciding who you spend a week of your life with.
  */
@@ -98,7 +98,12 @@ export function TripVotesScreen() {
 
       const name = invite.full_name ?? 'That traveler';
       if (status === 'APPROVED') {
-        Alert.alert('Everyone agreed', `${name} can join the trip.`);
+        Alert.alert(
+          invite.required === 1 ? "It's a match" : 'Everyone agreed',
+          invite.required === 1
+            ? `${name} is on the trip.`
+            : `${name} can join the trip.`,
+        );
       } else if (status === 'DECLINED') {
         Alert.alert('Turned down', `${name} will not be joining.`);
       } else if (approve) {
@@ -131,18 +136,21 @@ export function TripVotesScreen() {
         <EmptyState
           icon="checkmark-done-outline"
           title="Nothing to decide"
-          description="When your trip wants to add someone, everyone aboard votes here first."
+          description="When someone likes your trip, you can like them back here."
           actionLabel="Refresh"
           onAction={() => void load()}
         />
       ) : (
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
-          <VoteRuleExplainer />
+          {invites.some((invite) => invite.required > 1) ? <VoteRuleExplainer /> : null}
 
           {invites.map((invite) => {
             const name = invite.full_name ?? 'Traveler';
             const gallery = galleryFor(invite.avatar_url, invite.photos);
             const busy = busyId === invite.invite_id;
+            // Swiping on somebody was the organizer's yes; they only watch.
+            const proposed = invite.group_id === userId && invite.my_vote === true;
+            const alone = invite.required === 1;
 
             return (
               <View
@@ -164,9 +172,11 @@ export function TripVotesScreen() {
                       ) : null}
                     </View>
                     <Text className="mt-0.5 text-xs text-ink-400" numberOfLines={1}>
-                      {invite.group_id === userId
+                      {proposed
                         ? `You proposed them for ${invite.trip_title ?? 'your trip'}`
-                        : `Wants to join ${invite.trip_title ?? 'your trip'}`}
+                        : alone
+                          ? `Liked ${invite.trip_title ?? 'your trip'}`
+                          : `Wants to join ${invite.trip_title ?? 'your trip'}`}
                     </Text>
                   </View>
                 </View>
@@ -200,15 +210,17 @@ export function TripVotesScreen() {
                   ) : null}
 
                   <Text className="mt-4 text-xs font-semibold text-ink-400">
-                    {invite.approvals} of {invite.required} agreed so far
+                    {alone
+                      ? 'Waiting for you to like back'
+                      : `${invite.approvals} of ${invite.required} agreed so far`}
                     {expiryNote(invite.expires_at)}
                   </Text>
 
                   {/*
                     The organizer proposed this person, so proposing was their
-                    yes; the database refuses their vote. They watch it land.
+                    yes. They watch it land.
                   */}
-                  {invite.group_id === userId ? (
+                  {proposed ? (
                     <>
                       <Text className="mt-3 text-sm text-ink-500">
                         Waiting on your travelers. You will see them join the
@@ -243,7 +255,7 @@ export function TripVotesScreen() {
                     </Pressable>
                     <Pressable
                       accessibilityRole="button"
-                      accessibilityLabel={`Approve ${name}`}
+                      accessibilityLabel={alone ? `Like ${name} back` : `Approve ${name}`}
                       disabled={busy}
                       onPress={() => void vote(invite, true)}
                       className="flex-1 flex-row items-center justify-center rounded-2xl bg-brand-400 py-3"
@@ -254,7 +266,7 @@ export function TripVotesScreen() {
                         <>
                           <Ionicons name="checkmark" size={18} color={colors.ink} />
                           <Text className="ml-2 text-sm font-bold text-ink-900">
-                            Happy to share
+                            {alone ? 'Like back' : 'Happy to share'}
                           </Text>
                         </>
                       )}

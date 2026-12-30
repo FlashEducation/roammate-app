@@ -279,8 +279,8 @@ export function EditProfileScreen() {
               {/*
                 Whether the trip vets arrivals as well as invitations. An
                 organizer's own nomination always needs everyone's agreement;
-                this decides whether a traveler swiping right is an arrival or
-                a request.
+                this decides whether liking back somebody who swiped right is up
+                to the organizer or to everyone aboard.
               */}
               <Pressable
                 accessibilityRole="switch"
@@ -295,7 +295,7 @@ export function EditProfileScreen() {
                   <Text className="mt-1 text-xs leading-4 text-ink-500">
                     {vetJoiners
                       ? 'A right swipe becomes a request your travelers vote on. One no turns it down.'
-                      : 'Travelers join instantly while there are spots left. People you invite still need everyone to agree.'}
+                      : 'Only you need to like a traveler back. People you invite still need everyone to agree.'}
                   </Text>
                 </View>
                 <View

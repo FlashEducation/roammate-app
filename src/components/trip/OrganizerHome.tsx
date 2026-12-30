@@ -129,7 +129,7 @@ export function OrganizerHome({
           <Text className="mt-1 text-sm leading-5 text-ink-500">
             {full
               ? 'Your trip is full, so it has stopped appearing in the deck. Free a spot and it comes straight back.'
-              : 'Solo travelers swipe on your trip and join instantly while there are spots left. There is nothing to swipe on from this side.'}
+              : 'When a traveler likes your trip, you will be asked to like them back. They join once you do.'}
           </Text>
         </View>
       </View>

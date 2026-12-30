@@ -133,7 +133,7 @@ export function HomeScreen() {
         if (result.matched && result.matchId) {
           track(
             EVENTS.matched,
-            { target_type: target.profile_type, instant: target.profile_type === 'GROUP' },
+            { target_type: target.profile_type },
             userId,
           );
           if (target.profile_type === 'GROUP') {
@@ -387,7 +387,7 @@ export function HomeScreen() {
       {!loading && cards.length > 0 && !(viewerIsGroup && filter === 'GROUP') ? (
         <SwipeActions
           onPress={(direction) => deckRef.current?.swipe(direction)}
-          likeHint={filter === 'GROUP' ? 'Swipe Right to Join' : 'Swipe Right to Like'}
+          likeHint="Swipe Right to Like"
         />
       ) : (
         <View className="h-24" />

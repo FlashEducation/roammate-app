@@ -132,5 +132,5 @@ select 'E21 naming a trip you are not on copies nothing' as test,
 
 select 'E22 a client cannot call the functions that seat a traveler' as test,
        not has_function_privilege('authenticated','public.complete_trip_join(uuid,uuid)','execute')
-       and not has_function_privilege('authenticated','public.request_or_join_trip(uuid,uuid)','execute')
+       and not has_function_privilege('authenticated','public.request_or_join_trip(uuid,uuid,boolean)','execute')
        and not has_function_privilege('authenticated','public.resolve_trip_invite(uuid)','execute') as passed;

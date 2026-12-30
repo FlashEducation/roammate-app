@@ -12,7 +12,7 @@ import type { SwipeDirection } from '@/types/database';
 export function SwipeActions({
   onPress,
   disabled = false,
-  likeHint = 'Swipe Right to Join',
+  likeHint = 'Swipe Right to Like',
 }: {
   onPress: (direction: SwipeDirection) => void;
   disabled?: boolean;

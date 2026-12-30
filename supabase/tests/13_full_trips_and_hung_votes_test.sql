@@ -16,6 +16,7 @@ update public.profiles set full_name='FD',profile_type='SOLO',age=30,is_onboarde
 
 -- One seat beside the organizer. FA takes it.
 insert into public.swipes(swiper_id,target_id,direction) values ('f2000000-0000-0000-0000-000000000002','f1000000-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 select 'F1 the last seat is taken' as test,
        (select spots_available = 0 from public.profiles where id='f1000000-0000-0000-0000-000000000001') as passed;
 
@@ -46,7 +47,8 @@ begin
   end;
 end $$;
 select 'F4 a full trip cannot propose anyone either' as test,
-       (select count(*) = 0 from public.trip_invites where group_id='f1000000-0000-0000-0000-000000000001') as passed;
+       (select count(*) = 0 from public.trip_invites where group_id='f1000000-0000-0000-0000-000000000001'
+           and solo_id='f4000000-0000-0000-0000-000000000004') as passed;
 
 -- A seat frees; the trip is back in the deck and joinable.
 update public.profiles set trip_capacity = 4 where id='f1000000-0000-0000-0000-000000000001';
@@ -55,6 +57,7 @@ select 'F5 freeing a seat puts the trip back in the deck' as test,
        (select count(*) = 1 from public.discover_profiles('GROUP',50,0) where id='f1000000-0000-0000-0000-000000000001') as passed;
 reset role;
 insert into public.swipes(swiper_id,target_id,direction) values ('f3000000-0000-0000-0000-000000000003','f1000000-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 select 'F6 and the join goes through' as test,
        (select count(*) = 2 from public.trip_members where group_id='f1000000-0000-0000-0000-000000000001') as passed;
 
@@ -119,8 +122,13 @@ select 'H6 a lapsed proposal never puts anyone aboard' as test,
 
 select public.expire_stale_trip_invites() into temp hv_sweep;
 select 'H7 the sweep settles it as EXPIRED' as test,
-       (select status='EXPIRED' from public.trip_invites
-         where solo_id='f3000000-0000-0000-0000-000000000003') as passed;
+       (select count(*) = 1 from public.trip_invites
+         where solo_id='f3000000-0000-0000-0000-000000000003'
+           and status='EXPIRED')
+       and
+       (select count(*) = 0 from public.trip_invites
+         where solo_id='f3000000-0000-0000-0000-000000000003'
+           and status='PENDING') as passed;
 select 'H8 and the sweep leaves live proposals alone' as test,
        (select count(*) = 0 from public.trip_invites
          where status='EXPIRED' and expires_at > now()) as passed;

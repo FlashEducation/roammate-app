@@ -22,6 +22,7 @@ update public.profiles set full_name='Outsider', profile_type='SOLO', age=32, is
 insert into public.swipes (swiper_id, target_id, direction) values
   ('ffffffff-0000-0000-0000-000000000002','eeeeeeee-0000-0000-0000-000000000001','LIKE'),
   ('99999999-0000-0000-0000-000000000003','eeeeeeee-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 
 set role authenticated;
 set app.current_user_id = 'ffffffff-0000-0000-0000-000000000002';

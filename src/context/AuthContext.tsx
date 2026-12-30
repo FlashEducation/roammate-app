@@ -228,10 +228,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [loadProfile, session],
   );
 
-  const setProfile = useCallback((next: ProfileRow) => {
-    loadedFor.current = next.id;
-    setProfileState(next);
-  }, []);
+  const setProfile = useCallback(
+    (next: ProfileRow) => {
+      loadedFor.current = next.id;
+      setProfileState(next);
+      // Finishing onboarding. `loadProfile` ran before there was a profile to
+      // notify, so without this a new traveler hears nothing until they next
+      // open the app.
+      if (next.is_onboarded && !profile?.is_onboarded) void registerForPush();
+    },
+    [profile],
+  );
 
   const refreshSession = useCallback(async () => {
     const next = await authService.getSession();

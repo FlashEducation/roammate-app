@@ -55,7 +55,9 @@ export function DiscoverTrips() {
       } else if (result.status === 'PENDING_VOTE') {
         Alert.alert(
           'Request sent',
-          `Everyone already on ${title} has to agree. It will show up in your trips when they do.`,
+          trip.vet_new_joiners
+            ? `Everyone already on ${title} has to agree. It will show up in your trips when they do.`
+            : `You will match when ${title} likes you back. It will show up in your trips then.`,
         );
         setTrips((prev) => prev.filter((row) => row.trip_id !== trip.trip_id));
       } else if (result.status === 'ALREADY_MEMBER') {
@@ -121,7 +123,7 @@ export function DiscoverTrips() {
             <View className="mt-3 flex-row">
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`Join ${title}`}
+                accessibilityLabel={`Ask to join ${title}`}
                 disabled={busy}
                 onPress={() => void join(trip)}
                 className="flex-1 rounded-full bg-brand-400 py-2.5"
@@ -130,7 +132,7 @@ export function DiscoverTrips() {
                   <ActivityIndicator color={colors.ink} size="small" />
                 ) : (
                   <Text className="text-center text-sm font-bold text-ink-900">
-                    {trip.vet_new_joiners ? 'Ask to join' : 'Join trip'}
+                    Ask to join
                   </Text>
                 )}
               </Pressable>

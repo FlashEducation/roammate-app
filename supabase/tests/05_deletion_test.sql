@@ -21,6 +21,7 @@ update public.profiles set full_name='Debtor', profile_type='SOLO', age=31, is_o
 insert into public.swipes (swiper_id, target_id, direction) values
   ('bbbb2222-0000-0000-0000-000000000002','aaaa1111-0000-0000-0000-000000000001','LIKE'),
   ('cccc3333-0000-0000-0000-000000000003','aaaa1111-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 
 set role authenticated;
 set app.current_user_id = 'bbbb2222-0000-0000-0000-000000000002';

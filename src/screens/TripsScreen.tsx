@@ -104,7 +104,7 @@ export function TripsScreen() {
           <EmptyState
             icon="map-outline"
             title="No trips joined yet"
-            description="Swipe right on a group trip in Discover, or organize your own. You join the trip and meet everyone already on it."
+            description="Swipe right on a group trip in Discover, or organize your own. When the trip likes you back, you join and meet everyone on it."
             actionLabel="Find a trip"
             onAction={() => navigation.navigate('Main', { screen: 'Discover' })}
           />

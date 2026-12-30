@@ -49,11 +49,12 @@ select 'I3 the traveler swiping back joins them' as test,
 
 -- ---------------------------------------------------------------------------
 -- With people aboard, the trip has to agree. Two members now: Other joined
--- above, and Member1/Member2 join by their own right swipe.
+-- above, and Member1/Member2 join by swiping right and being liked back.
 -- ---------------------------------------------------------------------------
 insert into public.swipes (swiper_id, target_id, direction) values
   ('8b000000-0000-0000-0000-000000000002','8a000000-0000-0000-0000-000000000001','LIKE'),
   ('8c000000-0000-0000-0000-000000000003','8a000000-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 
 -- The organizer proposes Wanted. Three travelers are aboard.
 insert into public.swipes (swiper_id, target_id, direction)
@@ -213,11 +214,12 @@ update public.profiles set full_name='VetMember', profile_type='SOLO', age=27, i
 update public.profiles set full_name='Asker',  profile_type='SOLO', age=26, is_onboarded=true where id='83000000-0000-0000-0000-000000000013';
 update public.profiles set full_name='Asker2', profile_type='SOLO', age=25, is_onboarded=true where id='84000000-0000-0000-0000-000000000014';
 
--- One traveler joins while the switch is still off: the ordinary instant join.
+-- One traveler joins while the switch is still off: the group only has to like back.
 insert into public.swipes (swiper_id, target_id, direction)
 values ('82000000-0000-0000-0000-000000000012','81000000-0000-0000-0000-000000000011','LIKE');
+select test_support.like_back();
 
-select 'V1 with vetting off a right swipe still joins instantly' as test,
+select 'V1 with vetting off the group liking back is enough' as test,
        (select count(*) = 1 from public.trip_members
          where group_id='81000000-0000-0000-0000-000000000011'
            and member_id='82000000-0000-0000-0000-000000000012') as passed;
@@ -272,7 +274,7 @@ select 'V6 a refused request keeps them out' as test,
          where group_id='81000000-0000-0000-0000-000000000011'
            and member_id='84000000-0000-0000-0000-000000000014') as passed;
 
--- Turning the switch off again restores instant joining for the next person.
+-- Turning the switch off again leaves the next person to the organizer alone.
 update public.profiles set vet_new_joiners = false
 where id='81000000-0000-0000-0000-000000000011';
 insert into auth.users (id, email) values ('85000000-0000-0000-0000-000000000015','late@t');
@@ -280,8 +282,9 @@ update public.profiles set full_name='Late', profile_type='SOLO', age=24, is_onb
   where id='85000000-0000-0000-0000-000000000015';
 insert into public.swipes (swiper_id, target_id, direction)
 values ('85000000-0000-0000-0000-000000000015','81000000-0000-0000-0000-000000000011','LIKE');
+select test_support.like_back();
 
-select 'V7 turning vetting off restores instant joining' as test,
+select 'V7 turning vetting off leaves it to the organizer' as test,
        (select count(*) = 1 from public.trip_members
          where group_id='81000000-0000-0000-0000-000000000011'
            and member_id='85000000-0000-0000-0000-000000000015') as passed;

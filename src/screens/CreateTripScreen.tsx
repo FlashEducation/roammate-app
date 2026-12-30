@@ -298,7 +298,7 @@ export function CreateTripScreen() {
             <Text className="text-sm font-bold text-ink-900">Approve new travelers</Text>
             <Text className="mt-0.5 text-xs leading-4 text-ink-500">
               When this is on, everyone already on the trip votes before a new traveler
-              joins. When it is off, joining is instant.
+              joins. When it is off, only you need to like them back.
             </Text>
           </View>
           <Switch

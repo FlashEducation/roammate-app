@@ -21,11 +21,14 @@ update public.profiles set full_name='Greek Crew', profile_type='GROUP', group_s
 update public.profiles set full_name='Solo C', age=26, profile_type='SOLO', is_onboarded=true
   where id='44444444-4444-4444-4444-444444444444';
 
--- T1: solo -> group like is an instant match.
+-- T1: solo -> group like is a match only once the group likes back.
 insert into public.swipes (swiper_id, target_id, direction)
 values ('11111111-1111-1111-1111-111111111111','33333333-3333-3333-3333-333333333333','LIKE');
 
-select 'T1 solo->group instant match' as test, (select count(*) = 1 from public.matches
+select 'T1a solo->group like alone: no match' as test, (select count(*) = 0 from public.matches) as passed;
+select test_support.like_back();
+
+select 'T1 solo->group match once the group likes back' as test, (select count(*) = 1 from public.matches
   where user1_id = least('11111111-1111-1111-1111-111111111111'::uuid,'33333333-3333-3333-3333-333333333333'::uuid)
     and user2_id = greatest('11111111-1111-1111-1111-111111111111'::uuid,'33333333-3333-3333-3333-333333333333'::uuid)) as passed;
 

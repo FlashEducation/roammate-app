@@ -206,6 +206,7 @@ select 'R5 and the card is unswiped, so it can be dealt again' as test,
 -- A trip join by swipe: the seat and the match both go back.
 insert into public.swipes(swiper_id,target_id,direction)
   values ('d3000000-0000-0000-0000-000000000005','d3000000-0000-0000-0000-000000000007','LIKE');
+select test_support.like_back();
 select 'R6 the join landed first' as test,
        (select count(*) = 1 from public.trip_members
          where group_id = 'd3000000-0000-0000-0000-000000000007'

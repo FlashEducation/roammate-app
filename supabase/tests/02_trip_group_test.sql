@@ -25,6 +25,7 @@ update public.profiles set full_name='Solo3', profile_type='SOLO', age=32, is_on
 insert into public.swipes (swiper_id, target_id, direction) values
   ('bbbbbbbb-0000-0000-0000-000000000002','aaaaaaaa-0000-0000-0000-000000000001','LIKE'),
   ('cccccccc-0000-0000-0000-000000000003','aaaaaaaa-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 
 select 'G1 joining the trip adds both to the roster' as test,
        (select count(*) = 2 from public.trip_members where group_id='aaaaaaaa-0000-0000-0000-000000000001') as passed;

@@ -10,8 +10,7 @@ import type { MyJoinRequestRow } from '@/types/database';
 /**
  * Trips this traveler has asked to join, and the way back out.
  *
- * A trip that vets its joiners turns a right swipe into a request its
- * travelers vote on. That left somebody waiting on a group decision with no
+ * Liking a trip is a request until the trip likes back. That left somebody waiting on their answer with no
  * sign it was happening and no way to change their mind — everywhere else in
  * the app, not sending a like is how you take it back, and here a tap had
  * already put them in front of a vote.
@@ -87,7 +86,7 @@ export function PendingJoinRequests() {
                 {title}
               </Text>
               <Text className="mt-0.5 text-xs text-ink-500">
-                The travelers aboard are deciding.
+                Waiting for the trip to like you back.
               </Text>
             </View>
             <Pressable

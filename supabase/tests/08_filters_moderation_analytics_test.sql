@@ -54,6 +54,7 @@ select 'F5 destination search stays free' as test,
 reset role;
 insert into public.swipes (swiper_id, target_id, direction)
 values ('d3d3d3d3-0000-0000-0000-000000000004','d0d0d0d0-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 set role authenticated;
 
 set app.current_user_id = 'd1d1d1d1-0000-0000-0000-000000000002';

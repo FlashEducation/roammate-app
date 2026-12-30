@@ -42,10 +42,11 @@ select 'M4 both show in the organizer list as organized' as test,
 -- Membership is plural: one traveler, several trips, simultaneously.
 -- ---------------------------------------------------------------------------
 set app.current_user_id='d1000000-0000-0000-0000-000000000002';
-select 'M5 joining a trip that is not a profile works' as test,
-       (select status = 'JOINED' from public.join_trip((select v from m_ctx where k='trip1'))) as passed;
-select 'M6 and joining a second one right after works too' as test,
-       (select status = 'JOINED' from public.join_trip((select v from m_ctx where k='trip2'))) as passed;
+select 'M5 a trip that is not a profile can be asked to join' as test,
+       (select status = 'PENDING_VOTE' from public.join_trip((select v from m_ctx where k='trip1'))) as passed;
+select 'M6 and a second one right after' as test,
+       (select status = 'PENDING_VOTE' from public.join_trip((select v from m_ctx where k='trip2'))) as passed;
+select test_support.like_back();
 select 'M7 the traveler is a member of both at once' as test,
        (select count(*) = 2 from public.trip_members
          where member_id = 'd1000000-0000-0000-0000-000000000002') as passed;
@@ -59,6 +60,7 @@ select 'M9 the member list shows both trips as joined, not organized' as test,
 -- A legacy group trip is a third simultaneous membership, joined by swiping.
 insert into public.swipes(swiper_id,target_id,direction)
   values ('d1000000-0000-0000-0000-000000000002','d1000000-0000-0000-0000-000000000004','LIKE');
+select test_support.like_back();
 select 'M10 a legacy trip is a third membership at the same time' as test,
        (select count(*) = 3 from public.trip_members
          where member_id = 'd1000000-0000-0000-0000-000000000002') as passed;
@@ -77,8 +79,11 @@ set app.current_user_id='d1000000-0000-0000-0000-000000000001';
 insert into m_ctx select 'trip3', public.create_trip('Tiny Trip', '{Peru}', '{}', '$', null, null, 2, false, null);
 
 set app.current_user_id='d1000000-0000-0000-0000-000000000003';
+select public.join_trip((select v from m_ctx where k='trip3'));
+select test_support.like_back();
 select 'M13 the one seat on a small trip can be taken' as test,
-       (select status = 'JOINED' from public.join_trip((select v from m_ctx where k='trip3'))) as passed;
+       (select count(*) = 1 from public.trip_members
+         where group_id = (select v from m_ctx where k='trip3')) as passed;
 
 set app.current_user_id='d1000000-0000-0000-0000-000000000002';
 do $$

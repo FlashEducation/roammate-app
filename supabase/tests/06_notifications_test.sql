@@ -16,9 +16,10 @@ update public.profiles set full_name='NCrew', profile_type='GROUP', group_size=4
 update public.profiles set full_name='NA', profile_type='SOLO', age=30, is_onboarded=true where id='56785678-0000-0000-0000-000000000002';
 update public.profiles set full_name='NB', profile_type='SOLO', age=31, is_onboarded=true where id='90129012-0000-0000-0000-000000000003';
 
--- Solo joins the trip: an instant match notifies both sides.
+-- Solo joins the trip: a match notifies both sides.
 insert into public.swipes (swiper_id, target_id, direction)
 values ('56785678-0000-0000-0000-000000000002','12341234-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 
 -- Scoped to this suite's participants: earlier suites queue notifications too,
 -- so a global count would depend on what ran before.
@@ -35,6 +36,7 @@ select 'N2 the match notification says who it was with' as test,
 -- A second traveler joins, then posts in the trip thread.
 insert into public.swipes (swiper_id, target_id, direction)
 values ('90129012-0000-0000-0000-000000000003','12341234-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 
 set role authenticated;
 set app.current_user_id = '90129012-0000-0000-0000-000000000003';

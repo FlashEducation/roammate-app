@@ -60,8 +60,8 @@ export function VoteRuleExplainer({
           You help decide who else joins
         </Text>
         <Text className="mt-1 text-sm leading-5 text-ink-600">
-          Nobody is added to this trip unless everyone already aboard agrees —
-          you included. One no is enough, and your vote stays private.
+          On trips that approve new travelers, nobody is added unless everyone
+          already aboard agrees. One no is enough, and your vote stays private.
         </Text>
         {dismissible ? (
           <Pressable accessibilityRole="button" onPress={dismiss} hitSlop={8}>

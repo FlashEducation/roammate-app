@@ -23,6 +23,7 @@ update public.profiles set full_name='Blocked', profile_type='SOLO', age=30, is_
 insert into public.swipes (swiper_id, target_id, direction) values
   ('c1c1c1c1-0000-0000-0000-000000000002','c0c0c0c0-0000-0000-0000-000000000001','LIKE'),
   ('c3c3c3c3-0000-0000-0000-000000000004','c0c0c0c0-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 
 set role authenticated;
 set app.current_user_id = 'c2c2c2c2-0000-0000-0000-000000000003';

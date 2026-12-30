@@ -6,7 +6,7 @@ import type { SwipeResult } from '@/types/models';
  * Records a swipe and reports whether it produced a match.
  *
  * The match itself is created by the `handle_swipe` trigger:
- *   • solo → group  : instant match (the right swipe is the join request)
+ *   • solo → group  : a request; the match comes when the group likes back
  *   • solo → solo   : match only when the like is reciprocated
  *
  * So the client writes the swipe and then reads back the pair's match row.

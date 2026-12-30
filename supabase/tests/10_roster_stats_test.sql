@@ -29,10 +29,11 @@ select 'S1 stock faces and invented counts do not survive the write' as test,
        (select member_avatars = '{}'::text[] and group_size = 1 and spots_available = 4
           from public.profiles where id='5a5a5a5a-0000-0000-0000-000000000001') as passed;
 
--- Two people join by swiping right, which is the only way in.
+-- Two people join by swiping right and being liked back.
 insert into public.swipes (swiper_id, target_id, direction) values
   ('5b5b5b5b-0000-0000-0000-000000000002','5a5a5a5a-0000-0000-0000-000000000001','LIKE'),
   ('5c5c5c5c-0000-0000-0000-000000000003','5a5a5a5a-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 
 select 'S2 the stack is the real members, in joining order' as test,
        (select member_avatars = array['https://x/one.jpg','https://x/two.jpg']

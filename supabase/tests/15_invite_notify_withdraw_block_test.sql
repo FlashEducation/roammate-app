@@ -19,6 +19,7 @@ update public.profiles set full_name='NBlocked',profile_type='SOLO',age=30,is_on
 insert into public.swipes(swiper_id,target_id,direction) values
   ('c5000000-0000-0000-0000-000000000002','c5000000-0000-0000-0000-000000000001','LIKE'),
   ('c5000000-0000-0000-0000-000000000003','c5000000-0000-0000-0000-000000000001','LIKE');
+select test_support.like_back();
 
 -- ---------------------------------------------------------------------------
 -- 1. Everyone whose agreement is needed is actually asked.

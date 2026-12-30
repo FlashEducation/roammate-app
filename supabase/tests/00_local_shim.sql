@@ -56,3 +56,24 @@ create or replace function storage.foldername(name text) returns text[] language
 $$;
 
 create publication supabase_realtime;
+
+-- Joining takes the trip's like as well (migration 34). Suites that only need
+-- somebody aboard call this after the swipe: every organizer whose answer is
+-- the only one missing says yes.
+create schema if not exists test_support;
+create or replace function test_support.like_back() returns void
+language plpgsql security definer set search_path = public as $$
+declare v_invite record;
+begin
+  for v_invite in
+    select i.id, t.organizer_id from public.trip_invites i
+    join public.trips t on t.id = i.group_id
+    where i.status = 'PENDING' and not t.vet_new_joiners
+    order by i.created_at, i.id
+  loop
+    insert into public.trip_invite_votes (invite_id, voter_id, approve)
+    values (v_invite.id, v_invite.organizer_id, true) on conflict do nothing;
+    perform public.resolve_trip_invite(v_invite.id);
+  end loop;
+end $$;
+grant usage on schema test_support to authenticated;
