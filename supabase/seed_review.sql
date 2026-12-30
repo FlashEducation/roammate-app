@@ -181,6 +181,12 @@ begin
   insert into public.swipes (swiper_id, target_id, direction)
   select (c || x)::uuid, v_demo, 'LIKE' from unnest(array['001', '008', '010']) x;
 
+  -- The other groups have liked the demo account too, so its right swipe on one
+  -- is a match there and then (a trip has to like you back, 35).
+  insert into public.trip_invites (group_id, solo_id, status, resolved_at, expires_at)
+  select (c || x)::uuid, v_demo, 'APPROVED', now(), now() + interval '60 days'
+  from unnest(array['022', '023', '024', '025', '026']) x;
+
   -- Already met, so not dealt again. Backdated, to leave today's likes alone.
   -- The trip is a PASS because a like would ask to join it a second time.
   insert into public.swipes (swiper_id, target_id, direction, created_at)
