@@ -225,7 +225,7 @@ const show=()=>{const km=$('unit').value==='km',mph=+$('pace').value*(km?5/3:1),
  lines=lines.map(x=>x.replace(/\\.\\.$/,'.'));
  $('out').replaceChildren(el('strong',{textContent:lines[0]}),...lines.slice(1).map(t=>el('p',{textContent:t})))};
 $('unit').onchange=()=>{const km=$('unit').value==='km',f=(i,k)=>{$(i).value=Math.round(+$(i).value*k*10)/10};f('dist',km?1.609:1/1.609);$('up').value=Math.round($('up').value*(km?.3048:1/.3048)/10)*10;show()};
-$('tool').oninput=e=>{if(e.target.id!=='unit')show()};$('tool').onsubmit=async e=>{e.preventDefault();if(!lines.length)return;const t='Our hike: '+$('dist').value+' '+$('du').textContent+', '+$('up').value+' '+$('uu').textContent+' of climbing.\\n'+lines.map(x=>'• '+x).join('\\n');
+$('tool').oninput=e=>{if(e.target.id!=='unit')show()};$('tool').onsubmit=async e=>{e.preventDefault();if(!lines.length)return;const t='Our hike: '+$('dist').value+' '+$('du').textContent+', '+$('up').value+' '+$('uu').textContent+' of climbing.\\n'+lines.map(x=>'• '+x).join('\\n')+'\\nWorked out at https://roamsquad.app/hiking-time-calculator/';
  try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Send it to your buddy, and to someone at home.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};show();
 }
 </script>'''
@@ -298,7 +298,7 @@ const show=()=>{const n=Math.floor(+$('n').value||0),f=Math.max(0,+$('f').value|
   else if(n<8){const more=best[n+1],x=more.c*f-t;lines.push(x<f*.1?'Bring one more person and the total barely changes. It would be about '+usd(more.c*f/(n+1))+' each.':'With one more person it would be about '+usd(more.c*f/(n+1))+' each.')}
   if(d)lines.push(Math.abs(t-d)<1?'Driving costs about the same.':t<d?'The train is about '+usd(d-t)+' cheaper than driving.':'Driving is about '+usd(t-d)+' cheaper, before you count anybody’s time.')}
  $('out').replaceChildren(el('strong',{textContent:lines[0]}),...lines.slice(1).map(t=>el('p',{textContent:t})))};
-$('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();const t='The train, '+Math.floor(+$('n').value||0)+' of us:\\n'+lines.map(x=>'• '+x).join('\\n');try{await navigator.clipboard.writeText(t);$('said').textContent='Copied.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};show();
+$('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();const t='The train, '+Math.floor(+$('n').value||0)+' of us:\\n'+lines.map(x=>'• '+x).join('\\n')+'\\nWorked out at https://roamsquad.app/amtrak-group-discount-calculator/';try{await navigator.clipboard.writeText(t);$('said').textContent='Copied.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};show();
 }
 </script>'''
 
@@ -320,7 +320,7 @@ const show=()=>{const v=num('v',15),u=num('u',14),b=num('b',11),o=num('o',60),f=
  else if(!v)lines=['You all live in the US, so you don’t pay the $100 fee.','Paying at each gate comes to '+usd(gate)+'. A US resident’s annual pass is $80.'];
  else{const pass=250<gate,each=(pass?250:gate)/n;lines=[pass?'Share one $250 pass. You save '+usd(gate-250)+'.':gate===250?'It costs the same either way.':'Pay at the gate this time. It’s '+usd(250-gate)+' cheaper than the pass.',(n>1?usd(each)+' each':usd(each)+' for you')+(pass?', instead of '+usd(gate/n)+'.':'.'),'Without a pass: '+usd(gate)+' in total. With one: $250.'];if(!pass&&b){const more=Math.floor((250-gate)/(f+100*v))+1;lines.push('With '+(more===1?'one more big park':more+' more big parks')+', the pass would be cheaper.')}}
  $('out').replaceChildren(el('strong',{textContent:lines[0]}),...lines.slice(1).map(t=>el('p',{textContent:t})))};
-$('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();const t='US national parks, '+(num('v',15)+num('u',14))+' of us:\\n'+lines.map(x=>'• '+x).join('\\n');try{await navigator.clipboard.writeText(t);$('said').textContent='Copied.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};show();
+$('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();const t='US national parks, '+(num('v',15)+num('u',14))+' of us:\\n'+lines.map(x=>'• '+x).join('\\n')+'\\nWorked out at https://roamsquad.app/share-a-us-national-park-pass/';try{await navigator.clipboard.writeText(t);$('said').textContent='Copied.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};show();
 }
 </script>'''
 
