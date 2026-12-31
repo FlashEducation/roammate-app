@@ -292,7 +292,7 @@ MORE = [
 <h2>Match your month to a coast</h2>
 <p>The two sides of the south get their heaviest rain at different times. As a rough guide:</p>
 <ul><li><strong>Andaman side</strong> (Phuket, Krabi, Koh Lanta): usually driest from about November to April.</li><li><strong>Gulf side</strong> (Koh Samui, Koh Phangan, Koh Tao): often wettest from about October to December.</li></ul>
-<p>Weather varies from year to year, and some boats and hotels close in the wet months. Settle this with your buddy before anyone books an island.</p>
+<p>Around April 13 to 15 the whole country has a water fight for Songkran, the Thai New Year. It’s wonderful, and buses and rooms sell out. Weather varies from year to year, and some boats and hotels close in the wet months. Settle this with your buddy before anyone books an island.</p>
 <h2>A two-week route that’s easy to share</h2>
 <p>Bangkok for three nights, Chiang Mai for four, then one or two islands for a week. People often join for just the north or just the islands, so say which half you’re looking for company on. Here’s <a href="../find-a-backpacking-buddy/">how to find a backpacking buddy</a> for one leg.</p>
 <h2>What to agree on</h2>

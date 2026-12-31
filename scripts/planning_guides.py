@@ -357,6 +357,9 @@ PLANNING = [
 <h2>Start with the car</h2>
 <p>Most of what people come for is along the roads, not in the capital. Try your own numbers in the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>, first with one person and then with three. Then agree on:</p>
 <ul><li>Who’s driving, and that they’re all on the rental contract.</li><li>Which insurance you’re taking. Gravel and wind both damage cars here.</li><li>Bags. Four people and four big suitcases don’t fit in a small car.</li></ul>
+<h2>The cost people miss: the road tax</h2>
+<p>Iceland charges a <a href="https://island.is/en/kilometer-fee" rel="noopener">fee for every kilometer driven</a>, and rental companies pass it on. It was 6.95 krónur a kilometer in 2026. <a href="https://www.hertz.is/car-rental-tips/guide-to-icelands-new-road-tax-2026/" rel="noopener">Hertz Iceland says</a> it’s 8.05 for ordinary cars picked up from January 1, 2027. The ring road is about 1,320 km, so that’s roughly 10,600 krónur before any detours, plus the company’s own handling fee.</p>
+<p>Some companies charge by the kilometer and some a flat amount per day, and it’s often not in the price you see first. Ask before you book, and split it with the fuel.</p>
 <h2>Summer or winter?</h2>
 <ul><li><strong>June to August:</strong> very long days, open roads, highest prices.</li><li><strong>September to March:</strong> a chance of northern lights, short days in midwinter, and roads that can close with little warning.</li></ul>
 <p>Highland roads, marked with an F, are for four-wheel drives only and open for just part of the summer. In any season, check <a href="https://umferdin.is/en" rel="noopener">Iceland’s official road conditions</a> every morning before you set off, and be willing to stay put.</p>
