@@ -1,0 +1,69 @@
+# The four guides shown at the bottom of each guide: what its reader is likely to need next.
+# build-pages.py checks that every guide is here and that each is offered by at least three others.
+_ = lambda s: [x.split() for x in s.strip().splitlines()]
+D = 'travel-buddy-for-'
+NEXT = {row[0].rstrip(':').replace('~', D): [x.replace('~', D) for x in row[1:]] for row in _('''
+find-a-travel-buddy: travel-buddy-apps travel-compatibility-quiz travel-with-strangers ~europe
+no-one-to-travel-with: find-a-travel-buddy first-solo-trip solo-spring-break travel-buddy-apps
+travel-buddy-apps: find-a-travel-buddy travel-buddy-safety group-trips-for-solo-travelers festival-buddy
+travel-compatibility-quiz: group-trip-role-quiz would-you-rather-travel-questions find-a-travel-buddy how-to-travel-with-friends
+group-trips-for-solo-travelers: group-trips-in-your-30s-and-40s solo-travel-groups-for-women single-supplement solo-travel-over-50
+travel-with-strangers: travel-buddy-safety group-trip-agreement make-friends-while-traveling travel-buddy-apps
+travel-buddy-safety: travel-with-strangers travel-buddy-apps solo-travel-tips travel-compatibility-quiz
+group-trips-in-your-30s-and-40s: group-trips-for-solo-travelers solo-travel-over-50 birthday-trip-ideas ~morocco
+solo-travel-groups-for-women: girls-trip-ideas first-solo-trip travel-buddy-safety flying-alone-first-time
+solo-travel-over-50: cruise-buddy single-supplement ~europe solo-travel-groups-for-women
+girls-trip-ideas: bachelorette-trip-planning group-trip-names birthday-trip-ideas ~greece
+guys-trip-ideas: ski-trip-with-friends group-trip-names road-trip-games find-a-dive-buddy
+birthday-trip-ideas: girls-trip-ideas guys-trip-ideas trip-countdown travel-bucket-list
+bachelorette-trip-planning: girls-trip-ideas room-split-calculator group-trip-names trip-planning-checklist
+vacation-with-another-family: road-trip-games room-split-calculator group-trip-packing-list group-trip-agreement
+road-trip-buddy: road-trip-gas-split-calculator road-trip-questions ~iceland ~new-zealand
+find-a-hiking-buddy: find-a-backpacking-buddy ~iceland ~new-zealand ~costa-rica
+find-a-backpacking-buddy: find-a-hiking-buddy hostel-etiquette ~vietnam ~thailand
+festival-buddy: road-trip-buddy make-friends-while-traveling travel-captions find-a-travel-buddy
+cruise-buddy: single-supplement solo-travel-over-50 ~greece find-a-dive-buddy
+find-a-dive-buddy: ~thailand ~bali ~costa-rica cruise-buddy
+ski-trip-with-friends: vacation-with-another-family group-trip-packing-list group-trip-budget-template guys-trip-ideas
+find-a-date-that-works-for-everyone: group-trip-survey-questions trip-planning-checklist group-trip-ideas trip-countdown
+group-trip-itinerary-template: trip-planning-checklist group-trip-budget-template group-trip-packing-list trip-countdown
+group-trip-budget-template: split-trip-costs group-trip-itinerary-template room-split-calculator group-trip-agreement
+split-trip-costs: room-split-calculator road-trip-gas-split-calculator bachelorette-trip-planning friend-canceled-trip
+room-split-calculator: split-trip-costs vacation-with-another-family bachelorette-trip-planning ski-trip-with-friends
+road-trip-gas-split-calculator: road-trip-questions road-trip-games split-trip-costs road-trip-buddy
+trip-planning-checklist: find-a-date-that-works-for-everyone group-trip-itinerary-template organize-a-group-trip group-trip-packing-list
+group-trip-packing-list: solo-travel-packing-list trip-planning-checklist ski-trip-with-friends trip-countdown
+group-trip-survey-questions: find-a-date-that-works-for-everyone group-trip-ideas group-trip-role-quiz organize-a-group-trip
+group-trip-agreement: how-to-travel-with-friends friend-canceled-trip split-trip-costs group-trip-role-quiz
+trip-countdown: travel-captions group-trip-packing-list group-trip-names travel-bucket-list
+group-trip-role-quiz: travel-compatibility-quiz group-trip-names would-you-rather-travel-questions organize-a-group-trip
+road-trip-questions: would-you-rather-travel-questions road-trip-games road-trip-gas-split-calculator road-trip-buddy
+road-trip-games: road-trip-questions would-you-rather-travel-questions vacation-with-another-family road-trip-gas-split-calculator
+would-you-rather-travel-questions: road-trip-questions travel-compatibility-quiz group-trip-role-quiz travel-bucket-list
+group-trip-names: travel-captions group-trip-role-quiz girls-trip-ideas guys-trip-ideas
+travel-captions: group-trip-names trip-countdown travel-bucket-list group-trip-ideas
+group-trip-ideas: group-trip-survey-questions birthday-trip-ideas group-trip-budget-template ~portugal
+travel-bucket-list: group-trip-ideas first-solo-trip ~japan ~morocco
+first-solo-trip: solo-travel-tips flying-alone-first-time solo-travel-packing-list ~portugal
+make-friends-while-traveling: hostel-etiquette travel-with-strangers festival-buddy solo-travel-tips
+organize-a-group-trip: group-trip-survey-questions trip-planning-checklist find-a-date-that-works-for-everyone friend-canceled-trip
+how-to-travel-with-friends: group-trip-agreement split-trip-costs travel-compatibility-quiz vacation-with-another-family
+friend-canceled-trip: no-one-to-travel-with find-a-travel-buddy first-solo-trip how-to-travel-with-friends
+single-supplement: cruise-buddy group-trips-for-solo-travelers solo-travel-over-50 group-trips-in-your-30s-and-40s
+flying-alone-first-time: solo-travel-packing-list first-solo-trip solo-travel-tips solo-spring-break
+solo-travel-packing-list: flying-alone-first-time hostel-etiquette group-trip-packing-list solo-travel-tips
+solo-travel-tips: first-solo-trip make-friends-while-traveling no-one-to-travel-with solo-travel-groups-for-women
+hostel-etiquette: make-friends-while-traveling find-a-backpacking-buddy solo-travel-packing-list ~vietnam
+solo-spring-break: no-one-to-travel-with festival-buddy ~costa-rica make-friends-while-traveling
+~europe: ~portugal ~greece hostel-etiquette group-trips-in-your-30s-and-40s
+~japan: ~vietnam ~thailand solo-travel-tips group-trip-itinerary-template
+~thailand: ~vietnam ~bali ~japan find-a-backpacking-buddy
+~vietnam: ~thailand ~bali ~japan find-a-backpacking-buddy
+~bali: ~thailand ~vietnam find-a-dive-buddy solo-travel-groups-for-women
+~portugal: ~morocco ~europe ~greece solo-spring-break
+~iceland: ~new-zealand ~europe road-trip-gas-split-calculator find-a-hiking-buddy
+~greece: ~europe ~portugal ~morocco cruise-buddy
+~morocco: ~portugal ~europe group-trips-in-your-30s-and-40s ~iceland
+~costa-rica: ~bali ~new-zealand find-a-dive-buddy solo-spring-break
+~new-zealand: ~iceland ~costa-rica road-trip-buddy find-a-hiking-buddy
+''')}

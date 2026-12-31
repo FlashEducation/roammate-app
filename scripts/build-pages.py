@@ -10,6 +10,7 @@ from fun_guides import FUN
 from more_guides import MORE
 from planning_guides import PLANNING
 from post import ALSO, STARTERS, post
+from next_guides import NEXT
 from play_guides import PLAY
 from shareable_guides import SHAREABLE
 
@@ -270,12 +271,10 @@ def card(slug, up):
     p = BY_SLUG[slug]
     return f'<a class="g" href="{up}{slug}/"><img src="{up}img/small/{p[5]}.jpg" alt="" loading="lazy" width="400" height="260"><b>{p[2]}</b><span>{p[3]}</span></a>'
 
-def related(slug):
-    group = next(g for _, g in GROUPS if slug in g)
-    i = group.index(slug)
-    near = group[i + 1:] + group[:i]
-    rest = [x for x in FEATURED if x not in group]
-    return ((near[:3] if rest else near[:4]) + rest)[:4]
+offered = [x for picks in NEXT.values() for x in picks]
+assert sorted(NEXT) == sorted(BY_SLUG), 'every guide needs its own four in next_guides.py'
+assert all(len(set(v)) == 4 and k not in v for k, v in NEXT.items()), 'four different guides each'
+assert all(offered.count(x) >= 3 for x in BY_SLUG), [x for x in BY_SLUG if offered.count(x) < 3]
 
 def button(text):
     return f'<a class="btn" data-go data-soon href="../app/">{text}</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a>'
@@ -299,7 +298,7 @@ def page(p):
     prompt = f'<aside class="ask"><p><strong>{ask}</strong></p>{button(go)}</aside>'
     cut = body.index('<h2>', body.index('<h2>', body.index('</form>') if '</form>' in body else 0) + 4)
     body = body[:cut] + prompt + body[cut:]
-    others = ''.join(card(o, '../') for o in related(slug))
+    others = ''.join(card(o, '../') for o in NEXT[slug])
     qs = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     return f'''<!DOCTYPE html>
 <html lang="en">
