@@ -344,6 +344,42 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 }
 </script>'''
 
+PERMITS = '''
+<form class="tool" id="tool" aria-label="Hiking permit lottery dates for 2027">
+ <p><label for="m">When do you want to hike?</label><select id="m"></select></p>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="submit" class="btn dark">Ask who’s in</button> <button type="button" class="btn" id="cal">Add reminders to my calendar</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),M=['January','February','March','April','May','June','July','August','September','October','November','December'],DAY=864e5,on=(m,d)=>Date.UTC(2027,m-1,d),md=t=>M[new Date(t).getUTCMonth()]+' '+new Date(t).getUTCDate();
+/* name, page, first and last day to enter for a hiking month, what to know, what to do if it has closed */
+const L=[
+['Angels Landing, Zion','https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm',m=>m<3?0:m<6?[on(1,1),on(1,20)]:m<9?[on(4,1),on(4,20)]:m<12?[on(7,1),on(7,20)]:[on(10,1),on(10,20)],'Up to 6 people on one entry.','There’s another draw every day, for the next day.'],
+['The Wave, Arizona','https://www.recreation.gov/permits/274309',m=>[on(m-4,1),on(m-3,1)-DAY],'Up to 6 people. The draw is on the first of the next month.','There’s a daily draw too, but you have to be nearby to enter.'],
+['Camping in the Grand Canyon','https://www.nps.gov/grca/planyourvisit/backcountry-permit.htm',m=>[on(m-5,16),on(m-4,1)],'For trips that start in this month. Closes at 5 p.m. Arizona time.','Look for places that are left on Recreation.gov.'],
+['Mount Whitney, California','https://www.recreation.gov/permits/445860',m=>m>4&&m<11?[on(2,1),on(3,1)]:0,'Results are out on March 15.','Dates nobody claimed open on April 22.'],
+['The Subway, Zion','https://www.nps.gov/zion/planyourvisit/thesubway.htm',m=>m<4?0:m<7?[on(2,1),on(2,25)]:m<10?[on(5,1),on(5,25)]:[on(8,1),on(8,25)],'The route from the top needs ropes and cold swims.','There’s a daily draw, two days ahead.'],
+['Half Dome, Yosemite','https://www.nps.gov/yose/planyourvisit/hdpermits.htm',m=>m>5&&m<11?[on(3,1),on(3,31)]:0,'Up to 6 people. The cables come down in the middle of October.','There’s a daily draw, two days ahead.']];
+const now=new Date,today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());let rows=[],month=6;
+for(let m=4;m<13;m++)$('m').append(el('option',{value:m,textContent:M[m-1]+' 2027',selected:m===6}));
+const show=()=>{month=+$('m').value;$('said').textContent='';
+ rows=L.map(([n,u,f,k,x])=>({n,u,w:f(month),k,x})).filter(r=>r.w).map(r=>({...r,shut:today>r.w[1],open:today>=r.w[0]&&today<=r.w[1],when:md(r.w[0])+' to '+md(r.w[1])})).sort((a,b)=>a.shut-b.shut||b.open-a.open||(a.open?a.w[1]-b.w[1]:a.w[0]-b.w[0]||a.w[1]-b.w[1]));
+ const next=rows.find(r=>!r.shut);
+ $('out').replaceChildren(el('strong',{textContent:!next?'The main draws for '+M[month-1]+' have closed.':next.open?next.n+' is open now. It closes on '+md(next.w[1])+'.':'Next: '+next.n+', from '+md(next.w[0])+'.'}),el('ul'));
+ $('out').lastChild.append(...rows.map(r=>{const li=el('li');li.append(el('a',{href:r.u,textContent:r.n,rel:'noopener'}),': ',el('strong',{textContent:r.shut?'closed on '+md(r.w[1]):'enter '+r.when}),'. '+(r.shut?r.x:r.k));return li}));
+ if(month>4&&month<11)$('out').lastChild.append(el('li',{textContent:'The Enchantments, Washington: the draw is in February. Check Recreation.gov for the 2027 dates.'}))};
+$('m').onchange=show;
+$('tool').onsubmit=async e=>{e.preventDefault();const o=rows.filter(r=>!r.shut),t='I want to hike something big in '+M[month-1]+' 2027, and you need to win a permit first.'+(o.length?'\\n'+o.map(r=>'• '+r.n+': enter '+r.when).join('\\n'):'')+'\\nWho’s in? I need names before I enter.\\n\\nAll the dates: https://roamsquad.app/hiking-permit-lottery-dates/';
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t})}catch{}return}
+ try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into the group chat.'}catch{const a=el('textarea',{value:t,rows:8,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+$('cal').onclick=()=>{const o=rows.filter(r=>!r.shut);if(!o.length){$('said').textContent='Nothing left to enter for this month. Try a later one.';return}
+ const f=t=>new Date(t).toISOString().slice(0,10).replace(/-/g,''),ev=(t,s,r)=>['BEGIN:VEVENT','UID:permit-'+f(t)+'-'+L.findIndex(l=>l[0]===r.n)+'-'+month+'@roamsquad.app','DTSTAMP:'+f(Date.now())+'T000000Z','DTSTART;VALUE=DATE:'+f(t),'DTEND;VALUE=DATE:'+f(t+DAY),'SUMMARY:'+s.replace(/,/g,'\\\\,'),'URL:'+r.u,'TRANSP:TRANSPARENT','END:VEVENT'];
+ const a=el('a',{href:URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RoamMate//Permits//EN',...o.flatMap(r=>[...(r.open?[]:ev(r.w[0],'Permit draw opens: '+r.n,r)),...ev(Math.max(today,r.w[1]-2*DAY),'Closes '+md(r.w[1])+': '+r.n+' permit draw',r)]),'END:VCALENDAR'].join('\\r\\n')],{type:'text/calendar'})),download:'permit-draws-2027.ics'});a.click();$('said').textContent='Open the file to add them.'};
+show();
+}
+</script>'''
+
 LATER = [
  dict(day='2026-12-31', group='Free tools for planning together',
   next=['find-a-date-that-works-for-everyone', 'group-trip-ideas', 'no-one-to-travel-with', 'trip-planning-checklist'],
@@ -1055,4 +1091,34 @@ LATER = [
   ('How many days do you need for the NC500?', 'Seven to ten. You can drive it faster, but the roads are narrow and slow, and the good parts are the stops.'),
   ('Do I need an ETA for Scotland?', 'Scotland uses the UK rules. Most visitors who don’t need a visa need an ETA, which costs £20 on the official site. British and Irish citizens don’t need one.')],
  ('One narrow road, one empty passenger seat.', 'Find a buddy for Scotland'))),
+
+ dict(day='2027-01-01', group='Free tools for planning together',
+  next=['find-a-hiking-buddy', 'find-a-backpacking-buddy', 'road-trip-buddy', 'group-trip-ideas'],
+  mention={
+   'find-a-hiking-buddy': 'Pick your month and see <a href="../hiking-permit-lottery-dates/">every permit lottery to enter in 2027</a>.',
+   'find-a-backpacking-buddy': 'Heading for the Grand Canyon or Zion? Check the <a href="../hiking-permit-lottery-dates/">2027 permit lottery dates</a>.',
+   'group-trip-ideas': 'Want a famous trail? You may have to win it. See the <a href="../hiking-permit-lottery-dates/">2027 permit lottery dates</a>.',
+   'travel-bucket-list': 'The Wave and Angels Landing need a permit. Here are the <a href="../hiking-permit-lottery-dates/">2027 lottery dates</a>.'},
+  guide=('hiking-permit-lottery-dates', '2027 Hiking Permit Lottery Dates: The Wave, Whitney, Zion', '2027 hiking permit lottery dates',
+ 'Pick your month. See which draws to enter, when they close, and who’s in.',
+ 'When to enter the 2027 permit lotteries for Angels Landing, The Wave, Mount Whitney, Half Dome and the Grand Canyon. Pick a month and get reminders.',
+ 'mountains', '''
+<p class="lead">Some of the best trails in America start with a form, months before you lace a boot. Pick when you want to go, and see what to enter and when it closes.</p>''' + PERMITS + '''
+<p>Dates come from the National Park Service, the Forest Service and Recreation.gov, checked on December 30, 2026. They can change, so open the link before you count on one.</p>
+<h2>The dates by month</h2>
+<ul><li><strong>January 1 to 20:</strong> Angels Landing, for hikes from March to May.</li><li><strong>January 1 to 31:</strong> The Wave, for May. After that it’s always four months ahead: enter in February for June, in March for July.</li><li><strong>January 16 to February 1:</strong> camping in the Grand Canyon, for trips that start in June. This moves along a month at a time too.</li><li><strong>February 1 to 25:</strong> the Subway in Zion, for April to June.</li><li><strong>February 1 to March 1:</strong> Mount Whitney, for the whole season.</li><li><strong>February:</strong> the Enchantments in Washington. The 2027 dates weren’t posted when we checked.</li><li><strong>March 1 to 31:</strong> Half Dome, for the whole season.</li><li><strong>April 1 to 20:</strong> Angels Landing, for June to August.</li></ul>
+<h2>Decide who’s coming first</h2>
+<p>One entry usually covers a small group, and you have to say how many you are. Win for two and you can’t bring a third. Win for six and you’ve taken places from somebody else. So get a real yes, with dates, before anyone fills in the form.</p>
+<ul><li><strong>Read the rule on names.</strong> For Half Dome and The Wave, being on a friend’s entry as the second leader uses up your turn. Two entries with the same name on them can both be thrown out.</li><li><strong>Name a second leader.</strong> Where the form lets you, do. If the main person gets the flu, a permit with one name on it may be useless.</li><li><strong>Agree on what happens if you lose.</strong> Same dates, different trail is the usual answer.</li></ul>
+<h2>How to improve your chances</h2>
+<ul><li><strong>Offer more dates.</strong> Pick every day you could really go.</li><li><strong>Go on a Tuesday.</strong> Everybody asks for Saturday.</li><li><strong>Keep the group small.</strong> There has to be room for all of you on the same day.</li><li><strong>Don’t rush.</strong> In these draws, entering in the first minute gives you no better chance than entering on the last day.</li></ul>
+<h2>If you don’t win</h2>
+<p>Angels Landing, Half Dome, the Subway and The Wave all hold daily draws in the season. If you’re already nearby with a free day, enter. Zion lets you walk up to Scout Lookout with no permit, and it’s most of the view with none of the chains.</p>
+<h2>If you win and your friends can’t go</h2>
+<p>Look for someone who’s done something like it before, and do an easier walk together first. Check that the permit allows a change to your group. Here’s <a href="../find-a-hiking-buddy/">how to find a hiking buddy</a>, with five questions to ask.</p>''',
+ [('When does the Angels Landing lottery open for 2027?', 'For hikes from March 1 to May 31, it opens on January 1 at 8 a.m. Mountain Time and closes on January 20. Later seasons open on April 1, July 1 and October 1.'),
+  ('When is the Mount Whitney lottery?', 'You can enter from February 1 to March 1. Results are posted on March 15, and dates nobody claimed open on April 22.'),
+  ('How far ahead do you apply for The Wave?', 'Four months. Enter at any time in January for a permit in May. The draw is on the first of the next month. There’s also a daily draw for people already in the area.'),
+  ('Can friends each enter the same lottery?', 'Often yes, but one person usually can’t be on two entries. Read the rules for that trail before you name a second leader.')],
+ ('Got a permit and an empty place?', 'Find a hiking buddy free'))),
 ]
