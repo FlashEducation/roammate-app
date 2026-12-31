@@ -36,6 +36,8 @@ COUNTRY = [
 <h2>Car and rooms, or a campervan?</h2>
 <ul><li><strong>Car and hostels:</strong> cheaper for two, and you can each have a door to close. The better choice with someone you’ve just met.</li><li><strong>Campervan:</strong> freedom, and no privacy whatsoever. You’ll share a space smaller than most bathrooms.</li></ul>
 <p>If it’s the van, ask these first: Who sleeps where? Are you fine using a camp shower? Who cooks, and who empties the tank? How do you feel about rain, for three days, in there, together? And check the rules on where you can park overnight, because they change from place to place.</p>
+<h2>2027 dates to plan around</h2>
+<ul><li><strong>Late December to the end of January.</strong> Local summer holidays. Campsites, ferries and huts are booked long before.</li><li><strong>February and March.</strong> Still warm, and much easier. The best time to share a van.</li><li><strong>Easter, March 26 to 29.</strong> A four-day weekend. Most shops are closed on Good Friday and Easter Sunday, so buy your food on Thursday.</li><li><strong>June to August.</strong> Winter. Go for the snow, or for low prices and empty roads in the north.</li></ul>
 <h2>Without a car</h2>
 <p>It works. Buses link the main towns, and you can share a car with people from your hostel for the bits in between. Post the leg you need: “Queenstown to Milford and back, any day that week, will pay for fuel.” The <a href="../road-trip-buddy/">road trip buddy guide</a> tells you what to check about a driver.</p>
 <h2>Before you go</h2>
@@ -58,6 +60,8 @@ COUNTRY = [
 <p>Two or three of these is plenty for ten days.</p>
 <h2>Dry season or green season?</h2>
 <p>Roughly December to April is drier on the Pacific side, and it’s busier and costs more. The British government’s <a href="{GOV}costa-rica/safety-and-security" rel="noopener">Costa Rica advice</a> says the wettest stretch is about June to November, with flooding and landslides possible. The Caribbean coast follows its own pattern. In the green season, plan for mornings out and afternoons with a book.</p>
+<h2>2027 dates to plan around</h2>
+<ul><li><strong>Holy Week, March 21 to 28.</strong> Costa Ricans go to the beach, all of them. Rooms on the coast sell out, and many buses and shops stop on Thursday and Friday. Be in the mountains, or be where you want to stay by Wednesday.</li><li><strong>Christmas to the first week of January.</strong> The highest prices of the year. The second half of January has the same sun for less.</li><li><strong>September and October.</strong> The wettest months on the Pacific side, and often the driest on the Caribbean one. That’s when to choose Puerto Viejo.</li></ul>
 <h2>Share the car, and be careful with it</h2>
 <ul><li>Ask for the full price with the required insurance. The number online often leaves it out.</li><li>Do you need a four-wheel drive? For rough roads in the wet months, probably. Ask your hotels.</li><li>Don’t drive after dark if you can help it.</li><li>That same page warns about thieves who puncture a tire and then offer to help. If it happens, drive on slowly to somewhere busy before you stop.</li><li>Never leave bags in a parked car, not even for one photo.</li></ul>
 <p>Would neither of you enjoy that? Shared shuttle vans run between the main spots. Two people pay double what one does, but nobody has to drive.</p>
@@ -85,6 +89,8 @@ COUNTRY = [
 <ul><li>That page explains the laws on relationships. It says same-sex relations are illegal, and that the law on unmarried couples doesn’t generally apply to foreign visitors. Read it and decide together what you’re comfortable with.</li><li>Women often get more unwanted attention when alone. Walking as a pair helps, and so does ignoring it.</li><li>Cover shoulders and knees away from the beach towns. Everyone, not only women.</li></ul>
 <h2>When to go</h2>
 <p>March to May and September to November are easier on you than high summer, when the inland cities and the desert are very hot. Winter days can be lovely, and desert nights are cold. Ramadan is expected from about February 8 to March 9, 2027. The exact days depend on the moon. It’s a special time to visit, but some cafes close in the day and hours change.</p>
+<h2>Two feasts to know about in 2027</h2>
+<p>The end of Ramadan is expected around March 10, and the Feast of the Sacrifice around May 17. For the second one especially, families go home, and shops, small restaurants and some buses stop for a few days. Arrive with your room booked and some food in your bag. If someone invites you to eat with them, say yes.</p>
 <h2>What to agree on</h2>
 <ul><li>Who haggles. One of you will love it.</li><li>How much shopping, and who’s carrying the lamp.</li><li>Stomachs: street food from day one, or build up to it?</li><li>One hour apart every day. The medina is loud.</li></ul>
 <p>Then go through the <a href="../travel-buddy-safety/">safety checklist</a>, and book your own rooms for the first nights.</p>''',
