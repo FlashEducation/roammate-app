@@ -2,6 +2,7 @@
 """Writes the website's guide pages and sitemap into docs/. Run after editing a guide."""
 import html, json, pathlib, re
 
+from company_guides import COMPANY
 from fun_guides import FUN
 from more_guides import MORE
 from planning_guides import PLANNING
@@ -155,15 +156,26 @@ ACTIONS = {
     'travel-buddy-safety': ('On RoamMate, nobody can message you until you’ve both said yes.', 'Create a free profile'),
 }
 
-PAGES += [g[:8] for g in MORE + SHAREABLE + PLANNING + FUN + PLAY]
-ACTIONS.update({g[0]: g[8] for g in MORE + SHAREABLE + PLANNING + FUN + PLAY})
+PAGES += [g[:8] for g in MORE + SHAREABLE + PLANNING + FUN + PLAY + COMPANY]
+# Which picture each guide uses, where it isn't the one written with the guide. scenes.py draws them.
+PICTURE = {
+    'group-trip-itinerary-template': 'table', 'group-trip-budget-template': 'boat', 'group-trip-packing-list': 'camp', 'group-trips-in-your-30s-and-40s': 'boat',
+    'travel-with-strangers': 'dunes', 'make-friends-while-traveling': 'city', 'travel-buddy-for-japan': 'train', 'travel-buddy-for-portugal': 'beach',
+    'road-trip-gas-split-calculator': 'road', 'group-trip-names': 'festival', 'travel-buddy-apps': 'city', 'trip-planning-checklist': 'table', 'room-split-calculator': 'santorini',
+    'group-trip-survey-questions': 'dunes', 'how-to-travel-with-friends': 'beach', 'friend-canceled-trip': 'train', 'travel-buddy-for-vietnam': 'boat', 'travel-buddy-for-bali': 'beach',
+    'trip-countdown': 'plane', 'road-trip-questions': 'road', 'would-you-rather-travel-questions': 'dunes', 'group-trip-ideas': 'camp', 'single-supplement': 'boat', 'solo-travel-over-50': 'train',
+    'ski-trip-with-friends': 'snow', 'travel-buddy-for-europe': 'train', 'road-trip-games': 'road', 'travel-bucket-list': 'dunes', 'group-trip-role-quiz': 'beach', 'group-trip-agreement': 'table',
+}
+PAGES = [p[:5] + (PICTURE.get(p[0], p[5]),) + tuple(p[6:]) for p in PAGES]
+ACTIONS.update({g[0]: g[8] for g in MORE + SHAREABLE + PLANNING + FUN + PLAY + COMPANY})
 
 # How the list of all guides is grouped, and which guides point to one another.
 GROUPS = [
-    ('Find people to travel with', ['find-a-travel-buddy', 'no-one-to-travel-with', 'travel-buddy-apps', 'travel-compatibility-quiz', 'group-trips-for-solo-travelers', 'travel-with-strangers', 'travel-buddy-safety', 'group-trips-in-your-30s-and-40s', 'solo-travel-groups-for-women', 'solo-travel-over-50', 'find-a-hiking-buddy']),
+    ('Find people to travel with', ['find-a-travel-buddy', 'no-one-to-travel-with', 'travel-buddy-apps', 'travel-compatibility-quiz', 'group-trips-for-solo-travelers', 'travel-with-strangers', 'travel-buddy-safety', 'group-trips-in-your-30s-and-40s', 'solo-travel-groups-for-women', 'solo-travel-over-50']),
+    ('Company for one kind of trip', ['road-trip-buddy', 'find-a-hiking-buddy', 'festival-buddy', 'cruise-buddy', 'find-a-dive-buddy', 'ski-trip-with-friends']),
     ('Free tools for planning together', ['group-trip-itinerary-template', 'group-trip-budget-template', 'split-trip-costs', 'room-split-calculator', 'road-trip-gas-split-calculator', 'trip-planning-checklist', 'group-trip-packing-list', 'group-trip-survey-questions', 'group-trip-agreement', 'trip-countdown']),
     ('For the car and the group chat', ['group-trip-role-quiz', 'road-trip-questions', 'road-trip-games', 'would-you-rather-travel-questions', 'group-trip-names', 'travel-captions', 'group-trip-ideas', 'travel-bucket-list']),
-    ('Going solo, going together', ['first-solo-trip', 'make-friends-while-traveling', 'organize-a-group-trip', 'how-to-travel-with-friends', 'friend-canceled-trip', 'ski-trip-with-friends', 'single-supplement']),
+    ('Going solo, going together', ['first-solo-trip', 'make-friends-while-traveling', 'organize-a-group-trip', 'how-to-travel-with-friends', 'friend-canceled-trip', 'single-supplement', 'flying-alone-first-time', 'solo-travel-packing-list', 'hostel-etiquette', 'solo-spring-break']),
     ('Where to go', ['travel-buddy-for-europe', 'travel-buddy-for-japan', 'travel-buddy-for-thailand', 'travel-buddy-for-vietnam', 'travel-buddy-for-bali', 'travel-buddy-for-portugal', 'travel-buddy-for-iceland']),
 ]
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']

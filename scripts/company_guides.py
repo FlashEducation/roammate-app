@@ -1,0 +1,173 @@
+"""A sixth set of guides: finding company for one kind of trip, and going alone. Same shape as more_guides.py."""
+from more_guides import checks
+
+SOLO_PACK = '<form class="tool" id="tool" aria-label="Solo travel packing list" onsubmit="return false">' + \
+    checks('Because nobody has a spare', ['A second bank card, kept in a different bag', 'Power bank and its cable', 'A paper copy of your passport and bookings', 'A little local cash for the first hour', 'Your own medicine, plus painkillers and plasters', 'A door wedge or small padlock', 'A light with batteries in it']) + \
+    checks('To carry', ['One bag you can lift above your head', 'A day bag that closes with a zip', 'Water bottle', 'Five days of clothes, whatever the length', 'Shoes you’ve already walked in, and sandals', 'Rain jacket and one warm layer', 'One outfit you’d wear to a nice dinner']) + \
+    checks('For your own company', ['Something to read that isn’t your phone', 'Headphones', 'A notebook, or a pen for borrowing out', 'Earplugs and an eye mask', 'A pack of cards. It starts conversations']) + \
+    checks('On your phone', ['Offline map with your first address saved', 'Emergency contact on your lock screen', 'Embassy or consulate number', 'Location sharing with one person at home', 'Photos of your bag and what’s in it']) + \
+    '<p class="acts"><button type="button" class="btn dark" onclick="window.print()">Print the list</button></p></form>'
+
+COMPANY = [
+('festival-buddy', 'Find a Festival Buddy: Who to Go With When Friends Won’t', 'Find a festival buddy',
+ 'Got a ticket and nobody to go with? Where to find people, and how to share a tent.',
+ 'No one to go to a festival or concert with? Where to find a festival buddy, how to meet safely, what to agree on, and how to share a tent and the drive.',
+ 'festival', '''
+<p class="lead">Your friends like the band. They don’t like the band enough to sleep in a field. Thousands of other people have the same problem and the same ticket.</p>
+<h2>Where to find someone with the same ticket</h2>
+<ul><li><strong>The festival’s own community.</strong> Many have official groups or forums, often with a thread for people going alone. Start there.</li><li><strong>The artist’s fans.</strong> A fan group will have twenty people going to your exact date.</li><li><strong>Ride-share threads.</strong> People with a car and a spare seat want company and gas money.</li><li><strong>Volunteering.</strong> Many festivals swap shifts for a ticket, and you get a team on day one.</li><li><strong>A travel buddy app.</strong> Post the festival name, the days and what you need: a ride, a camp or a friend for one act.</li></ul>
+<h2>What to agree on</h2>
+<ol><li><strong>Which acts you won’t miss.</strong> You don’t need the same list, just one or two in common.</li><li><strong>Front, middle or near the bar.</strong> This matters more than taste in music.</li><li><strong>What time you’ll sleep.</strong></li><li><strong>Drink and drugs.</strong> Say plainly what you do and don’t want around you.</li><li><strong>What happens when you lose each other.</strong> You will.</li></ol>
+<h2>Sharing a tent or a ride</h2>
+<p>Meet for a coffee or at least a video call first. Bring your own small tent if you can, and pitch next to each other. You’ll sleep better and you can always leave. For the drive, work out each share with the <a href="../road-trip-gas-split-calculator/">gas split calculator</a> before you set off.</p>
+<h2>On the day</h2>
+<ul><li>Choose a meeting place that isn’t “by the stage”. Pick something tall and boring.</li><li>Phones die and networks jam, so set times: “the flagpole at six and at ten”.</li><li>Keep your own ticket, card, phone and way home.</li><li>Look after each other’s drinks, and know where the medical tent is.</li></ul>
+<h2>Buying a ticket from someone</h2>
+<p>Use the festival’s official resale if there is one. If a new “buddy” offers a cheap ticket and wants a bank transfer first, walk away.</p>''',
+ [('Is it weird to go to a festival alone?', 'Not at all. Lots of people do, and it’s easy to talk to strangers when you’re all there for the same thing. Camping near other solo visitors or volunteering helps.'),
+  ('How do I find people to go to a concert with?', 'Try the artist’s fan groups and the venue or tour’s own pages, and post your exact date. Meet somewhere public first and keep your own ticket and way home.')],
+ ('Going to a festival this year? Post it and find your camp.', 'Find a festival buddy free')),
+
+('cruise-buddy', 'How to Find a Cruise Buddy (and Split the Cabin)', 'How to find a cruise buddy',
+ 'Share the cabin, skip the solo fee, and still get your own space.',
+ 'How to find a cruise buddy: where to look, what to ask before sharing a cabin, how to split the fare fairly, and what to do if one of you has to cancel.',
+ 'boat', '''
+<p class="lead">Cruise fares are usually priced for two in a cabin, so going alone can cost far more per person. A cruise buddy fixes that. You’ll also be sharing a very small room, so choose carefully.</p>
+<h2>Where to look</h2>
+<ul><li><strong>Roll calls.</strong> Cruise forums run a thread for each sailing, where passengers say hello before they board. Look for yours.</li><li><strong>Solo cruise groups.</strong> Some travel agents organize groups for people sailing alone and can match roommates. Ask what happens if yours drops out.</li><li><strong>Friends of friends.</strong> Someone’s aunt has been wanting to do this for years.</li><li><strong>Travel buddy apps.</strong> Post the ship, the date and whether you’re after a roommate or just company at dinner.</li></ul>
+<h2>Roommate, or just company?</h2>
+<p>These are different things. If all you want is someone to have dinner and go ashore with, book your own cabin and find people on the roll call. Look at solo cabins and sailings with a reduced <a href="../single-supplement/">single supplement</a> before you decide you need to share.</p>
+<h2>Ask before you share a cabin</h2>
+<ul><li>Do you snore? Do you mind if I do?</li><li>What time do you go to bed, and get up?</li><li>Twin beds, confirmed in writing by the cruise line?</li><li>Who gets the bed by the bathroom?</li><li>How do you feel about each of us having the cabin alone for an hour a day?</li><li>Do you smoke or vape?</li></ul>
+<h2>Money and cancellations</h2>
+<p>Ask the cruise line or agent these before you pay: Can we each pay our own half? If one of us cancels, what does the other owe? Can we change a name, and until when? On many bookings the person left behind can end up paying the solo rate, so agree in writing who covers that. Each buy your own insurance.</p>
+<h2>Meet first</h2>
+<p>You can’t leave a ship at sea. Have at least one long video call, and if you can, spend a weekend somewhere first with separate rooms. Keep your own documents, cards and onboard account. Never put someone you’ve just met on your card. Then read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
+ [('How do I find someone to share a cruise cabin with?', 'Look at the online roll call for your sailing, ask agents who run solo groups about roommate matching, or post your ship and date on a travel buddy app. Always talk by video before booking together.'),
+  ('Can you go on a cruise by yourself?', 'Yes. Many ships have solo cabins and meetups for people on their own. Check the total fare, because a normal cabin for one can cost close to the price for two.')],
+ ('Name your ship and your date. Someone wants the other bed.', 'Find a cruise buddy free')),
+
+('find-a-dive-buddy', 'How to Find a Dive Buddy at Home or on a Trip', 'How to find a dive buddy',
+ 'Where divers find each other, what to ask, and how to dive with someone new.',
+ 'How to find a dive buddy: clubs, dive centers and trips for solo divers, what to ask someone new, and what to agree on before you get in the water.',
+ 'reef', '''
+<p class="lead">You’re certified, you’ve got the logbook, and your partner gets seasick. Diving alone isn’t the answer, and you don’t need to put up with whoever’s left over on the boat, either.</p>
+<h2>Where divers find each other</h2>
+<ul><li><strong>Your local club or dive center.</strong> Pool nights and quarry weekends are where regular buddies come from, even if your nearest sea is hours away.</li><li><strong>The center at your destination.</strong> Write before you go. Tell them your certification, number of dives and last dive, and ask to be paired with someone similar.</li><li><strong>Liveaboards.</strong> Plenty of people come alone, and you’ll have a boat full of divers for a week. Ask how they pair solo divers.</li><li><strong>A course.</strong> The next certification comes with classmates at exactly your level.</li><li><strong>Travel buddy apps.</strong> Say where, when, your level and what you like: wrecks, reefs or photographing one shrimp for forty minutes.</li></ul>
+<h2>Ask before you agree</h2>
+<ol><li>What’s your certification, and how many dives have you done?</li><li>When was your last one, and in what conditions?</li><li>Do you take photos? (You’ll be waiting. Decide if you mind.)</li><li>How’s your air?</li><li>When did you last call off a dive?</li></ol>
+<p>Be just as honest about yourself. “It’s been two years” is useful information, not a confession.</p>
+<h2>Before you get in the water</h2>
+<ul><li>Agree on the plan, depth, time and turning point.</li><li>Go through your signals, even the obvious ones.</li><li>Check each other’s equipment the way you were trained to.</li><li>Agree what you’ll do if you’re separated.</li><li>Anyone can end the dive at any time, for any reason, with no discussion.</li></ul>
+<p>Start with an easy, shallow dive with a guide. Stay within your training, follow your center’s advice, and see a doctor about anything medical. This page isn’t dive training.</p>
+<h2>Sharing the trip as well</h2>
+<p>Dive trips are easy to split: rooms, car, boat days. Meet above water first, and take the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a> for the hours when you’re dry.</p>''',
+ [('Can I go on a dive trip alone?', 'Yes. Dive centers and liveaboards pair solo divers all the time. Contact them first with your certification, number of dives and most recent dive, so they can match you well.'),
+  ('How do I know if a dive buddy is any good?', 'Listen for honesty about recent experience and when they last called off a dive. Then do an easy, guided dive together before anything deeper.')],
+ ('Your dates, your level, your reef. Find someone to go down with.', 'Find a dive buddy free')),
+
+('road-trip-buddy', 'Find a Road Trip Buddy: Share the Drive and the Cost', 'Find a road trip buddy',
+ 'Where to look, what to ask about driving, and a safe first leg.',
+ 'How to find a road trip buddy or partner: where to look, what to ask before you share a car, how to split costs, and how to try a short drive first.',
+ 'road', '''
+<p class="lead">A road trip alone is lovely for two days. Then you’re paying for all the gas, eating a sandwich at a pump, with nobody to say “look at that” to.</p>
+<h2>Be exact about the trip</h2>
+<p>Write one line that somebody could say yes to:</p>
+<ul><li>“Denver to Moab and back, 8 to 14 May. My car, two of us, cheap motels and one splurge. Looking for someone who can drive.”</li></ul>
+<p>Say whose car it is, whether you need another driver, and what you expect each person to pay.</p>
+<h2>Where to look</h2>
+<ul><li>Friends of friends, with the exact line above.</li><li>Clubs that travel anyway: climbing, hiking, photography, surfing.</li><li>Hostel noticeboards and ride-share groups, for one leg at a time.</li><li><a href="../travel-buddy-apps/">Travel buddy apps</a>, where you can see who’s going the same way.</li></ul>
+<h2>Seven things to ask</h2>
+<ol><li>How long have you had your license? Any trouble with it?</li><li>How many hours a day do you like to drive?</li><li>Are you all right driving at night, in rain, in mountains?</li><li>Music, podcasts or quiet?</li><li>Smoking, vaping or eating in the car?</li><li>Do you mind stopping for photos, or do you want to get there?</li><li>What do we do if one of us wants out halfway?</li></ol>
+<h2>Sort out the car</h2>
+<ul><li><strong>Insurance.</strong> Every driver must be covered, whether it’s your policy or the rental contract. Check, don’t assume.</li><li><strong>Damage and tickets.</strong> Agree that whoever’s driving pays their own fines, and how you’ll split an excess.</li><li><strong>Fuel.</strong> Use the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>, and decide whether the car’s owner pays less.</li></ul>
+<h2>Meet, then drive a short leg</h2>
+<p>Meet in a public place. Look at each other’s license. Send a photo of the number plate and the route to someone at home. Then make the first day short, and stay somewhere with a train or bus station, so either of you can stop there without a drama. Keep your phone charged and your own bag where you can reach it.</p>
+<p>Once you’re off, you’ll want <a href="../road-trip-questions/">road trip questions</a> and <a href="../road-trip-games/">bingo</a>.</p>''',
+ [('How do I find someone to go on a road trip with?', 'Post one exact line with the route, dates, whose car it is and the likely cost. Try friends of friends and clubs first, then travel buddy apps and ride-share groups.'),
+  ('How should you split road trip costs?', 'Divide fuel, tolls, parking and any rental evenly. If it’s one person’s own car, many groups let them pay less for fuel to allow for wear.')],
+ ('Say where you’re driving. Someone needs to go that way.', 'Find a road trip buddy')),
+
+('hostel-etiquette', 'Hostel Etiquette: 15 Dorm Rules Nobody Tells You', 'Hostel etiquette',
+ 'Alarms, lights, snoring and showers: how to be the one people like.',
+ 'Hostel etiquette for first-timers: fifteen dorm rules on lights, alarms, snoring, showers and kitchens, plus how to deal with someone who breaks them.',
+ 'city', '''
+<p class="lead">There’s one rule: other people are asleep. The other fifteen are just that one, in more detail.</p>
+<h2>In the dorm</h2>
+<ol><li><strong>Pack the night before an early start.</strong> Nobody should hear your zip at 5 a.m.</li><li><strong>One alarm, on vibrate.</strong> Not six. Turn it off and get up.</li><li><strong>After ten, use a small light,</strong> not the big one.</li><li><strong>No plastic bags at night.</strong> They’re the loudest thing ever made.</li><li><strong>Take calls outside.</strong> All of them, including the quick ones.</li><li><strong>Headphones,</strong> always, and check they’re really connected.</li><li><strong>Keep your things on your own bunk or in your locker.</strong> The floor belongs to everyone.</li><li><strong>Don’t sit on someone else’s bed</strong> unless they ask you to.</li><li><strong>Get changed in the bathroom</strong> or under a towel. Be quick and casual, and look somewhere else when others do.</li><li><strong>No sex in the dorm.</strong> Everyone can hear. Everyone.</li></ol>
+<h2>In the bathroom and kitchen</h2>
+<ol start="11"><li><strong>Short showers at busy times.</strong> Take everything in with you, wear sandals, and leave it as you’d like to find it.</li><li><strong>Wash up straight after you eat.</strong> Not after your show.</li><li><strong>Label your food,</strong> and don’t touch what isn’t yours. Someone was looking forward to that yogurt.</li></ol>
+<h2>With people</h2>
+<ol start="14"><li><strong>Say hello when you walk in.</strong> It’s the whole trick to making friends there.</li><li><strong>Headphones on means not now.</strong> So does a drawn curtain.</li></ol>
+<h2>If you snore</h2>
+<p>You can’t help it, but you can warn people, take a bottom bunk in a corner, and keep a few spare earplugs to hand out. It turns a villain into a hero.</p>
+<h2>If someone else is the problem</h2>
+<p>Say it once, quietly and kindly: “Sorry, would you mind doing that outside?” Most people are embarrassed and stop. If they don’t, tell reception, and ask to change rooms. If anyone makes you feel unsafe, don’t negotiate. Go straight to the staff.</p>
+<h2>Look after your stuff</h2>
+<p>Bring a padlock, use the locker, and sleep with your passport, phone and cards close by. Most people are lovely, and one isn’t.</p>
+<p>First time? Read <a href="../first-solo-trip/">your first solo trip</a> and <a href="../make-friends-while-traveling/">how to make friends while traveling</a>.</p>''',
+ [('What should you not do in a hostel dorm?', 'Don’t turn on the main light at night, set several alarms, pack noisily at dawn, take calls in the room or spread your things over the floor.'),
+  ('Do people change clothes in hostel dorms?', 'Mostly in the bathroom, or quickly under a towel. In shared rooms, be discreet and give others the same privacy.')],
+ ('Meet the people before the dorm does.', 'Meet travelers free')),
+
+('solo-travel-packing-list', 'Solo Travel Packing List: What You Need When It’s Just You', 'Solo travel packing list',
+ 'When nobody else has a spare charger. Tick it off or print it.',
+ 'A printable solo travel packing list: the backups you need when nobody else has a spare, what to carry, what to leave behind, and what to save on your phone.',
+ 'plane', '''
+<p class="lead">When you travel with friends, somebody always has a plug adapter. Alone, you’re that somebody. So bring fewer clothes and more backups.</p>''' + SOLO_PACK + '''
+<h2>The test: can you carry it up the stairs?</h2>
+<p>Nobody’s going to watch your suitcase while you buy a ticket, or take the other end on the steps. Pack, then walk round the block with all of it. If you’re annoyed by the end, take three things out.</p>
+<h2>Split your money</h2>
+<p>Put one card and some cash in your wallet, and another card and some cash somewhere else completely. If you lose one, it’s a bad morning. If you lose both, it’s a bad trip.</p>
+<h2>Leave these at home</h2>
+<ul><li>Jewelry you’d cry over.</li><li>“Just in case” shoes.</li><li>Full-size bottles. They sell shampoo there.</li><li>A towel, if you’ve checked that your place has them.</li><li>Clothes you don’t wear at home. You won’t wear them there either.</li></ul>
+<h2>Women, men, anyone</h2>
+<p>The list is the same, plus your own basics. Pack enough period products or contact lenses for the first week, because your brand may not be there. Check how people dress where you’re going, and bring one thing that covers shoulders and knees for religious places.</p>
+<h2>Check the rules</h2>
+<p>Airlines differ on bag sizes, power banks and liquids, and some countries restrict ordinary medicines. Check your airline and the official advice for your destination before you zip up.</p>
+<p>Going with others? Use the <a href="../group-trip-packing-list/">group packing list</a>, so you don’t bring six first aid kits.</p>''',
+ [('What should I pack for my first solo trip?', 'One bag you can carry easily, about five days of clothes, a second bank card kept separately, a power bank, your medicine, and your first address saved offline.'),
+  ('Is one bag enough for solo travel?', 'For most trips, yes. Pack for five days and do laundry. A bag you can lift on your own makes stairs, trains and small rooms much easier.')],
+ ('Packed for one. Want company when you get there?', 'Meet travelers free')),
+
+('flying-alone-first-time', 'Flying Alone for the First Time: A Calm Step-by-Step', 'Flying alone for the first time',
+ 'What happens, in order, from your front door to the other end.',
+ 'Flying alone for the first time? What happens at the airport step by step, what to have ready, how to handle connections and delays, and tips for nerves.',
+ 'plane', '''
+<p class="lead">An airport is just a series of queues in a fixed order. Nobody can tell it’s your first time, and staff answer the same questions all day. Here’s the order.</p>
+<h2>The day before</h2>
+<ul><li>Check in on the airline’s app or website, and save your boarding pass offline.</li><li>Check the bag sizes on <strong>your</strong> ticket. Cheap fares often don’t include a big cabin bag, and paying at the gate costs more.</li><li>Put liquids, chargers, medicine and documents where you can reach them.</li><li>Check which terminal, and how long it takes to get there.</li></ul>
+<h2>At the airport, in order</h2>
+<ol><li><strong>Arrive.</strong> Airlines often suggest about two hours before a short flight and three before a long one. Yours will say.</li><li><strong>Bag drop,</strong> only if you’re checking a bag. Keep the little sticker they give you. That’s how they find it.</li><li><strong>Security.</strong> Have your boarding pass ready and empty your pockets into your coat. Do whatever the person in front does.</li><li><strong>Passport control,</strong> on many international trips.</li><li><strong>Find your gate</strong> before you eat. Look at the screens, because gates change.</li><li><strong>Be at the gate by the boarding time,</strong> not the departure time. The doors close earlier.</li></ol>
+<h2>On the plane</h2>
+<p>Find your seat, put the big bag above you, and keep what you need under the seat in front. If someone’s in your seat, say “I think I’m in 14A” and show them. Your ears may pop going up and down. Swallowing or chewing gum helps.</p>
+<h2>If you have a connection</h2>
+<ul><li>Ask at bag drop: “Will my bag go all the way through?”</li><li>When you land, follow the signs for connections or transfers, not the exit, unless you’ve been told to collect your bag.</li><li>If you’re going to miss it and it’s one booking, go to the airline’s desk. They’ll normally rebook you. Separate tickets are your own risk.</li></ul>
+<h2>If it’s delayed or canceled</h2>
+<p>Stay near the gate, open the airline’s app, and join the queue at the desk while you call them as well. Ask two things: “When’s the next one with a seat?” and “What are you providing?” Depending on where you’re flying, you may be owed food, a hotel or money. Keep receipts.</p>
+<h2>If you’re nervous</h2>
+<p>Tell the crew when you board. They’re good at this. Bumps feel worse than they are, and pilots expect them. Have something absorbing ready, and breathe out for longer than you breathe in.</p>
+<h2>Arriving on your own</h2>
+<p>Know how you’re getting from the airport to your bed before you leave home. Use the official taxi line, a booked transfer or the train, and ignore people offering rides inside the building. Message someone to say you’ve landed. Then you’ve done it, and next time you won’t think about it at all.</p>''',
+ [('How early should I get to the airport for my first flight?', 'Follow your airline’s advice, which is often about two hours before a short flight and three before a long one. Add a little extra the first time so you’re not rushing.'),
+  ('Can I ask for help at the airport?', 'Yes. Ask airline staff at bag drop or the gate anything you like. If you need assistance because of a disability or health condition, arrange it with the airline before you travel.')],
+ ('Flying alone doesn’t mean arriving to nobody.', 'Meet travelers free')),
+
+('solo-spring-break', 'Solo Spring Break: Trip Ideas When Friends Can’t Come', 'Solo spring break',
+ 'Seven trips that work for one, on a student budget, and how to find company.',
+ 'Solo spring break trip ideas for adults 18 and over: seven trips that work well for one, how to keep it cheap, stay safe, and find people to join.',
+ 'beach', '''
+<p class="lead">Your roommates are going home, going broke or going somewhere you’d hate. You’ve still got a week. A solo spring break doesn’t have to mean sitting alone at a loud resort. In fact, please don’t do that one.</p>
+<h2>Seven that work for one</h2>
+<ol><li><strong>Volunteer week.</strong> Trail work, building or conservation. A bunk, a group and a reason to be there. Often the cheapest of the lot.</li><li><strong>Surf or dive camp.</strong> Everyone turns up knowing nobody and falls off together.</li><li><strong>One city, one hostel.</strong> Choose a place with a nightly dinner or events. Five nights, no moving about.</li><li><strong>A long train ride.</strong> Get off twice. Read, look out of the window, talk in the café car.</li><li><strong>National park base.</strong> Stay in one town and join guided hikes. Check the weather, because it can still be winter in March.</li><li><strong>Visit three friends in three cities.</strong> Free beds, local guides, no planning.</li><li><strong>Join someone’s road trip.</strong> There’s always a car with an empty seat. Here’s <a href="../road-trip-buddy/">how to find one</a>.</li></ol>
+<h2>Keep it cheap</h2>
+<ul><li>Travel midweek, and avoid the famous party towns. Prices jump in the busiest weeks.</li><li>Pay for one good thing and make the rest free.</li><li>Eat your big meal at lunch.</li><li>Check the age rules. Many hotels and car rental firms have a minimum age or charge extra under 25.</li></ul>
+<p>Put your numbers in the <a href="../group-trip-budget-template/">budget calculator</a> with one person, then with two. You’ll see what a buddy is worth.</p>
+<h2>Stay in charge of your night</h2>
+<ul><li>Keep your drink with you, and stop before you need to.</li><li>Have your way home sorted before you go out.</li><li>Share your location with one friend, and agree when you’ll check in.</li><li>If a new group wants to go somewhere else, you can say no and see them tomorrow.</li></ul>
+<h2>Find people before you go</h2>
+<p>Ask in your college’s outdoor or travel club, or post your week on a travel buddy app. RoamMate is for people 18 and over, and you can’t be messaged unless you’ve both said yes. Meet in public, book your own bed, and read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
+ [('Where should I go for spring break by myself?', 'Somewhere with a built-in group: a volunteer week, a surf or dive camp, or a sociable hostel in a walkable city. Party resorts are the hardest places to be alone.'),
+  ('Is a solo spring break sad?', 'Only if you copy a group trip without the group. Choose something you’d want to do anyway, where other people come alone too.')],
+ ('Same week off, same idea. Find out who else is going.', 'Find spring break company')),
+]
