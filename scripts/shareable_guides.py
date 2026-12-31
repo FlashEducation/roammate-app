@@ -1,0 +1,169 @@
+"""Guides built around something to use and pass on. Same shape as more_guides.py."""
+
+QUIZ = '''
+<form class="tool" id="tool" aria-label="Travel compatibility quiz">
+ <p id="hello" hidden></p>
+ <div id="qs"></div>
+ <button type="submit" class="btn dark">See my result</button>
+ <p id="miss" role="alert"></p>
+ <div id="out" tabindex="-1" hidden></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);
+// Question, short name, answers from one end to the other, how much a difference matters.
+const Q=[['What time does a good day start?','Mornings',['Up before the sun','Around nine','When I wake up'],1],
+['How much do you plan?','Planning',['Every day has a plan','One thing a day','I decide on the day'],2],
+['How do you like to spend?','Budget',['As little as I can','Somewhere in the middle','It’s a holiday, treat myself'],3],
+['Where do you want to sleep?','Rooms',['A dorm is fine','Sharing a room is fine','I need my own room'],2],
+['What’s dinner?','Food',['Street food and snacks','A good local place','A table I booked weeks ago'],1],
+['And after dinner?','Evenings',['Bed','A drink or a walk','Out until late'],2],
+['How much walking is too much?','Pace',['There’s no such thing','A few hours is plenty','I’d rather take a taxi'],2],
+['How much time together?','Time together',['All day, every day','Meals and some days','Mostly do our own thing'],2]];
+const TALK={Mornings:'Agree that whoever is up first goes out alone and you meet at a set time.',Planning:'Let the planner book the big things and leave every other afternoon open.',Budget:'Say a daily number out loud before you book anything. This one ends trips.',Rooms:'Price separate rooms now, so nobody feels trapped later.',Food:'Pick one special dinner together and keep the rest cheap and flexible.',Evenings:'Agree that going home early, or staying out, never needs a reason.',Pace:'Choose one big walk together and split up on the other days.','Time together':'Plan your days apart in advance, so they don’t feel like a falling-out.'};
+const m=/^#with=([012]{8})$/.exec(location.hash),them=m&&[...m[1]].map(Number);
+if(them){$('hello').hidden=false;$('hello').append(el('strong',{textContent:'Someone wants to know if you’d travel well together.'}),' Answer the eight questions and you’ll see how you match.')}
+Q.forEach(([q,,a],i)=>{const f=el('fieldset',{className:'q'});f.append(el('legend',{textContent:(i+1)+'. '+q}));a.forEach((t,v)=>{const l=el('label');l.append(el('input',{type:'radio',name:'q'+i,value:v}),el('span',{textContent:t}));f.append(l)});$('qs').append(f)});
+const kind=a=>{const fast=a[0]+a[6]<=1,plan=a[1]===0||(a[1]===1&&a[4]===2);
+ return fast?(plan?['The Expedition Leader','You’re up early, you’ve got the tickets, and you’ve already found the good viewpoint. You travel best with people who are happy to follow a plan.']:['The Free Runner','You’ll walk all day, and you’ll work out where on the way. You travel best with people who don’t need to know what’s next.'])
+ :(plan?['The Unhurried Planner','You like things booked and you like them calm. You travel best with people who’d rather do one thing well than five things fast.']:['The Wanderer','No alarm, no list, one very long lunch. You travel best with people who can sit still.'])};
+$('tool').onsubmit=e=>{e.preventDefault();const a=Q.map((_,i)=>{const c=document.querySelector('[name=q'+i+']:checked');return c?+c.value:-1});
+ const gap=a.indexOf(-1);if(gap>=0){$('miss').textContent='Question '+(gap+1)+' still needs an answer.';document.querySelector('[name=q'+gap+']').focus();return}$('miss').textContent='';
+ const out=$('out'),k=kind(a),link='https://roamsquad.app/travel-compatibility-quiz/#with='+a.join('');out.hidden=false;out.replaceChildren();
+ if(them){const top=Q.reduce((s,q)=>s+q[3]*4,0),off=Q.reduce((s,q,i)=>s+q[3]*(a[i]-them[i])**2,0),pct=Math.round(100-100*off/top);
+  const far=Q.filter((_,i)=>Math.abs(a[i]-them[i])===2),same=Q.filter((_,i)=>a[i]===them[i]);
+  out.append(el('strong',{className:'big',textContent:pct+'% travel match'}),el('p',{textContent:pct>=80?'Book something. You want very nearly the same trip.':pct>=55?'This works, as long as you talk first.':'Try a weekend before you try two weeks.'}));
+  if(same.length)out.append(el('p',{textContent:'You agree on: '+same.map(q=>q[1].toLowerCase()).join(', ')+'.'}));
+  if(far.length){out.append(el('h3',{textContent:'Talk about this before you book'}));const u=el('ul');far.forEach(q=>{const l=el('li');l.append(el('strong',{textContent:q[1]+'. '}),TALK[q[1]]);u.append(l)});out.append(u)}
+  out.append(el('p',{textContent:'And you, on your own: '+k[0]+'. '+k[1]}))}
+ else out.append(el('strong',{className:'big',textContent:k[0]}),el('p',{textContent:k[1]}));
+ const say=el('p',{role:'status'}),row=el('p',{className:'acts'}),text='I got '+k[0]+'. Would we travel well together? Take the quiz and find out:';
+ out.append(el('h3',{textContent:them?'Try it with someone else':'Now see who you match'}),el('p',{textContent:'Send your answers to a friend. When they finish, they’ll see your match and what to talk about first.'}));
+ const wa=el('a',{className:'btn dark',textContent:'Send on WhatsApp',href:'https://wa.me/?text='+encodeURIComponent(text+' '+link),target:'_blank',rel:'noopener'});
+ const cp=el('button',{type:'button',className:'btn plain',textContent:'Copy my link'});cp.onclick=async()=>{try{await navigator.clipboard.writeText(link);say.textContent='Copied. Paste it to a friend.'}catch{say.textContent=link}};
+ row.append(wa,cp);if(navigator.share&&matchMedia('(pointer:coarse)').matches){const s=el('button',{type:'button',className:'btn plain',textContent:'Share'});s.onclick=()=>navigator.share({text,url:link}).catch(()=>{});row.append(s)}
+ out.append(row,say);out.focus({preventScroll:true});out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+}
+</script>'''
+
+GAS = '''
+<form class="tool" id="tool" aria-label="Road trip gas split calculator">
+ <div class="pair"><div><label for="unit">Units</label><select id="unit"><option value="us">Miles, MPG, gallons</option><option value="km">Kilometers, L/100 km, liters</option></select></div><div><label for="people">People in the car</label><input id="people" type="number" min="1" max="20" value="4" inputmode="numeric"></div>
+ <div><label for="dist" id="ldist"></label><input id="dist" type="number" min="0" step="any" value="350" inputmode="decimal"></div><div><label for="eff" id="leff"></label><input id="eff" type="number" min="0" step="any" value="28" inputmode="decimal"></div>
+ <div><label for="price" id="lprice"></label><input id="price" type="number" min="0" step="any" value="3.50" inputmode="decimal"></div><div><label for="tolls">Tolls and parking</label><input id="tolls" type="number" min="0" step="any" value="40" inputmode="decimal"></div>
+ <div><label for="car">Rental car, if any</label><input id="car" type="number" min="0" step="any" value="0" inputmode="decimal"></div></div>
+ <label class="tick"><input type="checkbox" id="back" checked> Drive there and back</label>
+ <label class="tick"><input type="checkbox" id="free"> The driver doesn’t pay for gas</label>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),v=i=>Math.max(0,+$(i).value||0),f=x=>x.toFixed(2);
+function label(){const k=$('unit').value==='km';$('ldist').textContent=k?'One-way distance, km':'One-way distance, miles';$('leff').textContent=k?'Fuel use, L/100 km':'Fuel economy, MPG';$('lprice').textContent=k?'Fuel price per liter':'Gas price per gallon'}
+function show(){const k=$('unit').value==='km',p=Math.min(20,Math.max(1,Math.floor(+$('people').value)||1)),d=v('dist')*($('back').checked?2:1),e=v('eff'),out=$('out');
+ if(!e){out.textContent='Add how much fuel your car uses.';return}
+ const used=k?d*e/100:d/e,fuel=used*v('price'),other=v('tolls')+v('car'),free=$('free').checked&&p>1,rider=(free?fuel/(p-1):fuel/p)+other/p,driver=(free?0:fuel/p)+other/p;
+ out.replaceChildren(el('strong',{textContent:free?`Each passenger pays ${f(rider)}, the driver pays ${f(driver)}`:`Each person pays ${f(rider)}`}),el('p',{textContent:`${Math.round(d).toLocaleString('en-US')} ${k?'km':'miles'}, about ${used.toFixed(1)} ${k?'liters':'gallons'}. Gas ${f(fuel)}, everything ${f(fuel+other)}.`}))}
+$('unit').onchange=()=>{const k=$('unit').value==='km';$('dist').value=k?560:350;$('eff').value=k?7.5:28;$('price').value=k?1.7:3.5;label();show()};
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();label();show();
+}
+</script>'''
+
+NAMES = {
+    'Funny': ['We Should Do This More Often', 'Someone Has the Tickets, Right?', 'Lost but Making Good Time', 'The Group Chat Finally Happened', 'Who Booked This?', 'Ten Minutes Away (We’re Not)', 'Sorry, I Was in the Shower', 'Budget Airline Survivors', 'Carry-On Only', 'Snacks Before Sights'],
+    'Beach': ['Vitamin Sea Committee', 'Sand in Everything', 'High Tide, Low Effort', 'SPF 50 and Friends', 'The Salty Ones', 'Out of Office, In the Water', 'Shell Company', 'Tan Lines and Deadlines'],
+    'Road trip': ['Are We There Yet?', 'Shotgun Was Taken', 'One More Gas Station', 'The Aux Cord Dispute', 'Wrong Turn Club', 'Windows Down', 'Miles and Miles of Snacks', 'Recalculating'],
+    'Hiking and camping': ['It’s Just Over This Ridge', 'Blister Sisters and Misters', 'Peak Performance', 'Tents Situation', 'Trail Mixed Emotions', 'False Summit Society', 'Happy Campers, Mostly', 'Switchback Street Boys'],
+    'Ski': ['Apres Before Ski', 'Powder Hungry', 'Pizza, French Fries', 'Last Run, We Promise', 'Chairlift Confessions', 'Slope Dopes', 'Snow Plans', 'Black Diamond, Blue Knees'],
+    'Girls’ trip': ['Main Characters Only', 'No Boys, One Itinerary', 'Getting Ready for Two Hours', 'The Outfit Meeting', 'Brunch Then Decisions', 'What Happens in the Chat', 'Matching Hats Optional', 'She Has the Passports'],
+    'With your destination': ['{place} or Bust', 'Meet Me in {place}', '{place} Has No Idea', 'Ready for {place}, Packed Nothing', 'Out of Office, In {place}', 'The {place} Situation'],
+}
+NAME_LISTS = ''.join(f'<h3>{k}</h3><ul class="names" data-kind="{k}">' + ''.join(f'<li>{n.replace("{place}", "Lisbon")}</li>' for n in v) + '</ul>' for k, v in NAMES.items())
+NAMER = '''
+<form class="tool" id="tool" aria-label="Group trip name generator">
+ <div class="pair"><div><label for="place">Where are you going?</label><input id="place" value="Lisbon" autocomplete="off" maxlength="40"></div><div><label for="kind">Kind of trip</label><select id="kind"><option>Any</option>''' + ''.join(f'<option>{k}</option>' for k in NAMES) + '''</select></div></div>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="submit" class="btn dark">Another one</button><button type="button" class="btn plain" id="copy">Copy</button></p><p id="said" role="status"></p>
+</form>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const $=i=>document.getElementById(i),own=['{place} or Bust','Meet Me in {place}','{place} Has No Idea','Ready for {place}, Packed Nothing','Out of Office, In {place}','The {place} Situation'];
+const lists=[...document.querySelectorAll('.names')],last=lists.find(l=>l.dataset.kind==='With your destination');let now='';
+const fill=()=>{const p=$('place').value.trim()||'Lisbon';[...last.children].forEach((l,i)=>l.textContent=own[i].split('{place}').join(p))};
+const pick=()=>{fill();const k=$('kind').value,all=lists.filter(l=>k==='Any'||l.dataset.kind===k).flatMap(l=>[...l.children].map(x=>x.textContent)).filter(x=>x!==now);now=all[Math.floor(Math.random()*all.length)];$('out').replaceChildren(Object.assign(document.createElement('strong'),{className:'big',textContent:now}));$('said').textContent=''};
+$('tool').onsubmit=e=>{e.preventDefault();pick()};$('kind').onchange=pick;$('place').oninput=fill;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(now);$('said').textContent='Copied.'}catch{$('said').textContent=now}};pick();
+});
+</script>'''
+
+SHAREABLE = [
+('travel-compatibility-quiz', 'Travel Compatibility Quiz: Would You Travel Well Together?', 'Travel compatibility quiz',
+ 'Eight questions. Send your answers to a friend and see how well you’d travel together.',
+ 'A free travel compatibility quiz. Answer eight questions, send your link to a friend or travel buddy, and see your match and what to talk about first.',
+ 'santorini', '''
+<p class="lead">You can love someone and still not want to share a rental car with them. Eight questions, about a minute. Then send your link and find out before you book. No sign-up, and we don’t save your answers.</p>''' + QUIZ + '''
+<h2>What actually makes people compatible on a trip</h2>
+<p>It’s rarely shared interests. It’s money, pace and sleep. Two people who like completely different museums will be fine if they both want to spend the same and leave at the same time. That’s why budget counts most in your score.</p>
+<h2>What your score means</h2>
+<ul><li><strong>80% and up.</strong> You want nearly the same trip. Agree on dates and go.</li><li><strong>55 to 79%.</strong> Normal for friends. Sort out the one or two big differences before you book.</li><li><strong>Under 55%.</strong> Not a no. Try a weekend, book separate rooms, and plan time apart.</li></ul>
+<p>It’s a conversation starter and not a science. A low score you’ve talked about beats a high one you haven’t.</p>
+<h2>How the score works</h2>
+<p>Each question has three answers in order. The further apart two people are, the more it takes off, and budget weighs more than breakfast time. Your answers travel inside the link you send, so only share it with people you’re happy to show them to.</p>
+<h2>Haven’t got anyone to send it to?</h2>
+<p>Start with <a href="../no-one-to-travel-with/">what to do when there’s no one to travel with</a>, or read <a href="../find-a-travel-buddy/">how to find a travel buddy</a>.</p>''',
+ [('How do you know if you’re compatible with a travel partner?', 'Compare budget, pace, sleep and how much time you want together. If you’re close on those, different interests rarely matter. A short first trip tells you the rest.'),
+  ('What if we get a low score?', 'Talk through the biggest differences the quiz lists, then try a weekend with separate rooms before committing to a longer trip.')],
+ ('Know how you travel? Meet people who travel the same way.', 'Find your match free')),
+
+('road-trip-gas-split-calculator', 'Road Trip Gas Split Calculator: Cost per Person', 'Road trip gas split calculator',
+ 'Distance, fuel and people in. What each person owes out.',
+ 'Split gas on a road trip. Enter distance, MPG or L/100 km, gas price, tolls and people, and see what each person pays, with or without the driver.',
+ 'canal', '''
+<p class="lead">Put in the drive and the car, and get what each person owes. It works in miles or kilometers. The prices are only examples, so use what your pump says.</p>''' + GAS + '''
+<h2>How to split gas fairly</h2>
+<ul><li><strong>Rental car.</strong> Split everything evenly: car, gas, tolls, parking. Nobody’s car is wearing out.</li><li><strong>Someone’s own car.</strong> Many groups let the driver off the gas, because tires, servicing and the driving aren’t free. Tick the box above to see it.</li><li><strong>Someone joins halfway.</strong> Work out the two legs separately, with the people who were in the car for each.</li></ul>
+<h2>The sum, if you want to do it yourself</h2>
+<p>In miles: distance divided by MPG, times the price per gallon, divided by the number of people. In kilometers: distance times L/100 km, divided by 100, times the price per liter, divided by the number of people.</p>
+<h2>Leave some room</h2>
+<p>A full car with bags on the roof uses more than the number in the brochure, and so do mountains and air conditioning. Add about 10%, plus whatever you’ll spend getting lost.</p>
+<h2>Is it cheaper than the train?</h2>
+<p>For one person, often not. With three or four, usually. An empty seat is the most expensive thing in the car, so if you’re two, think about <a href="../organize-a-group-trip/">finding two more</a>. For everything else on the trip, use the <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
+ [('Should the driver pay for gas?', 'It’s up to the group. In a rental, splitting evenly is simplest. If it’s the driver’s own car, many groups cover the driver’s share of gas to make up for wear and the driving.'),
+  ('How do I work out gas cost per person?', 'Divide the distance by your MPG, multiply by the price of a gallon, then divide by the number of people paying.')],
+ ('Got a spare seat? Fill it and everyone pays less.', 'Post your road trip free')),
+
+('group-trip-names', 'Group Trip Names: Funny Ideas for Your Travel Group Chat', 'Group trip names',
+ 'Funny names for the group chat, by kind of trip, with a generator.',
+ 'Funny group trip names for your travel group chat: beach, road trip, hiking, ski and girls’ trip ideas, plus a generator that uses your destination.',
+ 'sunset', '''
+<p class="lead">A trip isn’t real until the group chat has a name. Type in where you’re going and keep pressing until somebody laughs.</p>''' + NAMER + '''
+<h2>Every name, by kind of trip</h2>''' + NAME_LISTS + '''
+<h2>How to come up with your own</h2>
+<ul><li>Use the thing that already went wrong. It’ll be funnier in ten years than any pun.</li><li>Use the one friend who’s always late. They know.</li><li>Keep it under about 25 letters, or your phone will cut it off.</li></ul>
+<h2>Now give the chat something to do</h2>
+<p>Named chats still die if nobody picks a date. Post a plan with the <a href="../group-trip-itinerary-template/">itinerary template</a>, or find out who should share a room with the <a href="../travel-compatibility-quiz/">compatibility quiz</a>.</p>''',
+ [('What’s a good name for a travel group chat?', 'Something short that only your group finds funny: an in-joke, your destination, or the person who’s always late. Under about 25 letters fits on most phone screens.'),
+  ('How do I name a trip for a WhatsApp group?', 'Open the group’s info, tap the name and type the new one. Depending on the group’s settings, only admins may be able to change it.')],
+ ('Great name. Still need people? Post the trip and choose who joins.', 'Post your trip free')),
+
+('no-one-to-travel-with', 'No One to Travel With? What to Do Instead of Waiting', 'No one to travel with?',
+ 'Friends broke, busy or not interested? Five ways to go anyway.',
+ 'No one to travel with? Why it’s so common, five ways to go anyway, how to ask people so they answer, and how to find company without a big tour.',
+ 'mountains', '''
+<p class="lead">You’ve got the days off and the tabs open. Everyone else has a wedding, a baby or no money. It isn’t about you. Getting several adults free, solvent and keen in the same week is just hard. Here’s how to go anyway.</p>
+<h2>First, ask in a way people can answer</h2>
+<p>“We should go somewhere” gets a heart and nothing else. Try this:</p>
+<ul><li>“I’m going to Porto, 9 to 13 May, about 80 a day. I’m booking on Sunday. Want in?”</li></ul>
+<p>It has a place, dates, a price and a deadline. Some people will say no. Good, now you know, and you’re still going.</p>
+<h2>Five ways to go anyway</h2>
+<ol><li><strong>Go alone, somewhere easy.</strong> Three or four nights in a walkable city. Book something for the first evening, because that’s when it feels strangest.</li><li><strong>Go alone to something with people in it.</strong> A course, a retreat, a guided walk. You travel solo and eat with others.</li><li><strong>Join a small tour.</strong> More expensive, and someone else has done the planning.</li><li><strong>Join another traveler’s trip.</strong> Plenty of people have a plan and an empty seat. See <a href="../group-trips-for-solo-travelers/">group trips for solo travelers</a>.</li><li><strong>Find one person.</strong> You don’t need a group. One travel buddy with the same dates is enough.</li></ol>
+<h2>Widen who you’re asking</h2>
+<p>Your closest friends are about five people. The friend of a friend who also has nobody to go with isn’t in that chat. Post your dates where more people can see them, and ask friends to pass it on. Then check you’d get along with the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a>.</p>
+<h2>If the lonely part worries you</h2>
+<p>The evenings are the hard bit, so plan those and leave the days open. A food tour, a class or a hostel dinner on night one helps. So does telling one person at home about your day. If you’ve been feeling low for a while, a trip may be lovely and still not fix it. Talk to someone you trust as well.</p>
+<h2>Don’t wait for next year</h2>
+<p>Next year they’ll be busy too. Pick the dates, then see who turns up. If you meet people online, go through the <a href="../travel-buddy-safety/">safety checklist</a> first.</p>''',
+ [('Is it normal to have no one to travel with?', 'Yes, very. Work, money and family rarely line up between friends. Many people travel alone, join a group or meet a travel buddy for exactly this reason.'),
+  ('How do I find someone to travel with?', 'Fix your dates, place and budget first, then share them widely: friends of friends, clubs, travel communities and travel buddy apps. Have a video call before you agree to anything.')],
+ ('You’re not the only one with the tabs open. See who else wants to go.', 'Find someone to go with')),
+]

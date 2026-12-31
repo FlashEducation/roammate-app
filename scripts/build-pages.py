@@ -3,6 +3,7 @@
 import html, json, pathlib, re
 
 from more_guides import MORE
+from shareable_guides import SHAREABLE
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
 SITE = 'https://roamsquad.app/'
@@ -151,22 +152,22 @@ ACTIONS = {
     'travel-buddy-safety': ('On RoamMate, nobody can message you until you’ve both said yes.', 'Create a free profile'),
 }
 
-PAGES += [g[:8] for g in MORE]
-ACTIONS.update({g[0]: g[8] for g in MORE})
+PAGES += [g[:8] for g in MORE + SHAREABLE]
+ACTIONS.update({g[0]: g[8] for g in MORE + SHAREABLE})
 
 # How the list of all guides is grouped, and which guides point to one another.
 GROUPS = [
-    ('Find people to travel with', ['find-a-travel-buddy', 'group-trips-for-solo-travelers', 'travel-with-strangers', 'make-friends-while-traveling', 'group-trips-in-your-30s-and-40s', 'solo-travel-groups-for-women', 'travel-buddy-safety']),
-    ('Free tools for planning together', ['group-trip-itinerary-template', 'group-trip-budget-template', 'split-trip-costs', 'group-trip-packing-list', 'organize-a-group-trip']),
+    ('Find people to travel with', ['find-a-travel-buddy', 'no-one-to-travel-with', 'travel-compatibility-quiz', 'group-trips-for-solo-travelers', 'travel-with-strangers', 'make-friends-while-traveling', 'group-trips-in-your-30s-and-40s', 'solo-travel-groups-for-women', 'travel-buddy-safety']),
+    ('Free tools for planning together', ['group-trip-itinerary-template', 'group-trip-budget-template', 'split-trip-costs', 'road-trip-gas-split-calculator', 'group-trip-packing-list', 'group-trip-names', 'organize-a-group-trip']),
     ('Where to go', ['travel-buddy-for-japan', 'travel-buddy-for-thailand', 'travel-buddy-for-portugal']),
 ]
-FEATURED = ['find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template', 'split-trip-costs']
+FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 BY_SLUG = {p[0]: p for p in PAGES}
 assert sorted(BY_SLUG) == sorted(x for _, g in GROUPS for x in g), 'every guide belongs to one group'
 
 def card(slug, up):
     p = BY_SLUG[slug]
-    return f'<a class="g" href="{up}{slug}/"><img src="{up}img/{p[5]}.jpg" alt="" loading="lazy" width="400" height="260"><b>{p[2]}</b><span>{p[3]}</span></a>'
+    return f'<a class="g" href="{up}{slug}/"><img src="{up}img/small/{p[5]}.jpg" alt="" loading="lazy" width="400" height="260"><b>{p[2]}</b><span>{p[3]}</span></a>'
 
 def related(slug):
     group = next(g for _, g in GROUPS if slug in g)
@@ -269,3 +270,8 @@ home.write_text(s)
 urls = [('', DATE), ('guides/', DATE)] + [(p[0] + '/', DATE) for p in PAGES] + [('privacy.html', DATE), ('terms.html', '2026-12-13')]
 (DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
 print(len(PAGES), 'guides written')
+
+# What a wrong address shows: the same list of guides, kept out of search results.
+missing = (DOCS / 'guides' / 'index.html').read_text()
+missing = re.sub(r'<script type="application/ld\+json">.*?</script>|<link rel="canonical"[^>]*>|<meta property="og:[^>]*>|<meta name="(?:twitter|description)[^>]*>', '', missing, flags=re.S)
+(DOCS / '404.html').write_text(missing.replace('<title>', '<meta name="robots" content="noindex"><title>').replace('Travel Guides for Solo Travelers and Groups', 'This page took a wrong turn').replace('../', '/'))

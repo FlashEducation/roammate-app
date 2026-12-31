@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road Trip Gas Split Calculator: Cost per Person | RoamMate</title>
+<meta name="description" content="Split gas on a road trip. Enter distance, MPG or L/100 km, gas price, tolls and people, and see what each person pays, with or without the driver.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0A1B2E">
+<link rel="canonical" href="https://roamsquad.app/road-trip-gas-split-calculator/">
+<link rel="icon" href="../icon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../guide.css">
+<meta property="og:title" content="Road Trip Gas Split Calculator: Cost per Person">
+<meta property="og:description" content="Split gas on a road trip. Enter distance, MPG or L/100 km, gas price, tolls and people, and see what each person pays, with or without the driver.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roamsquad.app/road-trip-gas-split-calculator/">
+<meta property="og:image" content="https://roamsquad.app/img/share/road-trip-gas-split-calculator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="RoamMate">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Road trip gas split calculator", "description": "Split gas on a road trip. Enter distance, MPG or L/100 km, gas price, tolls and people, and see what each person pays, with or without the driver.", "image": "https://roamsquad.app/img/canal.jpg", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://roamsquad.app/road-trip-gas-split-calculator/", "author": {"@type": "Organization", "name": "RoamMate", "url": "https://roamsquad.app/"}, "publisher": {"@type": "Organization", "name": "Flash Education LLC"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RoamMate", "item": "https://roamsquad.app/"}, {"@type": "ListItem", "position": 2, "name": "Road trip gas split calculator", "item": "https://roamsquad.app/road-trip-gas-split-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should the driver pay for gas?", "acceptedAnswer": {"@type": "Answer", "text": "It’s up to the group. In a rental, splitting evenly is simplest. If it’s the driver’s own car, many groups cover the driver’s share of gas to make up for wear and the driving."}}, {"@type": "Question", "name": "How do I work out gas cost per person?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the distance by your MPG, multiply by the price of a gallon, then divide by the number of people paying."}}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Main"><a class="logo" href="../"><svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#235377"/><rect x="44" y="26" width="12" height="9" rx="3" fill="#fff"/><rect x="33" y="33" width="34" height="37" rx="8" fill="#5FE3F2"/><g transform="translate(50 51.500) rotate(42) scale(1.180) translate(-12 -12)"><path d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z" fill="#16304F"/></g></svg>RoamMate</a><a class="wide" href="../guides/">Travel guides</a><a class="btn" data-go data-soon href="../app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a></nav></header>
+<main>
+<div class="top" style="background-image:linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82)),url(../img/canal.jpg)"><h1>Road trip gas split calculator</h1></div>
+<article>
+<p class="lead">Put in the drive and the car, and get what each person owes. It works in miles or kilometers. The prices are only examples, so use what your pump says.</p>
+<form class="tool" id="tool" aria-label="Road trip gas split calculator">
+ <div class="pair"><div><label for="unit">Units</label><select id="unit"><option value="us">Miles, MPG, gallons</option><option value="km">Kilometers, L/100 km, liters</option></select></div><div><label for="people">People in the car</label><input id="people" type="number" min="1" max="20" value="4" inputmode="numeric"></div>
+ <div><label for="dist" id="ldist"></label><input id="dist" type="number" min="0" step="any" value="350" inputmode="decimal"></div><div><label for="eff" id="leff"></label><input id="eff" type="number" min="0" step="any" value="28" inputmode="decimal"></div>
+ <div><label for="price" id="lprice"></label><input id="price" type="number" min="0" step="any" value="3.50" inputmode="decimal"></div><div><label for="tolls">Tolls and parking</label><input id="tolls" type="number" min="0" step="any" value="40" inputmode="decimal"></div>
+ <div><label for="car">Rental car, if any</label><input id="car" type="number" min="0" step="any" value="0" inputmode="decimal"></div></div>
+ <label class="tick"><input type="checkbox" id="back" checked> Drive there and back</label>
+ <label class="tick"><input type="checkbox" id="free"> The driver doesn’t pay for gas</label>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),v=i=>Math.max(0,+$(i).value||0),f=x=>x.toFixed(2);
+function label(){const k=$('unit').value==='km';$('ldist').textContent=k?'One-way distance, km':'One-way distance, miles';$('leff').textContent=k?'Fuel use, L/100 km':'Fuel economy, MPG';$('lprice').textContent=k?'Fuel price per liter':'Gas price per gallon'}
+function show(){const k=$('unit').value==='km',p=Math.min(20,Math.max(1,Math.floor(+$('people').value)||1)),d=v('dist')*($('back').checked?2:1),e=v('eff'),out=$('out');
+ if(!e){out.textContent='Add how much fuel your car uses.';return}
+ const used=k?d*e/100:d/e,fuel=used*v('price'),other=v('tolls')+v('car'),free=$('free').checked&&p>1,rider=(free?fuel/(p-1):fuel/p)+other/p,driver=(free?0:fuel/p)+other/p;
+ out.replaceChildren(el('strong',{textContent:free?`Each passenger pays ${f(rider)}, the driver pays ${f(driver)}`:`Each person pays ${f(rider)}`}),el('p',{textContent:`${Math.round(d).toLocaleString('en-US')} ${k?'km':'miles'}, about ${used.toFixed(1)} ${k?'liters':'gallons'}. Gas ${f(fuel)}, everything ${f(fuel+other)}.`}))}
+$('unit').onchange=()=>{const k=$('unit').value==='km';$('dist').value=k?560:350;$('eff').value=k?7.5:28;$('price').value=k?1.7:3.5;label();show()};
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();label();show();
+}
+</script>
+<h2>How to split gas fairly</h2>
+<ul><li><strong>Rental car.</strong> Split everything evenly: car, gas, tolls, parking. Nobody’s car is wearing out.</li><li><strong>Someone’s own car.</strong> Many groups let the driver off the gas, because tires, servicing and the driving aren’t free. Tick the box above to see it.</li><li><strong>Someone joins halfway.</strong> Work out the two legs separately, with the people who were in the car for each.</li></ul>
+<aside class="ask"><p><strong>Got a spare seat? Fill it and everyone pays less.</strong></p><a class="btn" data-go data-soon href="../app/">Post your road trip free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a></aside><h2>The sum, if you want to do it yourself</h2>
+<p>In miles: distance divided by MPG, times the price per gallon, divided by the number of people. In kilometers: distance times L/100 km, divided by 100, times the price per liter, divided by the number of people.</p>
+<h2>Leave some room</h2>
+<p>A full car with bags on the roof uses more than the number in the brochure, and so do mountains and air conditioning. Add about 10%, plus whatever you’ll spend getting lost.</p>
+<h2>Is it cheaper than the train?</h2>
+<p>For one person, often not. With three or four, usually. An empty seat is the most expensive thing in the car, so if you’re two, think about <a href="../organize-a-group-trip/">finding two more</a>. For everything else on the trip, use the <a href="../split-trip-costs/">trip cost splitter</a>.</p>
+<h2>Common questions</h2><details><summary>Should the driver pay for gas?</summary><p>It’s up to the group. In a rental, splitting evenly is simplest. If it’s the driver’s own car, many groups cover the driver’s share of gas to make up for wear and the driving.</p></details><details><summary>How do I work out gas cost per person?</summary><p>Divide the distance by your MPG, multiply by the price of a gallon, then divide by the number of people paying.</p></details>
+<div class="share" data-share><span>Share this</span><button type="button" data-native hidden>Share</button><a data-to="https://wa.me/?text=%t%20%u">WhatsApp</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=%u">Facebook</a><a data-to="https://x.com/intent/tweet?text=%t&amp;url=%u">X</a><a data-to="mailto:?subject=%t&amp;body=%u">Email</a><button type="button" data-copy>Copy link</button><span role="status"></span></div></article>
+<section class="cta"><div><h2>Find your people, then go</h2><p>RoamMate is a free app for meeting travel buddies and joining group trips. For travelers 18 and over.</p>
+<p class="acts"><a class="btn" data-go data-soon href="../app/">Post your road trip free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a><span data-soon>Works in your browser. iPhone app coming soon.</span><a class="btn line" data-go data-live hidden href="../app/">Use it in your browser</a></p></div></section>
+<section class="more"><h2>More travel guides</h2><div class="gs"><a class="g" href="../group-trip-packing-list/"><img src="../img/small/lake.jpg" alt="" loading="lazy" width="400" height="260"><b>Group trip packing list</b><span>What the group needs one of, what everyone needs, and what to save offline.</span></a><a class="g" href="../group-trip-names/"><img src="../img/small/sunset.jpg" alt="" loading="lazy" width="400" height="260"><b>Group trip names</b><span>Funny names for the group chat, by kind of trip, with a generator.</span></a><a class="g" href="../organize-a-group-trip/"><img src="../img/small/mountains.jpg" alt="" loading="lazy" width="400" height="260"><b>How to organize a group trip</b><span>Fill the spare seats, choose who comes, and keep everyone on the same plan.</span></a><a class="g" href="../travel-compatibility-quiz/"><img src="../img/small/santorini.jpg" alt="" loading="lazy" width="400" height="260"><b>Travel compatibility quiz</b><span>Eight questions. Send your answers to a friend and see how well you’d travel together.</span></a></div><p class="all"><a href="../guides/">See all travel guides</a></p></section>
+</main>
+<div class="stick"><a class="btn" data-go data-soon href="../app/">Post your road trip free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a></div>
+<footer><span>© 2026 Flash Education LLC</span><a href="../">Home</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
+<script src="../site.js"></script>
+</body>
+</html>
