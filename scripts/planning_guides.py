@@ -314,6 +314,7 @@ PLANNING = [
 <h2>Match your month to a region</h2>
 <p>There isn’t one season for the whole country. Vietnam’s tourism board says <a href="https://vietnam.travel/things-to-do/weather-and-climate-vietnam/" rel="noopener">March to May has the best weather countrywide</a>. For other months, it suggests roughly:</p>
 <ul><li><strong>Hanoi:</strong> April to June, or September to December.</li><li><strong>Hoi An:</strong> February to August. Storms can hit the central coast from about September.</li><li><strong>Ho Chi Minh City:</strong> December to April.</li></ul>
+<p><strong>Watch out for Tết,</strong> the Lunar New Year. In 2027 it falls on Saturday, February 6, and <a href="https://www.vietnamtourism.com/en/tet-dates" rel="noopener">the official break runs from February 4 to 10</a>. Many shops and restaurants close, and trains and buses fill with people going home. It’s lovely if you’re settled in one place, and hard work if you’re moving every day.</p>
 <h2>Two weeks that are easy to join</h2>
 <ol><li>Hanoi and Ha Long Bay, four nights.</li><li>Hue and Hoi An, five nights.</li><li>Ho Chi Minh City and the Mekong Delta, four nights.</li></ol>
 <p>The night train or a short flight links them. Say clearly which way you’re going and where someone could hop on. People often join for just the middle.</p>
@@ -336,7 +337,7 @@ PLANNING = [
 <ul><li><strong>Canggu and Seminyak:</strong> surf, cafes, nights out, traffic.</li><li><strong>Ubud:</strong> rice fields, classes, waterfalls, early nights.</li><li><strong>Uluwatu:</strong> cliffs, beaches and stronger waves.</li><li><strong>Amed and the north:</strong> diving, quiet and not much else.</li><li><strong>Nusa Penida, Lembongan and the Gilis:</strong> a boat ride away, good for a few days.</li></ul>
 <p>Two areas in a week is plenty. Distances look short on the map, and the roads aren’t.</p>
 <h2>When to go</h2>
-<p>As a rule, it’s drier from about April to September and wetter from about October to March. July and August are the busiest. Bali also stops for one day a year, for Nyepi, the Balinese New Year, usually in March. The airport closes and everyone stays indoors, visitors too, so check the date before you book flights.</p>
+<p>As a rule, it’s drier from about April to September and wetter from about October to March. July and August are the busiest. Bali also stops for one day a year, for Nyepi, the Balinese New Year, usually in March. The airport closes and everyone stays indoors, visitors too. In 2027 it’s expected on <strong>Monday, March 8</strong>, with <a href="https://bali.com/bali/travel-guide/culture/nyepi-balinese-new-year/" rel="noopener">no flights from 6 a.m. that day to 6 a.m. on March 9</a>. Some calendars list the 9th, so don’t fly in or out on either day. The night before, giant paper monsters are paraded through the streets, and that’s worth arriving early for.</p>
 <h2>Entry rules in short</h2>
 <p>Many visitors need a visa and an online arrival card, and Bali charges foreign tourists a levy of 150,000 rupiah. The British government’s <a href="https://www.gov.uk/foreign-travel-advice/indonesia/entry-requirements" rel="noopener">Indonesia page</a> explains all three and links to the official sites. Rules differ by passport, so check your own government’s page as well.</p>
 <h2>Sharing a villa</h2>
