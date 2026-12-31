@@ -43,3 +43,25 @@ if (LIVE) document.querySelectorAll('.pick a').forEach((e) => (e.href = 'https:/
   once('visit');
   document.querySelectorAll('[data-go]').forEach((e) => e.addEventListener('click', () => once('start')));
 }
+
+// Plain links, so no social network's code runs here and nobody is followed.
+// The addresses are filled in from the page's own title and canonical link.
+document.querySelectorAll('[data-share]').forEach((box) => {
+  const url = document.querySelector('link[rel=canonical]').href;
+  const title = document.querySelector('meta[property="og:title"]').content;
+  const said = box.querySelector('[role=status]');
+  box.querySelectorAll('[data-to]').forEach((a) => {
+    a.href = a.dataset.to.replace('%t', encodeURIComponent(title)).replace('%u', encodeURIComponent(url));
+    if (!a.href.startsWith('mailto:')) Object.assign(a, { target: '_blank', rel: 'noopener' });
+  });
+  const native = box.querySelector('[data-native]');
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    native.hidden = false;
+    native.onclick = () => navigator.share({ title, url }).catch(() => {});
+  }
+  box.querySelector('[data-copy]').onclick = () =>
+    navigator.clipboard.writeText(url).then(
+      () => (said.textContent = 'Link copied.'),
+      () => (said.textContent = url),
+    );
+});

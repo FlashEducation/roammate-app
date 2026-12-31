@@ -178,14 +178,18 @@ def page(p):
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0A1B2E">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="../favicon.png">
+<link rel="icon" href="../icon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../guide.css">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}img/{photo}.jpg">
+<meta property="og:image" content="{SITE}img/share/{slug}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="RoamMate">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -194,7 +198,8 @@ def page(p):
 <main>
 <div class="top" style="background-image:linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82)),url(../img/{photo}.jpg)"><h1>{h1}</h1></div>
 <article>{body}
-<h2>Common questions</h2>{qs}</article>
+<h2>Common questions</h2>{qs}
+<div class="share" data-share><span>Share this</span><button type="button" data-native hidden>Share</button><a data-to="https://wa.me/?text=%t%20%u">WhatsApp</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=%u">Facebook</a><a data-to="https://x.com/intent/tweet?text=%t&amp;url=%u">X</a><a data-to="mailto:?subject=%t&amp;body=%u">Email</a><button type="button" data-copy>Copy link</button><span role="status"></span></div></article>
 <section class="cta"><div><h2>Find your people, then go</h2><p>RoamMate is a free app for meeting travel buddies and joining group trips. For travelers 18 and over.</p>
 <p class="acts">{button(go)}<span data-soon>Works in your browser. iPhone app coming soon.</span><a class="btn line" data-go data-live hidden href="../app/">Use it in your browser</a></p></div></section>
 <section class="more"><h2>More travel guides</h2><div class="gs">{others}</div></section>
