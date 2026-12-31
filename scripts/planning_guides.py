@@ -228,6 +228,12 @@ PLANNING = [
 <p>“Where shall we go?” gets silence. “Porto, Seville or neither?” gets an answer. Offer two or three options, and let people say none of them.</p>
 <h2>Set a day for answers</h2>
 <p>Say when you’ll decide, and then decide. “I’m booking on Sunday with whoever’s replied” works far better than a fourth reminder.</p>
+<h2>Six questions are enough</h2>
+<p>If you only ask six, ask these:</p>
+<ol><li>Which of these dates can you definitely do?</li><li>What could you spend a day, not counting flights?</li><li>Would you share a room, and with whom?</li><li>Busy days, slow days or a bit of both?</li><li>What would you be sad to miss?</li><li>Is there anything I should know? Food, health, fear of boats.</li></ol>
+<p>The last one matters more than it looks. People will write down what they’d never say in the group chat.</p>
+<h2>What people really mean</h2>
+<ul><li><strong>“I’m easy.”</strong> They have an opinion, and they’ll share it after you’ve booked. Ask them to pick between two.</li><li><strong>“Should be fine.”</strong> They haven’t asked for the time off.</li><li><strong>“How much is it roughly?”</strong> It’s probably too much. Follow up in private.</li><li><strong>“I’ll see closer to the time.”</strong> Count them out, kindly, and tell them they can join if there’s still a bed.</li></ul>
 <h2>What to do with the answers</h2>
 <ol><li>Cross out dates that don’t work for everyone who has to be there. The <a href="../find-a-date-that-works-for-everyone/">date finder</a> does it for you.</li><li>Take the lowest budget.</li><li>Plan one thing from everybody’s “sad to miss” list.</li><li>Put it in the <a href="../group-trip-itinerary-template/">itinerary template</a> and send that round.</li></ol>
 <p>Want the fun version? Send the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a> too.</p>''',
@@ -250,6 +256,14 @@ PLANNING = [
 <p>Write every shared cost down when it happens, and settle at the end. Our <a href="../split-trip-costs/">trip cost splitter</a> does the sum. Don’t let one friend quietly pay for everything. They’re counting.</p>
 <h2>When someone’s getting on your nerves</h2>
 <ol><li>Eat something. Really.</li><li>Take two hours alone.</li><li>Say the small, specific thing: “Can we agree on a time to leave?” Leave their personality out of it.</li></ol>
+<h2>The talk to have before you book</h2>
+<p>Do it over a drink, in twenty minutes. Everybody answers, starting with whoever talks least.</p>
+<ol><li>What would make this trip a good one for you? One thing.</li><li>What can you spend a day, without wincing?</li><li>When do you get up, honestly?</li><li>What do you really not want to do?</li><li>When did a trip annoy you before, and why?</li></ol>
+<p>The last one is the most useful. People tell you exactly what they need, as a funny story.</p>
+<h2>Friends who don’t know each other</h2>
+<p>You’re the link, so you’ll feel responsible for everyone. Get them together once before you go, even on a call. Put people who’ve never met in the same car for the short drive and not the long one. Then stop hosting. By day two they’ll have a joke that you’re not in, and that’s what you wanted.</p>
+<h2>When you’re home</h2>
+<p>Settle the money within a week. Share the photos in one place. And if something did go wrong, say it once, kindly, before it turns into the reason you don’t go again.</p>
 <h2>When it’s kinder to say no</h2>
 <p>If one of you wants clubs and hostels and the other wants spas and silence, you can be great friends who don’t travel together. Do a long weekend, or meet for part of the trip. The <a href="../travel-compatibility-quiz/">compatibility quiz</a> is a painless way to find out.</p>''',
  [('How do I ask a friend to pay me back for a trip?', 'Privately, with the exact amount and a date: “Your share still open is $120. Could you send it by Friday?” Offer to check the sum together. If nothing happens, ask once more and suggest paying in parts.'),
