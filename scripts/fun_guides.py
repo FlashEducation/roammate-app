@@ -283,6 +283,12 @@ FUN = [
 <p>People hear “the chalet’s 300 each” and find out about the other half later. Put it all in one message:</p>
 <ul><li>Travel, and the transfer up the mountain.</li><li>Room.</li><li>Lift pass. Fewer days is fine. Not everyone wants six.</li><li>Ski or board, boots and helmet rental.</li><li>Lessons for beginners.</li><li>Food. Lunch on the mountain adds up fast.</li></ul>
 <p>Send round the total, not the nice part. Lift tickets usually cost less online and ahead of time than at the window. If you want a spreadsheet, use the <a href="../group-trip-budget-template/">budget template</a>.</p>
+<h2>Ask who’s got a season pass</h2>
+<p>One pass holder can make the week cheaper for everyone, because some passes come with discounts to give to friends. For the 2026–27 season:</p>
+<ul><li><strong>Epic Pass.</strong> People who bought theirs early got Epic Friend Tickets: <a href="https://thepointsguy.com/travel/epic-ski-pass" rel="noopener">half off the window price</a> for friends aged 13 and up, at Vail’s North American resorts. Passes bought later don’t include them.</li><li><strong>Ikon Pass.</strong> Holders get up to 15 <a href="https://www.ikonpass.com/en/friends-and-family-discount/" rel="noopener">Friends and Family discounts</a>, at 25% off the window price. A few resorts are left out.</li></ul>
+<p>Check both against the price online before you use one, since a ticket bought early can cost less than the window price anyway. And if somebody gives you half off, the first round’s on you.</p>
+<h2>Pick a quiet week</h2>
+<p>In the US, the two weekends to avoid are Martin Luther King Jr. Day (January 16 to 18, 2027) and Presidents’ Day (February 13 to 15). Prices go up, and so do the lift lines. Midweek in January is usually the calmest, if everyone can get the days off.</p>
 <h2>2. Choose for the beginners</h2>
 <p>Good skiers have fun almost anywhere. Beginners don’t. Look for a resort with a proper nursery area, gentle runs all the way down, and something to do for people who’ve had enough. Then everyone can meet for lunch.</p>
 <h2>3. Book lessons, not a patient friend</h2>
@@ -293,7 +299,8 @@ FUN = [
 <ul><li>Set one meeting place and one time each day, and don’t wait at the top in the cold.</li><li>Let people ski in twos and threes at their own level.</li><li>Check your insurance covers winter sports, and off-piste if you’re going there.</li><li>Off marked runs, avalanche risk is real. Go with a guide and the right equipment, or stay on the piste.</li></ul>
 <h2>Someone’s dropped out?</h2>
 <p>An empty bed in a chalet is expensive for everyone. Here’s <a href="../friend-canceled-trip/">what to do when a friend cancels</a>.</p>''',
- [('How many people is best for a ski trip?', 'Six to eight fills a chalet or large apartment well, and leaves enough people at each level that nobody skis alone.'),
+ [('Can I get a cheaper lift ticket if my friend has a pass?', 'Often. For 2026–27, Ikon Pass holders can share up to 15 discounts of 25% off the window price, and people who bought an Epic Pass early have half-price tickets for friends. Compare with the online price first.'),
+  ('How many people is best for a ski trip?', 'Six to eight fills a chalet or large apartment well, and leaves enough people at each level that nobody skis alone.'),
   ('How do you plan a ski trip for different levels?', 'Pick the resort for the least experienced person, book beginners into morning lessons, and agree on one place to meet for lunch.')],
  ('One bed left in the chalet? Fill it with someone who skis your speed.', 'Post your ski trip free')),
 
