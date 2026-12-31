@@ -44,6 +44,8 @@ STARTERS = {
     'find-a-backpacking-buddy': ('Vietnam and Laos', 'February', '3 weeks', 'slow buses, street food, a few long walks', 'a fixed plan for every day'),
     'find-a-dive-buddy': ('Bonaire', 'April', 'a week', 'two easy shore dives a day, both certified', 'going below our training limits'),
     'road-trip-buddy': ('Utah and northern Arizona', 'October', '9 days', 'national parks, shared driving, split gas', 'driving through the night'),
+    'solo-spring-break': ('San Diego', 'mid-March', '6 days', 'beach mornings, a surf lesson, tacos', 'a different club every night'),
+    'group-trips-for-solo-travelers': ('Portugal', 'May', '8 days', 'Lisbon, the coast by car, long lunches', 'a packed schedule'),
     'festival-buddy': ('Barcelona', 'early June', '4 days', 'the music all weekend, slow breakfasts', 'staying out until sunrise every night'),
 }
 

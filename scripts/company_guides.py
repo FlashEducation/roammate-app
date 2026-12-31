@@ -194,6 +194,8 @@ COMPANY = [
  'Solo spring break trip ideas for adults 18 and over: seven trips that work well for one, how to keep it cheap, stay safe, and find people to join.',
  'beach', '''
 <p class="lead">Your roommates are going home, going broke or going somewhere you’d hate. You’ve still got a week. A solo spring break doesn’t have to mean sitting alone at a loud resort. In fact, please don’t do that one.</p>
+<h2>When is spring break in 2027?</h2>
+<p>It depends on your college. Many are off in the first three weeks of March: <a href="https://www.uc.edu/about/registrar/calendars/academic-year-calendars/2026-2027.html" rel="noopener">Cincinnati</a>, for example, has March 15 to 21, and Rochester has March 6 to 14. Check your own calendar, then look at prices for the week either side of the crowd.</p>
 <h2>Seven that work for one</h2>
 <ol><li><strong>Volunteer week.</strong> Trail work, building or conservation. A bunk, a group and a reason to be there. Often the cheapest of the lot.</li><li><strong>Surf or dive camp.</strong> Everyone turns up knowing nobody and falls off together.</li><li><strong>One city, one hostel.</strong> Choose a place with a nightly dinner or events. Five nights, no moving about.</li><li><strong>A long train ride.</strong> Get off twice. Read, look out of the window, talk in the café car.</li><li><strong>National park base.</strong> Stay in one town and join guided hikes. Check the weather, because it can still be winter in March.</li><li><strong>Visit three friends in three cities.</strong> Free beds, local guides, no planning.</li><li><strong>Join someone’s road trip.</strong> There’s always a car with an empty seat. Here’s <a href="../road-trip-buddy/">how to find one</a>.</li></ol>
 <h2>Keep it cheap</h2>

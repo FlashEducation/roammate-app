@@ -87,6 +87,25 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 }
 </script>'''
 
+HOME_NOTE = '''
+<form class="tool" id="tool" aria-label="Trip details for someone at home" autocomplete="off">
+ <div class="pair"><div><label for="who">Who you’re meeting</label><input id="who" maxlength="60" placeholder="Full name"></div><div><label for="how">Their number or profile</label><input id="how" maxlength="120" placeholder="Phone or link"></div>
+ <div><label for="where">Where and when you meet</label><input id="where" maxlength="120" placeholder="Café Central, Sat 11 a.m."></div><div><label for="stay">Where you’re sleeping</label><input id="stay" maxlength="120" placeholder="Hotel name and phone"></div>
+ <div><label for="back">When you’re home</label><input id="back" maxlength="60" placeholder="Sun 14, evening"></div><div><label for="check">I’ll message you by</label><input id="check" maxlength="60" value="9 p.m. each day"></div></div>
+ <p style="margin-top:14px"><label for="else">If you don’t hear from me</label><input id="else" maxlength="160" value="call me, then the hotel, then the local police"></p>
+ <blockquote id="out" role="status" style="white-space:pre-line"></blockquote>
+ <p class="acts"><button type="button" class="btn dark" id="copy">Copy for someone at home</button></p><p id="said" role="status">Nothing here is saved or sent.</p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),v=i=>$(i).value.trim();
+const text=()=>['My trip details, just in case:',v('who')&&'• Meeting: '+v('who')+(v('how')?' ('+v('how')+')':''),v('where')&&'• Where and when: '+v('where'),v('stay')&&'• Sleeping at: '+v('stay'),v('back')&&'• Home: '+v('back'),v('check')&&'• I’ll message you by '+v('check')+'.',v('else')&&'• If you don’t hear from me: '+v('else')+'.'].filter(Boolean).join('\\n');
+const show=()=>{$('out').textContent=text();$('said').textContent='Nothing here is saved or sent.'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('said').textContent='Copied. Send it to someone you trust.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy it from the menu.'}};
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
 # slug, browser title, heading, card text, description, photo, body, questions
 PAGES = [
 ('find-a-travel-buddy', 'How to Find a Travel Buddy (With a Free Post Writer)', 'How to find a travel buddy',
@@ -169,15 +188,16 @@ PAGES = [
   ('How do you split a cost only some people shared?', 'Divide it only between the people who took part, then add it to everything else before you settle up. In the calculator on this page, untick anyone who wasn’t part of that cost.'),
   ('Should couples pay double on a group trip?', 'For food, tickets and transport, count a couple as two people. For accommodation, it is common to charge by the room.')]),
 
-('travel-buddy-safety', 'Travel Buddy Safety: Meeting Someone You Met Online', 'Traveling with someone you met online',
- 'A checklist for before you meet, the first day, and when something feels off.',
- 'Is it safe to travel with someone you met online? A practical checklist for checking who they are, meeting in public, keeping your independence and leaving.',
+('travel-buddy-safety', 'Travel Buddy Safety Checklist: Meeting Someone From Online', 'Traveling with someone you met online',
+ 'A checklist, reasons to walk away, and a note to leave with someone at home.',
+ 'Is it safe to travel with someone you met online? A checklist for before you meet and on the trip, warning signs, and a note to leave with someone at home.',
  'lake', '''
 <p class="lead">Plenty of good trips start with a message from a stranger. No app or checklist can promise that a person is safe, so set the trip up so that you can always leave.</p>
 <h2>Before you agree to anything</h2>
 <ul><li><strong>Have a video call.</strong> Canada’s official travel advice also suggests <a href="https://travel.gc.ca/travelling/health-safety/dating" rel="noopener">looking someone up and checking their photos</a> before you meet. It’s written for dating, and it fits here too.</li><li><strong>Ask ordinary questions.</strong> Work, home town, past trips. You’re listening for answers that change.</li><li><strong>Keep money separate.</strong> Pay hotels and airlines directly. Don’t send money to someone you haven’t met.</li><li><strong>Keep your documents to yourself.</strong> Nobody needs a photo of your passport to plan a trip with you.</li></ul>
 <h2>The first day</h2>
-<ul><li>Meet somewhere public, in daylight.</li><li>Get there and back on your own.</li><li>Book your own room, at least for the first nights.</li><li>Tell someone at home who you’re meeting, where you’re staying and when you’ll check in.</li></ul>
+<ul><li>Meet somewhere public, in daylight.</li><li>Get there and back on your own.</li><li>Book your own room, at least for the first nights.</li><li>Tell someone at home who you’re meeting, where you’re staying and when you’ll check in. The note below does it in a minute.</li></ul>
+<h2>Leave this with someone at home</h2>''' + HOME_NOTE + '''
 <h2>During the trip</h2>
 <ul><li>Carry your own passport, bank card, phone and enough money for one night and a ticket out.</li><li>Share your live location with someone you trust.</li><li>Watch your own drink, and know how you’re getting back.</li><li>Save the local emergency number. In the European Union it’s 112.</li></ul>
 <h2>Reasons to walk away</h2>
@@ -225,7 +245,8 @@ GROUPS = [
 ]
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 # Tools other websites may show on their own pages, and how tall each needs to be.
-EMBED = {'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 860, 'group-trip-budget-template': 980, 'road-trip-gas-split-calculator': 960, 'room-split-calculator': 1090, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900}
+EMBED = {'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 1000, 'group-trip-budget-template': 980, 'road-trip-gas-split-calculator': 960, 'room-split-calculator': 1090, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900,
+    'ski-trip-with-friends': 1060, 'bachelorette-trip-planning': 1000, 'friend-canceled-trip': 590, 'single-supplement': 545, 'cruise-buddy': 550, 'flying-alone-first-time': 600}
 for n, p in enumerate(PAGES):
     if p[0] in STARTERS:
         first, second, rest = p[6].split('<h2>', 2)
