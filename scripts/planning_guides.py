@@ -140,7 +140,7 @@ PLANNING = [
 <h2>Set a day for answers</h2>
 <p>Say when you’ll decide, and then decide. “I’m booking on Sunday with whoever’s replied” works far better than a fourth reminder.</p>
 <h2>What to do with the answers</h2>
-<ol><li>Cross out dates that don’t work for everyone who has to be there.</li><li>Take the lowest budget.</li><li>Plan one thing from everybody’s “sad to miss” list.</li><li>Put it in the <a href="../group-trip-itinerary-template/">itinerary template</a> and send that round.</li></ol>
+<ol><li>Cross out dates that don’t work for everyone who has to be there. The <a href="../find-a-date-that-works-for-everyone/">date finder</a> does it for you.</li><li>Take the lowest budget.</li><li>Plan one thing from everybody’s “sad to miss” list.</li><li>Put it in the <a href="../group-trip-itinerary-template/">itinerary template</a> and send that round.</li></ol>
 <p>Want the fun version? Send the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a> too.</p>''',
  [('What questions should I ask before a group trip?', 'Start with dates, daily budget, room type and pace. Then ask what each person would be sad to miss and what would make them not come.'),
   ('How do I get people to answer?', 'Keep it to five or six questions, offer choices, and set a day when you’ll book with whoever has replied.')],
@@ -195,7 +195,7 @@ PLANNING = [
 <h2>Pick somewhere easy, not impressive</h2>
 <p>Save the big adventure for trip three. For the first one, look for:</p>
 <ul><li>A direct journey that arrives in daylight.</li><li>A center you can walk around.</li><li>A language you can manage, or a place used to visitors.</li><li>Three to five nights. Long enough to get over the wobble, short enough not to mind if you hate it.</li></ul>
-<p>It can be a city two hours from home. That counts.</p>
+<p>It can be a city two hours from home. That counts. If you’re going by air, here’s <a href="../flying-alone-first-time/">what happens at the airport, in order</a>.</p>
 <h2>Book four things and leave the rest</h2>
 <ol><li>Transport there and back.</li><li>Every night, in one place, in a busy area with recent reviews.</li><li>How you get from the station or airport to the door.</li><li>One thing with other people on the first evening: a food tour, a class, a hostel dinner.</li></ol>
 <h2>Eating alone</h2>

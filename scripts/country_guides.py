@@ -1,0 +1,94 @@
+"""More places to find a travel buddy for. Same shape as more_guides.py. Facts checked in December 2026 on the pages linked."""
+
+GOV = 'https://www.gov.uk/foreign-travel-advice/'
+
+COUNTRY = [
+('travel-buddy-for-greece', 'Find a Travel Buddy for Greece: Islands, Ferries and Rooms', 'Find a travel buddy for Greece',
+ 'Agree on how many islands before you agree on which.',
+ 'How to find a travel buddy for Greece: which islands suit which people, how many to fit in, when to go, scooters and quad bikes, and what to settle first.',
+ 'santorini', f'''
+<p class="lead">Every Greek island trip has one argument, and it’s always the same: how many islands? One person sees a week as five ferries. The other sees it as one sunbed. Find out which one you’ve got.</p>
+<h2>Islands are for different people</h2>
+<ul><li><strong>Santorini:</strong> the view, the crowds and the prices. Two nights is enough for most people.</li><li><strong>Mykonos:</strong> beach clubs and late nights. Bring money.</li><li><strong>Naxos and Paros:</strong> long beaches, real towns, easier prices. The safest choice for a mixed pair.</li><li><strong>Ios:</strong> young and loud in high summer.</li><li><strong>Crete:</strong> big enough for its own trip, with gorges, food and a car.</li><li><strong>Milos, Folegandros, Amorgos:</strong> quieter, with more walking and fewer people.</li></ul>
+<h2>Two islands in a week, not four</h2>
+<p>Each move eats most of a day: pack, wait, ferry, find the room. Pick islands on the same ferry line, and spend the last night in Athens or wherever you fly from. Strong summer winds can cancel boats, and a missed flight is an expensive way to learn that.</p>
+<h2>An easy ten days to share</h2>
+<ol><li><strong>Athens, two nights.</strong> Lots of flights and hostels, so it’s a good place to meet.</li><li><strong>Naxos or Paros, four nights.</strong></li><li><strong>Santorini, two nights.</strong> Split the room, because this is the expensive bit.</li><li><strong>Athens, two nights,</strong> with time to spare.</li></ol>
+<p>Someone could join you for just the islands. Say so when you post it.</p>
+<h2>When to go</h2>
+<p>May, June and September are kinder for walking, prices and rooms. July and August are hot and full. The British government’s <a href="{GOV}greece/safety-and-security" rel="noopener">Greece advice</a> says wildfire risk is high from April to October, and to avoid hiking in the hottest part of the day.</p>
+<h2>Scooters and quad bikes</h2>
+<p>Someone will suggest it on day one. That same page says a provisional license isn’t valid in Greece, that helmets are required, and that standard insurance often leaves out quad bikes. Check your policy first. If one of you would rather not, buses and a shared taxi reach most beaches.</p>
+<h2>What to settle first</h2>
+<ul><li>How many islands. Really.</li><li>Beach days or ruins, and how many of each.</li><li>Dinner at eight or at ten.</li><li>Who books the ferries, and which name goes on what.</li><li>Your own room for the first nights, if you haven’t met. The <a href="../travel-buddy-safety/">safety checklist</a> has the rest.</li></ul>''',
+ [('Is Greece good for solo travelers?', 'Yes. Ferries link the main islands, there are places to stay at most budgets, and it’s easy to meet people in Athens, Naxos, Paros and Ios. High summer rooms are the main expense.'),
+  ('How many Greek islands should I visit in a week?', 'Two. Moving takes most of a day each time, and wind can cancel ferries, so leave a spare night before your flight home.')],
+ ('Naxos in June? Say which islands, and find someone who agrees.', 'Find a buddy for Greece')),
+
+('travel-buddy-for-new-zealand', 'Find a Travel Buddy for New Zealand: Split the Campervan', 'Find a travel buddy for New Zealand',
+ 'Going without a car? Or got a campervan and an empty seat? Start here.',
+ 'How to find a travel buddy for New Zealand: sharing a car or campervan, one island or two, what to ask before you live in a van, and how to go without a car.',
+ 'mountains', f'''
+<p class="lead">New Zealand is a beautiful place to be alone and an expensive place to drive alone. One campervan, one tank, one ferry ticket for the car. All of it gets better divided by two.</p>
+<h2>One island or two?</h2>
+<ul><li><strong>Ten days or less:</strong> pick one. The South Island has the big mountains and long empty roads. The North has volcanoes, hot pools, beaches and more towns.</li><li><strong>Three weeks:</strong> both, with a day for the ferry between them.</li></ul>
+<p>Roads are narrow and winding, so days take longer than the map says. If you’re new to driving on the left, make the first day short.</p>
+<h2>Car and rooms, or a campervan?</h2>
+<ul><li><strong>Car and hostels:</strong> cheaper for two, and you can each have a door to close. The better choice with someone you’ve just met.</li><li><strong>Campervan:</strong> freedom, and no privacy whatsoever. You’ll share a space smaller than most bathrooms.</li></ul>
+<p>If it’s the van, ask these first: Who sleeps where? Are you fine using a camp shower? Who cooks, and who empties the tank? How do you feel about rain, for three days, in there, together? And check the rules on where you can park overnight, because they change from place to place.</p>
+<h2>Without a car</h2>
+<p>It works. Buses link the main towns, and you can share a car with people from your hostel for the bits in between. Post the leg you need: “Queenstown to Milford and back, any day that week, will pay for fuel.” The <a href="../road-trip-buddy/">road trip buddy guide</a> tells you what to check about a driver.</p>
+<h2>Before you go</h2>
+<ul><li>Many visitors who don’t need a visa still need an NZeTA and pay a visitor levy. The British government’s <a href="{GOV}new-zealand/entry-requirements" rel="noopener">New Zealand page</a> says to allow up to 72 hours for it. Check the rules for your own passport, and apply only on the official site.</li><li>There’s also a traveler declaration to fill in before you arrive.</li><li>The most famous multi-day walks need hut bookings in season, and they go fast. Sort this out before flights.</li></ul>
+<h2>Walking together</h2>
+<p>The weather turns quickly, even in summer. Leave your plan with someone, carry your own warm layer and food, and agree on a turn-around time. See <a href="../find-a-hiking-buddy/">how to find a hiking buddy</a>.</p>
+<h2>Meet before you share a van</h2>
+<p>Spend two nights in the same town in your own rooms, then hire the car for three days, not three weeks. Don’t leave bags on show in a parked car or van, because thieves look for them. And read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
+ [('Can you travel New Zealand without a car?', 'Yes. Buses link the main towns, and tours or shared cars cover places like Milford Sound. It takes more planning, and sharing a rental for a few days fills the gaps.'),
+  ('Is New Zealand good for solo travel?', 'Yes. There’s a well-worn hostel route and plenty of people traveling alone. The main drawback is the cost of a car or van for one, which is why many people share.')],
+ ('Got a van with a spare bunk? Or need a seat in one?', 'Find a buddy for New Zealand')),
+
+('travel-buddy-for-costa-rica', 'Find a Travel Buddy for Costa Rica: Share the 4x4', 'Find a travel buddy for Costa Rica',
+ 'Surf, sloths or yoga? Agree on that, then split the car.',
+ 'How to find a travel buddy for Costa Rica: choosing a coast, sharing a car and driver, rainy season, staying safe in the sea, and what to agree on before you go.',
+ 'waterfall', f'''
+<p class="lead">Costa Rica looks small on the map, and then it takes three hours to go eighty miles. You’ll spend a good part of this trip in a car on a mountain road, so choose who’s next to you.</p>
+<h2>Pick your Costa Rica</h2>
+<ul><li><strong>La Fortuna:</strong> a volcano, hot springs, waterfalls and every tour there is. The easiest place to meet people.</li><li><strong>Monteverde:</strong> cloud forest, hanging bridges, cool evenings.</li><li><strong>Santa Teresa and Nosara:</strong> surf, yoga, dust and smoothies.</li><li><strong>Manuel Antonio:</strong> beach and wildlife together, and busy because of it.</li><li><strong>Puerto Viejo:</strong> the Caribbean side. Reggae, bikes, coconut rice and its own weather.</li><li><strong>The Osa Peninsula:</strong> wild, wet and hard to reach. For people who’d sooner see a tapir than a bar.</li></ul>
+<p>Two or three of these is plenty for ten days.</p>
+<h2>Dry season or green season?</h2>
+<p>Roughly December to April is drier on the Pacific side, and it’s busier and costs more. The British government’s <a href="{GOV}costa-rica/safety-and-security" rel="noopener">Costa Rica advice</a> says the wettest stretch is about June to November, with flooding and landslides possible. The Caribbean coast follows its own pattern. In the green season, plan for mornings out and afternoons with a book.</p>
+<h2>Share the car, and be careful with it</h2>
+<ul><li>Ask for the full price with the required insurance. The number online often leaves it out.</li><li>Do you need a four-wheel drive? For rough roads in the wet months, probably. Ask your hotels.</li><li>Don’t drive after dark if you can help it.</li><li>That same page warns about thieves who puncture a tire and then offer to help. If it happens, drive on slowly to somewhere busy before you stop.</li><li>Never leave bags in a parked car, not even for one photo.</li></ul>
+<p>Would neither of you enjoy that? Shared shuttle vans run between the main spots. Two people pay double what one does, but nobody has to drive.</p>
+<h2>In the water</h2>
+<p>Rip currents are very common and many beaches have no lifeguard. Ask someone local where it’s safe that day, go in together, and stay out if you’re unsure. If you’re both learning to surf, book the same lesson.</p>
+<h2>What to agree on</h2>
+<ul><li>How many paid tours. They’re great, and they’re where the money goes.</li><li>Early starts. Wildlife gets up at five.</li><li>Air conditioning, or a fan and the sound of frogs.</li><li>Your own rooms for the first two nights, then see. Start with the <a href="../travel-compatibility-quiz/">compatibility quiz</a> and the <a href="../travel-buddy-safety/">safety checklist</a>.</li></ul>''',
+ [('Is Costa Rica good for solo travelers?', 'Yes, especially La Fortuna, Santa Teresa and Puerto Viejo, where it’s easy to meet people on tours and in hostels. Take care with bags, rental cars and the sea.'),
+  ('Do you need a car in Costa Rica?', 'No. Shared shuttles and buses link the main places. A car gives you freedom for beaches and parks, and it costs far less each when two or more people share.')],
+ ('Two weeks, one 4x4, an empty seat. Find who’s going.', 'Find a buddy for Costa Rica')),
+
+('travel-buddy-for-morocco', 'Find a Travel Buddy for Morocco: Medinas, Desert and Rooms', 'Find a travel buddy for Morocco',
+ 'Someone to haggle with, share a driver with and get lost with.',
+ 'How to find a travel buddy for Morocco: an easy route by train and car, sharing a desert trip, picking a guide, Ramadan dates, and what to agree on first.',
+ 'dunes', f'''
+<p class="lead">Morocco is wonderful and quite a lot. Someone to laugh with after your third wrong turn in the medina makes a real difference. So does someone to split the driver to the desert.</p>
+<h2>A ten-day route that’s easy to share</h2>
+<ol><li><strong>Marrakech, three nights.</strong> Easy flights, and lots of small guesthouses, called riads. Meet here.</li><li><strong>Over the Atlas to the desert, three nights.</strong> Hire a car and driver together, or join a small group. The dunes near Merzouga are a long way, so don’t do it in two days.</li><li><strong>Fes, two nights.</strong> The old city is a maze. Enjoy it.</li><li><strong>Chefchaouen or the coast, two nights.</strong> Somewhere to breathe out.</li></ol>
+<p>Trains link Marrakech, Casablanca, Rabat, Fes and Tangier. You only need a car or bus for the mountains, the desert and Chefchaouen.</p>
+<h2>The desert is where a buddy pays off</h2>
+<p>A driver and a car cost about the same for one person as for three. Before you pay, ask: how many hours of driving each day, how many people in the car, what sort of tent, what’s included for dinner, and is there a stop at a cousin’s carpet shop? (There is.)</p>
+<h2>Guides</h2>
+<p>The British government’s <a href="{GOV}morocco/safety-and-security" rel="noopener">Morocco advice</a> says to check that medina guides have an official badge, and to hire a professional guide for the Atlas Mountains. Agree on the price and the length before you start walking. If a stranger tells you the street’s closed, it probably isn’t.</p>
+<h2>Good to know as a pair</h2>
+<ul><li>That page explains the laws on relationships. It says same-sex relations are illegal, and that the law on unmarried couples doesn’t generally apply to foreign visitors. Read it and decide together what you’re comfortable with.</li><li>Women often get more unwanted attention when alone. Walking as a pair helps, and so does ignoring it.</li><li>Cover shoulders and knees away from the beach towns. Everyone, not only women.</li></ul>
+<h2>When to go</h2>
+<p>March to May and September to November are easier on you than high summer, when the inland cities and the desert are very hot. Winter days can be lovely, and desert nights are cold. Ramadan next begins in February 2027. It’s a special time to visit, but some cafes close in the day and hours change.</p>
+<h2>What to agree on</h2>
+<ul><li>Who haggles. One of you will love it.</li><li>How much shopping, and who’s carrying the lamp.</li><li>Stomachs: street food from day one, or build up to it?</li><li>One hour apart every day. The medina is loud.</li></ul>
+<p>Then go through the <a href="../travel-buddy-safety/">safety checklist</a>, and book your own rooms for the first nights.</p>''',
+ [('Is Morocco safe to travel alone?', 'Many people do it and love it, though unwanted attention and pushy sellers can be tiring. Stay central, use official guides, and read your government’s current advice. A travel buddy makes the medinas and the desert easier.'),
+  ('How many days do you need in Morocco?', 'Ten days fits Marrakech, the desert and Fes without rushing. With less than a week, stay around Marrakech, the Atlas and the coast, and leave the far desert for next time.')],
+ ('Splitting a driver to the desert? Find who else is going.', 'Find a buddy for Morocco')),
+]

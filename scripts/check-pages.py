@@ -27,6 +27,8 @@ for url in urls:
         seen[found[1]] = path or 'home'
     image = re.search(r'og:image" content="https://roamsquad.app/(.*?)"', s)
     if not image or not (DOCS / image[1]).exists(): bad.append(f'{path}: no share picture')
+    pin = re.search(r'media=\S*?img%2Fpins%2F(.*?)&', s)
+    if pin and not (DOCS / 'img' / 'pins' / pin[1]).exists(): bad.append(f'{path}: no Pinterest picture')
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S): json.loads(block)
 
 for url in urls:
