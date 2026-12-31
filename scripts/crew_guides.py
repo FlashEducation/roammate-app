@@ -26,6 +26,24 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 }
 </script>'''
 
+FAMILIES = '''
+<form class="tool" id="tool" aria-label="Family vacation cost splitter">
+ <div class="pair"><div><label for="house">House, total</label><input type="number" id="house" min="0" step="any" value="2400" inputmode="decimal"></div><div><label for="food">Shared groceries, total</label><input type="number" id="food" min="0" step="any" value="600" inputmode="decimal"></div></div>
+ <h3>Your family</h3><div class="pair"><div><label for="a1">Adults</label><input type="number" id="a1" min="0" max="20" value="2" inputmode="numeric"></div><div><label for="k1">Children</label><input type="number" id="k1" min="0" max="20" value="1" inputmode="numeric"></div></div>
+ <h3>Their family</h3><div class="pair"><div><label for="a2">Adults</label><input type="number" id="a2" min="0" max="20" value="2" inputmode="numeric"></div><div><label for="k2">Children</label><input type="number" id="k2" min="0" max="20" value="3" inputmode="numeric"></div></div>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),val=i=>Math.max(0,+$(i).value||0),f=x=>Math.round(x).toLocaleString('en-US');
+function show(){const all=val('house')+val('food'),one=val('a1')+val('k1')/2,two=val('a2')+val('k2')/2,sum=one+two;
+ if(!one||!two){$('out').replaceChildren(el('p',{textContent:'Add at least one person to each family.'}));return}
+ const mix=val('house')/2+val('food')*one/sum,line=(t,x)=>el('p',{textContent:t+': you pay '+f(x)+', they pay '+f(all-x)});
+ $('out').replaceChildren(el('strong',{textContent:'Three fair ways to split '+f(all)}),line('Half each',all/2),line('Children count as half',all*one/sum),line('House in half, groceries by who’s eating',mix),el('p',{textContent:'Agree on one before you see the bill.'}))}
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
 DATES = '''
 <form class="tool" id="tool" aria-label="Find a date that works for everyone">
  <div id="ask-dates">
@@ -232,13 +250,13 @@ CREW = [
   ('How much should a bachelorette trip cost?', 'Whatever the guest with the least to spend can manage. Ask privately, set the total per person before you book, and offer a cheaper event at home for anyone who can’t come.')],
  ('Planning a trip of your own after this one?', 'Find travelers free')),
 
-('vacation-with-another-family', 'Vacation With Another Family: How to Stay Friends', 'Going on vacation with another family',
- 'Bedtimes, bills and other people’s children: what to settle first.',
+('vacation-with-another-family', 'Vacation With Another Family: Split Costs and Stay Friends', 'Going on vacation with another family',
+ 'Three fair ways to split the bill, and what to settle before you book.',
  'How to go on vacation with another family and stay friends: splitting the house and food fairly, bedtimes and rules, time apart, and childcare swaps.',
  'lake', '''
-<p class="lead">The dream is that the children entertain each other while the adults finish a sentence. It really can be like that. It takes one slightly awkward conversation before you book.</p>
+<p class="lead">The dream is that the children entertain each other while the adults finish a sentence. It really can be like that. It takes one slightly awkward conversation before you book. Here’s the money part of it. The amounts are only examples.</p>''' + FAMILIES + '''
 <h2>Try a weekend first</h2>
-<p>You know them from the school gate. You don’t know what happens at bedtime. Two nights somewhere close will tell you more than a year of barbecues.</p>
+<p>You know them from school pickup. You don’t know what happens at bedtime. Two nights somewhere close will tell you more than a year of barbecues.</p>
 <h2>Eight things to ask before you book</h2>
 <ol><li>What do you want to spend, all in?</li><li>What time do your children sleep and wake up?</li><li>Screens: when and how much?</li><li>Sweets, sodas, snacks?</li><li>Can I tell your child to stop, and can you tell mine?</li><li>Naps: do we plan around them, or split up?</li><li>How do you feel about us doing separate days?</li><li>Allergies, pets, fear of water?</li></ol>
 <h2>Splitting the bill</h2>

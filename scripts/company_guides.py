@@ -8,6 +8,24 @@ SOLO_PACK = '<form class="tool" id="tool" aria-label="Solo travel packing list" 
     checks('On your phone', ['Offline map with your first address saved', 'Emergency contact on your lock screen', 'Embassy or consulate number', 'Location sharing with one person at home', 'Photos of your bag and what’s in it']) + \
     '<p class="acts"><button type="button" class="btn dark" onclick="window.print()">Print the list</button></p></form>'
 
+LEAVE = '''
+<form class="tool" id="tool" aria-label="When to leave for the airport">
+ <div class="pair"><div><label for="go">Flight leaves at</label><input type="time" id="go" value="09:30"></div><div><label for="kind">Flight</label><select id="kind"><option value="120">Domestic</option><option value="180">Abroad</option></select></div>
+ <div><label for="ride">Minutes to the airport</label><input type="number" id="ride" min="0" max="600" value="40" inputmode="numeric"></div><div><label for="park">Parking or shuttle, minutes</label><input type="number" id="park" min="0" max="180" value="0" inputmode="numeric"></div></div>
+ <p style="margin-top:14px"><label class="tick"><input type="checkbox" id="spare" checked> Add 20 minutes because it’s my first time</label></p>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),val=i=>Math.max(0,+$(i).value||0);
+function show(){const [h,m]=$('go').value.split(':').map(Number);if(isNaN(m)){$('out').replaceChildren(el('p',{textContent:'Add the time your flight leaves.'}));return}
+ const at=h*60+m,time=x=>{const y=((x%1440)+1440)%1440;return new Date(2000,0,1,Math.floor(y/60),y%60).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+(x<0?' the day before':'')};
+ const there=at-val('kind')-($('spare').checked?20:0),door=there-val('ride')-val('park');
+ $('out').replaceChildren(el('strong',{textContent:'Leave home at '+time(door)}),el('p',{textContent:'Walk into the terminal by '+time(there)+'.'}),el('p',{textContent:'Be at your gate by about '+time(at-(val('kind')>120?60:45))+'. Your boarding pass has the real boarding time.'}))}
+$('tool').oninput=$('tool').onchange=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
 CABIN = '''
 <form class="tool" id="tool" aria-label="Cruise cabin cost calculator">
  <div class="pair"><div><label for="fare">Fare per person, two sharing</label><input type="number" id="fare" min="0" step="any" value="900" inputmode="decimal"></div><div><label for="tax">Taxes and port fees, per person</label><input type="number" id="tax" min="0" step="any" value="150" inputmode="decimal"></div>
@@ -145,13 +163,16 @@ COMPANY = [
   ('Is one bag enough for solo travel?', 'For most trips, yes. Pack for five days and do laundry. A bag you can lift on your own makes stairs, trains and small rooms much easier.')],
  ('Packed for one. Want company when you get there?', 'Meet travelers free')),
 
-('flying-alone-first-time', 'Flying Alone for the First Time: A Calm Step-by-Step', 'Flying alone for the first time',
- 'What happens, in order, from your front door to the other end.',
- 'Flying alone for the first time? What happens at the airport step by step, what to have ready, how to handle connections and delays, and tips for nerves.',
+('flying-alone-first-time', 'Flying Alone for the First Time: Step by Step, With Times', 'Flying alone for the first time',
+ 'When to leave home, and what happens in order after that.',
+ 'Flying alone for the first time? Work out when to leave home, then see what happens at the airport step by step, what ID to bring, and tips for nerves.',
  'plane', '''
-<p class="lead">An airport is just a series of queues in a fixed order. Nobody can tell it’s your first time, and staff answer the same questions all day. Here’s the order.</p>
+<p class="lead">An airport is just a series of queues in a fixed order. Nobody can tell it’s your first time, and staff answer the same questions all day. First, when to leave the house. Then, the order.</p>''' + LEAVE + '''
 <h2>The day before</h2>
 <ul><li>Check in on the airline’s app or website, and save your boarding pass offline.</li><li>Check the bag sizes on <strong>your</strong> ticket. Cheap fares often don’t include a big cabin bag, and paying at the gate costs more.</li><li>Put liquids, chargers, medicine and documents where you can reach them.</li><li>Check which terminal, and how long it takes to get there.</li></ul>
+<h2>What to have on you in the US</h2>
+<ul><li><strong>ID.</strong> Adults need a REAL ID license or another accepted ID, such as a passport, even for a flight inside the country. The <a href="https://www.tsa.gov/realid" rel="noopener">TSA says</a> anyone without one must pay a $45 fee, and checking who you are takes extra time.</li><li><strong>Liquids.</strong> Containers of 3.4 ounces (100 ml) or less, all in one quart-sized bag. Anything bigger goes in a checked bag. That’s the <a href="https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule" rel="noopener">TSA’s rule</a>, and toothpaste counts.</li></ul>
+<p>Leaving from another country? Check that airport’s own page, because the rules differ. Checked in December 2026.</p>
 <h2>At the airport, in order</h2>
 <ol><li><strong>Arrive.</strong> Airlines often suggest about two hours before a short flight and three before a long one. Yours will say.</li><li><strong>Bag drop,</strong> only if you’re checking a bag. Keep the little sticker they give you. That’s how they find it.</li><li><strong>Security.</strong> Have your boarding pass ready and empty your pockets into your coat. Do whatever the person in front does.</li><li><strong>Passport control,</strong> on many international trips.</li><li><strong>Find your gate</strong> before you eat. Look at the screens, because gates change.</li><li><strong>Be at the gate by the boarding time,</strong> not the departure time. The doors close earlier.</li></ol>
 <h2>On the plane</h2>

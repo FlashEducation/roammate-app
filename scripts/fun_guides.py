@@ -106,6 +106,31 @@ $('tool').onchange=show;$('tool').onsubmit=e=>e.preventDefault();show();
 }
 </script>'''
 
+SKI = '''
+<form class="tool" id="tool" aria-label="Ski trip cost calculator">
+ <h3>Shared by the group</h3>
+ <div class="pair"><div><label for="n">People</label><input type="number" id="n" min="1" max="40" value="6" inputmode="numeric"></div><div><label for="house">Lodging, total</label><input type="number" id="house" min="0" step="any" value="1800" inputmode="decimal"></div>
+ <div><label for="car">Cars or transfers, total</label><input type="number" id="car" min="0" step="any" value="300" inputmode="decimal"></div><div><label for="shop">Groceries, total</label><input type="number" id="shop" min="0" step="any" value="360" inputmode="decimal"></div></div>
+ <h3>Each person</h3>
+ <div class="pair"><div><label for="days">Days skiing</label><input type="number" id="days" min="0" max="30" value="3" inputmode="numeric"></div><div><label for="pass">Lift ticket, per day</label><input type="number" id="pass" min="0" step="any" value="120" inputmode="decimal"></div>
+ <div><label for="hire">Rental gear, per day</label><input type="number" id="hire" min="0" step="any" value="55" inputmode="decimal"></div><div><label for="lesson">Beginner lessons, total</label><input type="number" id="lesson" min="0" step="any" value="150" inputmode="decimal"></div>
+ <div><label for="fly">Getting there</label><input type="number" id="fly" min="0" step="any" value="200" inputmode="decimal"></div><div><label for="eat">Eating out</label><input type="number" id="eat" min="0" step="any" value="150" inputmode="decimal"></div></div>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="button" class="btn dark" id="copy">Copy for the group chat</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),val=i=>Math.max(0,+$(i).value||0),f=x=>Math.round(x).toLocaleString('en-US');
+let msg='';
+function show(){const n=Math.max(1,Math.floor(+$('n').value)||1),d=val('days'),base=(val('house')+val('car')+val('shop'))/n+val('fly')+val('eat'),lift=d*val('pass'),hire=d*val('hire');
+ const rows=[['Beginner, with rental gear and lessons',base+lift+hire+val('lesson')],['Skier renting gear',base+lift+hire],['Skier with their own gear',base+lift],['Coming along, not skiing',base]];
+ $('said').textContent='';$('out').replaceChildren(el('strong',{textContent:'From '+f(rows[3][1])+' to '+f(rows[0][1])+' each'}),...rows.map(([t,x])=>el('p',{textContent:t+': '+f(x)})));
+ msg='Ski trip, the whole price for each person ('+n+' of us, '+d+(d===1?' day':' days')+' skiing):\\n'+rows.map(([t,x])=>'• '+t+': about '+f(x)).join('\\n')+'\\nIncludes lodging, getting there, food and lift tickets. In or out?\\nWorked out at https://roamsquad.app/ski-trip-with-friends/'}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:msg,rows:8,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
 SUPPLEMENT = '''
 <form class="tool" id="tool" aria-label="Single supplement calculator">
  <div class="pair"><div><label for="price">Price per person, two sharing</label><input type="number" id="price" min="0" step="any" value="1800" inputmode="decimal"></div><div><label for="extra">Single supplement</label><input type="number" id="extra" min="0" step="any" value="540" inputmode="decimal"></div>
@@ -235,15 +260,15 @@ FUN = [
   ('Is it safe to hike with someone you just met?', 'Start with a busy, signed trail in daylight, travel there separately, carry your own essentials, and tell someone at home who you’re with and when you’ll be back.')],
  ('Got a trail and dates? Find someone who means the hill.', 'Find a hiking buddy free')),
 
-('ski-trip-with-friends', 'How to Plan a Ski Trip With Friends (Without the Arguments)', 'How to plan a ski trip with friends',
- 'Mixed levels, shared chalets and a budget people can say yes to.',
- 'How to plan a ski trip with friends: choosing a resort for mixed levels, what it really costs per person, sharing a chalet, and keeping everyone happy.',
+('ski-trip-with-friends', 'Ski Trip Cost Calculator: Plan a Group Ski Trip With Friends', 'How to plan a ski trip with friends',
+ 'What each person really pays, beginner or expert, before anyone says yes.',
+ 'What does a group ski trip cost per person? Work it out for beginners, renters and non-skiers, then plan the resort, rooms and lessons with friends.',
  'mountains', '''
-<p class="lead">A ski trip has more ways to go wrong than most: it’s expensive, everyone’s a different level, and there’s one bathroom. It’s also the best week of the winter if you sort out four things first.</p>
+<p class="lead">A ski trip has more ways to go wrong than most: it’s expensive, everyone’s a different level, and there’s one bathroom. It’s also the best week of the winter if you sort out four things first. Start with the price. These amounts are only examples, so put in your own.</p>''' + SKI + '''
 <h2>1. Get the real price out early</h2>
 <p>People hear “the chalet’s 300 each” and find out about the other half later. Put it all in one message:</p>
-<ul><li>Travel, and the transfer up the mountain.</li><li>Room.</li><li>Lift pass. Fewer days is fine. Not everyone wants six.</li><li>Ski or board, boots and helmet hire.</li><li>Lessons for beginners.</li><li>Food. Lunch on the mountain adds up fast.</li></ul>
-<p>Put your own numbers in the <a href="../group-trip-budget-template/">budget calculator</a> and send round the total, not the nice part.</p>
+<ul><li>Travel, and the transfer up the mountain.</li><li>Room.</li><li>Lift pass. Fewer days is fine. Not everyone wants six.</li><li>Ski or board, boots and helmet rental.</li><li>Lessons for beginners.</li><li>Food. Lunch on the mountain adds up fast.</li></ul>
+<p>Send round the total, not the nice part. Lift tickets usually cost less online and ahead of time than at the window. If you want a spreadsheet, use the <a href="../group-trip-budget-template/">budget template</a>.</p>
 <h2>2. Choose for the beginners</h2>
 <p>Good skiers have fun almost anywhere. Beginners don’t. Look for a resort with a proper nursery area, gentle runs all the way down, and something to do for people who’ve had enough. Then everyone can meet for lunch.</p>
 <h2>3. Book lessons, not a patient friend</h2>
