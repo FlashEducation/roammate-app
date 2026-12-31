@@ -1,0 +1,239 @@
+"""A seventh set of guides: trips for a particular crew, and finding a date. Same shape as more_guides.py."""
+
+DATES = '''
+<form class="tool" id="tool" aria-label="Find a date that works for everyone">
+ <div id="ask-dates">
+  <label for="trip">What’s the trip?</label><input id="trip" maxlength="60" placeholder="Lake weekend">
+  <h3>1. Add the dates you’re thinking of</h3>
+  <div class="add"><input id="opt" maxlength="40" aria-label="A date or weekend" placeholder="Fri 14 to Mon 17 May"><button type="button" class="btn dark" id="addopt">Add</button></div>
+  <div id="opts"></div>
+  <h3>2. Send this to everyone</h3>
+  <p class="acts"><button type="button" class="btn dark" id="send">Share the link</button><button type="button" class="btn dark" id="copy">Copy the link</button></p>
+  <h3>3. Paste their answers here</h3>
+  <label for="back">One answer per line</label><textarea id="back" rows="5" style="width:100%;border:1px solid #94a3b8;border-radius:12px;padding:12px;font:inherit" placeholder="Sam | Fri 14 to Mon 17 May: yes | Fri 21 to Mon 24 May: no"></textarea>
+ </div>
+ <div id="reply" hidden>
+  <h3 id="title"></h3>
+  <label for="me">Your name</label><input id="me" maxlength="30" autocomplete="given-name">
+  <div id="votes" style="margin-top:20px"></div>
+  <p class="acts"><button type="button" class="btn dark" id="answer">Copy my answer</button></p>
+  <p>Paste it into the chat, or send it to whoever sent you this. Nothing is sent from this page.</p>
+ </div>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},KEY='rm-dates';
+const clean=(s,n)=>String(s==null?'':s).replace(/[|\\n\\r]/g,' ').trim().slice(0,n);
+let plan={t:'',d:[],b:''},theirs=null;
+try{const h=new URLSearchParams(location.hash.slice(1)).get('d');if(h){const v=JSON.parse(h);if(Array.isArray(v)&&v.length>1)theirs={t:clean(v[0],60),d:[...new Set(v.slice(1,13).map(x=>clean(x,40)).filter(Boolean))]}}}catch{}
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.d))plan={t:clean(v.t,60),d:v.d.map(x=>clean(x,40)).filter(Boolean).slice(0,12),b:String(v.b||'').slice(0,9000)}}catch{}
+const say=t=>{$('out').replaceChildren(el('p',{textContent:t}))};
+const put=async(t,ok)=>{try{await navigator.clipboard.writeText(t);say(ok)}catch{const a=el('textarea',{value:t,rows:4,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('out').replaceChildren(el('p',{textContent:'Copy this:'}),a);a.select()}};
+if(theirs&&theirs.d.length){
+ $('ask-dates').hidden=true;$('reply').hidden=false;$('title').textContent=theirs.t?theirs.t+': when can you make it?':'When can you make it?';
+ $('votes').append(...theirs.d.map((d,i)=>{const f=el('fieldset',{className:'q'},el('legend',{textContent:d}));for(const a of ['Yes','If I have to','No'])f.append(el('label',{},el('input',{type:'radio',name:'v'+i,value:a}),' '+a));return f}));
+ $('answer').onclick=()=>{const n=clean($('me').value,30).replace(/:/g,' '),v=theirs.d.map((d,i)=>document.querySelector('[name=v'+i+']:checked'));if(!n)return say('Add your name first.');if(v.some(x=>!x))return say('Pick an answer for every date.');put([n,...theirs.d.map((d,i)=>d+': '+v[i].value.toLowerCase())].join(' | '),'Copied. Now paste it into the chat.')};
+}else{
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(plan))}catch{}};
+ const link=()=>location.origin+location.pathname+'#d='+encodeURIComponent(JSON.stringify([plan.t,...plan.d]));
+ const tally=()=>{save();const who=new Map();for(const line of plan.b.split('\\n')){const p=line.split('|').map(x=>x.trim());if(p.length<2)continue;const n=p[0].split(': ').pop().trim();if(!n)continue;const a=new Map();for(const s of p.slice(1)){const k=s.lastIndexOf(':');if(k>0)a.set(s.slice(0,k).trim(),s.slice(k+1).trim().toLowerCase())}who.set(n,a)}
+  const o=$('out');if(!who.size){o.replaceChildren();return}
+  const rank=plan.d.map(d=>{const g={yes:[],maybe:[],no:[],quiet:[]};for(const [n,a] of who){const v=a.get(d);g[v==='yes'?'yes':v==='no'?'no':v==='if i have to'?'maybe':'quiet'].push(n)}return{d,...g}}).sort((x,y)=>x.no.length+x.quiet.length-y.no.length-y.quiet.length||y.yes.length-x.yes.length);
+  if(!rank.length){o.replaceChildren();return}
+  const b=rank[0],miss=[...b.no,...b.quiet];
+  o.replaceChildren(el('h3',{textContent:miss.length?'Best so far: '+b.d:b.d+' works for everyone'}),...rank.map(r=>el('p',{},el('strong',{textContent:r.d+': '}),[r.yes.length&&'yes '+r.yes.join(', '),r.maybe.length&&'if they have to '+r.maybe.join(', '),r.no.length&&'no '+r.no.join(', '),r.quiet.length&&'no answer '+r.quiet.join(', ')].filter(Boolean).join('; '))))};
+ const draw=()=>{$('opts').replaceChildren(...plan.d.map((d,i)=>{const x=el('button',{type:'button',className:'del',textContent:'Remove',ariaLabel:'Remove '+d});x.onclick=()=>{plan.d.splice(i,1);draw()};return el('div',{className:'row'},el('label',{textContent:d}),x)}));tally()};
+ const add=()=>{const v=clean($('opt').value,40);if(!v)return;if(plan.d.length>11)return say('Twelve dates is plenty. Remove one first.');if(!plan.d.includes(v))plan.d.push(v);$('opt').value='';draw();$('opt').focus()};
+ const ready=()=>plan.d.length>1||(say('Add at least two dates first.'),false);
+ $('trip').value=plan.t;$('back').value=plan.b;$('trip').oninput=()=>{plan.t=clean($('trip').value,60);save()};$('back').oninput=()=>{plan.b=$('back').value;tally()};
+ $('addopt').onclick=add;$('opt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
+ $('copy').onclick=()=>{if(ready())put(link(),'Copied. Send it to everyone who might come.')};
+ if(!navigator.share)$('send').remove();else $('send').onclick=()=>{if(ready())navigator.share({title:plan.t||'When can you make it?',text:'When can you make it? Tap your answers and send them back.',url:link()}).catch(()=>{})};
+ draw();
+}
+addEventListener('hashchange',()=>location.reload());$('tool').onsubmit=e=>e.preventDefault();
+}
+</script>'''
+
+CREW = [
+('find-a-date-that-works-for-everyone', 'Find a Date That Works for Everyone: Free, No Sign-Up', 'Find a date that works for everyone',
+ 'Send a link, friends tap yes or no, and see the best weekend. No sign-up.',
+ 'Free tool to find a date that works for everyone. Add a few weekends, send the link, and see which one most people can make. No sign-up or email needed.',
+ 'table', '''
+<p class="lead">“When’s everyone free?” has never once been answered. Offer three weekends instead, and let people tap yes or no. No sign-up for you or for them.</p>''' + DATES + '''
+<h2>How it works</h2>
+<ol><li>You add two or more dates and send the link.</li><li>Each friend taps yes, no or “if I have to”, then copies their answer into your chat.</li><li>You paste the answers above. The best date goes to the top.</li></ol>
+<p>The dates travel inside the link and your list stays on this device, so there’s no account and nothing is saved on our side.</p>
+<h2>Offer three or four dates, not ten</h2>
+<p>With ten dates, people put off answering. Before you ask, take out the weekends that don’t work for whoever has to be there, such as the birthday person or the only driver.</p>
+<h2>Set a day to decide</h2>
+<p>Send it with a deadline: “I’m booking Sunday night with whichever date wins.” People answer when something’s about to happen without them.</p>
+<h2>When no date works for everyone</h2>
+<ul><li><strong>Go with the most yeses.</strong> A trip with five people beats a perfect one with eight that never happens.</li><li><strong>Shorten it.</strong> Two nights fit where four don’t.</li><li><strong>Let people come for part of it.</strong> Stay in one place, so arriving on Saturday is easy.</li><li><strong>Ask one person privately.</strong> Sometimes a “no” is really about the money. A <a href="../group-trip-survey-questions/">short survey</a> brings that out.</li></ul>
+<p>Got your date? Put it in the <a href="../group-trip-itinerary-template/">itinerary template</a> before anyone changes their mind.</p>''',
+ [('What is the best way to find a date that works for everyone?', 'Offer three or four specific dates, let people answer yes, no or “if I have to”, and set a day when you’ll book the one with the most yeses.'),
+  ('Is this date finder free?', 'Yes. There’s no sign-up for you or your friends. The dates are inside the link, and answers come back to you through your own chat.')],
+ ('Picked a date and still short of people? Fill the trip.', 'Post your trip free')),
+
+('girls-trip-ideas', 'Girls Trip Ideas: 12 That Work for Every Budget', 'Girls trip ideas',
+ 'Twelve trips by mood and budget, and how to choose without a hundred messages.',
+ 'Twelve girls trip ideas for a weekend or a week, from a cheap cabin to a big birthday, with what each is good for and how to pick one everybody can afford.',
+ 'beach', '''
+<p class="lead">Every group has one who wants a spa, one who wants to dance and one who’s already asleep. A good girls trip gives each of them a few hours, and nobody a schedule.</p>
+<h2>When money’s tight</h2>
+<ul><li><strong>The swap weekend.</strong> Stay at whoever lives in the nicest place. Everyone brings one meal.</li><li><strong>A cabin with a fire.</strong> Split four or six ways, cook in, walk, talk until two.</li><li><strong>Off-season beach town.</strong> Jumpers, chips, empty sand, half the price.</li></ul>
+<h2>When you need a rest</h2>
+<ul><li><strong>Hot springs or a spa town.</strong> One day of water and doing nothing. Book treatments early, because groups fill the list.</li><li><strong>A house with a pool.</strong> Nobody has to leave. In the US, look around Palm Springs or Texas Hill Country.</li><li><strong>A yoga or cooking weekend.</strong> Somebody else has the plan, and you just turn up.</li></ul>
+<h2>When you want to go out</h2>
+<ul><li><strong>A music city.</strong> Nashville, New Orleans or Austin. Stay where you can walk home.</li><li><strong>A food city.</strong> Mexico City, Porto, San Sebastián. One great dinner, and grazing the rest.</li><li><strong>A show weekend.</strong> Buy the tickets first, then plan around them.</li></ul>
+<h2>When you want a story</h2>
+<ul><li><strong>Learn something badly together.</strong> Surfing, sailing or skiing.</li><li><strong>A three-day walk</strong> with your bags carried ahead.</li><li><strong>A road trip with a theme.</strong> Every roadside pie. Every outlet mall. Every ex’s home town.</li></ul>
+<h2>Choose one this week</h2>
+<ol><li>Ask everyone for their top budget, privately.</li><li>Pick three ideas that fit the lowest one, and vote.</li><li>Use the <a href="../find-a-date-that-works-for-everyone/">date finder</a> to settle the weekend.</li><li>Book the place the same day.</li></ol>
+<h2>Keep the peace</h2>
+<ul><li>Decide who’s in which room before you arrive. The <a href="../room-split-calculator/">room split calculator</a> sets a fair price for each.</li><li>One thing together a day. The rest is optional, including the 7 a.m. yoga.</li><li>Not everyone drinks. Put drinks on their own bill.</li><li>Agree what can be posted, and what stays in the house.</li><li>Going out? Leave together, or say clearly who’s staying and with whom.</li></ul>''',
+ [('Where should we go for a girls trip?', 'Choose the mood first: rest, going out or an adventure. A rented house suits mixed budgets, a music or food city suits a short weekend, and a class or walk suits friends who don’t all know each other.'),
+  ('How do you plan a girls trip on a budget?', 'Share a house, cook most meals, travel outside school holidays and pay for one good thing together. Ask everyone’s top budget privately and plan to the lowest.')],
+ ('Half the group chat gone quiet? Find women who mean it.', 'Find travelers free')),
+
+('guys-trip-ideas', 'Guys Trip Ideas: 12 Weekends That Aren’t Just a Bar', 'Guys trip ideas',
+ 'Twelve trips by budget and energy, and how to get six men to pick a date.',
+ 'Twelve guys trip ideas beyond the same old bar: fishing, food, games, hikes and road trips, with rough costs, group sizes and how to get everyone to commit.',
+ 'camp', '''
+<p class="lead">You’ve said “we should do something” at two weddings and a funeral. Most men will happily go on a trip. Almost none of them will organize it. That’s you now. Sorry.</p>
+<h2>Cheap and easy</h2>
+<ul><li><strong>Camping with one good meal.</strong> Forget the gear. Bring a grill and one person who can cook.</li><li><strong>A house and a tournament.</strong> Cards, darts, video games, a terrible trophy. Works in any weather.</li><li><strong>Somebody’s home town.</strong> A tour of where he went wrong, by the man himself.</li></ul>
+<h2>Outdoors</h2>
+<ul><li><strong>Fishing.</strong> Hire a boat with a guide for a day. Check who needs a license.</li><li><strong>Two-day hike with a hut or cabin.</strong> Big enough to feel earned, short enough for bad knees.</li><li><strong>Ski or bike weekend.</strong> Best when people can split up by level. Here’s <a href="../ski-trip-with-friends/">how to plan the ski version</a>.</li><li><strong>Rafting.</strong> A guide, a helmet and a reason to shout.</li></ul>
+<h2>Something to talk about</h2>
+<ul><li><strong>An away game.</strong> Tickets first, then rooms you can walk back to.</li><li><strong>A food route.</strong> Texas barbecue, Kansas City, or four towns and one dish.</li><li><strong>A race.</strong> Watch one, or enter a 10K together and regret it.</li><li><strong>A track or karting day.</strong> Settles arguments that began in 2009.</li><li><strong>The big one.</strong> A road trip in a country none of you has driven in. Say a year ahead, and let people save.</li></ul>
+<h2>How to make it happen</h2>
+<ol><li>Pick two ideas and three weekends yourself. Don’t ask an open question.</li><li>Send the <a href="../find-a-date-that-works-for-everyone/">date finder</a>, and say you’re booking on Sunday.</li><li>Ask for a deposit. It’s amazing how free people become once they’ve paid.</li><li>Put one name beside each job: car, food, tickets.</li></ol>
+<h2>Leave room for the point of it</h2>
+<p>Some of these friends haven’t had a proper talk in a year. It tends to happen on a walk, in a car or washing up, and not in a loud bar. Leave a slow morning. Don’t make a thing of it.</p>
+<h2>Money and drink</h2>
+<p>Somebody’s earning less than he lets on. Say the full price early, let people skip the expensive bit, and use the <a href="../split-trip-costs/">cost splitter</a>. If someone isn’t drinking, nobody needs to ask why.</p>''',
+ [('What do guys do on a guys trip?', 'Pick one shared activity a day, such as fishing, a hike, a game or a tournament, and leave the evenings loose. A house works better than separate hotel rooms.'),
+  ('How do you plan a guys trip people actually turn up to?', 'Offer two ideas and three dates, set a booking day, and collect a deposit. People commit to a plan, not to a question.')],
+ ('A man down? Fill the spot with someone who’ll turn up.', 'Post your trip free')),
+
+('birthday-trip-ideas', 'Birthday Trip Ideas for Adults: 30th, 40th, 50th and Alone', 'Birthday trip ideas',
+ 'By size, budget and season, plus who pays for the birthday person.',
+ 'Birthday trip ideas for adults by group size, budget and season, plus who pays for the birthday person, how to invite people kindly, and how to go alone.',
+ 'festival', '''
+<p class="lead">A birthday trip solves the party problem: no hall, no speeches, and only people you’d share a bathroom with. Choose the size first and the place second.</p>
+<h2>Just you</h2>
+<ul><li>Two nights in a city you’ve always liked the sound of, with one very good dinner. Tell them it’s your birthday. There’ll be cake.</li><li>A class that ends with something to show: a pot, a knife, a dive certificate.</li><li>A train with a bed in it.</li></ul>
+<p>Never been away alone? <a href="../first-solo-trip/">Start here</a>.</p>
+<h2>Two to four people</h2>
+<ul><li>A small house with a view and a long lunch.</li><li>The place you nearly went when you were twenty-one.</li><li>One day of something you’ve been scared of, with people who’ll film it.</li></ul>
+<h2>Six or more</h2>
+<ul><li>One big house, one hired cook for one night. Cheaper than eight restaurant bills, and nobody has to book a table.</li><li>A lake, a boat for a day, and a playlist everyone adds to.</li><li>A home-town reunion, for friends who’ve never met each other.</li></ul>
+<h2>By season</h2>
+<ul><li><strong>December and January:</strong> prices jump around the holidays and drop soon after. Move the party to the middle of January, somewhere with a fire or somewhere with sun.</li><li><strong>February and March:</strong> snow, or a city break when museums are empty.</li><li><strong>April to June, and September:</strong> nearly everything’s open and it isn’t too hot. The easiest months to please a group.</li><li><strong>July and August:</strong> book early, go north or go high.</li></ul>
+<h2>Who pays for the birthday person?</h2>
+<p>There’s no rule, so say it in the invitation. Three fair versions:</p>
+<ul><li><strong>They invited everyone to something expensive:</strong> they pay their own way, and maybe for one dinner.</li><li><strong>Friends planned it as a surprise:</strong> friends cover their room.</li><li><strong>In between:</strong> everyone pays their own way, and the group buys the birthday dinner.</li></ul>
+<h2>Invite people kindly</h2>
+<p>Give the whole price, not only the room. Then give an easy way out: “Come for all of it, for Saturday dinner, or not at all, and I’ll love you the same.” Some people can’t afford your birthday. Make that a comfortable thing to say. You can use the <a href="../find-a-date-that-works-for-everyone/">date finder</a> for the weekend and the <a href="../group-trip-budget-template/">budget calculator</a> for the number.</p>''',
+ [('Where can I go for my birthday as an adult?', 'Choose by group size. Alone or as a pair, a city with one great dinner works well. For six or more, rent one house, because it’s cheaper and everyone can come and go.'),
+  ('Is it OK to travel alone on my birthday?', 'Yes, and lots of people love it. Book one thing to look forward to on the day, and plan a call with someone at home.')],
+ ('Turning something with a zero in it? Find people to go with.', 'Find travelers free')),
+
+('bachelorette-trip-planning', 'Bachelorette Trip Planning: Who Pays, Budget and Timeline', 'Planning a bachelorette trip',
+ 'Who pays for what, a timeline, and a message that lets people say no.',
+ 'How to plan a bachelorette trip people can afford: who pays for the bride, a simple timeline, what to ask first, and a message that makes it easy to say no.',
+ 'santorini', '''
+<p class="lead">You’ve been put in charge of one person’s happiness and nine people’s bank accounts. The hard part isn’t the matching shirts. It’s the money, so do that first.</p>
+<h2>Start with the bride</h2>
+<p>Ask her four things, and believe the answers:</p>
+<ol><li>Who has to be there?</li><li>What would you hate? (Strippers, sashes, surprises.)</li><li>Rest, party or both?</li><li>Is anyone on the list short of money, pregnant or not drinking?</li></ol>
+<h2>Who pays for what?</h2>
+<p>There isn’t a rule, whatever anyone’s cousin says. What’s common in the US is that guests pay their own way and split the bride’s share of the room and the activities. She often pays for her own flight. If that makes it too expensive, do it differently:</p>
+<ul><li>Everyone treats her to one dinner, and she pays for the rest herself.</li><li>Those who can put more in do it quietly, through you.</li><li>Choose a cheaper trip. This one fixes most problems.</li></ul>
+<h2>Say the whole number</h2>
+<p>Before you book, send one total for each person: room, activities, group dinners, decorations, the bride’s share. Leave flights as a separate line. Work it out with the <a href="../group-trip-budget-template/">budget calculator</a>, entering the number of people who are <em>paying</em>.</p>
+<h2>A message you can copy</h2>
+<ul><li>“Hi everyone! We’re planning a weekend for Ana, 14 to 16 May. It’ll be about 380 each plus travel, including her share. If that’s not doable, no explanation needed: message me, and come to the dinner at home on the 22nd instead. Can you tell me by Friday?”</li></ul>
+<p>The second plan at home matters. It turns “I can’t afford it” into “see you on the 22nd”.</p>
+<h2>A simple timeline</h2>
+<ul><li><strong>Four to six months before:</strong> guest list, date and budget. The <a href="../find-a-date-that-works-for-everyone/">date finder</a> helps.</li><li><strong>Three to four months:</strong> collect deposits, then book the house. In that order.</li><li><strong>Two months:</strong> one big activity, one big dinner.</li><li><strong>Two weeks:</strong> rooms, rides, allergies, who’s bringing what.</li><li><strong>The week after:</strong> final sums and photos in one place.</li></ul>
+<h2>On the weekend</h2>
+<ul><li>One plan per half day. People will be tired, and one of them will be crying happily in the bathroom.</li><li>Introduce people who don’t know each other before the first drink.</li><li>Sort out rides home before you go out. Nobody walks back alone.</li><li>Keep a quiet hour each day, for the bride most of all.</li></ul>
+<p>Many people hold this two or three weeks before a wedding, or earlier. Not the night before.</p>''',
+ [('Who pays for a bachelorette trip?', 'There’s no fixed rule. Commonly in the US, each guest pays their own way and the group splits the bride’s share of the room and activities, while she often covers her own flight. Agree on it before booking.'),
+  ('How much should a bachelorette trip cost?', 'Whatever the guest with the least to spend can manage. Ask privately, set the total per person before you book, and offer a cheaper event at home for anyone who can’t come.')],
+ ('Planning a trip of your own after this one?', 'Find travelers free')),
+
+('vacation-with-another-family', 'Vacation With Another Family: How to Stay Friends', 'Going on vacation with another family',
+ 'Bedtimes, bills and other people’s children: what to settle first.',
+ 'How to go on vacation with another family and stay friends: splitting the house and food fairly, bedtimes and rules, time apart, and childcare swaps.',
+ 'lake', '''
+<p class="lead">The dream is that the children entertain each other while the adults finish a sentence. It really can be like that. It takes one slightly awkward conversation before you book.</p>
+<h2>Try a weekend first</h2>
+<p>You know them from the school gate. You don’t know what happens at bedtime. Two nights somewhere close will tell you more than a year of barbecues.</p>
+<h2>Eight things to ask before you book</h2>
+<ol><li>What do you want to spend, all in?</li><li>What time do your children sleep and wake up?</li><li>Screens: when and how much?</li><li>Sweets, sodas, snacks?</li><li>Can I tell your child to stop, and can you tell mine?</li><li>Naps: do we plan around them, or split up?</li><li>How do you feel about us doing separate days?</li><li>Allergies, pets, fear of water?</li></ol>
+<h2>Splitting the bill</h2>
+<ul><li><strong>The house:</strong> two families of a similar size usually go half and half. If one has four people and the other has six, split by bedroom, or count each child as half a person. Pick one before you see the price.</li><li><strong>Groceries:</strong> put money in at the start, and buy wine separately.</li><li><strong>Eating out:</strong> each family pays its own. It saves so much arithmetic.</li></ul>
+<p>The <a href="../room-split-calculator/">room split calculator</a> and the <a href="../split-trip-costs/">cost splitter</a> do the sums.</p>
+<h2>Choose the right house</h2>
+<ul><li>A bathroom for each family. This is the one to pay for.</li><li>A door between where children sleep and where adults talk.</li><li>Two places to sit, so one of them can be quiet.</li><li>If there’s water, ask how it’s fenced.</li></ul>
+<h2>Around water, name one person</h2>
+<p>With four adults there, everyone thinks someone else is watching. Take turns, fifteen or twenty minutes each, out loud: “I’ve got them.” No phone, no drink, no book. Then hand over just as clearly.</p>
+<h2>Swap evenings off</h2>
+<p>Night one, they go out and you stay in. Night two, the other way round. It’s worth more than the pool.</p>
+<h2>Plan a day apart</h2>
+<p>Put it in the plan from the start, around the middle. Your own children need you to themselves, and you need a day of not being polite.</p>
+<h2>If your child is going without you</h2>
+<p>Give the other parents a signed letter of permission, a copy of the insurance and any medical details, and your numbers. For travel abroad, border officers may ask for the letter, so check what the destination and your own government advise.</p>''',
+ [('How do you split costs when two families vacation together?', 'Families of a similar size usually halve the house and shared groceries, and pay their own way at restaurants. If sizes differ, split by bedroom or count each child as half a person.'),
+  ('How do you vacation with another family without falling out?', 'Agree on budget, bedtimes and house rules before you book, get a bathroom for each family, and plan at least one day apart.')],
+ ('A trip without the children for once? Find people to go with.', 'Find travelers free')),
+
+('solo-travel-tips', 'Solo Travel Tips for Beginners and Introverts', 'Solo travel tips',
+ 'Twenty small things that make going alone easier, from people-shy to pro.',
+ 'Twenty practical solo travel tips for beginners and introverts: easier first days, eating alone, meeting people on your own terms, staying safe and saving money.',
+ 'mountains', '''
+<p class="lead">Most solo travel advice is “just go!”, usually from somebody who’d talk to a lamp post. These are for everyone else.</p>
+<h2>Before you leave</h2>
+<ol><li><strong>Arrive in daylight.</strong> Everything’s easier to find, and it’s friendlier.</li><li><strong>Book the first two nights,</strong> somewhere central. Leave the rest looser if you like.</li><li><strong>Write out your first hour.</strong> Airport, train, door. After that you’ll be fine.</li><li><strong>Pack less.</strong> You’ll carry it on every staircase. Here’s <a href="../solo-travel-packing-list/">a list</a>.</li><li><strong>Give one person your plan,</strong> and agree when you’ll message.</li></ol>
+<h2>If you’re an introvert</h2>
+<ol start="6"><li><strong>Choose things with a task.</strong> A cooking class gives you something to do with your hands and a reason to talk.</li><li><strong>Go early.</strong> You can always leave a hostel dinner after forty minutes. Nobody’s counting.</li><li><strong>Get a private room in a sociable place.</strong> People when you want them, a door when you don’t.</li><li><strong>One social thing a day is enough.</strong> Zero is fine too.</li><li><strong>Carry a book or a sketchpad.</strong> It’s a shield, and also what people ask about.</li></ol>
+<h2>Eating alone</h2>
+<ol start="11"><li><strong>Make lunch the big meal.</strong> It’s cheaper, and full of people on their own.</li><li><strong>Ask for the bar or the window.</strong></li><li><strong>Markets and food halls</strong> solve it completely.</li></ol>
+<h2>Staying safe</h2>
+<ol start="14"><li><strong>Keep a second card and some cash apart</strong> from your wallet.</li><li><strong>Look up directions indoors,</strong> then walk as if you live there.</li><li><strong>Don’t tell strangers where you’re staying</strong> or that you’re alone.</li><li><strong>Trust the uncomfortable feeling.</strong> You can be rude. You’ll never see them again.</li></ol>
+<h2>Money and energy</h2>
+<ol start="18"><li><strong>Stay longer in fewer places.</strong> Cheaper, calmer, and people start to say hello.</li><li><strong>Plan one lazy day in every four.</strong> Being the only one who decides is tiring.</li><li><strong>Share the expensive bits.</strong> A taxi, a boat, a day’s car. Ask at breakfast, or find a <a href="../find-a-travel-buddy/">travel buddy</a> for just that part.</li></ol>
+<h2>When you feel lonely</h2>
+<p>You probably will, for an hour or so, around the second evening. It doesn’t mean you’ve made a mistake. Eat something warm, go where there are lights and people, and message a friend. By morning you’ll wonder what that was about.</p>
+<p>Nervous about the airport? Read <a href="../flying-alone-first-time/">flying alone for the first time</a>.</p>''',
+ [('How do I start traveling alone?', 'Pick a walkable place that’s easy to reach, go for three to five nights, arrive in daylight, and book your first two nights and one activity with other people.'),
+  ('Is solo travel good for introverts?', 'Often it’s ideal. You choose when to be with people and when to stop. A private room in a sociable guesthouse gives you both.')],
+ ('Company when you want it, and none when you don’t.', 'Meet travelers free')),
+
+('find-a-backpacking-buddy', 'Find a Backpacking Buddy: For a Week, a Leg or a Month', 'Find a backpacking buddy',
+ 'Someone for one border, one trek or the whole route. Start smaller.',
+ 'How to find a backpacking buddy for a leg, a trek or a longer trip: where to look, what to ask, how to handle money, and how to part ways without a fight.',
+ 'dunes', '''
+<p class="lead">You don’t need one person for three months. You need someone for the night bus, someone for the trek and someone for that expensive island. They needn’t be the same someone.</p>
+<h2>Look for a leg, not a life partner</h2>
+<p>“Anyone backpacking Asia this year?” is too big to answer. This isn’t:</p>
+<ul><li>“Luang Prabang to Hanoi, about 3 to 12 February, slow boats and buses, dorms, around 35 a day. Want to share the route?”</li></ul>
+<h2>Where to find people</h2>
+<ul><li><strong>The hostel kitchen, two days before you leave.</strong> Half the people there are going the same way.</li><li><strong>Hostel noticeboards and group chats.</strong> Ask at the desk if there’s one.</li><li><strong>Multi-day treks and boat trips.</strong> You’ll come out of it with a group.</li><li><strong>Travel buddy apps, before you fly.</strong> Useful for the first week, when you know nobody.</li></ul>
+<h2>Five questions for the bus stop</h2>
+<ol><li>What do you spend a day, honestly?</li><li>Dorms, or a room between us?</li><li>Do you book ahead or turn up?</li><li>How often do you drink?</li><li>Where do you need to be, and by when?</li></ol>
+<h2>Money between people who’ve just met</h2>
+<ul><li>Pay your own way wherever you can. Take turns for small things.</li><li>If you share a room or a car, settle the same day.</li><li>Don’t lend large amounts, don’t hold anyone’s passport, and don’t let them hold yours.</li><li>Never carry a bag or parcel over a border for anybody.</li></ul>
+<h2>How to split up nicely</h2>
+<p>Say at the start: “Let’s do it as far as Hanoi, and then see.” Now there’s a natural end. If it isn’t working before that, you don’t need a reason: “I’m going to do the next bit on my own. It’s been great.” You’ll run into each other again two towns later. Everybody does.</p>
+<h2>Stay able to leave</h2>
+<p>Keep your own money, phone, documents and ticket out. Tell somebody at home who you’re with now, and send a photo of the two of you. It’s a nice picture and a useful one. The <a href="../travel-buddy-safety/">safety checklist</a> has the rest.</p>
+<p>Heading for the hills? See <a href="../find-a-hiking-buddy/">how to find a hiking buddy</a>.</p>''',
+ [('How do I find a backpacking partner?', 'Ask for company on one specific leg, with dates and a daily budget. Hostels two days before you move on, group treks and travel buddy apps are the easiest places to find it.'),
+  ('Is it better to backpack alone or with someone?', 'Mix them. Go alone for the freedom, and join people for treks, night journeys and expensive places. It’s easy to do when you agree on one leg at a time.')],
+ ('Name the leg and the week. Find someone on the same bus.', 'Find a backpacking buddy')),
+]
