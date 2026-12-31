@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the website's guide pages and sitemap into docs/. Run after editing a guide."""
-import html, json, pathlib, re
+import datetime, hashlib, html, json, pathlib, re
+from urllib.parse import quote
 
 from company_guides import COMPANY
 from crew_guides import CREW
@@ -13,6 +14,7 @@ from shareable_guides import SHAREABLE
 DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
 SITE = 'https://roamsquad.app/'
 DATE = '2026-12-30'
+TODAY = datetime.date.today().isoformat()
 
 SPLITTER = '''
 <form class="tool" id="tool" aria-label="Trip cost splitter">
@@ -60,7 +62,7 @@ PAGES = [
 <p>“Anyone want to travel somewhere?” rarely gets an answer. A real plan does. Before you look for company, write down:</p>
 <ul><li><strong>Where and when.</strong> A region and a two-week window are enough.</li><li><strong>Your daily budget,</strong> including where you’d sleep.</li><li><strong>Your pace.</strong> Up at six for the trail, or a slow breakfast and one museum?</li><li><strong>What you won’t compromise on,</strong> such as your own room or no overnight buses.</li></ul>
 <h2>Where to look</h2>
-<ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> Hiking, diving, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> We’ve <a href="../travel-buddy-apps/">compared eight of them</a>. On <a href="../">RoamMate</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
+<ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> <a href="../find-a-hiking-buddy/">Hiking</a>, <a href="../find-a-dive-buddy/">diving</a>, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> We’ve <a href="../travel-buddy-apps/">compared eight of them</a>. On <a href="../">RoamMate</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
 <h2>Seven questions to ask before you book</h2>
 <ol><li>What does a perfect day on this trip look like?</li><li>What do you expect to spend per day?</li><li>Shared room, separate beds, or separate rooms?</li><li>How do you feel about splitting up for an afternoon?</li><li>Early starts or late nights?</li><li>What annoyed you about the last person you traveled with?</li><li>What happens if one of us has to cancel?</li></ol>
 <p>The sixth tells you the most. Listen for how they talk about someone who isn’t there.</p>
@@ -94,7 +96,7 @@ PAGES = [
  'mountains', '''
 <p class="lead">Most group trips die in the group chat, somewhere between “we should totally do this” and picking a date. The fix is simple: one person decides the basics, then invites people into a plan that already exists.</p>
 <h2>1. Decide three things yourself</h2>
-<p>Pick the dates, the region and a rough cost per person. Don’t put them to a vote. People can say yes or no to a plan, but few can help you invent one.</p>
+<p>Pick the dates, the region and a rough cost per person. Don’t put them to a vote. People can say yes or no to a plan, but few can help you invent one. If the date is the hard part, offer three weekends with the <a href="../find-a-date-that-works-for-everyone/">date finder</a>.</p>
 <h2>2. Choose a group size</h2>
 <p>Match it to what you’ll share. Five people fit in one car and around one table. Past eight, you need two of everything, and dinner takes an hour to order.</p>
 <h2>3. Write the trip down</h2>
@@ -182,8 +184,19 @@ GROUPS = [
 ]
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 # Tools other websites may show on their own pages, and how tall each needs to be.
-EMBED = {'split-trip-costs': 680, 'group-trip-budget-template': 980, 'road-trip-gas-split-calculator': 750, 'room-split-calculator': 890, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900}
+EMBED = {'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 680, 'group-trip-budget-template': 980, 'road-trip-gas-split-calculator': 750, 'room-split-calculator': 890, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900}
 BY_SLUG = {p[0]: p for p in PAGES}
+
+# When each guide was first published and last really changed, kept in dates.json.
+DATES = pathlib.Path(__file__).with_name('dates.json')
+seen = json.loads(DATES.read_text()) if DATES.exists() else {}
+for p in PAGES:
+    mark = hashlib.sha256(repr((p[1], p[2], p[4], p[6], p[7])).encode()).hexdigest()[:16]
+    old = seen.get(p[0])
+    if not old: seen[p[0]] = {'published': TODAY, 'changed': TODAY, 'mark': mark}
+    elif old['mark'] != mark: old.update(changed=TODAY, mark=mark)
+DATES.write_text(json.dumps(seen, indent=1, sort_keys=True) + '\n')
+LATEST = max(v['changed'] for v in seen.values())
 assert sorted(BY_SLUG) == sorted(x for _, g in GROUPS for x in g), 'every guide belongs to one group'
 
 def card(slug, up):
@@ -205,8 +218,8 @@ def page(p):
     url = f'{SITE}{slug}/'
     e = html.escape
     data = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Article', 'headline': h1, 'description': desc, 'image': f'{SITE}img/{photo}.jpg', 'datePublished': DATE, 'dateModified': DATE,
-         'mainEntityOfPage': url, 'author': {'@type': 'Organization', 'name': 'RoamMate', 'url': SITE}, 'publisher': {'@type': 'Organization', 'name': 'Flash Education LLC'}},
+        {'@type': 'Article', 'headline': h1, 'description': desc, 'image': f'{SITE}img/{photo}.jpg', 'datePublished': seen[slug]['published'], 'dateModified': seen[slug]['changed'],
+         'mainEntityOfPage': url, 'author': {'@type': 'Organization', 'name': 'RoamMate', 'url': SITE + 'about/'}, 'publisher': {'@type': 'Organization', 'name': 'Flash Education LLC'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'RoamMate', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]}
     if 'id="tool"' in body:
@@ -252,13 +265,13 @@ def page(p):
 <div class="top" style="background-image:linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82)),url(../img/{photo}.jpg)"><h1>{h1}</h1></div>
 <article>{body}
 <h2>Common questions</h2>{qs}
-<div class="share" data-share><span>Share this</span><button type="button" data-native hidden>Share</button><a data-to="https://wa.me/?text=%t%20%u">WhatsApp</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=%u">Facebook</a><a data-to="https://x.com/intent/tweet?text=%t&amp;url=%u">X</a><a data-to="mailto:?subject=%t&amp;body=%u">Email</a><button type="button" data-copy>Copy link</button><span role="status"></span></div></article>
+<div class="share" data-share><span>Share this</span><button type="button" data-native hidden>Share</button><a data-to="https://wa.me/?text=%t%20%u">WhatsApp</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=%u">Facebook</a><a data-to="https://www.pinterest.com/pin/create/button/?url=%u&amp;media={quote(SITE, safe="")}img%2Fpins%2F{slug}.jpg&amp;description=%t">Pinterest</a><a data-to="https://x.com/intent/tweet?text=%t&amp;url=%u">X</a><a data-to="mailto:?subject=%t&amp;body=%u">Email</a><button type="button" data-copy>Copy link</button><span role="status"></span></div></article>
 <section class="cta"><div><h2>Find your people, then go</h2><p>RoamMate is a free app for meeting travel buddies and joining group trips. For travelers 18 and over.</p>
 <p class="acts">{button(go)}<span data-soon>Works in your browser. iPhone app coming soon.</span><a class="btn line" data-go data-live hidden href="../app/">Use it in your browser</a></p></div></section>
 <section class="more"><h2>More travel guides</h2><div class="gs">{others}</div><p class="all"><a href="../guides/">See all travel guides</a></p></section>
 </main>
 <div class="stick">{button(go)}</div>
-<p class="by"><a href="{url}" target="_blank" rel="noopener">Free tool by RoamMate</a></p><footer><span>© 2026 Flash Education LLC</span><a href="../">Home</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
+<p class="by"><a href="{url}" target="_blank" rel="noopener">Free tool by RoamMate</a></p><footer><span>© 2026 Flash Education LLC</span><a href="../">Home</a><a href="../about/">About</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
 <script src="../site.js"></script>
 </body>
 </html>
@@ -283,6 +296,32 @@ def hub():
     a, b, c = s.index('<article>'), s.index('<section class="cta">'), s.index('<section class="more">')
     return s[:a] + lists + s[b:c] + s[s.index('</main>'):]
 
+ABOUT = '''
+<p class="lead">RoamMate helps people who want to travel find someone to go with. You make a profile, look through solo travelers and open trips, and you can only talk once both sides say yes.</p>
+<h2>Who makes it</h2>
+<p>RoamMate is made by Flash Education LLC. It’s new, so in some places you’ll be one of the first people there. We’d rather tell you that than show you made-up travelers.</p>
+<h2>How the guides are put together</h2>
+<ul><li><strong>Things that change get checked.</strong> For entry rules, seasons and train times we look for an official or first-hand source, and link to it so you can check too. Always look again before you book.</li><li><strong>If we can’t confirm something, we leave it out.</strong></li><li><strong>No paid recommendations.</strong> The guides have no affiliate links, and nobody has paid to be in them. When we compare RoamMate with other apps, we say which one is ours and when another is the better choice.</li><li><strong>Example figures are examples.</strong> The numbers already filled into our calculators aren’t real prices.</li></ul>
+<h2>The free tools</h2>
+<p>The <a href="../find-a-date-that-works-for-everyone/">date finder</a>, <a href="../split-trip-costs/">cost splitter</a>, <a href="../group-trip-itinerary-template/">itinerary template</a> and the rest work without an account. What you type stays on your device or inside the link you choose to send. You’re welcome to put several of them on your own website. The code is at the bottom of each one.</p>
+<h2>Staying safe</h2>
+<p>RoamMate doesn’t run background checks, and no app can promise a stranger is safe. You can block or report anyone from a card or a chat, and reports are reviewed within 24 hours. Please read the <a href="../travel-buddy-safety/">safety checklist</a> before you meet anyone.</p>
+<h2>Found a mistake?</h2>
+<p>Please tell us. The support address is at the bottom of the <a href="../">home page</a>.</p>'''
+
+def about():
+    title, desc = 'About RoamMate and How We Make Our Travel Guides', 'Who makes RoamMate, how our travel guides are checked, what the free tools do with what you type, and how to tell us about a mistake.'
+    e, first = html.escape, PAGES[0]
+    s = page(first)
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'AboutPage', 'name': title, 'url': SITE + 'about/', 'mainEntity': {'@type': 'Organization', 'name': 'RoamMate', 'url': SITE, 'logo': SITE + 'apple-touch-icon.png', 'parentOrganization': {'@type': 'Organization', 'name': 'Flash Education LLC'}}})
+    s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: f'<script type="application/ld+json">{ld}</script>', s, flags=re.S)
+    s = s.replace(e(first[1]), title).replace(e(first[4]), desc).replace(f'{SITE}{first[0]}/', SITE + 'about/').replace(f'img/share/{first[0]}.jpg', 'img/share/home.jpg').replace('content="article"', 'content="website"')
+    s = re.sub(r'<h1>.*?</h1>', '<h1>About RoamMate</h1>', s)
+    return s[:s.index('<article>') + 9] + ABOUT + s[s.index('</article>'):]
+
+(DOCS / 'about').mkdir(exist_ok=True)
+(DOCS / 'about' / 'index.html').write_text(about())
+
 (DOCS / 'guides').mkdir(exist_ok=True)
 (DOCS / 'guides' / 'index.html').write_text(hub())
 
@@ -293,8 +332,11 @@ s, n = re.subn(r'(<!--guides-->).*?(<!--/guides-->)', lambda m: m[1] + cards + m
 assert n == 1, 'home page has no guides marker'
 home.write_text(s)
 
-urls = [('', DATE), ('guides/', DATE)] + [(p[0] + '/', DATE) for p in PAGES] + [('privacy.html', DATE), ('terms.html', '2026-12-13')]
-(DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
+urls = [('', LATEST), ('guides/', LATEST)] + [(p[0] + '/', seen[p[0]]['changed']) for p in PAGES] + [('about/', DATE), ('privacy.html', DATE), ('terms.html', '2026-12-13')]
+def entry(u, day):
+    pic = f'<image:image><image:loc>{SITE}img/share/{u[:-1]}.jpg</image:loc></image:image>' if u[:-1] in BY_SLUG else ''
+    return f'  <url><loc>{SITE}{u}</loc><lastmod>{day}</lastmod>{pic}</url>\n'
+(DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(entry(u, d) for u, d in urls) + '</urlset>\n')
 print(len(PAGES), 'guides written')
 
 # What a wrong address shows: the same list of guides, kept out of search results.

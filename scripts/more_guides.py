@@ -184,7 +184,7 @@ MORE = [
  'sunset', '''
 <p class="lead">You don’t need to be outgoing. You need to be in the same place, with the same people, more than once. Set that up, and most of the work is done.</p>
 <h2>Choose places where talking is normal</h2>
-<ul><li><strong>Hostels with a shared kitchen or a nightly dinner.</strong> Many have private rooms, so you can have company and sleep too. Look for “social” in the reviews.</li><li><strong>Anything that takes several days.</strong> A dive course, a language class, a multi-day walk. You see the same faces, and that does more than any opening line.</li><li><strong>Free walking tours on your first morning.</strong> Everyone is new, and there’s an obvious next question: “Where are you eating?”</li><li><strong>Regular local meetups,</strong> such as running clubs, climbing gyms and language exchanges.</li></ul>
+<ul><li><strong>Hostels with a shared kitchen or a nightly dinner.</strong> Many have private rooms, so you can have company and sleep too. Look for “social” in the reviews, and learn <a href="../hostel-etiquette/">the dorm rules</a> first.</li><li><strong>Anything that takes several days.</strong> A dive course, a language class, a multi-day walk. You see the same faces, and that does more than any opening line.</li><li><strong>Free walking tours on your first morning.</strong> Everyone is new, and there’s an obvious next question: “Where are you eating?”</li><li><strong>Regular local meetups,</strong> such as running clubs, climbing gyms and language exchanges.</li></ul>
 <h2>What to say first</h2>
 <p>Ask for a small opinion, not a life story:</p>
 <ul><li>“Did you do anything today that’s worth copying?”</li><li>“I’m going to find dinner in twenty minutes. Want to come?”</li><li>“Have you worked out how the buses work here?”</li></ul>
@@ -228,7 +228,7 @@ MORE = [
 <ul><li><strong>Andaman side</strong> (Phuket, Krabi, Koh Lanta): usually driest from about November to April.</li><li><strong>Gulf side</strong> (Koh Samui, Koh Phangan, Koh Tao): often wettest from about October to December.</li></ul>
 <p>Weather varies from year to year, and some boats and hotels close in the wet months. Settle this with your buddy before anyone books an island.</p>
 <h2>A two-week route that’s easy to share</h2>
-<p>Bangkok for three nights, Chiang Mai for four, then one or two islands for a week. People often join for just the north or just the islands, so say which half you’re looking for company on.</p>
+<p>Bangkok for three nights, Chiang Mai for four, then one or two islands for a week. People often join for just the north or just the islands, so say which half you’re looking for company on. Here’s <a href="../find-a-backpacking-buddy/">how to find a backpacking buddy</a> for one leg.</p>
 <h2>What to agree on</h2>
 <ul><li>Hostel, guesthouse or resort.</li><li>Party nights: how many, if any.</li><li>Scooters. If one of you won’t ride, plan without them. Check your license and whether your insurance covers it.</li><li>Animals. Decide together what you’re comfortable visiting.</li></ul>
 <h2>Before you fly</h2>
