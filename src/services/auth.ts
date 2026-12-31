@@ -255,6 +255,16 @@ export async function signUpWithEmail(
   return { status: 'confirm_email' };
 }
 
+/** Sends the confirmation link again. Says nothing about whether the address exists. */
+export async function resendConfirmation(email: string): Promise<void> {
+  const { error } = await supabase.auth.resend({
+    type: 'signup',
+    email: email.trim().toLowerCase(),
+    options: { emailRedirectTo: webReturnUrl() },
+  });
+  if (error) throw error;
+}
+
 /**
  * Where a reset link comes back to.
  *

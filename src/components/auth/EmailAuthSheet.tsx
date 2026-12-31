@@ -14,7 +14,12 @@ import {
 } from 'react-native';
 
 import { colors } from '@/constants/theme';
-import { sendPasswordReset, signInWithEmail, signUpWithEmail } from '@/services/auth';
+import {
+  resendConfirmation,
+  sendPasswordReset,
+  signInWithEmail,
+  signUpWithEmail,
+} from '@/services/auth';
 import { PHONE_VERIFICATION_REQUIRED } from '@/services/phone';
 
 export type EmailAuthMode = 'signup' | 'login';
@@ -37,8 +42,17 @@ const MIN_PASSWORD = 8;
   guessing at somebody's company domain would be worse than saying nothing.
 */
 const COMMON_DOMAINS = [
-  'gmail.com', 'googlemail.com', 'yahoo.com', 'hotmail.com', 'outlook.com',
-  'live.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com',
+  'gmail.com',
+  'googlemail.com',
+  'yahoo.com',
+  'hotmail.com',
+  'outlook.com',
+  'live.com',
+  'icloud.com',
+  'me.com',
+  'aol.com',
+  'proton.me',
+  'protonmail.com',
 ];
 
 /*
@@ -113,6 +127,8 @@ export function EmailAuthSheet({
     One beat here costs almost nothing and catches it.
   */
   const [confirming, setConfirming] = useState(false);
+  /** The link is on its way: how many times it has been sent. */
+  const [sent, setSent] = useState(0);
 
   // Opening from a different entry point picks that mode; the fields survive.
   useEffect(() => {
@@ -120,6 +136,7 @@ export function EmailAuthSheet({
       setMode(initialMode);
       setError(null);
       setConfirming(false);
+      setSent(0);
     }
   }, [visible, initialMode]);
 
@@ -154,19 +171,26 @@ export function EmailAuthSheet({
     try {
       if (signup) {
         const result = await signUpWithEmail(email, password);
-        if (result.status === 'confirm_email') {
-          Alert.alert(
-            'Check your email',
-            `We sent a link to ${email.trim()}. Open it to finish creating your account.`,
-            [{ text: 'OK', onPress: onClose }],
-          );
-        }
+        if (result.status === 'confirm_email') setSent(1);
         // signed_in: the auth listener takes it from here.
       } else {
         await signInWithEmail(email, password);
       }
     } catch (caught) {
       setError(friendlyAuthError(caught, signup));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const sendAgain = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await resendConfirmation(email);
+      setSent((times) => times + 1);
+    } catch (caught) {
+      setError(friendlyAuthError(caught, true));
     } finally {
       setBusy(false);
     }
@@ -206,23 +230,31 @@ export function EmailAuthSheet({
             <View className="flex-row items-start">
               <View className="flex-1 pr-3">
                 <Text className="text-2xl font-extrabold text-ink-900">
-                  {confirming
-                    ? 'Is this right?'
-                    : signup
-                      ? 'Create your account'
-                      : 'Welcome back'}
+                  {sent
+                    ? 'Check your email'
+                    : confirming
+                      ? 'Is this right?'
+                      : signup
+                        ? 'Create your account'
+                        : 'Welcome back'}
                 </Text>
                 <Text className="mt-1 text-sm text-ink-500">
-                  {confirming
-                    ? 'If you ever forget your password, this is the only way back into your account.'
-                    : signup
-                      ? PHONE_VERIFICATION_REQUIRED
-                        ? 'You will verify your phone next, so travelers know you are real.'
-                        : 'Next you will add a photo and how you like to travel.'
-                      : 'Log in with the email you signed up with.'}
+                  {sent
+                    ? 'Open the link we sent you to finish creating your account. It can take a minute. If you can’t see it, look in your spam folder.'
+                    : confirming
+                      ? 'If you ever forget your password, this is the only way back into your account.'
+                      : signup
+                        ? PHONE_VERIFICATION_REQUIRED
+                          ? 'You will verify your phone next, so travelers know you are real.'
+                          : 'Next you will add a photo and how you like to travel.'
+                        : 'Log in with the email you signed up with.'}
                 </Text>
               </View>
-              <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Close"
+                onPress={onClose}
+              >
                 <Ionicons name="close" size={24} color={colors.muted} />
               </Pressable>
             </View>
@@ -230,15 +262,12 @@ export function EmailAuthSheet({
             {confirming ? (
               <>
                 <View className="mt-6 rounded-2xl bg-ink-100 px-4 py-4">
-                  <Text
-                    className="text-center text-lg font-semibold text-ink-900"
-                    selectable
-                  >
+                  <Text className="text-center text-lg font-semibold text-ink-900" selectable>
                     {email.trim().toLowerCase()}
                   </Text>
                 </View>
 
-                {suggestion ? (
+                {suggestion && !sent ? (
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={`Use ${suggestion} instead`}
@@ -263,6 +292,145 @@ export function EmailAuthSheet({
                   </View>
                 ) : null}
 
+                {sent > 1 && !error ? (
+                  <Text className="mt-4 text-center text-sm text-ink-500">
+                    Sent again. Use the newest email.
+                  </Text>
+                ) : null}
+
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={busy}
+                  onPress={() => (sent ? onClose() : void submit())}
+                  className={`mt-6 h-14 items-center justify-center rounded-2xl bg-brand-400 ${
+                    busy ? 'opacity-60' : ''
+                  }`}
+                >
+                  {busy ? (
+                    <ActivityIndicator color={colors.ink} />
+                  ) : (
+                    <Text className="text-base font-bold text-ink-900">
+                      {sent ? 'Done' : 'Yes, create my account'}
+                    </Text>
+                  )}
+                </Pressable>
+
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={busy}
+                  onPress={() => (sent ? void sendAgain() : setConfirming(false))}
+                  className="mt-4 items-center"
+                  hitSlop={8}
+                >
+                  <Text className="text-sm font-semibold text-brand-700">
+                    {sent ? 'Send it again' : 'Let me change it'}
+                  </Text>
+                </Pressable>
+
+                {sent ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    disabled={busy}
+                    onPress={() => {
+                      setSent(0);
+                      setError(null);
+                      setConfirming(false);
+                    }}
+                    className="mt-4 items-center"
+                    hitSlop={8}
+                  >
+                    <Text className="text-sm font-semibold text-ink-500">
+                      Use another address
+                    </Text>
+                  </Pressable>
+                ) : null}
+              </>
+            ) : (
+              <>
+                <Text className="mb-1.5 mt-6 text-sm font-semibold text-ink-900">Email</Text>
+                <TextInput
+                  value={email}
+                  onChangeText={setEmail}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  autoComplete="email"
+                  keyboardType="email-address"
+                  textContentType="emailAddress"
+                  placeholder="you@example.com"
+                  placeholderTextColor={colors.mutedLight}
+                  className="rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
+                />
+
+                <Text className="mb-1.5 mt-4 text-sm font-semibold text-ink-900">Password</Text>
+                <View className="flex-row items-center rounded-2xl border border-ink-200 pr-2">
+                  <TextInput
+                    value={password}
+                    onChangeText={setPassword}
+                    secureTextEntry={!showPassword}
+                    autoCapitalize="none"
+                    autoComplete={signup ? 'new-password' : 'current-password'}
+                    textContentType={signup ? 'newPassword' : 'password'}
+                    placeholder={
+                      signup ? `At least ${MIN_PASSWORD} characters` : 'Your password'
+                    }
+                    placeholderTextColor={colors.mutedLight}
+                    className="flex-1 px-4 py-3.5 text-base text-ink-900"
+                    onSubmitEditing={signup ? undefined : () => void submit()}
+                  />
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+                    onPress={() => setShowPassword((v) => !v)}
+                    hitSlop={8}
+                    className="p-2"
+                  >
+                    <Ionicons
+                      name={showPassword ? 'eye-off-outline' : 'eye-outline'}
+                      size={20}
+                      color={colors.muted}
+                    />
+                  </Pressable>
+                </View>
+
+                {signup ? (
+                  <>
+                    <Text className="mb-1.5 mt-4 text-sm font-semibold text-ink-900">
+                      Confirm password
+                    </Text>
+                    <TextInput
+                      value={confirm}
+                      onChangeText={setConfirm}
+                      secureTextEntry={!showPassword}
+                      autoCapitalize="none"
+                      autoComplete="new-password"
+                      textContentType="newPassword"
+                      placeholder="Once more"
+                      onSubmitEditing={() => void submit()}
+                      placeholderTextColor={colors.mutedLight}
+                      className="rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
+                    />
+                  </>
+                ) : (
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => void forgot()}
+                    disabled={busy}
+                    className="mt-2 self-end"
+                    hitSlop={8}
+                  >
+                    <Text className="text-sm font-semibold text-brand-700">
+                      Forgot password?
+                    </Text>
+                  </Pressable>
+                )}
+
+                {error ? (
+                  <View className="mt-4 flex-row items-start rounded-2xl bg-red-50 px-4 py-3">
+                    <Ionicons name="alert-circle" size={18} color={colors.danger} />
+                    <Text className="ml-2 flex-1 text-sm text-red-700">{error}</Text>
+                  </View>
+                ) : null}
+
                 <Pressable
                   accessibilityRole="button"
                   disabled={busy}
@@ -275,140 +443,28 @@ export function EmailAuthSheet({
                     <ActivityIndicator color={colors.ink} />
                   ) : (
                     <Text className="text-base font-bold text-ink-900">
-                      Yes, create my account
+                      {signup ? 'Create account' : 'Log in'}
                     </Text>
                   )}
                 </Pressable>
 
                 <Pressable
                   accessibilityRole="button"
-                  disabled={busy}
-                  onPress={() => setConfirming(false)}
+                  onPress={() => {
+                    setMode(signup ? 'login' : 'signup');
+                    setError(null);
+                    setConfirming(false);
+                  }}
                   className="mt-4 items-center"
                   hitSlop={8}
                 >
-                  <Text className="text-sm font-semibold text-brand-700">
-                    Let me change it
+                  <Text className="text-sm text-ink-500">
+                    {signup ? 'Already have an account? ' : 'New to RoamMate? '}
+                    <Text className="font-semibold text-brand-700">
+                      {signup ? 'Log in' : 'Create an account'}
+                    </Text>
                   </Text>
                 </Pressable>
-              </>
-            ) : (
-              <>
-
-            <Text className="mb-1.5 mt-6 text-sm font-semibold text-ink-900">Email</Text>
-            <TextInput
-              value={email}
-              onChangeText={setEmail}
-              autoCapitalize="none"
-              autoCorrect={false}
-              autoComplete="email"
-              keyboardType="email-address"
-              textContentType="emailAddress"
-              placeholder="you@example.com"
-              placeholderTextColor={colors.mutedLight}
-              className="rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
-            />
-
-            <Text className="mb-1.5 mt-4 text-sm font-semibold text-ink-900">Password</Text>
-            <View className="flex-row items-center rounded-2xl border border-ink-200 pr-2">
-              <TextInput
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry={!showPassword}
-                autoCapitalize="none"
-                autoComplete={signup ? 'new-password' : 'current-password'}
-                textContentType={signup ? 'newPassword' : 'password'}
-                placeholder={signup ? `At least ${MIN_PASSWORD} characters` : 'Your password'}
-                placeholderTextColor={colors.mutedLight}
-                className="flex-1 px-4 py-3.5 text-base text-ink-900"
-                onSubmitEditing={signup ? undefined : () => void submit()}
-              />
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
-                onPress={() => setShowPassword((v) => !v)}
-                hitSlop={8}
-                className="p-2"
-              >
-                <Ionicons
-                  name={showPassword ? 'eye-off-outline' : 'eye-outline'}
-                  size={20}
-                  color={colors.muted}
-                />
-              </Pressable>
-            </View>
-
-            {signup ? (
-              <>
-                <Text className="mb-1.5 mt-4 text-sm font-semibold text-ink-900">
-                  Confirm password
-                </Text>
-                <TextInput
-                  value={confirm}
-                  onChangeText={setConfirm}
-                  secureTextEntry={!showPassword}
-                  autoCapitalize="none"
-                  autoComplete="new-password"
-                  textContentType="newPassword"
-                  placeholder="Once more"
-                  onSubmitEditing={() => void submit()}
-                  placeholderTextColor={colors.mutedLight}
-                  className="rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
-                />
-              </>
-            ) : (
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => void forgot()}
-                disabled={busy}
-                className="mt-2 self-end"
-                hitSlop={8}
-              >
-                <Text className="text-sm font-semibold text-brand-700">Forgot password?</Text>
-              </Pressable>
-            )}
-
-            {error ? (
-              <View className="mt-4 flex-row items-start rounded-2xl bg-red-50 px-4 py-3">
-                <Ionicons name="alert-circle" size={18} color={colors.danger} />
-                <Text className="ml-2 flex-1 text-sm text-red-700">{error}</Text>
-              </View>
-            ) : null}
-
-            <Pressable
-              accessibilityRole="button"
-              disabled={busy}
-              onPress={() => void submit()}
-              className={`mt-6 h-14 items-center justify-center rounded-2xl bg-brand-400 ${
-                busy ? 'opacity-60' : ''
-              }`}
-            >
-              {busy ? (
-                <ActivityIndicator color={colors.ink} />
-              ) : (
-                <Text className="text-base font-bold text-ink-900">
-                  {signup ? 'Create account' : 'Log in'}
-                </Text>
-              )}
-            </Pressable>
-
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => {
-                setMode(signup ? 'login' : 'signup');
-                setError(null);
-                setConfirming(false);
-              }}
-              className="mt-4 items-center"
-              hitSlop={8}
-            >
-              <Text className="text-sm text-ink-500">
-                {signup ? 'Already have an account? ' : 'New to RoamMate? '}
-                <Text className="font-semibold text-brand-700">
-                  {signup ? 'Log in' : 'Create an account'}
-                </Text>
-              </Text>
-            </Pressable>
               </>
             )}
           </ScrollView>
@@ -444,6 +500,10 @@ function friendlyAuthError(caught: unknown, signup: boolean): string {
     .toLowerCase();
   const m = raw.toLowerCase();
 
+  // The same code also covers asking twice within a minute, which does pass.
+  const wait = /after (\d+) seconds?/.exec(m);
+  if (wait) return `Give it ${wait[1]} seconds, then try again.`;
+
   /*
     The project has run out of outbound email, not the person. Supabase's
     built-in SMTP allows only a couple of messages an hour, so this fires for
@@ -472,5 +532,7 @@ function friendlyAuthError(caught: unknown, signup: boolean): string {
   if (m.includes('network') || m.includes('fetch')) {
     return 'Could not reach RoamMate. Check your connection and try again.';
   }
-  return signup ? 'Could not create your account. Please try again.' : 'Could not log you in. Please try again.';
+  return signup
+    ? 'Could not create your account. Please try again.'
+    : 'Could not log you in. Please try again.';
 }
