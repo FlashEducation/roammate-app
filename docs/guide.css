@@ -53,3 +53,4 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:36px max(5vw,2
 .xt{grid-column:1/-1;display:flex;gap:8px 12px;margin-top:10px}.tool .xt label{flex:1;min-width:0;font-size:15px;margin:0}.tool .xt input{margin-top:4px;font-weight:400}.xt .del{align-self:end;min-height:48px}.btn:disabled{opacity:.5}
 .for{grid-column:1/-1}.for summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px;line-height:44px}.for label.tick{display:inline-flex;margin-right:22px}
 .tool .for{border:0;padding:0;margin:0}.tool .for summary{padding:0}
+.tool .pair{align-items:end}

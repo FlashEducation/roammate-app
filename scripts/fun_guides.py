@@ -92,6 +92,22 @@ $('tool').onchange=show;$('tool').onsubmit=e=>e.preventDefault();show();
 }
 </script>'''
 
+SUPPLEMENT = '''
+<form class="tool" id="tool" aria-label="Single supplement calculator">
+ <div class="pair"><div><label for="price">Price per person, two sharing</label><input type="number" id="price" min="0" step="any" value="1800" inputmode="decimal"></div><div><label for="extra">Single supplement</label><input type="number" id="extra" min="0" step="any" value="540" inputmode="decimal"></div>
+ <div><label for="unit">The supplement is</label><select id="unit"><option value="a">Amount</option><option value="p">Percent</option></select></div><div><label for="n">Nights</label><input type="number" id="n" min="1" max="365" value="9" inputmode="numeric"></div></div>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),val=i=>Math.max(0,+$(i).value||0),f=x=>Math.round(x).toLocaleString('en-US');
+function show(){const p=val('price'),x=$('unit').value==='p'?p*val('extra')/100:val('extra'),n=Math.max(1,Math.floor(+$('n').value)||1);
+ if(!p){$('out').replaceChildren(el('p',{textContent:'Add the price per person first.'}));return}
+ $('out').replaceChildren(el('strong',{textContent:x?f(x/n)+' a night for your own room':'No extra to pay'}),el('p',{textContent:'You’d pay '+f(p+x)+' in total'+(x?', '+f(x/p*100)+'% more than someone sharing.':'.')}),...(x?[el('p',{textContent:'Compare that nightly figure with a private room booked separately. If you share, you keep '+f(x)+'.'})]:[]))}
+$('unit').onchange=()=>{$('extra').value=$('unit').value==='p'?30:540;show()};$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
 FUN = [
 ('trip-countdown', 'Trip Countdown: How Many Days Until We Go?', 'Trip countdown',
  'Count the days, then send the countdown to everyone who’s coming.',
@@ -150,17 +166,17 @@ FUN = [
   ('What are cheap group trip ideas?', 'A cabin or camping weekend, visiting a friend in another city, or one big house in a less famous area. Splitting a house and groceries keeps costs down.')],
  ('Picked one? Post it and fill the last spots.', 'Post your trip free')),
 
-('single-supplement', 'Single Supplement: What It Is and How to Avoid It', 'The single supplement',
+('single-supplement', 'Single Supplement: What It Costs and How to Avoid It', 'The single supplement',
  'Why going alone costs more, and six ways around it.',
- 'What is a single supplement, why do tours and cruises charge it, and how can you avoid it? Six ways to pay less when you travel on your own.',
+ 'What is a single supplement? Work out what it really costs you per night, then try six ways to avoid it on tours and cruises when you travel alone.',
  'santorini', '''
-<p class="lead">A single supplement is the extra you pay on a tour, cruise or package for having a room to yourself. Prices are usually “per person, two sharing”, so when you’re one, they charge you for some or all of the empty bed.</p>
+<p class="lead">A single supplement is the extra you pay on a tour, cruise or package for having a room to yourself. Prices are usually “per person, two sharing”, so when you’re one, they charge you for some or all of the empty bed. See what yours comes to per night. The amounts are only examples.</p>''' + SUPPLEMENT + '''
 <h2>How much is it?</h2>
 <p>It varies a lot. It can be nothing, a fixed fee or, on some cruises, close to a second full fare. Always work it out as a share of the price. A supplement of 400 on a 1,000 trip means you’re paying 40% more than the person next to you at dinner.</p>
 <h2>Six ways to avoid it</h2>
 <ol><li><strong>Ask to be matched.</strong> Many tour companies pair solo travelers of the same gender, and you pay nothing extra. Ask what happens if they can’t find anyone. With some, you keep the room at no charge.</li><li><strong>Look for “no single supplement” dates.</strong> They’re more common outside busy months.</li><li><strong>Ask late.</strong> If a departure isn’t full, the company may drop the fee. They can only say no.</li><li><strong>Choose single rooms and solo cabins.</strong> Some ships and smaller hotels have rooms built and priced for one. They go early. For ships, see <a href="../cruise-buddy/">how to find a cruise buddy</a>.</li><li><strong>Go independently.</strong> Hostels with private rooms and guesthouses often price by room or bed, not by couple.</li><li><strong>Bring your own roommate.</strong> Find a travel buddy, share the twin room, and nobody pays the extra.</li></ol>
 <h2>When it’s worth paying</h2>
-<p>If you sleep badly, snore, or need an hour alone to be nice to people, pay it and don’t feel guilty. Think of it as the cost of sleep, divided by the number of nights.</p>
+<p>If you sleep badly, snore, or need an hour alone to be nice to people, pay it and don’t feel guilty. Look at the cost per night above. If it’s less than you’d pay for a decent private room anyway, it isn’t a bad deal.</p>
 <h2>Sharing with someone you haven’t met</h2>
 <p>Talk before you agree. Ask about snoring, alarms, smoking and bedtime. If you found each other yourselves, meet first and read the <a href="../travel-buddy-safety/">safety checklist</a>. Then agree who gets which bed, and how you’ll split anything extra, before you check in.</p>''',
  [('What does single supplement mean?', 'It’s the extra charge a solo traveler pays for having a room or cabin alone, because the advertised price is per person with two people sharing.'),

@@ -1,5 +1,29 @@
 """A seventh set of guides: trips for a particular crew, and finding a date. Same shape as more_guides.py."""
 
+BRIDE = '''
+<form class="tool" id="tool" aria-label="Bachelorette trip cost calculator">
+ <div class="pair"><div><label for="g">Guests, not counting the bride</label><input type="number" id="g" min="1" max="40" value="7" inputmode="numeric"></div><div><label for="room">House or rooms, total</label><input type="number" id="room" min="0" step="any" value="1200" inputmode="decimal"></div>
+ <div><label for="act">Activities, per person</label><input type="number" id="act" min="0" step="any" value="90" inputmode="decimal"></div><div><label for="food">Group dinners, per person</label><input type="number" id="food" min="0" step="any" value="100" inputmode="decimal"></div>
+ <div><label for="deco">Decorations and extras, total</label><input type="number" id="deco" min="0" step="any" value="140" inputmode="decimal"></div></div>
+ <h3>What are the guests covering for the bride?</h3>
+ <p><label class="tick"><input type="checkbox" id="c-room" checked> Her room</label> <label class="tick"><input type="checkbox" id="c-act" checked> Her activities</label> <label class="tick"><input type="checkbox" id="c-food" checked> Her dinners</label></p>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="button" class="btn dark" id="copy">Copy a message for the guests</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),val=i=>Math.max(0,+$(i).value||0),f=x=>Math.ceil(x-1e-9).toLocaleString('en-US');
+let msg='';
+function show(){const g=Math.min(40,Math.max(1,Math.floor(+$('g').value)||1)),parts=[['room',val('room')/(g+1)],['act',val('act')],['food',val('food')]];
+ const own=parts.reduce((a,p)=>a+p[1],0)+val('deco')/g,gift=parts.filter(([k])=>$('c-'+k).checked).reduce((a,p)=>a+p[1],0),bride=parts.filter(([k])=>!$('c-'+k).checked).reduce((a,p)=>a+p[1],0),each=own+gift/g;
+ $('out').replaceChildren(el('strong',{textContent:'Each guest pays about '+f(each)}),el('p',{textContent:gift?'That includes '+f(gift/g)+' each toward the bride.':'Nothing in that is for the bride.'}),el('p',{textContent:bride?'The bride pays about '+f(bride)+'.':'The bride pays nothing except her travel.'}),el('p',{textContent:'Travel there isn’t included.'}));
+ $('said').textContent='';
+ msg='Hi everyone! Here’s the bachelorette trip in one number: about '+f(each)+' each, plus getting there.\\nThat covers the place we’re staying, activities, group dinners and decorations'+(gift?', and our share of treating the bride.':'.')+'\\nIf it’s not doable, no explanation needed. Just message me. Can you tell me by Friday?'}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('said').textContent='Copied. Change anything you like before you send it.'}catch{const a=el('textarea',{value:msg,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
 DATES = '''
 <form class="tool" id="tool" aria-label="Find a date that works for everyone">
  <div id="ask-dates">
@@ -141,11 +165,11 @@ CREW = [
   ('Is it OK to travel alone on my birthday?', 'Yes, and lots of people love it. Book one thing to look forward to on the day, and plan a call with someone at home.')],
  ('Turning something with a zero in it? Find people to go with.', 'Find travelers free')),
 
-('bachelorette-trip-planning', 'Bachelorette Trip Planning: Who Pays, Budget and Timeline', 'Planning a bachelorette trip',
- 'Who pays for what, a timeline, and a message that lets people say no.',
- 'How to plan a bachelorette trip people can afford: who pays for the bride, a simple timeline, what to ask first, and a message that makes it easy to say no.',
+('bachelorette-trip-planning', 'Bachelorette Trip Cost Calculator: Who Pays for the Bride?', 'Planning a bachelorette trip',
+ 'See what each guest pays, with or without covering the bride.',
+ 'Who pays for a bachelorette trip? Work out what each guest pays with the bride’s share included or not, then use the timeline and copy the message.',
  'santorini', '''
-<p class="lead">You’ve been put in charge of one person’s happiness and nine people’s bank accounts. The hard part isn’t the matching shirts. It’s the money, so do that first.</p>
+<p class="lead">You’ve been put in charge of one person’s happiness and nine people’s bank accounts. The hard part isn’t the matching shirts. It’s the money, so do that first. The amounts below are only examples, in any currency.</p>''' + BRIDE + '''
 <h2>Start with the bride</h2>
 <p>Ask her four things, and believe the answers:</p>
 <ol><li>Who has to be there?</li><li>What would you hate? (Strippers, sashes, surprises.)</li><li>Rest, party or both?</li><li>Is anyone on the list short of money, pregnant or not drinking?</li></ol>
@@ -153,7 +177,7 @@ CREW = [
 <p>There isn’t a rule, whatever anyone’s cousin says. What’s common in the US is that guests pay their own way and split the bride’s share of the room and the activities. She often pays for her own flight. If that makes it too expensive, do it differently:</p>
 <ul><li>Everyone treats her to one dinner, and she pays for the rest herself.</li><li>Those who can put more in do it quietly, through you.</li><li>Choose a cheaper trip. This one fixes most problems.</li></ul>
 <h2>Say the whole number</h2>
-<p>Before you book, send one total for each person: room, activities, group dinners, decorations, the bride’s share. Leave flights as a separate line. Work it out with the <a href="../group-trip-budget-template/">budget calculator</a>, entering the number of people who are <em>paying</em>.</p>
+<p>Before you book, send one total for each person: room, activities, group dinners, decorations, the bride’s share. Leave flights as a separate line. The calculator above does the sum. If you want every cost in a spreadsheet, use the <a href="../group-trip-budget-template/">budget template</a>, and settle up afterward with the <a href="../split-trip-costs/">cost splitter</a>.</p>
 <h2>A message you can copy</h2>
 <ul><li>“Hi everyone! We’re planning a weekend for Ana, 14 to 16 May. It’ll be about 380 each plus travel, including her share. If that’s not doable, no explanation needed: message me, and come to the dinner at home on the 22nd instead. Can you tell me by Friday?”</li></ul>
 <p>The second plan at home matters. It turns “I can’t afford it” into “see you on the 22nd”.</p>
