@@ -155,12 +155,15 @@ CREW = [
 <p>The dates travel inside the link and your list stays on this device, so there’s no account and nothing is saved on our side.</p>
 <h2>Offer three or four dates, not ten</h2>
 <p>With ten dates, people put off answering. Before you ask, take out the weekends that don’t work for whoever has to be there, such as the birthday person or the only driver.</p>
+<h2>This, Rallly or When2meet?</h2>
+<ul><li><strong>This page</strong> is for choosing between whole weekends or weeks. Answers come back in your own chat, so nobody has to open an account or check another site. You do have to paste them in.</li><li><strong><a href="https://rallly.co/" rel="noopener">Rallly</a></strong> collects the votes for you. It’s free, and you can make a poll without an account. Better for a big group.</li><li><strong><a href="https://www.when2meet.com/" rel="noopener">When2meet</a></strong> is best for finding an hour, such as your planning call, and not a weekend.</li></ul>
 <h2>Set a day to decide</h2>
 <p>Send it with a deadline: “I’m booking Sunday night with whichever date wins.” People answer when something’s about to happen without them.</p>
 <h2>When no date works for everyone</h2>
 <ul><li><strong>Go with the most yeses.</strong> A trip with five people beats a perfect one with eight that never happens.</li><li><strong>Shorten it.</strong> Two nights fit where four don’t.</li><li><strong>Let people come for part of it.</strong> Stay in one place, so arriving on Saturday is easy.</li><li><strong>Ask one person privately.</strong> Sometimes a “no” is really about the money. A <a href="../group-trip-survey-questions/">short survey</a> brings that out.</li></ul>
 <p>Got your date? Put it in the <a href="../group-trip-itinerary-template/">itinerary template</a> before anyone changes their mind.</p>''',
- [('What is the best way to find a date that works for everyone?', 'Offer three or four specific dates, let people answer yes, no or “if I have to”, and set a day when you’ll book the one with the most yeses.'),
+ [('Is there a free Doodle alternative for a group trip?', 'Yes. This page lets friends say yes or no to whole weekends without an account. For a large group, Rallly is free too and counts the votes by itself.'),
+  ('What is the best way to find a date that works for everyone?', 'Offer three or four specific dates, let people answer yes, no or “if I have to”, and set a day when you’ll book the one with the most yeses.'),
   ('Is this date finder free?', 'Yes. There’s no sign-up for you or your friends. The dates are inside the link, and answers come back to you through your own chat.')],
  ('Picked a date and still short of people? Fill the trip.', 'Post your trip free')),
 
