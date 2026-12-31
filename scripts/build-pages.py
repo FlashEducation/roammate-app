@@ -27,7 +27,7 @@ SPLITTER = '''
  <div id="rows"></div>
  <button type="button" class="btn dark" id="more" style="margin-top:18px">Add a cost</button>
  <div id="out" role="status"></div>
- <p class="acts"><button type="button" class="btn dark" id="copy">Copy for the group chat</button><button type="button" class="del" id="clear">Start again</button><span id="said" role="status"></span></p>
+ <p class="acts"><button type="button" class="btn dark" id="copy">Copy for the group chat</button><button type="button" class="btn plain" id="link">Send the list as a link</button><button type="button" class="del" id="clear">Start again</button><span id="said" role="status"></span></p>
 </form>
 <script>
 {
@@ -36,7 +36,11 @@ const people=()=>[...new Set($('names').value.split(',').map(s=>s.trim()).filter
 const first=()=>[{what:'Rental car',who:'Ana',amt:'240',not:[]},{what:'Boat trip',who:'Ben',amt:'150',not:['Chloe']}];
 let costs=first();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.costs)){$('names').value=String(v.names||'');costs=v.costs.slice(0,200).map(c=>({what:String(c.what||''),who:String(c.who||''),amt:String(c.amt||''),not:Array.isArray(c.not)?c.not.map(String):[]}))}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({names:$('names').value,costs}))}catch{}};
+let shared=false;
+const pack=()=>{const b=new TextEncoder().encode(JSON.stringify([$('names').value,...costs.map(c=>[c.what,c.who,c.amt,...c.not])]));let t='';b.forEach(x=>t+=String.fromCharCode(x));return btoa(t).replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'')};
+const address=()=>location.origin+location.pathname+'#c='+pack();
+const open=()=>{const m=/^#c=([A-Za-z0-9_-]{8,16000})$/.exec(location.hash);if(!m)return;try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(!Array.isArray(v)||typeof v[0]!=='string')return;$('names').value=v[0].slice(0,900);costs=v.slice(1,201).filter(Array.isArray).map(c=>({what:String(c[0]||'').slice(0,80),who:String(c[1]||''),amt:/^[0-9.]{1,12}$/.test(c[2])?String(c[2]):'',not:c.slice(3,43).map(String)}));shared=true}catch{}};
+const save=()=>{if(shared){history.replaceState(null,'',address());return}try{localStorage.setItem(KEY,JSON.stringify({names:$('names').value,costs}))}catch{}};
 const sharers=(c,list)=>{const s=list.filter(n=>!c.not.includes(n));return s.length?s:list};
 let said='';
 function rows(){const list=people();$('rows').replaceChildren(...costs.map((c,i)=>{
@@ -61,8 +65,10 @@ function sum(){const list=people(),out=$('out');$('said').textContent='';$('copy
  said=['Settling up, total '+f(total)+':',...who.map(w=>'• '+w),share,'Worked out at https://roamsquad.app/split-trip-costs/'].join('\\n');
  out.replaceChildren(el('strong',{textContent:'Total '+f(total)}),...who.map(w=>el('p',{textContent:w})),el('p',{textContent:share}))}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(said);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:said,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
-let sure=0;$('clear').onclick=()=>{if(!sure){sure=1;$('clear').textContent='Clear everything?';setTimeout(()=>{sure=0;$('clear').textContent='Start again'},4000);return}sure=0;$('clear').textContent='Start again';costs=first();$('names').value='Ana, Ben, Chloe';try{localStorage.removeItem(KEY)}catch{}rows()};
-$('names').oninput=()=>{rows();save()};$('more').onclick=()=>{costs.push({what:'',who:people()[0]||'',amt:'',not:[]});rows();save()};$('tool').onsubmit=e=>e.preventDefault();rows();
+$('link').onclick=async()=>{const u=address();if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'What everyone paid',text:'Here’s what we’ve paid so far. Add yours and send it back.',url:u});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(u);$('said').textContent='Link copied. Whoever opens it sees this list, and can add their costs and send it back.'}catch{const a=el('textarea',{value:u,rows:4,readOnly:true,ariaLabel:'Copy this link'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+let sure=0;$('clear').onclick=()=>{if(!sure){sure=1;$('clear').textContent='Clear everything?';setTimeout(()=>{sure=0;$('clear').textContent='Start again'},4000);return}sure=0;$('clear').textContent='Start again';costs=first();$('names').value='Ana, Ben, Chloe';if(shared)save();else try{localStorage.removeItem(KEY)}catch{}rows()};
+$('names').oninput=()=>{rows();save()};$('more').onclick=()=>{costs.push({what:'',who:people()[0]||'',amt:'',not:[]});rows();save()};$('tool').onsubmit=e=>e.preventDefault();open();rows();if(shared)$('said').textContent='Someone sent you this list. Add what you paid, then send your link back. Your own saved list is untouched.';addEventListener('hashchange',()=>location.reload());
 }
 </script>'''
 
@@ -176,7 +182,7 @@ PAGES = [
 ('split-trip-costs', 'Trip Cost Splitter: Split Group Travel Costs Fairly', 'Split trip costs without the awkward part',
  'A free calculator that works out who pays whom, plus rules that prevent arguments.',
  'Free trip cost splitter. Add who paid for what and see exactly who owes whom, with simple rules for splitting group travel costs fairly. No sign-up needed.',
- 'canal', '<p class="lead">Add the people and what each of them paid. You’ll see who pays whom to make everyone even. Leave people out of the costs they weren’t part of. It’s saved in this browser and isn’t sent anywhere.</p>' + SPLITTER + '''
+ 'canal', '<p class="lead">Add the people and what each of them paid. You’ll see who pays whom to make everyone even. Leave people out of the costs they weren’t part of. It’s saved in this browser. If you send the list as a link, it travels inside the link, and we don’t keep a copy.</p>' + SPLITTER + '''
 <h2>Agree on this before you leave</h2>
 <ul><li><strong>What’s shared.</strong> Usually rooms, cars, fuel, taxis and groceries.</li><li><strong>What isn’t.</strong> Usually flights, drinks, souvenirs and tours only some people take.</li><li><strong>When you settle up.</strong> Halfway and on the last day works better than “later”.</li></ul>
 <h2>When an even split isn’t fair</h2>
@@ -185,7 +191,7 @@ PAGES = [
 <h2>Paying in another currency</h2>
 <p>Record what actually left your bank account in your own currency, fees included. It avoids arguing about which day’s exchange rate to use.</p>
 <h2>Tracking a whole trip</h2>
-<p>This calculator works well when one person keeps the list, because it’s saved only on their device. In <a href="../">RoamMate</a>, each trip has a shared costs tab where everyone can add what they paid, choose who it was for and see the balance.</p>''',
+<p>You can send the list back and forth as a link, but everyone who opens it gets their own copy, so let one person keep the real one. In <a href="../">RoamMate</a>, each trip has a shared costs tab where everyone adds what they paid to the same list, chooses who it was for and sees the balance.</p>''',
  [('How do you split costs fairly on a group trip?', 'Agree what is shared before you go, record each shared cost when it happens, divide it between the people who used it, and settle up at least once before the last day.'),
   ('How do you split a cost only some people shared?', 'Divide it only between the people who took part, then add it to everything else before you settle up. In the calculator on this page, untick anyone who wasn’t part of that cost.'),
   ('Should couples pay double on a group trip?', 'For food, tickets and transport, count a couple as two people. For accommodation, it is common to charge by the room.')]),
@@ -247,7 +253,7 @@ GROUPS = [
 ]
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 # Tools other websites may show on their own pages, and how tall each needs to be.
-EMBED = {'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 1000, 'group-trip-budget-template': 1130, 'road-trip-gas-split-calculator': 960, 'room-split-calculator': 1160, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900,
+EMBED = {'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 1060, 'group-trip-budget-template': 1130, 'road-trip-gas-split-calculator': 960, 'room-split-calculator': 1160, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900,
     'ski-trip-with-friends': 1060, 'bachelorette-trip-planning': 1000, 'friend-canceled-trip': 590, 'single-supplement': 545, 'cruise-buddy': 550, 'flying-alone-first-time': 600}
 for n, p in enumerate(PAGES):
     if p[0] in STARTERS:

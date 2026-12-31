@@ -27,14 +27,14 @@
 <header><nav aria-label="Main"><a class="logo" href="../"><svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#235377"/><rect x="44" y="26" width="12" height="9" rx="3" fill="#fff"/><rect x="33" y="33" width="34" height="37" rx="8" fill="#5FE3F2"/><g transform="translate(50 51.500) rotate(42) scale(1.180) translate(-12 -12)"><path d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z" fill="#16304F"/></g></svg>RoamMate</a><a class="wide" href="../guides/">Travel guides</a><a class="btn" data-go data-soon href="../app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a></nav></header>
 <main>
 <div class="top" style="background-image:linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82)),url(../img/canal.jpg)"><h1>Split trip costs without the awkward part</h1></div>
-<article><p class="lead">Add the people and what each of them paid. You’ll see who pays whom to make everyone even. Leave people out of the costs they weren’t part of. It’s saved in this browser and isn’t sent anywhere.</p>
+<article><p class="lead">Add the people and what each of them paid. You’ll see who pays whom to make everyone even. Leave people out of the costs they weren’t part of. It’s saved in this browser. If you send the list as a link, it travels inside the link, and we don’t keep a copy.</p>
 <form class="tool" id="tool" aria-label="Trip cost splitter">
  <label for="names">Who is on the trip? Separate names with commas.</label>
  <input id="names" value="Ana, Ben, Chloe" autocomplete="off">
  <div id="rows"></div>
  <button type="button" class="btn dark" id="more" style="margin-top:18px">Add a cost</button>
  <div id="out" role="status"></div>
- <p class="acts"><button type="button" class="btn dark" id="copy">Copy for the group chat</button><button type="button" class="del" id="clear">Start again</button><span id="said" role="status"></span></p>
+ <p class="acts"><button type="button" class="btn dark" id="copy">Copy for the group chat</button><button type="button" class="btn plain" id="link">Send the list as a link</button><button type="button" class="del" id="clear">Start again</button><span id="said" role="status"></span></p>
 </form>
 <script>
 {
@@ -43,7 +43,11 @@ const people=()=>[...new Set($('names').value.split(',').map(s=>s.trim()).filter
 const first=()=>[{what:'Rental car',who:'Ana',amt:'240',not:[]},{what:'Boat trip',who:'Ben',amt:'150',not:['Chloe']}];
 let costs=first();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.costs)){$('names').value=String(v.names||'');costs=v.costs.slice(0,200).map(c=>({what:String(c.what||''),who:String(c.who||''),amt:String(c.amt||''),not:Array.isArray(c.not)?c.not.map(String):[]}))}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({names:$('names').value,costs}))}catch{}};
+let shared=false;
+const pack=()=>{const b=new TextEncoder().encode(JSON.stringify([$('names').value,...costs.map(c=>[c.what,c.who,c.amt,...c.not])]));let t='';b.forEach(x=>t+=String.fromCharCode(x));return btoa(t).replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'')};
+const address=()=>location.origin+location.pathname+'#c='+pack();
+const open=()=>{const m=/^#c=([A-Za-z0-9_-]{8,16000})$/.exec(location.hash);if(!m)return;try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(!Array.isArray(v)||typeof v[0]!=='string')return;$('names').value=v[0].slice(0,900);costs=v.slice(1,201).filter(Array.isArray).map(c=>({what:String(c[0]||'').slice(0,80),who:String(c[1]||''),amt:/^[0-9.]{1,12}$/.test(c[2])?String(c[2]):'',not:c.slice(3,43).map(String)}));shared=true}catch{}};
+const save=()=>{if(shared){history.replaceState(null,'',address());return}try{localStorage.setItem(KEY,JSON.stringify({names:$('names').value,costs}))}catch{}};
 const sharers=(c,list)=>{const s=list.filter(n=>!c.not.includes(n));return s.length?s:list};
 let said='';
 function rows(){const list=people();$('rows').replaceChildren(...costs.map((c,i)=>{
@@ -68,8 +72,10 @@ function sum(){const list=people(),out=$('out');$('said').textContent='';$('copy
  said=['Settling up, total '+f(total)+':',...who.map(w=>'• '+w),share,'Worked out at https://roamsquad.app/split-trip-costs/'].join('\n');
  out.replaceChildren(el('strong',{textContent:'Total '+f(total)}),...who.map(w=>el('p',{textContent:w})),el('p',{textContent:share}))}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(said);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:said,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
-let sure=0;$('clear').onclick=()=>{if(!sure){sure=1;$('clear').textContent='Clear everything?';setTimeout(()=>{sure=0;$('clear').textContent='Start again'},4000);return}sure=0;$('clear').textContent='Start again';costs=first();$('names').value='Ana, Ben, Chloe';try{localStorage.removeItem(KEY)}catch{}rows()};
-$('names').oninput=()=>{rows();save()};$('more').onclick=()=>{costs.push({what:'',who:people()[0]||'',amt:'',not:[]});rows();save()};$('tool').onsubmit=e=>e.preventDefault();rows();
+$('link').onclick=async()=>{const u=address();if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'What everyone paid',text:'Here’s what we’ve paid so far. Add yours and send it back.',url:u});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(u);$('said').textContent='Link copied. Whoever opens it sees this list, and can add their costs and send it back.'}catch{const a=el('textarea',{value:u,rows:4,readOnly:true,ariaLabel:'Copy this link'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+let sure=0;$('clear').onclick=()=>{if(!sure){sure=1;$('clear').textContent='Clear everything?';setTimeout(()=>{sure=0;$('clear').textContent='Start again'},4000);return}sure=0;$('clear').textContent='Start again';costs=first();$('names').value='Ana, Ben, Chloe';if(shared)save();else try{localStorage.removeItem(KEY)}catch{}rows()};
+$('names').oninput=()=>{rows();save()};$('more').onclick=()=>{costs.push({what:'',who:people()[0]||'',amt:'',not:[]});rows();save()};$('tool').onsubmit=e=>e.preventDefault();open();rows();if(shared)$('said').textContent='Someone sent you this list. Add what you paid, then send your link back. Your own saved list is untouched.';addEventListener('hashchange',()=>location.reload());
 }
 </script>
 <h2>Agree on this before you leave</h2>
@@ -80,7 +86,7 @@ $('names').oninput=()=>{rows();save()};$('more').onclick=()=>{costs.push({what:'
 <h2>Paying in another currency</h2>
 <p>Record what actually left your bank account in your own currency, fees included. It avoids arguing about which day’s exchange rate to use.</p>
 <h2>Tracking a whole trip</h2>
-<p>This calculator works well when one person keeps the list, because it’s saved only on their device. In <a href="../">RoamMate</a>, each trip has a shared costs tab where everyone can add what they paid, choose who it was for and see the balance.</p><details class="embed-code"><summary>Put this on your own website</summary><p>It’s free to use. Copy this into your page:</p><textarea readonly rows="5" aria-label="Code to copy" onfocus="this.select()">&lt;iframe src=&quot;https://roamsquad.app/split-trip-costs/?embed&quot; title=&quot;Split trip costs without the awkward part&quot; width=&quot;100%&quot; height=&quot;1000&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</textarea></details>
+<p>You can send the list back and forth as a link, but everyone who opens it gets their own copy, so let one person keep the real one. In <a href="../">RoamMate</a>, each trip has a shared costs tab where everyone adds what they paid to the same list, chooses who it was for and sees the balance.</p><details class="embed-code"><summary>Put this on your own website</summary><p>It’s free to use. Copy this into your page:</p><textarea readonly rows="5" aria-label="Code to copy" onfocus="this.select()">&lt;iframe src=&quot;https://roamsquad.app/split-trip-costs/?embed&quot; title=&quot;Split trip costs without the awkward part&quot; width=&quot;100%&quot; height=&quot;1060&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</textarea></details>
 <h2>Common questions</h2><details><summary>How do you split costs fairly on a group trip?</summary><p>Agree what is shared before you go, record each shared cost when it happens, divide it between the people who used it, and settle up at least once before the last day.</p></details><details><summary>How do you split a cost only some people shared?</summary><p>Divide it only between the people who took part, then add it to everything else before you settle up. In the calculator on this page, untick anyone who wasn’t part of that cost.</p></details><details><summary>Should couples pay double on a group trip?</summary><p>For food, tickets and transport, count a couple as two people. For accommodation, it is common to charge by the room.</p></details>
 <div class="share" data-share><span>Share this</span><button type="button" data-native hidden>Share</button><a data-to="https://wa.me/?text=%t%20%u">WhatsApp</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=%u">Facebook</a><a data-to="https://www.pinterest.com/pin/create/button/?url=%u&amp;media=https%3A%2F%2Froamsquad.app%2Fimg%2Fpins%2Fsplit-trip-costs.jpg&amp;description=%t">Pinterest</a><a data-to="https://x.com/intent/tweet?text=%t&amp;url=%u">X</a><a data-to="mailto:?subject=%t&amp;body=%u">Email</a><button type="button" data-copy>Copy link</button><span role="status"></span></div></article>
 <section class="cta"><div><h2>Find your people, then go</h2><p>RoamMate is a free app for meeting travel buddies and joining group trips. For travelers 18 and over.</p>
