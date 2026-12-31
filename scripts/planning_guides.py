@@ -399,6 +399,9 @@ PLANNING = [
 <ul><li><strong>South coast and back.</strong> Reykjavik, the Golden Circle, Vik and the glacier lagoon. Less driving, more stopping. Best for a first trip, and for winter.</li><li><strong>The whole ring road.</strong> Possible in a week in summer, but it’s a lot of car. Ten days is kinder, and only do it with people whose music you like.</li></ul>
 <h2>What to agree on</h2>
 <ul><li>How long you’ll drive in a day.</li><li>Cooking or eating out. Restaurants are expensive, so a kitchen saves a lot.</li><li>One paid thing each, such as a glacier walk or a hot spring.</li><li>Turning back. If either of you isn’t happy with the weather, you turn round. No vote.</li></ul>
+<h2>At the airport</h2>
+<p>Iceland isn’t in the EU, but it shares the same border rules. Most visitors from outside Europe now give fingerprints and a photo when they arrive, and the British government’s <a href="https://www.gov.uk/foreign-travel-advice/iceland/entry-requirements" rel="noopener">Iceland page</a> says to allow more time. If you land on different flights, don’t have the car waiting for the first one. Pick it up together the next morning, when you’ve both slept.</p>
+<p>ETIAS, a new online permit planned for 2027, will cover Iceland too. It hadn’t started when we checked on December 31, 2026, so don’t pay anyone for one. The <a href="../travel-buddy-for-europe/">Europe guide</a> has the details.</p>
 <h2>Meet before you share a car</h2>
 <p>You can’t easily walk away from a car in the middle of nowhere. Have a video call, spend a first night or two in Reykjavik in separate rooms, and go through the <a href="../travel-buddy-safety/">safety checklist</a> before you drive off together.</p>''',
  [('Is Iceland expensive for solo travelers?', 'Yes, mostly because cars and rooms cost nearly the same for one as for two. Sharing a car and cooking some meals makes the biggest difference.'),
