@@ -193,8 +193,8 @@ PLANNING = [
  'canal', '''
 <p class="lead">Nobody feels ready. You get ready at about lunchtime on day two, when you realize you’ve been fine for a whole day. The trick is making that first day easy.</p>
 <h2>Pick somewhere easy, not impressive</h2>
-<p>Save the big adventure for trip three. For the first one, look for:</p>
-<ul><li>A direct journey that arrives in daylight.</li><li>A center you can walk around.</li><li>A language you can manage, or a place used to visitors.</li><li>Three to five nights. Long enough to get over the wobble, short enough not to mind if you hate it.</li></ul>
+<p>Save the big adventure for trip three. Put it on your <a href="../travel-bucket-list/">bucket list</a> and leave it there for now. For the first one, look for:</p>
+<ul><li>A direct journey that arrives in daylight.</li><li>A center you can walk around.</li><li>A language you can manage, or a place used to visitors. <a href="../travel-buddy-for-greece/">Greece</a> is a gentle start.</li><li>Three to five nights. Long enough to get over the wobble, short enough not to mind if you hate it.</li></ul>
 <p>It can be a city two hours from home. That counts. If you’re going by air, here’s <a href="../flying-alone-first-time/">what happens at the airport, in order</a>.</p>
 <h2>Book four things and leave the rest</h2>
 <ol><li>Transport there and back.</li><li>Every night, in one place, in a busy area with recent reviews.</li><li>How you get from the station or airport to the door.</li><li>One thing with other people on the first evening: a food tour, a class, a hostel dinner.</li></ol>
@@ -206,7 +206,7 @@ PLANNING = [
 <h2>The wobble</h2>
 <p>Most people have an hour, usually early evening, when they wonder why they came. Eat, walk somewhere busy, call someone. It passes. If it doesn’t, you can go home early, and that isn’t failing either.</p>
 <h2>Solo doesn’t have to mean alone all day</h2>
-<p>Plenty of people travel solo and share the good bits. Here’s <a href="../make-friends-while-traveling/">how to make friends while traveling</a>.</p>''',
+<p>Plenty of people travel solo and share the good bits. You can do it at any age, too: here’s <a href="../solo-travel-over-50/">solo travel over 50</a>. Here’s <a href="../make-friends-while-traveling/">how to make friends while traveling</a>.</p>''',
  [('Where should I go for my first solo trip?', 'Somewhere easy to reach, walkable and used to visitors, for three to five nights. A city a couple of hours from home is a perfectly good first one.'),
   ('Is it normal to be nervous before a solo trip?', 'Yes. Most people are, especially the night before and on the first evening. Planning that evening in advance helps the most.')],
  ('Go solo, and still know someone when you land.', 'Meet travelers free')),
