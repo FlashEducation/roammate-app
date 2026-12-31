@@ -39,25 +39,30 @@ BUDGET = '''
  <h3>Shared by the group</h3><div class="pair" id="shared"></div>
  <h3>Each person pays</h3><div class="pair" id="own"></div>
  <div id="out" role="status"></div>
- <p class="acts"><button type="button" class="btn dark" id="csv">Download for Google Sheets or Excel</button></p>
+ <p class="acts"><button type="button" class="btn dark" id="csv">Download for Google Sheets or Excel</button><button type="button" class="btn plain" id="copy">Copy for the group chat</button><button type="button" class="del" id="clear">Start again</button></p><p id="said" role="status"></p>
 </form>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);
 const shared=[['Places to stay, per night',180,'n'],['Car or van, whole trip',320,''],['Fuel, tolls and parking',90,''],['Groceries and shared extras',120,'']];
 const own=[['Flights or trains',250,''],['Food and drinks, per day',45,'d'],['Tickets and activities',110,''],['Insurance',35,'']];
-const val=i=>Math.max(0,+$(i).value||0),whole=(i,m)=>Math.min(m,Math.max(1,Math.floor(+$(i).value)||1));
-const put=(box,list,p)=>list.forEach(([t,v],i)=>{const d=el('div');d.append(el('label',{htmlFor:p+i,textContent:t}),el('input',{id:p+i,type:'number',min:0,step:'any',value:v,inputMode:'decimal'}));$(box).append(d)});
+const KEY='rm-budget',val=i=>Math.max(0,+$(i).value||0),whole=(i,m)=>Math.min(m,Math.max(1,Math.floor(+$(i).value)||1));
+const put=(box,list,p)=>list.forEach(([t,v],i)=>{const d=el('div');d.append(el('label',{htmlFor:p+i,textContent:t}),el('input',{id:p+i,type:'number',min:0,step:'any',defaultValue:v,inputMode:'decimal'}));$(box).append(d)});
 put('shared',shared,'s');put('own',own,'o');
+const all=[...$('tool').querySelectorAll('input')];
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)all.forEach(n=>{if(typeof v[n.id]==='string')n.value=v[n.id]})}catch{}
 function sum(){const p=whole('people',50),n=whole('nights',90),times=k=>k==='n'?n:k==='d'?n+1:1;
  const lines=[...shared.map(([t,,k],i)=>[t,val('s'+i)*times(k),val('s'+i)*times(k)/p]),...own.map(([t,,k],i)=>[t,val('o'+i)*times(k)*p,val('o'+i)*times(k)])];
  const each=lines.reduce((a,l)=>a+l[2],0),cushion=each*.1;return{p,n,lines,each,cushion}}
 const f=x=>Math.round(x).toLocaleString('en-US');
-function show(){const r=sum();$('out').replaceChildren(el('strong',{textContent:`About ${f(r.each)} each`}),el('p',{textContent:`Plan for ${f(r.each+r.cushion)} with a 10% cushion. The whole group: ${f(r.each*r.p)}.`}))}
+function show(){const r=sum();$('said').textContent='';$('out').replaceChildren(el('strong',{textContent:`About ${f(r.each)} each`}),el('p',{textContent:`Plan for ${f(r.each+r.cushion)} with a 10% cushion. The whole group: ${f(r.each*r.p)}.`}))}
 $('csv').onclick=()=>{const r=sum(),q=s=>'"'+String(s).replace(/"/g,'""')+'"';
  const t=[['Cost','Whole group','Each person'],...r.lines.map(l=>[l[0],l[1].toFixed(2),l[2].toFixed(2)]),['Total',(r.each*r.p).toFixed(2),r.each.toFixed(2)],['With a 10% cushion',((r.each+r.cushion)*r.p).toFixed(2),(r.each+r.cushion).toFixed(2)]].map(l=>l.map(q).join(','));
  const a=el('a',{href:URL.createObjectURL(new Blob(['\\ufeff'+t.join('\\r\\n')],{type:'text/csv'})),download:'group-trip-budget.csv'});document.body.append(a);a.click();a.remove()};
-$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+$('copy').onclick=async()=>{const r=sum(),t='Trip budget for '+r.p+(r.p===1?' person, ':' people, ')+r.n+(r.n===1?' night':' nights')+', for each of us:\\n'+r.lines.filter(l=>l[2]).map(l=>'• '+l[0].replace(/, (per|whole) .*/,'')+': '+f(l[2])).join('\\n')+'\\nTotal: about '+f(r.each)+'. Plan for '+f(r.each+r.cushion)+' to be safe.\\nWorked out at https://roamsquad.app/group-trip-budget-template/';
+ try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:t,rows:8,readOnly:true});a.setAttribute('aria-label','Copy this');a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+$('clear').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}all.forEach(n=>n.value=n.defaultValue);show()};
+$('tool').oninput=()=>{show();try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(all.map(n=>[n.id,n.value]))))}catch{}};$('tool').onsubmit=e=>e.preventDefault();show();
 }
 </script>'''
 

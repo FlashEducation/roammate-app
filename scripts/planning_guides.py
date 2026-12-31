@@ -66,16 +66,35 @@ ASKS = {
     'What you’re like': ['Early start or slow morning?', 'How many nights out would you want?', 'What’s the one thing you’d be sad to miss?', 'What do you not want to do?'],
     'Good to know': ['Any food you can’t or won’t eat?', 'Anything about health or access we should plan around? Only share what you’re comfortable with.', 'Is your passport valid for six months after the trip?', 'What would make you not come?'],
 }
-SURVEY = '<form class="tool" id="tool" aria-label="Group trip survey questions">' + ''.join(
+SURVEY = '<form class="tool" id="tool" aria-label="Group trip survey"><div id="make"><label for="trip">What’s the trip?</label><input id="trip" maxlength="60" placeholder="Lake weekend"><label for="dates" style="margin-top:16px">Dates to choose from</label><input id="dates" maxlength="120" placeholder="May 14 to 17, or May 21 to 24">' + ''.join(
     f'<h3>{h}</h3><ul class="checks pick">' + ''.join(f'<li><label><input type="checkbox"{" checked" if i == 0 or q.startswith("What would make you not") or q.startswith("What could you") else ""}><span>{q}</span></label></li>' for i, q in enumerate(qs)) + '</ul>' for h, qs in ASKS.items()) + '''
- <p class="acts"><button type="submit" class="btn dark">Copy the ticked questions</button><a class="btn plain" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a></p><p id="said" role="status"></p>
+ <label for="own" style="margin-top:16px">Your own question</label><input id="own" maxlength="120" placeholder="Optional">
+ <p class="acts"><button type="button" class="btn dark" id="share">Share a form to fill in</button><button type="submit" class="btn plain">Copy as plain questions</button></p></div>
+ <div id="reply" hidden><h3 id="title"></h3><label for="me">Your name</label><input id="me" maxlength="30" autocomplete="given-name"><div id="qs"></div>
+ <p class="acts"><button type="button" class="btn dark" id="answer">Copy my answers</button></p><p>Send them back to whoever sent you this. If you’d rather not share your budget with the group, send it privately. This page doesn’t save or send anything.</p></div>
+ <p id="said" role="status"></p>
 </form>
 <script>
 {
-const f=document.getElementById('tool'),said=document.getElementById('said'),wa=document.getElementById('wa');
-const text=()=>'Quick questions before we book:\\n'+[...f.querySelectorAll('input:checked')].map((b,i)=>(i+1)+'. '+b.nextElementSibling.textContent).join('\\n');
-const link=()=>{wa.href='https://wa.me/?text='+encodeURIComponent(text())};
-f.onchange=link;f.onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(text());said.textContent='Copied. Paste them in your group chat.'}catch{said.textContent='Your browser blocked copying. Use the WhatsApp button, or select the questions.'}};link();
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),f=$('tool'),said=$('said'),boxes=[...f.querySelectorAll('.checks input')],q=b=>b.nextElementSibling.textContent,ask=(i,d)=>i===0?(d?q(boxes[0])+' ('+d+')':'Which dates can you definitely do?'):q(boxes[i]);
+const put=async(t,ok)=>{try{await navigator.clipboard.writeText(t);said.textContent=ok}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';said.replaceChildren(a);a.select()}};
+const clean=(x,n)=>String(x==null?'':x).replace(/\\s+/g,' ').trim().slice(0,n);
+let form=null;try{const h=new URLSearchParams(location.hash.slice(1)).get('s');if(h){const v=JSON.parse(h);if(Array.isArray(v)&&Array.isArray(v[2]))form={trip:clean(v[0],60),dates:clean(v[1],120),list:[...new Set(v[2])].filter(n=>Number.isInteger(n)&&boxes[n]),own:clean(v[3],120)}}}catch{}
+if(form&&(form.list.length||form.own)){
+ $('make').hidden=true;$('reply').hidden=false;$('title').textContent=form.trip?form.trip+': a few quick questions':'A few quick questions before we book';
+ const asks=[...form.list.map(n=>ask(n,form.dates)),...(form.own?[form.own]:[])];
+ $('qs').append(...asks.flatMap((t,i)=>{const l=el('label',{htmlFor:'a'+i,textContent:t});l.style.marginTop='16px';return[l,el('input',{id:'a'+i,maxLength:300,autocomplete:'off'})]}));
+ $('answer').onclick=()=>{const n=clean($('me').value,30);if(!n){said.textContent='Add your name first.';return}const a=asks.map((t,i)=>[t,clean($('a'+i).value,300)]).filter(x=>x[1]);if(!a.length){said.textContent='Answer at least one question.';return}
+  put(n+(form.trip?' on '+form.trip:'')+':\\n'+a.map(([t,x])=>'• '+t+'\\n  '+x).join('\\n'),'Copied. Now send it back.')};
+ f.onsubmit=e=>e.preventDefault();
+}else{
+ const picked=()=>boxes.flatMap((b,i)=>b.checked?[i]:[]),any=()=>picked().length||clean($('own').value,120)||(said.textContent='Tick at least one question.',0);
+ $('share').onclick=async()=>{if(!any())return;const url=location.origin+location.pathname+'#s='+encodeURIComponent(JSON.stringify([clean($('trip').value,60),clean($('dates').value,120),picked(),clean($('own').value,120)])),t='Quick questions before we book. Takes two minutes:';
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t,url});return}catch(e){if(e.name==='AbortError')return}}
+  put(t+' '+url,'Link copied. Paste it into your group chat. Each person sends their answers back to you.')};
+ f.onsubmit=e=>{e.preventDefault();if(any())put('Quick questions before we book:\\n'+[...picked().map(i=>ask(i,clean($('dates').value,120))),clean($('own').value,120)].filter(Boolean).map((t,i)=>(i+1)+'. '+t).join('\\n'),'Copied. Paste them into your group chat.')};
+}
+onhashchange=()=>location.reload();
 }
 </script>'''
 
@@ -190,11 +209,11 @@ PLANNING = [
   ('How do you split a vacation rental with different rooms?', 'Rate each room, for example 1.25 for the best and 0.6 for a sofa bed, multiply by the people in it, and divide the total in those proportions. The calculator on this page does that.')],
  ('One more person makes every room cheaper.', 'Post your trip free')),
 
-('group-trip-survey-questions', 'Group Trip Survey: 16 Questions to Ask Before You Book', 'Group trip survey questions',
- 'Tick the questions you need and paste them into the group chat.',
- 'Sixteen group trip survey questions about dates, budget, rooms and pace. Tick the ones you need, then copy them or send them to your group on WhatsApp.',
+('group-trip-survey-questions', 'Group Trip Survey Template: 16 Questions and a Free Form', 'Group trip survey questions',
+ 'Tick the questions, share the form, and get answers back in the chat.',
+ 'A free group trip survey. Tick from 16 questions about dates, budget, rooms and pace, share the form with a link, and friends answer without an account.',
  'mountains', '''
-<p class="lead">Ten minutes of questions now saves a week of “I’m easy, whatever everyone wants”. Nobody is easy. Tick the ones you need and send them.</p>''' + SURVEY + '''
+<p class="lead">Ten minutes of questions now saves a week of “I’m easy, whatever everyone wants”. Nobody is easy. Tick the ones you need and share the link. Your friends get a short form, with no account and no app.</p>''' + SURVEY + '''
 <h2>Ask for money answers in private</h2>
 <p>Nobody wants to be first to say the hotel is too much. Ask for budgets one to one, then plan to the lowest number without saying whose it was.</p>
 <h2>Give choices, not blank space</h2>

@@ -245,7 +245,7 @@ GROUPS = [
 ]
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 # Tools other websites may show on their own pages, and how tall each needs to be.
-EMBED = {'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 1000, 'group-trip-budget-template': 980, 'road-trip-gas-split-calculator': 960, 'room-split-calculator': 1090, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900,
+EMBED = {'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 1000, 'group-trip-budget-template': 1080, 'road-trip-gas-split-calculator': 960, 'room-split-calculator': 1090, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900,
     'ski-trip-with-friends': 1060, 'bachelorette-trip-planning': 1000, 'friend-canceled-trip': 590, 'single-supplement': 545, 'cruise-buddy': 550, 'flying-alone-first-time': 600}
 for n, p in enumerate(PAGES):
     if p[0] in STARTERS:
@@ -338,7 +338,7 @@ def page(p):
 <section class="more"><h2>More travel guides</h2><div class="gs">{others}</div><p class="all"><a href="../guides/">See all travel guides</a></p></section>
 </main>
 <div class="stick">{button(go)}</div>
-<p class="by"><a href="{url}" target="_blank" rel="noopener">Free tool by RoamMate</a></p><footer><span>© 2026 Flash Education LLC</span><a href="../">Home</a><a href="../about/">About</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
+<p class="by"><a href="{url}" target="_blank" rel="noopener">Free tool by RoamMate</a></p><footer><span>© {TODAY[:4]} Flash Education LLC</span><a href="../">Home</a><a href="../about/">About</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
 <script src="../site.js"></script>
 </body>
 </html>
@@ -410,7 +410,7 @@ home = DOCS / 'index.html'
 s = home.read_text()
 s, n = re.subn(r'(<!--guides-->).*?(<!--/guides-->)', lambda m: m[1] + cards + m[2], s, flags=re.S)
 assert n == 1, 'home page has no guides marker'
-home.write_text(s)
+home.write_text(re.sub(r'© \d{4}', f'© {TODAY[:4]}', s))
 
 urls = [('', LATEST), ('guides/', LATEST)] + [(p[0] + '/', seen[p[0]]['changed']) for p in PAGES] + [('about/', DATE), ('privacy.html', DATE), ('terms.html', '2026-12-13')]
 def entry(u, day):
