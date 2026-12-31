@@ -1,5 +1,7 @@
 """A seventh set of guides: trips for a particular crew, and finding a date. Same shape as more_guides.py."""
 
+from vote import vote
+
 BRIDE = '''
 <form class="tool" id="tool" aria-label="Bachelorette trip cost calculator">
  <div class="pair"><div><label for="g">Guests, not counting the bride</label><input type="number" id="g" min="1" max="40" value="7" inputmode="numeric"></div><div><label for="room">House or rooms, total</label><input type="number" id="room" min="0" step="any" value="1200" inputmode="decimal"></div>
@@ -80,6 +82,46 @@ addEventListener('hashchange',()=>location.reload());$('tool').onsubmit=e=>e.pre
 }
 </script>'''
 
+GIRLS = [
+    ('Going out', 'Nashville', 'Live music from lunchtime. Stay near downtown so nobody has to drive.'),
+    ('Going out', 'New Orleans', 'Music, cocktails and breakfast at noon. Avoid big festival weekends unless that’s the plan.'),
+    ('Going out', 'Austin', 'Bands, tacos and a swim at Barton Springs the next morning.'),
+    ('Resting', 'Palm Springs', 'A house with a pool and mountains behind it. Fiercely hot in summer, so go in spring or fall.'),
+    ('Resting', 'Sedona', 'Red rocks, gentle trails and a lot of spas. Someone will need to drive.'),
+    ('Resting', 'Santa Fe', 'Adobe streets, galleries, green chile and hot tubs under the stars.'),
+    ('Eating and wandering', 'Charleston', 'Pretty streets, serious dinners, and a beach close by. Book tables early.'),
+    ('Eating and wandering', 'Portland, Maine', 'Oysters, bakeries and lighthouses. At its best from June to October.'),
+    ('Eating and wandering', 'Mexico City', 'Markets, museums and some of the best food anywhere, often for less than a US city.'),
+    ('Fresh air', 'Asheville', 'Mountain walks by day, breweries and small restaurants by night.'),
+    ('Fresh air', 'Mackinac Island', 'No cars, just bikes, horses and fudge. Most of it closes for winter.'),
+    ('Fresh air', 'Lake Tahoe', 'Swim in summer, ski in winter, and split a cabin either way.'),
+]
+GUYS = [
+    ('Food and beer', 'Kansas City', 'Barbecue arguments that last all weekend, and usually a game on.'),
+    ('Food and beer', 'Milwaukee', 'Breweries, a big lake and a ballpark, for less than Chicago.'),
+    ('Food and beer', 'Austin and Lockhart', 'Music in town, then half an hour or so out for brisket on butcher paper.'),
+    ('Outdoors', 'Moab, Utah', 'Bikes, rafts and two national parks. Skip midsummer. It’s an oven.'),
+    ('Outdoors', 'Boundary Waters, Minnesota', 'Canoes, fishing and no phone signal. You need a permit, and summer ones go on sale on the last Wednesday of January.'),
+    ('Outdoors', 'Bend, Oregon', 'Mountain biking, river floating, skiing, and a brewery at the end of each.'),
+    ('Outdoors', 'Florida Keys', 'Charter a fishing boat for the day and eat what you catch.'),
+    ('Games and noise', 'Chicago', 'Several big teams, great food, and trains so nobody drives.'),
+    ('Games and noise', 'Las Vegas', 'Obvious, and still easy. Set a gambling limit before you land.'),
+    ('Games and noise', 'Indianapolis', 'Racing in May, basketball in winter, and a walkable downtown.'),
+]
+BIRTHDAYS = [
+    ('30th', 'New Orleans', 'Easy to reach, hard to go to bed. Good for a mixed group who haven’t met.'),
+    ('30th', 'Montreal', 'Feels further away than it is, with late dinners and later bars.'),
+    ('30th', 'Lisbon', 'Sun, rooftops, and good food at every budget.'),
+    ('40th', 'Sonoma or Napa', 'One house, one long lunch, and a driver you’ve booked.'),
+    ('40th', 'Palm Springs', 'A pool, mountains and nobody asking what time it is.'),
+    ('40th', 'Tuscany', 'A farmhouse for a week. Split between eight, it can cost less than you’d think.'),
+    ('50th and up', 'Santa Fe', 'Art, desert light and dinners worth dressing for.'),
+    ('50th and up', 'A river cruise', 'Unpack once, see six towns, and everyone’s together at dinner.'),
+    ('50th and up', 'Kyoto', 'The trip you kept putting off. Go in spring or fall and book very early.'),
+    ('Just you', 'Québec City', 'Old streets, good restaurants, and small enough to feel at home by day two.'),
+    ('Just you', 'Edinburgh', 'A castle, a hill to climb before breakfast, and pubs that are kind to one.'),
+]
+
 CREW = [
 ('find-a-date-that-works-for-everyone', 'Find a Date That Works for Everyone: Free, No Sign-Up', 'Find a date that works for everyone',
  'Send a link, friends tap yes or no, and see the best weekend. No sign-up.',
@@ -100,11 +142,11 @@ CREW = [
   ('Is this date finder free?', 'Yes. There’s no sign-up for you or your friends. The dates are inside the link, and answers come back to you through your own chat.')],
  ('Picked a date and still short of people? Fill the trip.', 'Post your trip free')),
 
-('girls-trip-ideas', 'Girls Trip Ideas: 12 That Work for Every Budget', 'Girls trip ideas',
- 'Twelve trips by mood and budget, and how to choose without a hundred messages.',
- 'Twelve girls trip ideas for a weekend or a week, from a cheap cabin to a big birthday, with what each is good for and how to pick one everybody can afford.',
+('girls-trip-ideas', 'Girls Trip Ideas: 12 Places and 12 Kinds of Weekend', 'Girls trip ideas',
+ 'Twelve places to vote on, twelve kinds of weekend, and how to choose.',
+ 'Where to go on a girls trip: 12 places by mood, from Nashville to Sedona, plus cheap weekend ideas. Tick your favorites and send the group a vote.',
  'beach', '''
-<p class="lead">Every group has one who wants a spa, one who wants to dance and one who’s already asleep. A good girls trip gives each of them a few hours, and nobody a schedule.</p>
+<p class="lead">Every group has one who wants a spa, one who wants to dance and one who’s already asleep. A good girls trip gives each of them a few hours, and nobody a schedule. Tick a few places and let the group vote.</p>''' + vote('girls-trip-ideas', 'Girls trip places to vote on', GIRLS) + '''
 <h2>When money’s tight</h2>
 <ul><li><strong>The swap weekend.</strong> Stay at whoever lives in the nicest place. Everyone brings one meal.</li><li><strong>A cabin with a fire.</strong> Split four or six ways, cook in, walk, talk until two.</li><li><strong>Off-season beach town.</strong> Sweaters, fries, empty sand, half the price.</li></ul>
 <h2>When you need a rest</h2>
@@ -121,11 +163,11 @@ CREW = [
   ('How do you plan a girls trip on a budget?', 'Share a house, cook most meals, travel outside school holidays and pay for one good thing together. Ask everyone’s top budget privately and plan to the lowest.')],
  ('Half the group chat gone quiet? Find women who mean it.', 'Find travelers free')),
 
-('guys-trip-ideas', 'Guys Trip Ideas: 12 Weekends That Aren’t Just a Bar', 'Guys trip ideas',
- 'Twelve trips by budget and energy, and how to get six men to pick a date.',
- 'Twelve guys trip ideas beyond the same old bar: fishing, food, games, hikes and road trips, with rough costs, group sizes and how to get everyone to commit.',
+('guys-trip-ideas', 'Guys Trip Ideas: Where to Go and What to Do (Not Just a Bar)', 'Guys trip ideas',
+ 'Ten places to vote on, twelve things to do, and how to get a date picked.',
+ 'Guys trip ideas beyond the same old bar: ten places from Moab to Kansas City, twelve things to do, and how to get everyone to vote, commit and pay.',
  'camp', '''
-<p class="lead">You’ve said “we should do something” at two weddings and a funeral. Most men will happily go on a trip. Almost none of them will organize it. That’s you now. Sorry.</p>
+<p class="lead">You’ve said “we should do something” at two weddings and a funeral. Most men will happily go on a trip. Almost none of them will organize it. That’s you now. Sorry. Tick a few places and make them vote.</p>''' + vote('guys-trip-ideas', 'Guys trip places to vote on', GUYS) + '''
 <h2>Cheap and easy</h2>
 <ul><li><strong>Camping with one good meal.</strong> Forget the gear. Bring a grill and one person who can cook.</li><li><strong>A house and a tournament.</strong> Cards, darts, video games, a terrible trophy. Works in any weather.</li><li><strong>Somebody’s home town.</strong> A tour of where he went wrong, by the man himself.</li></ul>
 <h2>Outdoors</h2>
@@ -144,9 +186,9 @@ CREW = [
 
 ('birthday-trip-ideas', 'Birthday Trip Ideas for Adults: 30th, 40th, 50th and Alone', 'Birthday trip ideas',
  'By size, budget and season, plus who pays for the birthday person.',
- 'Birthday trip ideas for adults by group size, budget and season, plus who pays for the birthday person, how to invite people kindly, and how to go alone.',
+ 'Birthday trip ideas for a 30th, 40th, 50th or a trip alone: eleven places to vote on, ideas by group size and season, and who pays for the birthday person.',
  'festival', '''
-<p class="lead">A birthday trip solves the party problem: no hall, no speeches, and only people you’d share a bathroom with. Choose the size first and the place second.</p>
+<p class="lead">A birthday trip solves the party problem: no hall, no speeches, and only people you’d share a bathroom with. Choose the size first and the place second. Here are some places to start with. Tick a few and send them round.</p>''' + vote('birthday-trip-ideas', 'Birthday trip places to vote on', BIRTHDAYS) + '''
 <h2>Just you</h2>
 <ul><li>Two nights in a city you’ve always liked the sound of, with one very good dinner. Tell them it’s your birthday. There’ll be cake.</li><li>A class that ends with something to show: a pot, a knife, a dive certificate.</li><li>A train with a bed in it.</li></ul>
 <p>Never been away alone? <a href="../first-solo-trip/">Start here</a>.</p>
