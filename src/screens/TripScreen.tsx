@@ -398,7 +398,11 @@ export function TripScreen() {
 
       {/* The organizer's invitation desk: personal invites and links. */}
       {!loadingTrip && isOrganizer ? (
-        <TripInviteManager tripId={params.groupId} tripTitle={trip?.title ?? params.title} />
+        <TripInviteManager
+          tripId={params.groupId}
+          tripTitle={trip?.title ?? params.title}
+          startOpen={members.length === 1}
+        />
       ) : null}
 
       {!loadingTrip && isOrganizer && trip && !trip.is_legacy ? (
