@@ -339,7 +339,7 @@ export function AppNavigator() {
                 component={CreditsScreen}
                 options={{
                   headerShown: true,
-                  title: 'Licences & credits',
+                  title: 'Licenses & credits',
                   animation: 'slide_from_right',
                 }}
               />

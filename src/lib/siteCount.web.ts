@@ -1,5 +1,29 @@
 import { supabase } from '@/lib/supabase';
 
+const GUIDE_DESTINATIONS: Record<string, string> = {
+  bali: 'Indonesia',
+  'costa-rica': 'Costa Rica',
+  greece: 'Greece',
+  iceland: 'Iceland',
+  japan: 'Japan',
+  morocco: 'Morocco',
+  'new-zealand': 'New Zealand',
+  portugal: 'Portugal',
+  thailand: 'Thailand',
+  vietnam: 'Vietnam',
+};
+
+/** Somebody who came from the Greece guide starts with Greece picked. They can take it off. */
+export function landingDestinations(): string[] {
+  try {
+    const page = window.localStorage.getItem('rm-landing')?.split('/')[0] ?? '';
+    const found = GUIDE_DESTINATIONS[page.replace('travel-buddy-for-', '')];
+    return found ? [found] : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Adds one sign-up to the website page and design this browser arrived on (docs/site.js). */
 export function countSiteSignup(): void {
   try {

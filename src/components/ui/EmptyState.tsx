@@ -11,6 +11,9 @@ interface EmptyStateProps {
   description?: string;
   actionLabel?: string;
   onAction?: () => void;
+  /** A second, quieter way forward. */
+  secondaryLabel?: string;
+  onSecondary?: () => void;
 }
 
 export function EmptyState({
@@ -19,6 +22,8 @@ export function EmptyState({
   description,
   actionLabel,
   onAction,
+  secondaryLabel,
+  onSecondary,
 }: EmptyStateProps) {
   return (
     <View className="flex-1 items-center justify-center px-10">
@@ -32,6 +37,11 @@ export function EmptyState({
       {actionLabel && onAction ? (
         <View className="mt-6 w-full">
           <Button label={actionLabel} onPress={onAction} />
+          {secondaryLabel && onSecondary ? (
+            <View className="mt-3">
+              <Button label={secondaryLabel} variant="secondary" onPress={onSecondary} />
+            </View>
+          ) : null}
         </View>
       ) : null}
     </View>

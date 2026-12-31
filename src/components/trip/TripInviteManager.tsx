@@ -40,8 +40,17 @@ import { formatRelativeTime } from '@/utils/format';
  * organizer can see that a link exists, how much it has been used, and kill
  * it, but never read it back.
  */
-export function TripInviteManager({ tripId, tripTitle }: { tripId: string; tripTitle: string }) {
-  const [open, setOpen] = useState(false);
+export function TripInviteManager({
+  tripId,
+  tripTitle,
+  startOpen,
+}: {
+  tripId: string;
+  tripTitle: string;
+  /** Nobody else is on the trip yet, so inviting people is the next thing to do. */
+  startOpen: boolean;
+}) {
+  const [open, setOpen] = useState(startOpen);
   const [invites, setInvites] = useState<TripPersonalInviteRow[]>([]);
   const [links, setLinks] = useState<TripInviteLinkRow[]>([]);
   const [busy, setBusy] = useState(false);
