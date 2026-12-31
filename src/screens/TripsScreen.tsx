@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DiscoverTrips } from '@/components/trip/DiscoverTrips';
@@ -100,16 +100,19 @@ export function TripsScreen() {
           onAction={() => void load()}
         />
       ) : trips.length === 0 ? (
-        <>
-          <EmptyState
-            icon="map-outline"
-            title="No trips joined yet"
-            description="Swipe right on a group trip in Discover, or organize your own. When the trip likes you back, you join and meet everyone on it."
-            actionLabel="Find a trip"
-            onAction={() => navigation.navigate('Main', { screen: 'Discover' })}
-          />
+        // Scrolls: a new traveler's page is mostly the trips listed under this.
+        <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+          <View className="py-8">
+            <EmptyState
+              icon="map-outline"
+              title="No trips joined yet"
+              description="Swipe right on a group trip in Discover, or organize your own. When the trip likes you back, you join and meet everyone on it."
+              actionLabel="Find a trip"
+              onAction={() => navigation.navigate('Main', { screen: 'Discover' })}
+            />
+          </View>
           <DiscoverTrips />
-        </>
+        </ScrollView>
       ) : (
         <FlatList
           data={trips}

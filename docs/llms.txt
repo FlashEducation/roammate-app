@@ -1,13 +1,13 @@
 # RoamMate
 
-RoamMate is an iPhone app by Flash Education LLC that matches solo travelers with each other. Travelers create a profile, discover other solo travelers and open trips, match and chat, and then plan trips together with group chat and shared expense splitting.
+RoamMate is an iPhone app by Flash Education LLC that matches solo travelers with each other and with group trips. It is coming soon to the App Store; it already runs in the browser at https://roamsquad.app/app/. Travelers create a profile, discover other solo travelers and open trips, match and chat, and then plan trips together with group chat and shared expense splitting.
 
 ## What it does
 
 - Swipe based discovery of solo travelers and trips, with mutual matches
 - Trips as their own thing: a traveler can organize trips and be a member of several trips at once
 - Personal trip invitations, plus shareable invite links that are hashed, expiring, and revocable
-- Trip join voting on trips where the organizer turns vetting on
+- Liking a trip is a request: the organizer has to like the traveler back, or everyone aboard has to agree on trips that approve new travelers
 - Realtime chat for matches and trip groups
 - A shared expense ledger inside each trip
 - Safety tools: blocking and reporting, with reports reviewed within 24 hours

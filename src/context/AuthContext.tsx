@@ -204,13 +204,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (result === 'error') {
         Alert.alert(
           'That link has expired',
-          'Password links can only be used once. Ask for a new one from the login screen.',
+          'Email links can only be used once. If you were confirming your address, try logging in. Otherwise ask for a new link from the login screen.',
         );
       }
     };
 
-    void consumeInitialAuthLink().then(settle);
-    void consumeInitialInviteLink();
+    // In turn: in a browser both read the same address, and each clears it.
+    void consumeInitialAuthLink().then(settle).finally(consumeInitialInviteLink);
     const subscription = Linking.addEventListener('url', ({ url }) => {
       // An invite link is not an auth link; route it and stop there.
       if (handleInviteLink(url)) return;

@@ -113,8 +113,7 @@ export function SetNewPasswordScreen() {
             Set a new password
           </Text>
           <Text className="mt-2 text-base leading-6 text-ink-500">
-            Pick something you have not used before. You will stay signed in on this
-            phone.
+            Pick something you have not used before. You will stay signed in here.
           </Text>
 
           <Text className="mb-1.5 mt-7 text-sm font-semibold text-ink-900">

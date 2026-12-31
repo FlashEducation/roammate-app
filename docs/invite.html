@@ -26,20 +26,20 @@
 <main>
   <h1 id="title">You're invited on a trip</h1>
   <p id="lead">Open the invitation in RoamMate to see where it's going and who organized it.</p>
-  <a class="button" id="open" href="#" hidden>Open in RoamMate</a>
-  <a class="button" id="get" href="https://apps.apple.com/app/id6846638082">Get RoamMate for iPhone</a>
-  <p class="note" id="note">New to RoamMate? Install the app and sign up, then come back to this page and tap Open.</p>
+  <a class="button" id="open" href="app/">See the trip</a>
+  <p class="note" id="note">New to RoamMate? You can sign up on the next page, and the invitation will be waiting. <a id="native" href="#">Have the iPhone app? Open it there</a>.</p>
 </main>
 <script>
   // The code follows the #, so it is never sent to this site's server.
   var code = location.hash.slice(1);
   if (/^[A-Za-z0-9_-]{16,}$/.test(code)) {
     var open = document.getElementById('open');
-    open.href = 'roammate://invite/' + code;
-    open.hidden = false;
+    open.href = 'app/#invite/' + code;
+    document.getElementById('native').href = 'roammate://invite/' + code;
   } else {
     document.getElementById('title').textContent = 'This invite link is incomplete';
     document.getElementById('lead').textContent = 'Ask whoever sent it to share the whole link again.';
+    document.getElementById('open').textContent = 'Go to RoamMate';
     document.getElementById('note').hidden = true;
   }
 </script>

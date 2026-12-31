@@ -7,6 +7,8 @@ import { ActivityIndicator, Alert, View } from 'react-native';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { openInviteCode, subscribeInviteLinks } from '@/lib/inviteLinks';
+import { isWeb } from '@/lib/webUrl';
+import { BrowserBack } from '@/navigation/BrowserBack';
 import { MainTabNavigator } from '@/navigation/MainTabNavigator';
 import type { RootStackParamList } from '@/navigation/types';
 import { BlockedUsersScreen } from '@/screens/BlockedUsersScreen';
@@ -233,8 +235,9 @@ export function AppNavigator() {
   const onboarded = Boolean(profile?.is_onboarded);
 
   return (
-    <NavigationContainer>
-      {signedIn && onboarded ? <NotificationRouter /> : null}
+    <NavigationContainer documentTitle={{ enabled: false }}>
+      {signedIn && onboarded && !isWeb ? <NotificationRouter /> : null}
+      {signedIn && onboarded ? <BrowserBack /> : null}
       {signedIn && onboarded ? <InviteLinkRouter /> : null}
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {signedIn && recovering ? (

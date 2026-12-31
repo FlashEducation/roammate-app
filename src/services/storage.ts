@@ -5,6 +5,7 @@ import * as ImagePicker from 'expo-image-picker';
 
 import { AVATAR_BUCKET } from '@/constants/config';
 import { supabase } from '@/lib/supabase';
+import { isWeb } from '@/lib/webUrl';
 
 /**
  * A photo the user chose, held only as a file reference.
@@ -99,6 +100,14 @@ export async function pickPhotos(limit: number): Promise<PickedImage[]> {
   return result.assets.filter((asset) => Boolean(asset.uri)).map(toPicked);
 }
 
+/** How big the picked file is. A browser hands over a blob, not a path. */
+async function photoBytes(uri: string): Promise<number> {
+  if (isWeb) return (await (await fetch(uri)).blob()).size;
+  const info = await FileSystem.getInfoAsync(uri, { size: true });
+  if (!info.exists) throw new Error('That photo is no longer available on this device.');
+  return info.size;
+}
+
 /**
  * Uploads to `avatars/<user-id>/<timestamp>.<ext>`.
  *
@@ -106,11 +115,7 @@ export async function pickPhotos(limit: number): Promise<PickedImage[]> {
  * it — a user can only write inside their own folder.
  */
 export async function uploadAvatar(userId: string, image: PickedImage): Promise<string> {
-  const info = await FileSystem.getInfoAsync(image.uri, { size: true });
-  if (!info.exists) {
-    throw new Error('That photo is no longer available on this device.');
-  }
-  if (info.size > MAX_PHOTO_BYTES) {
+  if ((await photoBytes(image.uri)) > MAX_PHOTO_BYTES) {
     throw new Error('That photo is too large. Please pick one under 12 MB.');
   }
 
@@ -155,7 +160,9 @@ export async function uploadAvatar(userId: string, image: PickedImage): Promise<
 
   // The resized copy is a temporary file; the original in the photo library is
   // untouched either way.
-  void FileSystem.deleteAsync(resized.uri, { idempotent: true }).catch(() => undefined);
+  if (!isWeb) {
+    void FileSystem.deleteAsync(resized.uri, { idempotent: true }).catch(() => undefined);
+  }
 
   if (error) throw error;
 

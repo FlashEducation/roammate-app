@@ -26,7 +26,7 @@ site_url = "roammate://"
 # hosted project. An unlisted redirect is not rejected — it is silently
 # rewritten to the nearest allowed entry, which is how a link can come back
 # pointing somewhere other than where the app asked.
-additional_redirect_urls = ["roammate://", "roammate://**"]
+additional_redirect_urls = ["roammate://", "roammate://**", "https://roamsquad.app/**"]
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
 enable_signup = true

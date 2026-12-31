@@ -15,6 +15,7 @@ import {
 
 import { colors } from '@/constants/theme';
 import { sendPasswordReset, signInWithEmail, signUpWithEmail } from '@/services/auth';
+import { PHONE_VERIFICATION_REQUIRED } from '@/services/phone';
 
 export type EmailAuthMode = 'signup' | 'login';
 
@@ -215,7 +216,9 @@ export function EmailAuthSheet({
                   {confirming
                     ? 'If you ever forget your password, this is the only way back into your account.'
                     : signup
-                      ? 'You will verify your phone next, so travelers know you are real.'
+                      ? PHONE_VERIFICATION_REQUIRED
+                        ? 'You will verify your phone next, so travelers know you are real.'
+                        : 'Next you will add a photo and how you like to travel.'
                       : 'Log in with the email you signed up with.'}
                 </Text>
               </View>
@@ -318,6 +321,7 @@ export function EmailAuthSheet({
                 placeholder={signup ? `At least ${MIN_PASSWORD} characters` : 'Your password'}
                 placeholderTextColor={colors.mutedLight}
                 className="flex-1 px-4 py-3.5 text-base text-ink-900"
+                onSubmitEditing={signup ? undefined : () => void submit()}
               />
               <Pressable
                 accessibilityRole="button"
@@ -347,6 +351,7 @@ export function EmailAuthSheet({
                   autoComplete="new-password"
                   textContentType="newPassword"
                   placeholder="Once more"
+                  onSubmitEditing={() => void submit()}
                   placeholderTextColor={colors.mutedLight}
                   className="rounded-2xl border border-ink-200 px-4 py-3.5 text-base text-ink-900"
                 />

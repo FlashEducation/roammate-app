@@ -1,3 +1,6 @@
+// First: in a browser this changes what the screens below read as they load.
+import '@/lib/platformSetup';
+
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { LogBox } from 'react-native';

@@ -31,7 +31,7 @@ function easProjectId(): string | undefined {
 }
 
 /** Foreground behavior: show it, the user is not necessarily on that screen. */
-Notifications.setNotificationHandler({
+if (Platform.OS !== 'web') Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
     shouldPlaySound: true,
@@ -58,6 +58,7 @@ export async function configureAndroidChannel(): Promise<void> {
  * push is not a reason to break signing in.
  */
 export async function registerForPush(): Promise<string | null> {
+  if (Platform.OS === 'web') return null;
   try {
     await configureAndroidChannel();
 
@@ -112,6 +113,7 @@ export async function registerForPush(): Promise<string | null> {
  * receive the previous traveler's matches.
  */
 export async function unregisterPush(): Promise<void> {
+  if (Platform.OS === 'web') return;
   try {
     const projectId = easProjectId();
     if (!projectId) return;

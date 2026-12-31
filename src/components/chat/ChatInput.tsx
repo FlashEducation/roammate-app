@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
 import { colors } from '@/constants/theme';
+import { isWeb } from '@/lib/webUrl';
 
 export function ChatInput({
   onSend,
@@ -32,6 +33,14 @@ export function ChatInput({
           maxLength={2000}
           className="max-h-24 flex-1 text-base text-ink-900"
           onSubmitEditing={submit}
+          onKeyPress={(event) => {
+            // With a real keyboard Enter sends; Shift+Enter starts a new line.
+            const key = event.nativeEvent as { key: string; shiftKey?: boolean };
+            if (!isWeb || key.key !== 'Enter' || key.shiftKey) return;
+            if (!window.matchMedia('(pointer: fine)').matches) return;
+            event.preventDefault();
+            submit();
+          }}
         />
       </View>
 

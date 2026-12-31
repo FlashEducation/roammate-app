@@ -3,184 +3,238 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoamMate - Travel Solo, Together</title>
-<meta name="description" content="RoamMate matches solo travelers with people heading the same way. Form trips, chat, split shared costs, and explore together.">
-<meta name="keywords" content="solo travel, travel buddies, trip matching, travel companions, group trips, RoamMate">
+<title>RoamMate: find travel buddies and join group trips</title>
+<meta name="description" content="Traveling solo? Swipe through group trips and travel buddies, match when they like you back, then plan together with group chat and shared costs. Use it in your browser; coming soon to iPhone.">
 <meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0A1B2E">
 <link rel="canonical" href="https://roamsquad.app/">
-<meta property="og:title" content="RoamMate - Travel Solo, Together">
-<meta property="og:description" content="Match with solo travelers, form trips, chat, split shared costs, and explore together.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="img/sunset.jpg">
+<meta property="og:title" content="Swipe solo. Join group trips.">
+<meta property="og:description" content="Meet travel groups and like-minded travelers, then plan the trip together. Create your free RoamMate account.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://roamsquad.app/">
-<meta property="og:image" content="https://roamsquad.app/hero.jpg">
+<meta property="og:image" content="https://roamsquad.app/img/sunset.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RoamMate - Travel Solo, Together">
-<meta name="twitter:description" content="Match with solo travelers, form trips, chat, split shared costs, and explore together.">
-<meta name="twitter:image" content="https://roamsquad.app/hero.jpg">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "RoamMate",
-  "operatingSystem": "iOS",
-  "applicationCategory": "TravelApplication",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "author": { "@type": "Organization", "name": "Flash Education LLC" }
-}
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"RoamMate","operatingSystem":"Web, iOS","applicationCategory":"TravelApplication","url":"https://roamsquad.app/","description":"Find travel buddies and join group trips.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Flash Education LLC"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is RoamMate free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Swiping, matching, chat, trips and shared costs are free, with a daily limit on likes. RoamMate+ is optional."}},
+{"@type":"Question","name":"Can anyone join my trip?","acceptedAnswer":{"@type":"Answer","text":"No. When someone likes your trip, you have to like them back before they join. You can also require everyone on the trip to agree."}},
+{"@type":"Question","name":"Is there an Android app?","acceptedAnswer":{"@type":"Answer","text":"You can use RoamMate in the browser on any phone, Android included. The first app will be for iPhone."}}]}]}
 </script>
 <style>
-  :root {
-    --bg: #0b0f14;
-    --panel: #121922;
-    --line: #223041;
-    --text: #eef3f7;
-    --muted: #9db0bf;
-    --accent: linear-gradient(120deg, #ff7a59, #ffb347);
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
-  a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  header { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
-  .nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .wordmark { font-size: 24px; font-weight: 800; letter-spacing: 0.4px; text-decoration: none; }
-  .wordmark span { background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  nav ul { display: flex; gap: 26px; list-style: none; }
-  nav a { text-decoration: none; color: var(--text); font-size: 15px; opacity: 0.9; }
-  nav a:hover { opacity: 1; text-decoration: underline; }
-  .hero { position: relative; padding: 190px 0 150px; background: url("hero.jpg") center/cover no-repeat; }
-  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,12,0.62), rgba(5,8,12,0.82)); }
-  .hero .wrap { position: relative; }
-  .hero h1 { font-size: 58px; line-height: 1.08; font-weight: 800; max-width: 640px; }
-  .hero h1 .grad { background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero p { margin-top: 22px; font-size: 20px; color: #d7e1e9; max-width: 560px; }
-  .badge { display: inline-block; margin-top: 34px; padding: 13px 26px; border-radius: 999px; background: var(--accent); color: #16100a; font-weight: 700; font-size: 16px; }
-  section { padding: 84px 0; }
-  h2 { font-size: 34px; font-weight: 800; margin-bottom: 14px; }
-  .lede { color: var(--muted); max-width: 620px; margin-bottom: 42px; font-size: 17px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
-  .step-num { display: inline-block; width: 38px; height: 38px; line-height: 38px; text-align: center; border-radius: 50%; background: var(--accent); color: #16100a; font-weight: 800; margin-bottom: 16px; }
-  .card h3 { font-size: 18px; margin-bottom: 8px; }
-  .card p { color: var(--muted); font-size: 15px; }
-  .plus { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .price { font-size: 20px; margin-top: 10px; }
-  .price strong { background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 26px; }
-  footer { padding: 46px 0 54px; color: var(--muted); font-size: 14px; }
-  footer .row { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 28px; }
-  footer a { color: var(--muted); }
-  .credit { margin-top: 16px; font-size: 12.5px; opacity: 0.75; }
-  @media (max-width: 640px) {
-    .hero { padding: 140px 0 100px; }
-    .hero h1 { font-size: 40px; }
-    nav ul { gap: 16px; }
-    nav a { font-size: 13.5px; }
-  }
+:root{color-scheme:light;--navy:#0a1b2e;--sea:#123a5c;--cyan:#22d3ee;--teal:#0e7490;--mist:#ecfeff;--ink:#0b1220;--soft:#526075;--pale:#f1f5f9;--rose:#ff4d6d}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:#fff;color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.band{padding:clamp(56px,8vw,104px) max(5vw,20px)}.in{max-width:1140px;margin:auto}
+h1{font-size:clamp(42px,6.4vw,72px);line-height:1.02;font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.25}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--cyan);color:var(--ink);font-weight:700;text-decoration:none}
+.btn:hover{background:#67e8f9}.btn[disabled]{opacity:.6}
+
+.hero{position:relative;background:linear-gradient(180deg,rgba(10,27,46,.94),rgba(18,58,92,.6) 48%,rgba(10,27,46,.4)),url(img/sunset.jpg) center bottom/cover var(--navy);color:#fff;padding-top:22px}
+.hero:before{content:"";position:absolute;inset:0;background:url(img/world-map.png) 90% 40px/760px no-repeat;opacity:.1;pointer-events:none}
+.hero .in{position:relative}
+nav{display:flex;align-items:center;gap:26px;font-size:16px}
+nav .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:800;font-size:21px;text-decoration:none}
+nav a{text-decoration:none}nav a:not(.logo):hover{text-decoration:underline}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,340px);gap:clamp(32px,6vw,90px);align-items:center;justify-content:space-between;padding-top:clamp(36px,5vw,64px)}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero p.big{font-size:clamp(18px,2vw,21px);max-width:33em;margin:22px 0 30px;color:#e2edf6}
+.hint{margin-top:16px;color:#cfe0ee;font-size:15px}
+
+.phone{width:100%;max-width:340px;margin:auto;background:#05080f;border-radius:52px;padding:11px;box-shadow:0 30px 70px rgba(3,10,20,.55),inset 0 0 0 2px #33455c}
+.scr{position:relative;height:640px;border-radius:42px;background:var(--pale);color:var(--ink);overflow:hidden;display:flex;flex-direction:column;font-size:14px;line-height:1.4}
+.bar{display:flex;align-items:center;gap:8px;padding:20px 18px 10px;font-weight:800;font-size:18px}
+.view{flex:1;overflow:hidden;padding:0 14px;display:none;flex-direction:column}.view.on{display:flex}
+.tabs{display:flex;background:#fff;border-top:1px solid #e2e8f0;padding:6px 6px 14px}
+.tabs button{flex:1;min-height:48px;font-size:12px;font-weight:600;color:var(--soft);display:grid;place-items:center;gap:2px}
+.tabs button[aria-selected=true]{color:var(--teal)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.deck{position:relative;flex:1}
+.card{position:absolute;inset:0;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 6px 18px rgba(11,18,32,.14);display:flex;flex-direction:column;touch-action:pan-y;user-select:none;transition:transform .3s,opacity .3s}
+.card.drag{transition:none}
+.card .pic{flex:1.35;background-size:cover;background-position:center;position:relative}
+.chip{position:absolute;top:14px;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600}
+.chip.l{left:14px;background:rgba(11,18,32,.72);color:#fff}.chip.r{right:14px;background:#fff}
+.stamp{position:absolute;top:58px;padding:4px 12px;border:3px solid;border-radius:10px;font-weight:800;font-size:22px;opacity:0;background:rgba(255,255,255,.85)}
+.stamp.y{left:16px;color:var(--teal);transform:rotate(-12deg)}.stamp.n{right:16px;color:#d11f42;transform:rotate(12deg)}
+.card .t{flex:1;padding:13px 17px}.card .t b{font-size:21px;font-weight:800;line-height:1.2;display:block}
+.card .t p{color:var(--soft);margin-top:4px}
+.tag{display:inline-block;margin:9px 6px 0 0;padding:4px 11px;border-radius:99px;background:var(--mist);color:#0b5468;font-size:12px;font-weight:600}
+.acts{display:flex;justify-content:center;gap:22px;padding:13px 0}
+.acts button{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(11,18,32,.16);display:grid;place-items:center}
+.acts svg{width:27px;height:27px}
+.over{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,#0b1220,#12263f);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:12px}
+.over.on{display:flex}.over b{font-size:30px;line-height:1.1;color:#67e8f9;font-weight:800}
+.ava{width:104px;height:104px;border-radius:50%;border:4px solid var(--cyan);background-size:cover;background-position:center;margin:10px 0}
+.over .btn{min-height:46px;width:100%;font-size:15px}.over .plain{min-height:44px;color:#fff;font-weight:600}
+.toast{position:absolute;left:14px;right:14px;top:64px;z-index:4;background:var(--ink);color:#fff;border-radius:16px;padding:11px 15px;opacity:0;transform:translateY(-10px);transition:.25s;pointer-events:none}.toast.on{opacity:1;transform:none}
+.row{display:flex;gap:11px;align-items:center;background:#fff;border-radius:18px;padding:11px;margin-bottom:9px}
+.row i{width:46px;height:46px;border-radius:50%;background-size:cover;background-position:center;flex:none}
+.row div{flex:1}.row b{display:block}.row span{color:var(--soft);font-size:13px}
+.msg{max-width:80%;padding:9px 14px;border-radius:18px;background:#fff;margin-bottom:8px;align-self:flex-start}.msg.me{align-self:flex-end;background:var(--ink);color:#fff}.msg small{display:block;color:var(--teal);font-weight:700;font-size:12px}
+.cost{background:var(--mist);border-radius:18px;padding:12px 15px;margin:4px 0 10px;display:flex;justify-content:space-between;gap:10px}
+.lab{font-weight:700;margin:4px 2px 9px}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:44px;list-style:none;padding:0}
+.steps svg{width:44px;height:44px;color:var(--teal);stroke-width:1.6;margin-bottom:16px}
+.steps p,.feat p{color:var(--soft);margin-top:7px}
+.org{background:var(--cyan)}.org .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.org p{margin:16px 0 26px;max-width:34em}.org .btn{background:var(--ink);color:#fff}.org .btn:hover{background:var(--sea)}
+.ask{background:#fff;border-radius:28px;padding:22px;box-shadow:0 18px 40px rgba(11,60,80,.22)}
+.ask .row{background:none;padding:0;margin:0 0 14px}.ask .row i{width:64px;height:64px}.ask .row b{font-size:20px}.ask .row span{font-size:15px}
+.ask .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.ask .two button{min-height:50px;border-radius:16px;font-weight:700;background:var(--cyan)}.ask .two button:first-child{background:#fff;border:1px solid #cbd5e1}
+.ask output{display:block;margin-top:12px;font-weight:600;min-height:1.6em}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,6vw,90px);margin-top:44px}
+.join{background:var(--navy);color:#fff}.join .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,6vw,90px);align-items:start}
+.join p{color:#cfe0ee;margin-top:16px}
+.go{display:grid;gap:12px;align-self:center}.go small{margin-top:6px}.btn.line{background:none;color:#fff;border:1.5px solid rgba(255,255,255,.75)}.btn.line:hover{background:rgba(255,255,255,.12)}
+.join small,.join small a{color:#cfe0ee;font-size:14px}
+details{border-bottom:1px solid #dbe3ec;padding:4px 0}summary{cursor:pointer;font-weight:700;font-size:19px;padding:16px 0}details p{color:var(--soft);padding-bottom:18px;max-width:44em}
+footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:44px max(5vw,20px)}footer .in{display:flex;flex-wrap:wrap;gap:12px 28px}footer p{flex-basis:100%;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:860px){.split,.org .in,.join .in,.steps,.feat{grid-template-columns:minmax(0,1fr)}nav a:not(.logo):not(.keep){display:none}.steps{gap:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="wordmark" href="./">Roam<span>Mate</span></a>
-    <nav>
-      <ul>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#plus">RoamMate+</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="terms.html">Terms</a></li>
-      </ul>
-    </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="d" x2="1" y2="1"><stop stop-color="#16304F"/><stop offset="1" stop-color="#2F6C96"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="url(#d)"/><rect x="44" y="26" width="12" height="9" rx="3" fill="#fff"/><rect x="33" y="33" width="34" height="37" rx="8" fill="#5FE3F2"/><rect x="37" y="70" width="5.5" height="5.5" rx="2.2" fill="#5FE3F2"/><rect x="57.5" y="70" width="5.5" height="5.5" rx="2.2" fill="#5FE3F2"/><g transform="translate(50 51.5) rotate(42) scale(1.18) translate(-12 -12)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#16304F"/></g></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.500A5 5 0 0 1 12 6.500a5 5 0 0 1 9.500 2C21.500 12 19 15.500 12 20.500z"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M16 8l-2.500 5.500L8 16l2.500-5.500z"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M3 6l6-2.500 6 2.500 6-2.500V18l-6 2.500L9 18l-6 2.500zM9 3.500V18M15 6v14.500"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.500c5 0 9 3.300 9 7.500s-4 7.500-9 7.500c-1 0-2-.1-3-.4L4 20.500l1.200-4C3.800 15 3 13 3 11c0-4.200 4-7.500 9-7.500z"/></symbol>
+</defs></svg>
+
+<header class="hero band">
+ <div class="in">
+  <nav aria-label="Main">
+   <a class="logo" href="./"><svg width="38" height="38" aria-hidden="true"><use href="#mark"/></svg>RoamMate</a>
+   <a href="#how">How it works</a><a href="#organize">Organize a trip</a><a href="#questions">Questions</a><a class="keep" href="app/">Log in</a>
+  </nav>
+  <div class="split">
+   <div>
+    <h1>Swipe solo.<br>Join <em>group trips.</em></h1>
+    <p class="big">Meet travel groups and like-minded travelers heading where you are. Match, plan it in one chat, and split the costs.</p>
+    <a class="btn" href="app/">Sign up free</a> <a class="btn line" id="store" href="https://apps.apple.com/app/id6846638082" hidden>Get the iPhone app</a>
+    <p class="hint">Works in your browser today. iPhone app coming soon.</p>
+   </div>
+   <div>
+    <div class="phone" role="group" aria-label="Interactive demo of the RoamMate app">
+     <div class="scr">
+      <div class="bar"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg><span id="ttl">RoamMate</span></div>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="view on" id="v0"><div class="deck" id="deck"></div>
+       <div class="acts"><button id="no" aria-label="Pass"><svg class="i" style="color:#ff4d6d"><use href="#x"/></svg></button><button id="yes" aria-label="Like"><svg class="i" style="color:#06b6d4;fill:currentColor"><use href="#heart"/></svg></button></div></div>
+      <div class="view" id="v1"></div>
+      <div class="view" id="v2"></div>
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true"><svg class="i"><use href="#compass"/></svg>Discover</button><button role="tab" aria-selected="false"><svg class="i"><use href="#map"/></svg>Trips</button><button role="tab" aria-selected="false"><svg class="i"><use href="#chat"/></svg>Messages</button></div>
+      <div class="over" id="over"><b>Trip Match!</b><span id="osub"></span><div class="ava" id="oava"></div><strong id="oname"></strong><button class="btn" id="ochat">Open the trip chat</button><button class="plain" id="okeep">Keep exploring</button></div>
+     </div>
+    </div>
+    <p class="hint" style="text-align:center">Try it: swipe the cards. These are example trips.</p>
+   </div>
   </div>
+ </div>
 </header>
 
-<div class="hero">
-  <div class="wrap">
-    <h1>Travel solo, <span class="grad">together.</span></h1>
-    <p>RoamMate matches you with solo travelers heading the same way, so you can form trips, plan together, and explore side by side instead of alone.</p>
-    <span class="badge">Coming soon to the App Store</span>
-  </div>
-</div>
+<main>
+<section class="band" id="how"><div class="in">
+ <h2>From first swipe to shared taxi</h2>
+ <ol class="steps">
+  <li><svg class="i"><use href="#compass"/></svg><h3>Swipe trips and travelers</h3><p>See where each trip is going, when, who is already on it and how many spots are left.</p></li>
+  <li><svg class="i"><use href="#heart"/></svg><h3>Match when they like you back</h3><p>Liking a trip sends a request. You’re in once the group says yes, so everyone on a trip was chosen.</p></li>
+  <li><svg class="i"><use href="#chat"/></svg><h3>Plan it in one place</h3><p>Every trip has its own group chat and a shared tab that shows who paid and who owes.</p></li>
+ </ol>
+</div></section>
 
-<section id="how">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <p class="lede">Four steps between opening the app and standing in a new city with people you already know.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="step-num">1</span>
-        <h3>Create your profile</h3>
-        <p>Add your photos, where you want to go, and how you like to travel.</p>
-      </div>
-      <div class="card">
-        <span class="step-num">2</span>
-        <h3>Discover travelers and trips</h3>
-        <p>Browse solo travelers and open trips that match your dates and destinations.</p>
-      </div>
-      <div class="card">
-        <span class="step-num">3</span>
-        <h3>Match and chat</h3>
-        <p>When the interest is mutual, say hello and start shaping the trip together.</p>
-      </div>
-      <div class="card">
-        <span class="step-num">4</span>
-        <h3>Plan the trip together</h3>
-        <p>Coordinate in the group chat and split shared costs fairly inside the trip.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="band org" id="organize"><div class="in">
+ <div><h2>Got a trip and a spare seat? Fill it with people you choose.</h2>
+  <p>Post the dates and the destination. When travelers like your trip, you decide who joins, or let everyone on the trip vote. Bring friends along with a private invite link.</p>
+  <a class="btn" href="app/">Post a trip</a></div>
+ <div class="ask"><div class="row"><i style="background-image:url(img/lake.jpg)"></i><div><b>Sofia, 30</b><span>Liked Algarve Road Trip</span></div></div>
+  <p style="margin:0">Will hike anything with a view at the top.</p>
+  <div class="two"><button id="nt">Not this time</button><button id="lb">Like back</button></div><output id="ares">Example request</output></div>
+</div></section>
 
-<section id="features">
-  <div class="wrap">
-    <h2>Features</h2>
-    <p class="lede">Built for the way solo travelers actually plan, from the first swipe to the last shared taxi.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Multiple trips at once</h3>
-        <p>Organize your own trips and join others at the same time. One trip per person was never how travel works.</p>
-      </div>
-      <div class="card">
-        <h3>Personal invites and invite links</h3>
-        <p>Invite specific travelers, or share a private invite link that expires when you say it does.</p>
-      </div>
-      <div class="card">
-        <h3>Trip voting</h3>
-        <p>On trips with vetting turned on, current members vote on who joins next.</p>
-      </div>
-      <div class="card">
-        <h3>Shared expense splitting</h3>
-        <p>Log shared costs in the trip ledger and keep who owes what clear for everyone.</p>
-      </div>
-      <div class="card">
-        <h3>Safety tools</h3>
-        <p>Block and report are always one tap away, and reports are reviewed within 24 hours.</p>
-      </div>
-      <div class="card">
-        <h3>Push notifications</h3>
-        <p>Matches, messages, votes, and invite updates reach you the moment they happen.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="band"><div class="in">
+ <h2>Made for traveling with people you just met</h2>
+ <div class="feat">
+  <div><h3>Block and report from any card or chat</h3><p>Blocking removes someone from your matches and your trips. Reports are reviewed within 24 hours.</p></div>
+  <div><h3>The group can decide together</h3><p>Turn on approvals and nobody is added unless everyone already on the trip agrees.</p></div>
+  <div><h3>Costs that split themselves</h3><p>Log the rental car or the first night’s stay, pick who it was for, and see the balance.</p></div>
+  <div><h3>More than one trip at a time</h3><p>Organize your own and join others. Each keeps its own chat, people and costs.</p></div>
+ </div>
+</div></section>
 
-<section id="plus" class="plus">
-  <div class="wrap">
-    <h2>RoamMate+</h2>
-    <p class="lede">For travelers who want more of everything: unlimited likes, swipe rewind when you pass too fast, and a look at who already liked you.</p>
-    <p class="price"><strong>$7.99</strong> per month, or <strong>$79.99</strong> per year</p>
-  </div>
-</section>
+<section class="band join" id="join"><div class="in">
+ <div><h2>Start in your browser</h2><p>Sign up, swipe, match, chat and plan trips right here, on your phone or computer. Your account, trips and messages will be waiting in the iPhone app when it opens.</p></div>
+ <div class="go"><a class="btn" href="app/">Sign up free</a><a class="btn line" href="app/">Log in</a><small>For travelers 18 and over. <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a></small></div>
+</div></section>
 
-<footer>
-  <div class="wrap">
-    <div class="row">
-      <div>Support: <a href="mailto:lbalogun16@gmail.com">lbalogun16@gmail.com</a></div>
-      <div><a href="privacy.html">Privacy Policy</a> &nbsp; <a href="terms.html">Terms of Service</a></div>
-      <div>© 2026 Flash Education LLC</div>
-    </div>
-    <p class="credit">Hero photo: "Koh Mak (island), Thailand, Sunset on the beach with palms" by Vyacheslav Argenberg, licensed under CC BY 4.0, via Wikimedia Commons.</p>
-  </div>
-</footer>
+<section class="band" id="questions"><div class="in">
+ <h2 style="margin-bottom:22px">Questions</h2>
+ <details open><summary>Is RoamMate free?</summary><p>Yes. Swiping, matching, chat, trips and shared costs are free, with a daily limit on likes. RoamMate+ is optional: unlimited likes, undo a swipe, and see who liked you, for $7.99 a month or $79.99 a year.</p></details>
+ <details><summary>Can anyone join my trip?</summary><p>No. When someone likes your trip, you have to like them back before they join. You can also require everyone on the trip to agree.</p></details>
+ <details><summary>Is there an Android app?</summary><p>You can use RoamMate in the browser on any phone, Android included. The first app will be for iPhone.</p></details>
+ <details><summary>What’s different in the browser?</summary><p>It’s the same RoamMate with the same account. Phone notifications and buying RoamMate+ need the iPhone app; a subscription bought there works here too.</p></details>
+ <details><summary>Does RoamMate book flights or hotels?</summary><p>No. It helps you find people, agree on a plan and keep track of shared costs. You book things yourselves.</p></details>
+</div></section>
+</main>
+
+<footer><div class="in"><span>© 2026 Flash Education LLC</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:lbalogun16@gmail.com">Contact support</a>
+<p>Sunset photo: “Koh Mak (island), Thailand, Sunset on the beach with palms” by Vyacheslav Argenberg, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via Wikimedia Commons, cropped and tinted. World map: @svg-maps/world, CC BY 4.0. Other photos from Unsplash by Margaret Barley, Linh Nguyen, Paul Jarvis, Go Wild and Matteo Minelli.</p></div></footer>
+
+<script>
+{
+// When the app is on the App Store, set this to true to show its button.
+const LIVE=false;
+const $=i=>document.getElementById(i);
+const cards=[
+ {k:'Group Trip',r:'2 spots left',n:'Cyclades by Ferry',a:'Santorini, Naxos, Greece',b:'Mar 15 – Mar 26',p:'santorini',g:['Island hopping','Beaches'],m:1},
+ {k:'Group Trip',r:'4 spots left',n:'Canals and Castles',a:'Bruges, Ghent, Belgium',b:'Feb 28 – Mar 6',p:'canal',g:['Local culture','Foodie']},
+ {k:'Solo Traveler',r:'28',n:'Elin',a:'Iceland, Norway',b:'$$ budget',p:'waterfall',g:['Nature','Adventure'],m:1,s:1},
+ {k:'Group Trip',r:'5 spots left',n:'High Trails of Peru',a:'Cusco, Sacred Valley, Peru',b:'Apr 29 – May 11',p:'mountains',g:['Hiking','Adventure'],m:1}];
+let at=0,mine=[],cur=null,timer;
+const pic=p=>`background-image:url(img/${p}.jpg)`;
+const card=(c,top)=>`<article class="card" ${top?'id="top"':'style="transform:scale(.95) translateY(10px)" aria-hidden="true"'}><div class="pic" style="${pic(c.p)}"><span class="chip l">${c.k}</span><span class="chip r">${c.r}</span><span class="stamp y">LIKE</span><span class="stamp n">PASS</span></div><div class="t"><b>${c.n}</b><p>${c.a}</p><p>${c.b}</p>${c.g.map(t=>`<span class="tag">${t}</span>`).join('')}</div></article>`;
+function deal(){const c=cards[at%cards.length],n=cards[(at+1)%cards.length];$('deck').innerHTML=card(n)+card(c,1);grab($('top'))}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),2200)}
+let busy=false;
+function swipe(like){if(busy)return;busy=true;const c=cards[at%cards.length],el=$('top');el.classList.remove('drag');el.style.transform=`translateX(${like?130:-130}%) rotate(${like?16:-16}deg)`;el.style.opacity=0;
+ setTimeout(()=>{at++;deal();busy=false},260);
+ if(!like)return;
+ if(!mine.find(x=>x.n===c.n)){c.st='wait';mine.unshift(c)}
+ trips();
+ if(c.st==='in'){toast(`You’ve already matched with ${c.n}.`);return}
+ toast(c.s?`You liked ${c.n}. You’ll match if they like you back.`:'Request sent. You’ll match when the group likes you back.');
+ if(c.m)setTimeout(()=>{if(c.st==='in')return;c.st='in';cur=c;trips();chat();$('osub').textContent=c.s?`${c.n} liked you back.`:'The group liked you back.';$('oname').textContent=c.n;$('oava').style.cssText=pic(c.p);$('ochat').textContent=c.s?'Say hello':'Open the trip chat';$('over').classList.add('on')},1900)}
+function grab(el){let x0=null,dx=0;const s=el.querySelectorAll('.stamp');
+ el.onpointerdown=e=>{x0=e.clientX;dx=0;el.classList.add('drag');el.setPointerCapture(e.pointerId)};
+ el.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;s[0].style.opacity=Math.max(0,dx/80);s[1].style.opacity=Math.max(0,-dx/80)};
+ el.onpointerup=el.onpointercancel=e=>{if(x0===null)return;x0=null;el.classList.remove('drag');if(e.type==='pointerup'&&Math.abs(dx)>70)return swipe(dx>0);el.style.transform='';s.forEach(q=>q.style.opacity=0)}}
+function trips(){const l=mine.filter(c=>!c.s);$('v1').innerHTML=l.length?l.map(c=>`<div class="row"><i style="${pic(c.p)}"></i><div><b>${c.n}</b><span>${c.st==='in'?c.b:'Waiting for the trip to like you back'}</span></div></div>`).join(''):'<div class="row"><div><b>No trips yet</b><span>Like a trip in Discover and it shows up here.</span></div></div>'}
+function chat(){const c=cur;$('v2').innerHTML=!c?'<div class="row"><div><b>No messages yet</b><span>Match with a trip to start planning.</span></div></div>':c.s?`<p class="lab">${c.n}</p><div class="msg">Hey! Northern lights in February, or waterfalls in June?</div>`:`<p class="lab">${c.n}</p><div class="cost"><span>Ferry tickets, split 4 ways</span><b>$54 each</b></div><div class="msg"><small>Noor</small>Ferry times are out. The afternoon boat works best.</div><div class="msg"><small>Priya</small>No early mornings, as promised.</div><div class="msg me">Perfect. Count me in!</div>`.replace('Ferry tickets',c.p==='santorini'?'Ferry tickets':'First night’s stay').replace('Ferry times are out. The afternoon boat works best.',c.p==='santorini'?'Ferry times are out. The afternoon boat works best.':'I found us a guesthouse near the old town.')}
+const tabs=[...document.querySelectorAll('.tabs button')];
+function show(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);$('v'+j).classList.toggle('on',i===j)});$('ttl').textContent=['RoamMate','Your trips','Messages'][i]}
+tabs.forEach((t,i)=>t.onclick=()=>show(i));
+$('yes').onclick=()=>swipe(true);$('no').onclick=()=>swipe(false);
+$('okeep').onclick=()=>$('over').classList.remove('on');$('ochat').onclick=()=>{$('over').classList.remove('on');show(2)};
+$('lb').onclick=()=>$('ares').textContent='It’s a match. Sofia is on the trip.';$('nt').onclick=()=>$('ares').textContent='Passed. Sofia won’t be added.';
+deal();trips();chat();
+
+if(LIVE){$('store').hidden=false;document.querySelector('.hero .hint').textContent='Free in your browser and on iPhone.'}
+}
+</script>
 </body>
 </html>

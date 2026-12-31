@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { PRIVACY_POLICY_URL, SUPPORT_EMAIL, TERMS_URL } from '@/constants/config';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
+import { isWeb } from '@/lib/webUrl';
 import type { RootStackParamList } from '@/navigation/types';
 import { EVENTS, track } from '@/services/analytics';
 import { likesWaitingCount } from '@/services/billing';
@@ -78,8 +79,10 @@ export function PaywallScreen() {
   const purchase = () => {
     if (products.length === 0) {
       Alert.alert(
-        'Not available yet',
-        `RoamMate+ is not on sale in the store yet. Questions: ${SUPPORT_EMAIL}`,
+        isWeb ? 'Get RoamMate+ in the iPhone app' : 'Not available yet',
+        isWeb
+          ? 'Subscribe there with this account and it works here too.'
+          : `RoamMate+ is not on sale in the store yet. Questions: ${SUPPORT_EMAIL}`,
       );
       return;
     }

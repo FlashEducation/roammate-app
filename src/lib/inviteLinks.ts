@@ -1,6 +1,7 @@
 import * as Linking from 'expo-linking';
 
 import { INVITE_PAGE_URL } from '@/constants/config';
+import { clearWebUrl, isWeb } from '@/lib/webUrl';
 
 /**
  * Trip invite links: roammate://invite/<code>.
@@ -23,6 +24,9 @@ const listeners = new Set<InviteLinkListener>();
 /** A code that arrived before anyone was listening: cold start, or signed out. */
 let waitingCode: string | null = null;
 
+/** In a browser, signing in with Google reloads the page, so it is kept there. */
+const WAITING_KEY = 'roammate.invite';
+
 /** After the # so the code never reaches the web server's logs. */
 export function inviteShareUrl(code: string): string {
   return `${INVITE_PAGE_URL}#${code}`;
@@ -30,6 +34,8 @@ export function inviteShareUrl(code: string): string {
 
 export function subscribeInviteLinks(listener: InviteLinkListener): () => void {
   listeners.add(listener);
+  if (isWeb && !waitingCode) waitingCode = window.sessionStorage.getItem(WAITING_KEY);
+  if (isWeb) window.sessionStorage.removeItem(WAITING_KEY);
   if (waitingCode) {
     const code = waitingCode;
     waitingCode = null;
@@ -48,7 +54,10 @@ export function inviteCodeFromUrl(url: string): string | null {
 
 /** Hands a code to whoever is listening, or keeps it until somebody is. */
 export function openInviteCode(code: string): void {
-  if (listeners.size === 0) waitingCode = code;
+  if (listeners.size === 0) {
+    waitingCode = code;
+    if (isWeb) window.sessionStorage.setItem(WAITING_KEY, code);
+  }
   for (const listener of listeners) listener(code);
 }
 
@@ -56,6 +65,7 @@ export function openInviteCode(code: string): void {
 export function handleInviteLink(url: string): boolean {
   const code = inviteCodeFromUrl(url);
   if (!code) return false;
+  clearWebUrl();
   openInviteCode(code);
   return true;
 }

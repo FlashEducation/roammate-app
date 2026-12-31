@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import React, { useCallback, useEffect, useImperativeHandle, useMemo } from 'react';
-import { Dimensions, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Extrapolation,
@@ -101,11 +101,13 @@ export const SwipeDeck = React.forwardRef<SwipeDeckHandle, SwipeDeckProps>(funct
   const commit = useCallback(
     (direction: SwipeDirection) => {
       if (!top) return;
-      void Haptics.impactAsync(
-        direction === 'LIKE'
-          ? Haptics.ImpactFeedbackStyle.Medium
-          : Haptics.ImpactFeedbackStyle.Light,
-      );
+      if (Platform.OS !== 'web') {
+        void Haptics.impactAsync(
+          direction === 'LIKE'
+            ? Haptics.ImpactFeedbackStyle.Medium
+            : Haptics.ImpactFeedbackStyle.Light,
+        );
+      }
       onSwipe(top, direction);
       reset();
 

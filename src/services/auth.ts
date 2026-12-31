@@ -1,10 +1,11 @@
-import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
 import type { Session, User } from '@supabase/supabase-js';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { Platform } from 'react-native';
 
 import { GOOGLE_IOS_CLIENT_ID, GOOGLE_WEB_CLIENT_ID } from '@/constants/config';
+import { GoogleSignin, statusCodes } from '@/lib/googleSignin';
 import { supabase } from '@/lib/supabase';
+import { isWeb, webReturnUrl } from '@/lib/webUrl';
 
 export class AuthCanceledError extends Error {
   constructor() {
@@ -55,6 +56,16 @@ function isCancellation(error: unknown): boolean {
  * Google: take the native ID token and exchange it for a Supabase session.
  */
 export async function signInWithGoogle(): Promise<Session> {
+  if (isWeb) {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: webReturnUrl() },
+    });
+    if (error) throw error;
+    // The page is leaving for Google; the session arrives on the way back.
+    return new Promise<Session>(() => undefined);
+  }
+
   if (!GOOGLE_WEB_CLIENT_ID) {
     throw new Error('Google sign-in is not configured (EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID).');
   }
@@ -229,6 +240,7 @@ export async function signUpWithEmail(
   const { data, error } = await supabase.auth.signUp({
     email: email.trim().toLowerCase(),
     password,
+    options: { emailRedirectTo: webReturnUrl() },
   });
   if (error) throw error;
 
@@ -263,7 +275,7 @@ export const PASSWORD_RESET_URL = 'roammate://';
 /** Sends the reset link. Says nothing about whether the address exists. */
 export async function sendPasswordReset(email: string): Promise<void> {
   const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-    redirectTo: PASSWORD_RESET_URL,
+    redirectTo: webReturnUrl() ?? PASSWORD_RESET_URL,
   });
   if (error) throw error;
 }

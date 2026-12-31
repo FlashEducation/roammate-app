@@ -1,6 +1,7 @@
 import * as Linking from 'expo-linking';
 
 import { supabase } from '@/lib/supabase';
+import { clearWebUrl, isWeb } from '@/lib/webUrl';
 
 /**
  * Turns an inbound auth link into a session.
@@ -34,13 +35,19 @@ export async function handleAuthLink(url: string): Promise<AuthLinkResult> {
 
   // Supabase reports link failures in the same fragment — an expired or
   // already-used recovery link arrives here, not as a thrown error.
-  if (params.get('error') || params.get('error_description')) return 'error';
+  if (params.get('error') || params.get('error_description')) {
+    clearWebUrl();
+    // In a browser, backing out of Google comes back this way too.
+    if (isWeb && params.get('error_code') !== 'otp_expired') return 'ignored';
+    return 'error';
+  }
 
   const accessToken = params.get('access_token');
   const refreshToken = params.get('refresh_token');
   const code = params.get('code');
 
   if (accessToken && refreshToken) {
+    clearWebUrl();
     const { error } = await supabase.auth.setSession({
       access_token: accessToken,
       refresh_token: refreshToken,
