@@ -130,7 +130,7 @@ $('far').onchange=$('kind').onchange=show;$('tool').onsubmit=e=>e.preventDefault
 
 PLANNING = [
 ('travel-buddy-apps', 'Travel Buddy Apps Compared: Which One Fits Your Trip?', 'Travel buddy apps compared',
- 'Eight places to find company, what each is for, and how to choose. We make one of them.',
+ 'Eleven places to find company, what each is for, and how to choose. We make one of them.',
  'An honest comparison of travel buddy apps and sites, including GAFFL, TripBFF, Going Solo, Tourlina, NomadHer and RoamMate: who each is for and how it works.',
  'sunset', '''
 <p class="lead">We make RoamMate, so we’re not neutral. We’ve put what each service says about itself, linked to it, and told you when another one is the better choice. Checked on their own websites in December 2026.</p>

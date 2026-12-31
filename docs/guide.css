@@ -55,3 +55,7 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:36px max(5vw,2
 .tool .for{border:0;padding:0;margin:0}.tool .for summary{padding:0}
 .tool .pair{align-items:end}
 .tool blockquote{border:0;background:#fff;padding:16px 18px}
+.find.more{padding-bottom:0}.find label{display:block;font-weight:700;margin-bottom:8px}.find input{width:100%;max-width:560px;min-height:52px;border:1px solid #94a3b8;border-radius:14px;padding:0 16px;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--mist);color:var(--ink);text-decoration:none;font-size:16px;font-weight:600}.chips a:hover{text-decoration:underline}
+.hub .more{scroll-margin-top:16px}.hub [hidden]{display:none}
+@media(max-width:600px){.hub .gs{gap:0}.hub .g{display:grid;grid-template-columns:84px 1fr;column-gap:14px;align-content:center;padding:12px 0;border-bottom:1px solid #e2e8f0}.hub .g img{grid-row:span 2;width:84px;height:84px;margin:0;border-radius:14px}.hub .g b{align-self:end}.hub .g span{font-size:15px;line-height:1.4}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px}.chips a{flex:none}}

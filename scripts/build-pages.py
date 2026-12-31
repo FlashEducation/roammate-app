@@ -332,7 +332,19 @@ for p in PAGES:
 def hub():
     title, desc = 'Travel Guides for Solo Travelers and Groups', 'Free guides and planning tools for solo travelers and group trips: find a travel buddy, build an itinerary, set a budget, split costs and travel safely.'
     e = html.escape
-    lists = ''.join(f'<section class="more"><h2>{h}</h2><div class="gs">{"".join(card(x, "../") for x in g)}</div></section>' for h, g in GROUPS)
+    jump = ''.join(f'<a href="#g{i}">{h}</a>' for i, (h, _) in enumerate(GROUPS))
+    find = f'''<section class="more find"><label for="q">What are you looking for?</label><input type="search" id="q" placeholder="Split costs, Japan, first solo trip" autocomplete="off"><div class="chips">{jump}</div><p id="none" role="status" hidden></p></section>'''
+    script = '''<script>
+{
+const q=document.getElementById('q'),none=document.getElementById('none'),cards=[...document.querySelectorAll('.hub .g')],groups=[...document.querySelectorAll('.hub .more')];
+const more=MORE_WORDS;
+const words=s=>s.toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9]+/).filter(w=>w&&!['a','the','to','for','how','with','and','of','in','my','i'].includes(w));
+const text=new Map(cards.map(c=>[c,(c.textContent+' '+c.getAttribute('href')+' '+c.closest('section').querySelector('h2').textContent+' '+(more[c.getAttribute('href').split('/')[1]]||'')).toLowerCase().replace(/[’']/g,'')]));
+q.oninput=()=>{const w=words(q.value).map(x=>x.length>4?x.replace(/(ing|ed|es|s)$/,'').replace(/(.)\\1$/,'$1'):x);let n=0;const all=cards.some(c=>w.every(x=>text.get(c).includes(x)));cards.forEach(c=>{const ok=w[all?'every':'some'](x=>text.get(c).includes(x));c.hidden=!ok;n+=ok});groups.forEach(g=>g.hidden=![...g.querySelectorAll('.g')].some(c=>!c.hidden));none.hidden=!w.length;none.textContent=n?n+(n===1?' guide':' guides'):'Nothing on that yet. Try one word, like “costs” or “solo”.'};
+if(q.value)q.oninput();
+}
+</script>'''.replace('MORE_WORDS', json.dumps({p[0]: p[1].split(' | ')[0] + ' ' + p[4] for p in PAGES}, ensure_ascii=False))
+    lists = ''.join(f'<section class="more" id="g{i}"><h2>{h}</h2><div class="gs">{"".join(card(x, "../") for x in g)}</div></section>' for i, (h, g) in enumerate(GROUPS))
     s = page(PAGES[0])
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': SITE + 'guides/', 'hasPart': [{'@type': 'Article', 'headline': p[2], 'url': f'{SITE}{p[0]}/'} for p in PAGES]}, ensure_ascii=False)
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: f'<script type="application/ld+json">{ld}</script>', s, flags=re.S)
@@ -340,7 +352,7 @@ def hub():
     s = s.replace(f'{SITE}{PAGES[0][0]}/', SITE + 'guides/').replace(f'img/share/{PAGES[0][0]}.jpg', 'img/share/home.jpg').replace('content="article"', 'content="website"')
     s = re.sub(r'<h1>.*?</h1>', f'<h1>{title}</h1>', s)
     a, b, c = s.index('<article>'), s.index('<section class="cta">'), s.index('<section class="more">')
-    return s[:a] + lists + s[b:c] + s[s.index('</main>'):]
+    return s[:a] + find + '<div class="hub">' + lists + '</div>' + script + s[b:c] + s[s.index('</main>'):]
 
 ABOUT = '''
 <p class="lead">RoamMate helps people who want to travel find someone to go with. You make a profile, look through solo travelers and open trips, and you can only talk once both sides say yes.</p>
