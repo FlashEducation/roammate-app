@@ -119,6 +119,9 @@ COMPANY = [
 <p>Write one line that somebody could say yes to:</p>
 <ul><li>“Denver to Moab and back, 8 to 14 May. My car, two of us, cheap motels and one splurge. Looking for someone who can drive.”</li></ul>
 <p>Say whose car it is, whether you need another driver, and what you expect each person to pay.</p>
+<h2>Routes people say yes to</h2>
+<ul><li><strong>Three days:</strong> a loop from one city, with one national park in it. Easy to join and easy to forgive.</li><li><strong>A week:</strong> the Utah parks, the California coast, or the Blue Ridge Parkway in fall.</li><li><strong>Two weeks:</strong> Denver to Seattle through Yellowstone, or New Orleans to Chicago by way of a lot of music.</li><li><strong>One way:</strong> you’re moving house or bringing back a car. Someone else needs to get there too, and you both save.</li></ul>
+<p>Keep it under about 300 miles a day, less in the mountains. Past that you’re not on a trip together, you’re on a shift.</p>
 <h2>Where to look</h2>
 <ul><li>Friends of friends, with the exact line above.</li><li>Clubs that travel anyway: climbing, hiking, photography, surfing.</li><li>Hostel noticeboards and ride-share groups, for one leg at a time.</li><li><a href="../travel-buddy-apps/">Travel buddy apps</a>, where you can see who’s going the same way.</li></ul>
 <h2>Seven things to ask</h2>
@@ -170,6 +173,11 @@ COMPANY = [
 <p>Nobody’s going to watch your suitcase while you buy a ticket, or take the other end on the steps. Pack, then walk round the block with all of it. If you’re annoyed by the end, take three things out.</p>
 <h2>Split your money</h2>
 <p>Put one card and some cash in your wallet, and another card and some cash somewhere else completely. If you lose one, it’s a bad morning. If you lose both, it’s a bad trip.</p>
+<h2>Clothes for any length of trip</h2>
+<p>Pack for one week and wash. For mild weather that’s:</p>
+<ul><li>Four tops, two bottoms and one warm layer that all go together.</li><li>Five pairs of underwear and socks. You can wash two in a sink.</li><li>A light rain jacket.</li><li>One pair of shoes you’ve already walked ten miles in, and one pair of sandals.</li><li>One thing you’d wear to a nice dinner, because you might get asked.</li></ul>
+<h2>Six things that earn their place</h2>
+<ul><li>Earplugs and an eye mask.</li><li>A small padlock.</li><li>A long charging cable.</li><li>A cloth bag, for shopping, laundry and the beach.</li><li>A pen. Forms still exist.</li><li>Snacks for the moment when everything’s shut and you’re about to cry.</li></ul>
 <h2>Leave these at home</h2>
 <ul><li>Jewelry you’d cry over.</li><li>“Just in case” shoes.</li><li>Full-size bottles. They sell shampoo there.</li><li>A towel, if you’ve checked that your place has them.</li><li>Clothes you don’t wear at home. You won’t wear them there either.</li></ul>
 <h2>Women, men, anyone</h2>
