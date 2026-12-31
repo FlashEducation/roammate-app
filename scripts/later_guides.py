@@ -991,4 +991,68 @@ LATER = [
   ('When is Day of the Dead in 2027?', 'November 1 and 2, a Monday and a Tuesday. Many places have events in the days before as well. Book Oaxaca and Mexico City months ahead.'),
   ('How many days do you need in Mexico?', 'Eight or nine for one area, such as Mexico City and Oaxaca, or the Yucatán. Give yourself two weeks or more to join them up.')],
  ('Two people can order four things.', 'Find a buddy for Mexico'))),
+
+ dict(day='2027-01-24', group='Where to go',
+  next=['find-a-hiking-buddy', 'road-trip-buddy', 'travel-buddy-for-the-usa', 'hiking-time-calculator'],
+  mention={
+   'find-a-hiking-buddy': 'Dreaming of the Rockies? See <a href="../travel-buddy-for-canada/">a travel buddy for Canada</a>.',
+   'travel-buddy-for-new-zealand': 'Like mountains and lakes? Try <a href="../travel-buddy-for-canada/">Canada</a> too.',
+   'travel-buddy-for-iceland': 'Rather have bears than geysers? See <a href="../travel-buddy-for-canada/">finding a buddy for Canada</a>.'},
+  guide=('travel-buddy-for-canada', 'Find a Travel Buddy for Canada: Banff, Jasper and Costs', 'Find a travel buddy for Canada',
+ 'An eight-day Rockies route, who pays at the parks in 2027, and a post to copy.',
+ 'Find a travel buddy for Canada: an eight-day route through Banff and Jasper, sharing a car and one park fee, who gets in free in 2027, and a post to copy.',
+ 'mountains', '''
+<p class="lead">The road from Banff to Jasper has glaciers on both sides and nowhere much to stop for lunch. It’s better with somebody to drive, somebody to look, and somebody who remembered sandwiches.</p>
+<h2>Write your post</h2>''' + post('Banff and Jasper', 'September', 'eight days', 'the Icefields Parkway, two proper hikes, a lake at sunrise', 'skiing, luxury lodges or driving after dark') + '''
+<h2>Eight days that are easy to share</h2>
+<ol><li><strong>Calgary, one night.</strong> Most people fly here. Meet, look at each other’s licenses, and pick up the car.</li><li><strong>Banff or Canmore, three nights.</strong> Canmore is a short drive outside the park and often cheaper.</li><li><strong>Lake Louise, one night.</strong> Go early or go late.</li><li><strong>Jasper, two nights.</strong> Take a whole day for the Icefields Parkway on the way. It’s about 145 miles, and you’ll stop twenty times.</li><li><strong>Back to Calgary, one night.</strong></li></ol>
+<h2>Who pays at the parks in 2027?</h2>
+<p>Older guides may tell you that Canada’s national parks are free in summer. In 2027 that’s only for Canadian citizens and permanent residents, from June 18 to September 6. <a href="https://parks.canada.ca/voyage-travel/admission" rel="noopener">Parks Canada says</a> visitors from abroad pay the normal fee.</p>
+<p>That’s where company helps. Banff’s <a href="https://parks.canada.ca/pn-np/ab/banff/visit/tarifs-fees" rel="noopener">listed fees</a> in December 2026 were:</p>
+<ul><li><strong>One adult:</strong> 12.25 Canadian dollars a day, or 83.50 for a yearly Discovery Pass.</li><li><strong>A group of up to seven in one vehicle:</strong> 24.50 a day, or 167.50 for the pass.</li></ul>
+<p>So two people pay the same either way, and from the third person on it’s free. If you’re staying seven days or more in the parks, the yearly pass costs less than paying by the day.</p>
+<h2>You can’t drive to Moraine Lake</h2>
+<p>It’s the lake on every poster, and <a href="https://parks.canada.ca/pn-np/ab/banff/visit/parkbus/louise" rel="noopener">its road is closed to private cars</a> all year. You take a Parks Canada shuttle, the local bus or a licensed tour. Shuttle seats have to be reserved, and in 2026 they went on sale in the middle of April for the whole season, with more released two days before each date. Put one of you in charge of that.</p>
+<h2>When to go</h2>
+<ul><li><strong>Late June to August:</strong> the trails are open and the rooms are full. Book months ahead.</li><li><strong>September:</strong> cooler, golden and a bit quieter. The best month to share.</li><li><strong>October to May:</strong> winter, more or less. Lovely if you ski, hard work if you wanted turquoise lakes, which stay frozen into about June.</li></ul>
+<h2>Bears, honestly</h2>
+<p>Another reason not to walk alone. Hike in a group, make noise, and carry bear spray where you can reach it. Parks Canada has <a href="https://parks.canada.ca/pn-np/mtn/ours-bears/securite-safety" rel="noopener">more on bear safety</a>. Buy it there, since you can’t take it on a plane. Agree before you set off that nobody walks ahead with headphones in.</p>
+<h2>Getting in</h2>
+<p>Most people need either a visa or an electronic permit called an eTA to fly to Canada. Americans with a US passport need neither. Apply only on <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html" rel="noopener">the Canadian government’s site</a>, because copies of it charge more. Flying through the US first? Check what each of you needs for that too.</p>
+<h2>What to agree on</h2>
+<ul><li>How far you’ll walk in a day, in hours and not in kilometers. The <a href="../hiking-time-calculator/">hiking time calculator</a> helps.</li><li>Sunrise or breakfast.</li><li>Hotel, hostel or tent. Campsites book up early as well.</li><li>Who drives, and who pays if there’s a chip in the windscreen.</li></ul>
+<p>Not met yet? Have a video call and read the <a href="../travel-buddy-safety/">safety checklist</a> first.</p>''',
+ [('Are Canada’s national parks free in 2027?', 'From June 18 to September 6, 2027, for Canadian citizens and permanent residents. Visitors from other countries pay the normal admission. A group of up to seven people in one vehicle shares a single group fee.'),
+  ('Do you need a car for Banff?', 'Not for Banff, Lake Louise and Moraine Lake, where buses and shuttles run. For the Icefields Parkway and Jasper a shared car is much easier.'),
+  ('How do I find a travel buddy for Canada?', 'Post your dates, your route and how far you like to walk. Have a video call, meet in Calgary in a public place, and take a short walk together before the long drive.')],
+ ('Up to seven people, one park fee.', 'Find a buddy for Canada'))),
+
+ dict(day='2027-01-25', group='Where to go',
+  next=['road-trip-buddy', 'find-a-hiking-buddy', 'travel-buddy-for-iceland', 'festival-buddy'],
+  mention={
+   'travel-buddy-for-iceland': 'Similar weather, more whisky: see <a href="../travel-buddy-for-scotland/">a travel buddy for Scotland</a>.',
+   'festival-buddy': 'Going to the Edinburgh Fringe? It’s August 6 to 30 in 2027. Here’s <a href="../travel-buddy-for-scotland/">a travel buddy for Scotland</a>.',
+   'find-a-hiking-buddy': 'Walking the West Highland Way? See <a href="../travel-buddy-for-scotland/">a travel buddy for Scotland</a>.'},
+  guide=('travel-buddy-for-scotland', 'Find a Travel Buddy for Scotland: NC500, Skye and Walks', 'Find a travel buddy for Scotland',
+ 'Share the drive on the NC500, walk a long trail or do the Fringe together.',
+ 'Find a travel buddy for Scotland: share a car on the North Coast 500, walk the West Highland Way or do the Edinburgh Fringe, plus 2027 costs and a post to copy.',
+ 'lake', '''
+<p class="lead">Single-track roads, sheep with right of way, and rain that comes in sideways. In Scotland the best seat is the passenger’s, so take turns.</p>
+<h2>Write your post</h2>''' + post('the North Coast 500, Scotland', 'May', 'eight days', 'small roads, empty beaches, short walks, one distillery', 'rushing round it in three days') + '''
+<h2>Three trips that suit two to four people</h2>
+<ul><li><strong>The North Coast 500, seven to ten days, by car.</strong> A loop of <a href="https://www.northcoast500.com/" rel="noopener">516 miles</a> from Inverness, round the top of the country. The roads are narrow, so two drivers and an early dinner booking make all the difference.</li><li><strong>The West Highland Way, about a week, on foot.</strong> 96 miles from near Glasgow to Fort William. Companies will move your bag for you. You can walk with different people each day and meet the same ones every evening.</li><li><strong>Edinburgh and Skye, six days.</strong> Two in the city, then a car and three or four on the island.</li></ul>
+<h2>What company saves you</h2>
+<ul><li><strong>The car.</strong> There are few buses in the far north, and a small car costs the same for three as for one. Try the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>.</li><li><strong>The room.</strong> Many guesthouses have only doubles and twins, and charge nearly the full price for one person.</li><li><strong>The concentration.</strong> Someone has to spot the passing places.</li></ul>
+<h2>Driving there</h2>
+<ul><li>Drive on the left. If neither of you has done it before, start outside a city.</li><li>Passing places are for letting others by, behind you as well as ahead. They’re not for parking or photos.</li><li>Fill up when you see fuel. The next pump may be closed on a Sunday.</li><li>The limit for alcohol is lower than in England, and one drink can put you over. The driver has none, and the distillery will give them a bottle to take away.</li></ul>
+<h2>When to go in 2027</h2>
+<ul><li><strong>May and early June:</strong> long evenings, often drier, and fewer midges. The best time to share a car.</li><li><strong>July and August:</strong> warmest and busiest, with midges on still evenings in the west. Small flies, big opinions.</li><li><strong>August 6 to 30:</strong> the <a href="https://www.edfringe.com/" rel="noopener">Edinburgh Festival Fringe</a>, its 80th edition. A great place to go alone and find company, if you book a bed by spring.</li><li><strong>September:</strong> quieter, with purple hills at the start.</li></ul>
+<h2>Two costs people miss</h2>
+<ul><li><strong>The ETA.</strong> Most visitors who don’t need a visa need this online permit. <a href="https://www.gov.uk/eta" rel="noopener">It costs £20</a> each on the official site. Other sites charge more.</li><li><strong>Edinburgh’s visitor levy.</strong> Since July 24, 2026 the city adds <a href="https://www.edinburgh.gov.uk/visitor-levy-summary" rel="noopener">5% to the price of your room</a>, for up to five nights in a row. Check whether your booking includes it.</li></ul>
+<h2>What to agree on</h2>
+<ul><li>Hours of driving in a day. Three feels like five on those roads.</li><li>What you’ll do when it rains all day. It will, once.</li><li>Camping, hostels or guesthouses. On the north coast in summer, book them all before you go.</li><li>Your own rooms if you haven’t met. Start with the <a href="../travel-buddy-safety/">safety checklist</a>.</li></ul>''',
+ [('Can you do the North Coast 500 alone?', 'Yes, and people do. Sharing it means someone can watch the road while the other enjoys the view, and the car and rooms cost each of you about half.'),
+  ('How many days do you need for the NC500?', 'Seven to ten. You can drive it faster, but the roads are narrow and slow, and the good parts are the stops.'),
+  ('Do I need an ETA for Scotland?', 'Scotland uses the UK rules. Most visitors who don’t need a visa need an ETA, which costs £20 on the official site. British and Irish citizens don’t need one.')],
+ ('One narrow road, one empty passenger seat.', 'Find a buddy for Scotland'))),
 ]
