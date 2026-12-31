@@ -154,6 +154,9 @@ PLAY = [
  'mountains', '''
 <p class="lead">A bucket list isn’t a competition, and it doesn’t have to be expensive. Write down things you’d honestly be sorry to have missed. We’ve put in three to start you off, so remove any that aren’t you.</p>''' + BUCKET + '''
 <h2>Ideas to add</h2>''' + WISH_LISTS + '''
+<h2>Things you can only do in 2027</h2>
+<ul><li><strong>Stand in the dark at mid-morning.</strong> A total solar eclipse crosses southern Spain, North Africa and Egypt on August 2.</li><li><strong>Walk to Santiago in a Holy Year.</strong> There won’t be another until 2032.</li><li><strong>See a World Cup match.</strong> The women’s football tournament is in Brazil in June and July, and the men’s rugby one is in Australia in October and November.</li><li><strong>Go to the 80th edition of the Edinburgh Fringe,</strong> August 6 to 30.</li></ul>
+<p>Lines with a date on them are the ones that get done.</p>
 <h2>How to make a list you’ll actually use</h2>
 <ul><li><strong>Write the thing, not the place.</strong> “See a glacier up close” gives you ten countries to choose from. “Iceland” gives you one.</li><li><strong>Make a third of it cheap and near.</strong> Then you can start this month.</li><li><strong>Put one name beside each.</strong> Who would you like to do it with? Send it to them.</li><li><strong>Cross things off that you’ve gone off.</strong> You’re allowed.</li></ul>
 <h2>Turn one line into a trip</h2>
