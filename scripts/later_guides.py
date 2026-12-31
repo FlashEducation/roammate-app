@@ -230,6 +230,35 @@ $('tool').oninput=e=>{if(e.target.id!=='unit')show()};$('tool').onsubmit=async e
 }
 </script>'''
 
+AMTRAK = '''
+<form class="tool" id="tool" aria-label="Amtrak group discount calculator">
+ <div class="pair"><div><label for="n">How many of you</label><input type="number" id="n" min="1" max="14" value="5" inputmode="numeric"></div><div><label for="f">Normal coach fare for one, $</label><input type="number" id="f" min="0" step="any" value="80" inputmode="decimal"></div>
+ <div><label for="d">Cost of driving, whole group, $</label><input type="number" id="d" min="0" step="any" inputmode="decimal"></div></div>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="submit" class="btn dark">Copy for the group chat</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),usd=x=>'$'+(Math.round(x*100)/100).toLocaleString('en-US',{minimumFractionDigits:Math.round(x*100)%100?2:0,maximumFractionDigits:2});
+const OFF=[0,0,0,15,25,37,47,54,60],pay=k=>k*(100-OFF[k])/100,people=k=>k===1?'one person':k+' people';
+/* The cheapest way to put n people on bookings of eight or fewer. */
+const best=[{c:0,g:[]}];for(let n=1;n<=14;n++){best[n]={c:1e9};for(let k=Math.min(8,n);k;k--){const c=best[n-k].c+pay(k);if(c<best[n].c-1e-9)best[n]={c,g:[k,...best[n-k].g]}}best[n].g.sort((a,b)=>b-a)}
+let lines=[];
+const show=()=>{const n=Math.floor(+$('n').value||0),f=Math.max(0,+$('f').value||0),d=Math.max(0,+$('d').value||0);$('said').textContent='';
+ if(n<1)lines=['Put in how many of you are going.'];
+ else if(n>14)lines=['With 15 or more, ask Amtrak for a group price instead. This discount is for up to eight people on one booking.'];
+ else if(!f)lines=['Put in the normal fare for one person.'];
+ else{const b=best[n],t=b.c*f,full=n*f;
+  lines=[n<3?'No discount yet. It starts with three people.':'About '+usd(t/n)+' each, instead of '+usd(f)+'.',n===1?'You’d pay '+usd(t)+'.':'That’s '+usd(t)+' in total'+(n>2?', and you save '+usd(full-t)+'.':'.')];
+  if(b.g.length>1)lines.push('Book separately: '+b.g.map(people).join(', then ')+'. One booking takes eight at most.');
+  if(n===1)lines.push('Bring two friends and it would be about '+usd(best[3].c*f/3)+' each.');
+  else if(n<8){const more=best[n+1],x=more.c*f-t;lines.push(x<f*.1?'Bring one more person and the total barely changes. It would be about '+usd(more.c*f/(n+1))+' each.':'With one more person it would be about '+usd(more.c*f/(n+1))+' each.')}
+  if(d)lines.push(Math.abs(t-d)<1?'Driving costs about the same.':t<d?'The train is about '+usd(d-t)+' cheaper than driving.':'Driving is about '+usd(t-d)+' cheaper, before you count anybody’s time.')}
+ $('out').replaceChildren(el('strong',{textContent:lines[0]}),...lines.slice(1).map(t=>el('p',{textContent:t})))};
+$('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();const t='The train, '+Math.floor(+$('n').value||0)+' of us:\\n'+lines.map(x=>'• '+x).join('\\n');try{await navigator.clipboard.writeText(t);$('said').textContent='Copied.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};show();
+}
+</script>'''
+
 PARKS = '''
 <form class="tool" id="tool" aria-label="National park pass calculator for visitors to the US">
  <div class="pair"><div><label for="v">Visitors from abroad, 16 or over</label><input type="number" id="v" min="0" max="15" value="4" inputmode="numeric"></div><div><label for="u">People who live in the US</label><input type="number" id="u" min="0" max="14" value="0" inputmode="numeric"></div>
@@ -794,4 +823,34 @@ LATER = [
   ('How do I find someone to share a campervan with in Australia?', 'Ask in hostels and working holiday groups, or post your dates and route on a travel buddy app. Do a two-night trip in a rented van before you buy or book anything longer.'),
   ('How long do you need in Australia?', 'Two weeks is enough for one stretch, such as Sydney to Brisbane plus the reef. For the whole east coast, allow three or four.')],
  ('Pick a side of the country. Someone else did too.', 'Find a buddy for Australia'))),
+
+ dict(day='2027-01-21', group='Free tools for planning together',
+  next=['road-trip-gas-split-calculator', 'group-trip-ideas', 'organize-a-group-trip', 'split-trip-costs'],
+  mention={
+   'road-trip-gas-split-calculator': 'Could you take the train? Three or more friends <a href="../amtrak-group-discount-calculator/">pay less each on Amtrak</a>.',
+   'organize-a-group-trip': 'Going by train? See <a href="../amtrak-group-discount-calculator/">what each of you would pay on Amtrak</a>.',
+   'group-trip-ideas': 'No car? Work out <a href="../amtrak-group-discount-calculator/">the Amtrak price for your group</a>.'},
+  guide=('amtrak-group-discount-calculator', 'Amtrak Group Discount Calculator: Share Fares for 3 to 8', 'Amtrak group discount calculator',
+ 'Three friends save 15%. Eight save 60%. See what each of you would pay.',
+ 'Work out what your group would pay on Amtrak with Share Fares: 15% off for three people, up to 60% off for eight. Compare it with driving. Free, no sign-up.',
+ 'train', '''
+<p class="lead">Amtrak has a discount for friends that gets a bit silly at the end. Eight people together pay about the same as five. So if five of you are going, three more can come along for almost nothing.</p>''' + AMTRAK + '''
+<h2>How much you save</h2>
+<p>It’s called <a href="https://www.amtrak.com/sharefares" rel="noopener">Share Fares</a>. These are the discounts for everybody on one booking, <a href="https://amtrakoregon.com/guide/discounts-and-offers" rel="noopener">as published</a> on December 30, 2026:</p>
+<ul><li><strong>One or two people:</strong> no discount.</li><li><strong>Three:</strong> 15% off.</li><li><strong>Four:</strong> 25% off.</li><li><strong>Five:</strong> 37% off.</li><li><strong>Six:</strong> 47% off.</li><li><strong>Seven:</strong> 54% off.</li><li><strong>Eight:</strong> 60% off.</li></ul>
+<p>Put another way, three people pay for about two and a half tickets, five pay for a little over three, and so do eight.</p>
+<h2>The rules</h2>
+<ul><li>Everyone has to be on the same booking, for the same trains there and back.</li><li>Book at least two days ahead.</li><li>It’s for coach seats on most routes, such as the Northeast Regional, the California Zephyr and the Empire Builder, and for Business Class on Acela. Sleeper rooms and some routes aren’t included.</li><li>Start from the Share Fares page, or use the code V291 in Amtrak’s app.</li></ul>
+<h2>Check these before you book</h2>
+<ul><li><strong>The fare may go up with your group.</strong> Train prices rise as the cheap seats sell. If only four are left at $49, a group of six may be quoted more. Look at the fare for one, then for all of you, and use the second number here.</li><li><strong>Try another discount.</strong> Students, seniors and children have their own, and you usually can’t combine them. A family with small children may do better with the child fare.</li><li><strong>Ask what happens if somebody drops out.</strong> Everyone else’s discount depends on them, so <a href="../group-trip-agreement/">agree who pays the difference</a> before you book.</li></ul>
+<h2>Train or car?</h2>
+<p>Work out the drive with the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>, add parking and tolls, and put the total in the last box above. For a city such as New York, Boston or Chicago, parking alone can decide it. For a cabin in the woods, take the car.</p>
+<h2>Good trips for five to eight people</h2>
+<ul><li><strong>A city weekend on the Northeast Corridor.</strong> Boston, New York, Philadelphia or Washington, with friends getting together from the same station.</li><li><strong>Chicago for food and music.</strong> Trains arrive from all over the Midwest, right in the center.</li><li><strong>Part of a long route.</strong> A day by the window from Denver over the Rockies, for example. Bring snacks and a card game.</li></ul>
+<p>One person pays for the whole booking, so put it in the <a href="../split-trip-costs/">cost splitter</a> the same day.</p>
+<p>We aren’t part of Amtrak, and these are estimates. The price Amtrak shows you is the one that counts.</p>''',
+ [('Does Amtrak have a discount for groups of friends?', 'Yes. Share Fares take 15% off for three people on one booking, 25% for four, 37% for five, 47% for six, 54% for seven and 60% for eight. Book at least two days ahead.'),
+  ('Do two people get a group discount on Amtrak?', 'No. Share Fares start with three people. With two, look at the student, senior or child discounts, or find one more friend.'),
+  ('What if there are more than eight of us?', 'One Share Fares booking takes up to eight, so nine to 14 people can make two bookings. With 15 or more, ask Amtrak for a group price.')],
+ ('Three seats booked, five to fill?', 'Find people to come free'))),
 ]
