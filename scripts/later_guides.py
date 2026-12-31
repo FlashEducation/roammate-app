@@ -303,7 +303,7 @@ LATER = [
   ('Can I go to see the eclipse alone?', 'Yes. You’ll be among crowds of people who came for the same thing. A buddy mainly helps with the price of a room and a car.')],
  ('August 2, 2027. Someone else needs half a room.', 'Find an eclipse buddy free'))),
 
- dict(day='2027-01-05', group='Company for one kind of trip',
+ dict(day='2027-01-11', group='Company for one kind of trip',
   next=['find-a-hiking-buddy', 'find-a-backpacking-buddy', 'travel-with-strangers', 'solo-travel-packing-list'],
   mention={
    'find-a-hiking-buddy': 'Walking to Santiago in 2027? See <a href="../find-a-camino-buddy/">how to find a Camino buddy</a>.',
@@ -364,7 +364,7 @@ LATER = [
   ('How far ahead should I book the Inca Trail?', 'Several months for the dry season, from May to September. Permits for 2027 went on sale in December 2026, and the trail closes in February.')],
  ('Same week, same operator, same mountain.', 'Find a buddy for Peru'))),
 
- dict(day='2027-01-17', group='Free tools for planning together',
+ dict(day='2027-01-05', group='Free tools for planning together',
   next=['group-trip-packing-list', 'split-trip-costs', 'group-trip-itinerary-template', 'vacation-with-another-family'],
   mention={
    'group-trip-packing-list': 'Cooking at the house? The <a href="../group-trip-meal-planner/">group trip meal planner</a> shares out the dinners and the washing up.',
@@ -521,7 +521,7 @@ LATER = [
   ('Can I go to the Women’s World Cup alone?', 'Yes, and supporters’ groups make it easy to meet people. A travel buddy helps most with the cost of rooms and with getting home after night games.')],
  ('Same team, same city, one spare bed.', 'Find a World Cup buddy free'))),
 
- dict(day='2027-01-11', group='Free tools for planning together',
+ dict(day='2027-01-17', group='Free tools for planning together',
   next=['room-split-calculator', 'split-costs-couples-and-singles', 'split-trip-costs', 'group-trip-meal-planner'],
   mention={
    'room-split-calculator': 'If people come and go, use the calculator that <a href="../split-rental-by-nights/">splits a rental by nights stayed</a>.',
