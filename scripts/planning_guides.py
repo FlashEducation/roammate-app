@@ -7,7 +7,7 @@ STEPS = [
     (10, 'Tell your bank, and check your phone plan abroad'), (7, 'Divide up the shared packing list'), (3, 'Check the weather and pack'), (2, 'Save tickets and maps offline'), (1, 'Check in online and charge everything'), (0, 'Go'),
 ]
 CHECKLIST = '''
-<form class="tool" id="tool" aria-label="Trip planning checklist">
+<form class="tool" id="tool" aria-label="Trip planning checklist" data-keep>
  <label for="go">When do you leave?</label><input type="date" id="go">
  <ul class="checks" id="list" style="margin-top:18px">''' + ''.join(f'<li><label><input type="checkbox" data-d="{d}"><span>{t}</span></label></li>' for d, t in STEPS) + '''</ul>
  <p class="acts"><button type="button" class="btn dark" id="ics">Add the dates to my calendar</button><button type="button" class="btn plain" onclick="window.print()">Print</button></p><p id="said" role="status"></p>

@@ -67,3 +67,38 @@ document.querySelectorAll('[data-share]').forEach((box) => {
       () => (said.textContent = url),
     );
 });
+
+// Packing lists and checklists keep their ticks in this browser. Nothing is sent.
+document.querySelectorAll('form[data-keep]').forEach((form) => {
+  const key = 'rm-list-' + location.pathname.split('/').filter(Boolean)[0];
+  const ticks = [...form.querySelectorAll('input[type=checkbox]')];
+  const date = form.querySelector('input[type=date]');
+  try {
+    const kept = JSON.parse(localStorage.getItem(key));
+    if (kept && kept.ticks.length === ticks.length) {
+      ticks.forEach((t, i) => (t.checked = kept.ticks[i] === 1));
+      if (date && /^\d{4}-\d\d-\d\d$/.test(kept.date)) {
+        date.value = kept.date;
+        date.dispatchEvent(new Event('change'));
+      }
+    }
+  } catch {
+    // Nothing kept, or storage is switched off.
+  }
+  const again = Object.assign(document.createElement('button'), { type: 'button', className: 'del', textContent: 'Untick everything' });
+  const save = () => {
+    again.hidden = !ticks.some((t) => t.checked);
+    try {
+      localStorage.setItem(key, JSON.stringify({ ticks: ticks.map((t) => +t.checked), date: date ? date.value : '' }));
+    } catch {
+      // The list still works, it just starts fresh next time.
+    }
+  };
+  again.hidden = !ticks.some((t) => t.checked);
+  again.onclick = () => {
+    ticks.forEach((t) => (t.checked = false));
+    save();
+  };
+  form.querySelector('.acts').append(again);
+  form.addEventListener('change', save);
+});

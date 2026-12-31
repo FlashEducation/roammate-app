@@ -51,3 +51,5 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:36px max(5vw,2
 .add{display:flex;gap:10px;margin-bottom:12px}.add input{flex:1}.row{display:flex;align-items:center;gap:12px}.row label{flex:1}.plus{border:1.5px solid var(--teal);background:#fff;color:var(--teal);border-radius:99px;font-size:15px;font-weight:700;padding:3px 14px;margin-left:6px;cursor:pointer}.plus:disabled{border-color:#cbd5e1;color:var(--soft)}.ideas li{margin-bottom:10px}
 #tool pre{white-space:pre-wrap;font:inherit;font-size:17px;line-height:1.55;background:#fff;border-radius:14px;padding:18px;margin-top:20px}
 .xt{grid-column:1/-1;display:flex;gap:8px 12px;margin-top:10px}.tool .xt label{flex:1;min-width:0;font-size:15px;margin:0}.tool .xt input{margin-top:4px;font-weight:400}.xt .del{align-self:end;min-height:48px}.btn:disabled{opacity:.5}
+.for{grid-column:1/-1}.for summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px;line-height:44px}.for label.tick{display:inline-flex;margin-right:22px}
+.tool .for{border:0;padding:0;margin:0}.tool .for summary{padding:0}

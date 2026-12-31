@@ -66,7 +66,7 @@ def checks(title, items):
     return f'<h3>{title}</h3><ul class="checks">' + ''.join(f'<li><label><input type="checkbox"> {i}</label></li>' for i in items) + '</ul>'
 
 
-PACKING = '<form class="tool" id="tool" aria-label="Group trip packing list" onsubmit="return false">' + \
+PACKING = '<form class="tool" id="tool" aria-label="Group trip packing list" data-keep onsubmit="return false">' + \
     checks('One for the whole group', ['First aid kit', 'Plug adapter with several sockets', 'Laundry soap or sheets', 'Portable speaker, if everyone wants one', 'Playing cards', 'Sunscreen, large', 'Corkscrew and a sharp folding knife (checked bag only)', 'Phone mount and charger for the rental car']) + \
     checks('One each', ['Passport or ID, and a copy kept somewhere else', 'Bank card and a second one kept apart', 'Insurance details', 'Your own medicine, in its original packaging', 'Phone, cable and power bank', 'Refillable water bottle', 'Shoes you have already walked in', 'Rain jacket', 'Earplugs and an eye mask', 'Small day bag', 'Swimwear', 'A warm layer, even for hot places']) + \
     checks('On your phone before you leave', ['Everyone’s number and an emergency contact for each person', 'Offline map of the area', 'Address of the first night, in the local language', 'Tickets and bookings saved offline', 'Who is on which flight']) + \

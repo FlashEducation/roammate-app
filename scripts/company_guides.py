@@ -1,10 +1,10 @@
 """A sixth set of guides: finding company for one kind of trip, and going alone. Same shape as more_guides.py."""
 from more_guides import checks
 
-SOLO_PACK = '<form class="tool" id="tool" aria-label="Solo travel packing list" onsubmit="return false">' + \
-    checks('Because nobody has a spare', ['A second bank card, kept in a different bag', 'Power bank and its cable', 'A paper copy of your passport and bookings', 'A little local cash for the first hour', 'Your own medicine, plus painkillers and plasters', 'A door wedge or small padlock', 'A light with batteries in it']) + \
+SOLO_PACK = '<form class="tool" id="tool" aria-label="Solo travel packing list" data-keep onsubmit="return false">' + \
+    checks('Because nobody has a spare', ['A second bank card, kept in a different bag', 'Power bank and its cable', 'A paper copy of your passport and bookings', 'A little local cash for the first hour', 'Your own medicine, plus painkillers and bandages', 'A door wedge or small padlock', 'A light with batteries in it']) + \
     checks('To carry', ['One bag you can lift above your head', 'A day bag that closes with a zip', 'Water bottle', 'Five days of clothes, whatever the length', 'Shoes you’ve already walked in, and sandals', 'Rain jacket and one warm layer', 'One outfit you’d wear to a nice dinner']) + \
-    checks('For your own company', ['Something to read that isn’t your phone', 'Headphones', 'A notebook, or a pen for borrowing out', 'Earplugs and an eye mask', 'A pack of cards. It starts conversations']) + \
+    checks('For your own company', ['Something to read that isn’t your phone', 'Headphones', 'A notebook, or a pen to lend', 'Earplugs and an eye mask', 'A pack of cards. It starts conversations']) + \
     checks('On your phone', ['Offline map with your first address saved', 'Emergency contact on your lock screen', 'Embassy or consulate number', 'Location sharing with one person at home', 'Photos of your bag and what’s in it']) + \
     '<p class="acts"><button type="button" class="btn dark" onclick="window.print()">Print the list</button></p></form>'
 
