@@ -11,7 +11,8 @@
 <link rel="icon" href="icon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="img/sunset.jpg">
+<link rel="preload" as="image" href="img/sunset.jpg" media="(min-width:601px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/phone/sunset.jpg" media="(max-width:600px)" fetchpriority="high">
 <meta property="og:title" content="Swipe solo. Join group trips.">
 <meta property="og:description" content="Find a travel buddy or join a group trip, then plan it together. A free app for solo travelers.">
 <meta property="og:type" content="website">
@@ -45,6 +46,7 @@ h3{font-size:20px;font-weight:700;line-height:1.25}
 .btn:hover{background:#67e8f9}.btn[disabled]{opacity:.6}
 
 .hero{position:relative;background:linear-gradient(180deg,rgba(10,27,46,.94),rgba(18,58,92,.6) 48%,rgba(10,27,46,.4)),url(img/sunset.jpg) center bottom/cover var(--navy);color:#fff;padding-top:22px}
+@media(max-width:600px){.hero{background-image:linear-gradient(180deg,rgba(10,27,46,.94),rgba(18,58,92,.6) 48%,rgba(10,27,46,.4)),url(img/phone/sunset.jpg)}}
 .hero:before{content:"";position:absolute;inset:0;background:url(img/world-map.png) 90% 40px/760px no-repeat;opacity:.1;pointer-events:none}
 .hero .in{position:relative}
 nav{display:flex;align-items:center;gap:26px;font-size:16px}
@@ -114,7 +116,7 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:44px max(5vw,2
 @media(max-width:860px){.split,.org .in,.join .in,.steps,.feat{grid-template-columns:minmax(0,1fr)}nav a:not(.logo):not(.keep){display:none}.steps{gap:34px}.gs{grid-template-columns:minmax(0,1fr)}.g,.g:nth-child(-n+2){grid-column:auto}.g img,.g:nth-child(-n+2) img{height:200px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* Design B: the choice first, the demo underneath. */
-.pick{display:none}[data-design=b] .split{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:64px}
+.pick{display:none}.one{display:flex;flex-wrap:wrap;gap:12px}[data-design=b] .split{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:64px}
 [data-design=b] .split h1{max-width:12em;text-wrap:balance}[data-design=b] .hero p.big{margin-inline:auto}[data-design=b] .one{display:none}
 [data-design=b] .pick{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}[data-design=b] nav a:not(.logo):not(.keep){display:none}
 .stick{display:none}.stick.away{visibility:hidden}@media(max-width:860px){.stick{display:block;position:sticky;bottom:0;z-index:9;background:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(11,18,32,.14)}.stick .btn{width:100%}}
@@ -184,7 +186,7 @@ try{const k='rm-design';let d=new URLSearchParams(location.search).get('design')
  <div><h2>Got a trip and a spare seat? Fill it with people you choose.</h2>
   <p>Post the dates and the destination. When travelers like your trip, you decide who joins, or let everyone on the trip vote. Bring friends along with a private invite link.</p>
   <a class="btn" data-go href="app/">Post your trip free</a> <a href="organize-a-group-trip/" style="display:inline-block;padding:14px 10px;font-weight:600">Read the organizer’s guide</a></div>
- <div class="ask"><div class="row"><i style="background-image:url(img/lake.jpg)"></i><div><b>Sofia, 30</b><span>Liked Algarve Road Trip</span></div></div>
+ <div class="ask"><div class="row"><i style="background-image:url(img/small/lake.jpg)"></i><div><b>Sofia, 30</b><span>Liked Algarve Road Trip</span></div></div>
   <p style="margin:0">Will hike anything with a view at the top.</p>
   <div class="two"><button id="nt">Not this time</button><button id="lb">Like back</button></div><output id="ares">Example request</output></div>
 </div></section>

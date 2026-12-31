@@ -333,6 +333,9 @@ assert all(len(x['mention']) >= 3 for x in LATER), 'a new guide is mentioned in 
 def button(text):
     return f'<a class="btn" data-go data-soon href="../app/">{text}</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a>'
 
+# Phones get their own header photo, cut and shrunk into docs/img/phone. A new photo needs one there and one in docs/img/small.
+TINT = 'linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82))'
+
 def page(p):
     slug, title, h1, _, desc, photo, body, faq = p
     url = f'{SITE}{slug}/'
@@ -367,7 +370,8 @@ def page(p):
 <link rel="icon" href="../icon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<script>if(/[?&]embed/.test(location.search))document.documentElement.className='embed'</script><link rel="preload" as="image" href="../img/{photo}.jpg" fetchpriority="high"><link rel="alternate" type="application/rss+xml" title="RoamMate travel guides" href="../feed.xml"><link rel="stylesheet" href="../guide.css">
+<script>if(/[?&]embed/.test(location.search))document.documentElement.className='embed'</script><link rel="preload" as="image" href="../img/{photo}.jpg" media="(min-width:601px)" fetchpriority="high"><link rel="preload" as="image" href="../img/phone/{photo}.jpg" media="(max-width:600px)" fetchpriority="high"><link rel="alternate" type="application/rss+xml" title="RoamMate travel guides" href="../feed.xml"><link rel="stylesheet" href="../guide.css">
+<style>.top{{background-image:{TINT},url(../img/{photo}.jpg)}}@media(max-width:600px){{.top{{background-image:{TINT},url(../img/phone/{photo}.jpg)}}}}</style>
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article">
@@ -382,7 +386,7 @@ def page(p):
 <body>
 <header><nav aria-label="Main"><a class="logo" href="../">{MARK}RoamMate</a><a class="wide" href="../guides/">Travel guides</a><a class="btn" data-go data-soon href="../app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a></nav></header>
 <main>
-<div class="top" style="background-image:linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82)),url(../img/{photo}.jpg)"><h1>{h1}</h1></div>
+<div class="top"><h1>{h1}</h1></div>
 <article>{body}
 <h2>Common questions</h2>{qs}
 <div class="share" data-share><span>Share this</span><button type="button" data-native hidden>Share</button><a data-to="https://wa.me/?text=%t%20%u">WhatsApp</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=%u">Facebook</a><a data-to="https://www.pinterest.com/pin/create/button/?url=%u&amp;media={quote(SITE, safe="")}img%2Fpins%2F{slug}.jpg&amp;description=%t">Pinterest</a><a data-to="https://x.com/intent/tweet?text=%t&amp;url=%u">X</a><a data-to="mailto:?subject=%t&amp;body=%u">Email</a><button type="button" data-copy>Copy link</button><span role="status"></span></div></article>
