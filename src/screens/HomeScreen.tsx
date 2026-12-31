@@ -8,6 +8,7 @@ import {
   Alert,
   Platform,
   Pressable,
+  Share,
   Text,
   View,
 } from 'react-native';
@@ -372,17 +373,33 @@ export function HomeScreen() {
           <EmptyState
             icon={filter === 'GROUP' ? 'people-outline' : 'person-outline'}
             title={
-              filter === 'GROUP'
-                ? 'No more group trips right now'
-                : 'No more travel buddies right now'
+              activeFilters > 0
+                ? 'Nothing fits those filters'
+                : filter === 'GROUP'
+                  ? 'No new trips right now'
+                  : 'No new travel buddies right now'
             }
             description={
               activeFilters > 0
-                ? 'Nothing new fits your filters. Loosen them to see more, or post a trip and let travelers come to you.'
-                : "You've seen everyone for now. Post a trip of your own and new travelers will see it here."
+                ? 'Clear them to see everyone, or post a trip and let travelers come to you.'
+                : 'Post the trip you have in mind and travelers will find it here, even while you’re away. We’ll let you know when you match.'
             }
-            actionLabel="Post a trip"
-            onAction={() => navigation.navigate('CreateTrip')}
+            actionLabel={activeFilters > 0 ? 'Clear filters' : 'Post a trip'}
+            onAction={
+              activeFilters > 0
+                ? () => setFilters(EMPTY_FILTERS)
+                : () => navigation.navigate('CreateTrip')
+            }
+            secondaryLabel={activeFilters > 0 ? 'Post a trip' : 'Invite a friend'}
+            onSecondary={
+              activeFilters > 0
+                ? () => navigation.navigate('CreateTrip')
+                : () =>
+                    void Share.share({
+                      message:
+                        'I’m on RoamMate, looking for people to travel with. Join me: https://roamsquad.app/',
+                    })
+            }
           />
         ) : (
           <SwipeDeck
