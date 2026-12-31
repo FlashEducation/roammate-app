@@ -74,6 +74,9 @@ COMPANY = [
 <ul><li><strong>Roll calls.</strong> Cruise forums run a thread for each sailing, where passengers say hello before they board. Look for yours.</li><li><strong>Solo cruise groups.</strong> Some travel agents organize groups for people sailing alone and can match roommates. Ask what happens if yours drops out.</li><li><strong>Friends of friends.</strong> Someone’s aunt has been wanting to do this for years.</li><li><strong>Travel buddy apps.</strong> Post the ship, the date and whether you’re after a roommate or just company at dinner.</li></ul>
 <h2>Roommate, or just company?</h2>
 <p>These are different things. If all you want is someone to have dinner and go ashore with, book your own cabin and find people on the roll call. Look at solo cabins and sailings with a reduced <a href="../single-supplement/">single supplement</a> before you decide you need to share.</p>
+<h2>Lines that will match you, or give you a cabin for one</h2>
+<ul><li><strong><a href="https://www.expeditions.com/plan/solo-travelers" rel="noopener">National Geographic-Lindblad</a></strong> matches solo travelers of the same gender on some ships. You pay the two-person rate even if they don’t find you a match.</li><li><strong><a href="https://www.olivia.com/personalized-programming/solos" rel="noopener">Olivia</a>,</strong> which runs trips for lesbians and queer women, has a room share program on certain trips. You can’t book it online, so call.</li><li><strong><a href="https://www.hollandamerica.com/blog/whats-new/evolution/solo-verandahs-available-may-6/" rel="noopener">Holland America</a></strong> will have balcony cabins for one on the Oosterdam from fall 2027.</li></ul>
+<p>From the lines’ own sites, December 2026. We don’t earn anything from these links. Ask any line two things: “Do you match roommates?” and “What do I pay if you can’t find one?”</p>
 <h2>Ask before you share a cabin</h2>
 <ul><li>Do you snore? Do you mind if I do?</li><li>What time do you go to bed, and get up?</li><li>Twin beds, confirmed in writing by the cruise line?</li><li>Who gets the bed by the bathroom?</li><li>How do you feel about each of us having the cabin alone for an hour a day?</li><li>Do you smoke or vape?</li></ul>
 <h2>Money and cancellations</h2>
@@ -81,6 +84,7 @@ COMPANY = [
 <h2>Meet first</h2>
 <p>You can’t leave a ship at sea. Have at least one long video call, and if you can, spend a weekend somewhere first with separate rooms. Keep your own documents, cards and onboard account. Never put someone you’ve just met on your card. Then read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
  [('How do I find someone to share a cruise cabin with?', 'Look at the online roll call for your sailing, ask agents who run solo groups about roommate matching, or post your ship and date on a travel buddy app. Always talk by video before booking together.'),
+  ('Do cruise lines match roommates?', 'A few do, on certain ships or trips, usually with someone of the same gender. Ask what you’d pay if no match is found. Some still charge the two-person rate.'),
   ('Can you go on a cruise by yourself?', 'Yes. Many ships have solo cabins and meetups for people on their own. Check the total fare, because a normal cabin for one can cost close to the price for two.')],
  ('Name your ship and your date. Someone wants the other bed.', 'Find a cruise buddy free')),
 
