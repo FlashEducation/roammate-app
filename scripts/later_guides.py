@@ -2,6 +2,8 @@
 Pictures are made ahead in a copy of the repo, so nothing here is dated early: SHOW_LATER=1 scripts/share-pictures.py <slug> (and again with --pins), then copy them into docs/img.
 group: heading in GROUPS. next: its four cards. mention: a line added to the end of older guides, so readers can find it."""
 
+from post import post
+
 MEALS = '''
 <form class="tool" id="tool" aria-label="Group trip meal planner">
  <label for="names">Who’s going?</label><input id="names" maxlength="300" value="Ana, Ben, Chloe, Dev, Ella, Finn">
@@ -49,8 +51,110 @@ $('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();const r=s
 }
 </script>'''
 
+CAMINO = '''
+<form class="tool" id="tool" aria-label="Camino dates and post for walking company">
+ <div class="pair"><div><label for="from">Starting from</label><select id="from"><option value="115">Sarria</option><option value="120">Tui</option><option value="120">Ferrol</option><option value="260">Porto, by the coast</option><option value="310">León</option><option value="770">Saint-Jean-Pied-de-Port</option></select></div><div><label for="start">First day walking</label><input type="date" id="start"></div>
+ <div><label for="km">Kilometers a day</label><input type="number" id="km" min="8" max="45" value="20" inputmode="numeric"></div><div><label for="rest">Rest days</label><input type="number" id="rest" min="0" max="30" value="0" inputmode="numeric"></div>
+ <div><label for="kind">I’d like</label><select id="kind"><option value="to walk together each day, with our own beds">Company all day</option><option value="to walk alone in the day and meet for dinner">Company at dinner</option><option value="company for the first few days, then we’ll see">Just the first few days</option></select></div><div><label for="bed">Sleeping in</label><select id="bed"><option value="hostels">Pilgrim hostels</option><option value="private rooms">Private rooms</option><option value="a mix of hostels and private rooms">A mix</option></select></div></div>
+ <div id="out" role="status"></div><blockquote id="post"></blockquote>
+ <p class="acts"><button type="submit" class="btn dark">Copy my post</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),pad=n=>String(n).padStart(2,'0'),say=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+{const d=new Date(2027,4,3),now=new Date();if(d<now){d.setTime(now.getTime());d.setDate(d.getDate()+60)}$('start').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+const plan=()=>{const [y,m,d]=$('start').value.split('-').map(Number),km=Math.min(45,Math.max(8,+$('km').value||20)),dist=+$('from').value,walk=Math.ceil(dist/km),rest=Math.min(30,Math.max(0,Math.floor(+$('rest').value)||0));if(!(y>2000))return null;
+ return{km,dist,walk,rest,a:new Date(y,m-1,d),b:new Date(y,m-1,d+walk+rest-1)}};
+const text=()=>{const p=plan();return p?'Walking the Camino from '+$('from').selectedOptions[0].text.replace(/, by.*/,'')+', starting '+say(p.a)+' and arriving in Santiago around '+say(p.b)+'. About '+p.km+' km a day, sleeping in '+$('bed').value+'. I’d like '+$('kind').value+'. Anyone going the same week? Happy to have a video call first.':''};
+const show=()=>{const p=plan();$('said').textContent='';if(!p){$('out').textContent='Choose the day you start.';$('post').hidden=true;return}$('post').hidden=false;
+ $('out').replaceChildren(el('strong',{textContent:'You’d arrive around '+say(p.b)}),el('p',{textContent:'About '+p.dist+' km in '+p.walk+' walking days'+(p.rest?' and '+p.rest+(p.rest===1?' rest day':' rest days'):'')+'. Towns don’t sit exactly '+p.km+' km apart, so allow a day more.'}));$('post').textContent=text()};
+$('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();if(!plan())return;try{await navigator.clipboard.writeText(text());$('said').textContent='Copied.'}catch{getSelection().selectAllChildren($('post'));$('said').textContent='Selected. Copy it from the menu.'}};show();
+}
+</script>'''
+
+COLLECT = '''
+<form class="tool" id="tool" aria-label="Group trip payment schedule and tracker">
+ <div class="pair"><div><label for="total">Total from each person</label><input type="number" id="total" min="0" step="any" value="750" inputmode="decimal"></div><div><label for="dep">Deposit</label><input type="number" id="dep" min="0" step="any" value="150" inputmode="decimal"></div>
+ <div><label for="first">Deposit due</label><input type="date" id="first"></div><div><label for="last">Last payment due</label><input type="date" id="last"></div>
+ <div><label for="n">Payments, with the deposit</label><input type="number" id="n" min="1" max="8" value="4" inputmode="numeric"></div><div><label for="where">Send it to</label><input id="where" maxlength="80" placeholder="How you want to be paid"></div></div>
+ <p style="margin-top:14px"><label for="names">Who’s paying?</label><input id="names" maxlength="400" value="Ana, Ben, Chloe, Dev"></p>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="submit" class="btn dark">Copy the plan</button></p>
+ <h3>Who has paid?</h3><p>Saved in this browser, for you only.</p><div id="track"></div>
+ <p class="acts"><button type="button" class="btn plain" id="nudge">Copy a reminder</button><button type="button" class="del" id="clear">Start again</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const KEY='rm-collect',$=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),F=['total','dep','first','last','n','where','names'],f=x=>x.toLocaleString('en-US',{maximumFractionDigits:2}),say=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+const later=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)},start=()=>{F.forEach(i=>$(i).value=$(i).defaultValue);$('first').value=later(7);$('last').value=later(97)};
+let paid={};start();try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.f){F.forEach(i=>{if(typeof v.f[i]==='string')$(i).value=v.f[i]});if(v.paid&&typeof v.paid==='object')paid=v.paid}}catch{}
+const names=()=>[...new Set($('names').value.split(',').map(x=>x.trim().slice(0,30)).filter(Boolean))].slice(0,30);
+const plan=()=>{const all=Math.max(0,+$('total').value||0),n=Math.min(8,Math.max(1,Math.floor(+$('n').value)||1)),dep=n===1?all:Math.min(all,Math.max(0,+$('dep').value||0)),D=i=>{const [y,m,d]=$(i).value.split('-').map(Number);return y>2000?new Date(y,m-1,d):null},a=D('first'),b=D('last');if(!a||(n>1&&(!b||b<=a)))return null;
+ const each=n>1?Math.floor((all-dep)/(n-1)):0,days=n>1?Math.round((b-a)/864e5):0;return Array.from({length:n},(_,i)=>({name:i?(i===n-1?'Last payment':'Payment '+(i+1)):n===1?'Payment':'Deposit',sum:i?(i===n-1?Math.round((all-dep-each*(n-2))*100)/100:each):dep,by:new Date(a.getFullYear(),a.getMonth(),a.getDate()+Math.round(days*i/Math.max(1,n-1)))}))};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({f:Object.fromEntries(F.map(i=>[i,$(i).value])),paid}))}catch{}};
+const show=()=>{const p=plan();$('said').textContent='';$('track').replaceChildren();if(!p){$('out').textContent='The last payment has to be after the deposit.';return}
+ $('out').replaceChildren(...p.map(x=>{const q=el('p');q.append(el('strong',{textContent:say(x.by)+': '}),f(x.sum)+' ('+x.name.toLowerCase()+')');return q}));
+ $('track').append(...names().map(w=>{const q=el('p');q.append(el('strong',{textContent:w}),el('br'));p.forEach((x,i)=>{const l=el('label',{className:'tick'}),b=el('input',{type:'checkbox',checked:!!(Object.hasOwn(paid,w)&&paid[w][i])});b.onchange=e=>{e.stopPropagation();const row=Object.hasOwn(paid,w)&&Array.isArray(paid[w])?paid[w]:[];row[i]=b.checked;paid[w]=row;save()};l.append(b,' '+x.name+': '+f(x.sum));q.append(l,' ')});return q}))};
+const put=async(t,ok)=>{try{await navigator.clipboard.writeText(t);$('said').textContent=ok}catch{const a=el('textarea',{value:t,rows:7,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}},to=()=>{const w=$('where').value.trim();return w?'\\nSend it to: '+w:''};
+$('tool').oninput=e=>{if(e.target.type==='checkbox')return;show();save()};
+$('tool').onsubmit=e=>{e.preventDefault();const p=plan();if(p)put('Paying for the trip, '+f(p.reduce((a,x)=>a+x.sum,0))+' each:\\n'+p.map(x=>'• '+f(x.sum)+' by '+say(x.by)).join('\\n')+to()+'\\nI’ll book once everyone’s deposit is in. If you drop out, you get back whatever we can recover.','Copied. Paste it into your group chat.')};
+$('nudge').onclick=()=>{const p=plan();if(!p)return;const now=new Date();let i=p.findIndex((x,i)=>names().some(w=>!(Object.hasOwn(paid,w)&&paid[w][i])));if(i<0){$('said').textContent='Everyone has paid everything. Go and enjoy it.';return}
+ put('Hi! A quick reminder that '+f(p[i].sum)+' for the trip '+(p[i].by<now?'was due on ':'is due by ')+say(p[i].by)+'.'+to()+'\\nIf that date’s hard for you, tell me and we’ll sort something out.','Copied. Still open: '+names().filter(w=>!(Object.hasOwn(paid,w)&&paid[w][i])).join(', ')+'. Send it to them privately.')};
+$('clear').onclick=()=>{paid={};try{localStorage.removeItem(KEY)}catch{}start();show()};show();
+}
+</script>'''
+
+REUNION = '''
+<form class="tool" id="tool" aria-label="Family reunion trip cost by household">
+ <div class="pair"><div><label for="cost">Shared costs, total</label><input type="number" id="cost" min="0" step="any" value="4800" inputmode="decimal"></div><div><label for="kid">A child counts as</label><select id="kid"><option value="0.5">Half an adult</option><option value="1">One adult</option><option value="0">Free</option></select></div></div>
+ <h3>Households</h3><div id="rows"></div>
+ <p class="acts"><button type="button" class="btn plain" id="add">Add a household</button></p>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="submit" class="btn dark">Copy for the family chat</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),f=x=>Math.ceil(x-1e-9).toLocaleString('en-US'),whole=(n,m)=>Math.min(m,Math.max(0,Math.floor(+n.value)||0));
+const add=(name,a,k)=>{const r=el('div',{className:'pair'});r.style.gridTemplateColumns='minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)';const cell=(t,p)=>{const d=el('div'),l=el('label'),i=el('input',p);l.append(t,i);d.append(l);r.append(d);return i};r.w=cell('Who',{value:name,maxLength:30});r.a=cell('Adults',{type:'number',min:0,max:20,value:a,inputMode:'numeric'});r.k=cell('Kids',{type:'number',min:0,max:20,value:k,inputMode:'numeric'});r.style.marginBottom='10px';$('rows').append(r)};
+add('Grandma and Grandpa',2,0);add('The Riveras',2,2);add('Aunt June',1,0);
+const plan=()=>{const w=+$('kid').value,rows=[...$('rows').children].map((r,i)=>({name:r.w.value.trim()||'Household '+(i+1),a:whole(r.a,20),k:whole(r.k,20)})).filter(r=>r.a+r.k),all=rows.reduce((t,r)=>t+r.a+r.k*w,0),cost=Math.max(0,+$('cost').value||0);return all?rows.map(r=>({...r,pay:cost*(r.a+r.k*w)/all})):null};
+const show=()=>{const p=plan();$('said').textContent='';if(!p){$('out').textContent='Add at least one adult.';return}const n=p.reduce((t,r)=>t+r.a+r.k,0);$('out').replaceChildren(el('strong',{textContent:n+(n===1?' person, ':' people, ')+p.length+(p.length===1?' household':' households')}),...p.map(r=>el('p',{textContent:r.name+': '+f(r.pay)})))};
+$('add').onclick=()=>{if($('rows').children.length<15)add('',2,0);show();$('rows').lastElementChild.w.focus()};$('tool').oninput=show;
+$('tool').onsubmit=async e=>{e.preventDefault();const p=plan();if(!p)return;const t='Our reunion, shared costs by household:\\n'+p.map(r=>'• '+r.name+': '+f(r.pay)).join('\\n')+'\\nIf that’s difficult for anyone, tell me privately and we’ll adjust it.\\nWorked out at https://roamsquad.app/family-reunion-trip-planner/';
+ try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into the family chat.'}catch{const a=el('textarea',{value:t,rows:7,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};show();
+}
+</script>'''
+
 LATER = [
- dict(day='2027-01-02', group='Free tools for planning together',
+ dict(day='2027-01-02', group='Company for one kind of trip',
+  next=['find-a-hiking-buddy', 'find-a-backpacking-buddy', 'travel-with-strangers', 'solo-travel-packing-list'],
+  mention={
+   'find-a-hiking-buddy': 'Walking to Santiago in 2027? See <a href="../find-a-camino-buddy/">how to find a Camino buddy</a>.',
+   'find-a-backpacking-buddy': 'For a long walk with company built in, look at <a href="../find-a-camino-buddy/">the Camino de Santiago</a>.',
+   'solo-travel-over-50': 'Want to walk? Plenty of people do <a href="../find-a-camino-buddy/">the Camino</a> alone, at their own pace, and eat with others.',
+   'travel-buddy-for-portugal': 'You can also walk from Porto to Santiago. Here’s <a href="../find-a-camino-buddy/">how to find someone for the Camino</a>.'},
+  guide=('find-a-camino-buddy', 'Find a Camino Buddy: Walk the Camino de Santiago in 2027', 'Find a Camino buddy',
+ 'Work out your dates, write your post, and find someone to walk with.',
+ 'How to find a Camino de Santiago walking partner for 2027, a Holy Year: work out when you’d arrive, copy a post, where to ask, and what to agree on first.',
+ 'mountains', '''
+<p class="lead">You can start the Camino by yourself and rarely eat alone. Even so, the first morning is easier with someone beside you. Work out your dates, then find a person who’s starting the same week.</p>''' + CAMINO + '''
+<p>Distances are rounded. Routes differ by a few kilometers.</p>
+<h2>2027 is a Holy Year, so plan earlier</h2>
+<p>When July 25, the feast of St. James, falls on a Sunday, the cathedral keeps a Holy Year. That’s 2027, and <a href="https://caminoways.com/holy-door-santiago-2027" rel="noopener">the next one after it is 2032</a>. Expect more people, most of all in the last 100 km, around Easter (March 28) and in late July. If you want private rooms then, book them early. If you want quiet, look at spring or fall, or at a less-walked route.</p>
+<h2>Where to find someone</h2>
+<ul><li><strong>People near you.</strong> <a href="https://americanpilgrims.org/local-chapters/" rel="noopener">American Pilgrims on the Camino</a> has more than 60 local chapters in the US. They walk together and know who’s going. Many other countries have an association too.</li><li><strong>Camino forums and groups.</strong> Post your start town and date, not just “sometime in May”.</li><li><strong>A travel buddy app.</strong> Say your start, your daily distance and whether you want company all day or only at dinner.</li><li><strong>The first evening.</strong> Sit at the shared table. The people you meet on day one tend to turn up again on day four.</li></ul>
+<h2>Agree on these before you set off</h2>
+<ol><li><strong>How far a day.</strong> The difference between 15 km and 28 km is a different trip.</li><li><strong>Whether you walk together at all.</strong> Lots of pairs split up in the morning and meet at the next town. It’s the easiest way to stay friends.</li><li><strong>What time you start.</strong></li><li><strong>What happens if one of you gets blisters.</strong> Does the other wait, or walk on?</li><li><strong>That either of you can leave.</strong> No reason needed, no hard feelings.</li></ol>
+<h2>If you want the certificate</h2>
+<p>The cathedral’s certificate, the Compostela, needs at least the <a href="https://oficinadelperegrino.com/en/pilgrimage/the-compostela/" rel="noopener">last 100 km on foot</a>, or the last 200 km by bicycle. Carry a pilgrim’s passport, and get <a href="https://oficinadelperegrino.com/en/faqs/" rel="noopener">at least two stamps a day</a> on that part. Each of you needs your own. Check the Pilgrim’s Office pages again before you go, because rules do change.</p>
+<h2>Walking with someone new</h2>
+<p>Have a video call first, meet in a town and not on a trail, and book your own beds. Carry your own passport, card, phone, water and first-aid kit, so neither of you depends on the other. The <a href="../travel-buddy-safety/">safety checklist</a> has the rest, and a note to leave with someone at home.</p>''',
+ [('Can I walk the Camino alone?', 'Yes, and many people do. The popular routes have towns, hostels and other walkers every day, so you can be alone while you walk and have company in the evening.'),
+  ('Where should I start if I only have a week?', 'Sarria, Tui and Ferrol are all a little over 100 km from Santiago, which is about six days at 20 km a day. Sarria is on the busiest route.'),
+  ('Is 2027 a Holy Year on the Camino?', 'Yes. July 25, the feast of St. James, is a Sunday in 2027. More people than usual are expected, so book beds early for Easter and July.')],
+ ('Starting the same week? Find out before you fly.', 'Find a Camino buddy free'))),
+
+ dict(day='2027-01-03', group='Free tools for planning together',
   next=['group-trip-packing-list', 'split-trip-costs', 'group-trip-itinerary-template', 'vacation-with-another-family'],
   mention={
    'group-trip-packing-list': 'Cooking at the house? The <a href="../group-trip-meal-planner/">group trip meal planner</a> shares out the dinners and the washing up.',
@@ -75,7 +179,7 @@ LATER = [
   ('What are easy meals for a big group on vacation?', 'Things people finish themselves: tacos, baked potatoes, pizza, burgers, or a big pot of chili or curry with rice. They cope with fussy eaters and late arrivals.')],
  ('There’s a spare chair at dinner. Find someone who’d like it.', 'Post your trip free'))),
 
- dict(day='2027-01-03', group='Free tools for planning together',
+ dict(day='2027-01-04', group='Free tools for planning together',
   next=['room-split-calculator', 'split-trip-costs', 'group-trip-agreement', 'group-trip-meal-planner'],
   mention={
    'room-split-calculator': 'Couples and singles in one house? <a href="../split-costs-couples-and-singles/">Compare three fair ways to split it</a>.',
@@ -97,4 +201,84 @@ LATER = [
  [('Should couples pay more for a vacation rental?', 'A couple should usually pay more in total than a single person, because two people are using the house. Per person, they often pay a little less, because they share a room. Splitting half the cost by room and half by person is a good middle.'),
   ('How do you split an Airbnb with one couple and one single person?', 'By person, each pays a third. By room, the couple pays half between them and the single person pays half. Half and half puts the single person at about 42% and each of the couple at about 29%.')],
  ('Tired of being the odd one out? Meet other people going solo.', 'Find travelers free'))),
+
+ dict(day='2027-01-05', group='Free tools for planning together',
+  next=['friend-canceled-trip', 'group-trip-agreement', 'group-trip-budget-template', 'split-costs-couples-and-singles'],
+  mention={
+   'organize-a-group-trip': 'Collect before you book. This <a href="../collect-money-for-a-group-trip/">payment schedule and tracker</a> keeps it friendly.',
+   'group-trip-budget-template': 'Know the number? <a href="../collect-money-for-a-group-trip/">Turn it into a payment plan</a> and keep track of who has paid.',
+   'bachelorette-trip-planning': 'To get the money in without chasing everyone, use a <a href="../collect-money-for-a-group-trip/">payment schedule</a>.',
+   'friend-canceled-trip': 'Next time, take deposits first. Here’s <a href="../collect-money-for-a-group-trip/">how to collect money for a group trip</a>.'},
+  guide=('collect-money-for-a-group-trip', 'How to Collect Money for a Group Trip (Free Payment Plan)', 'How to collect money for a group trip',
+ 'Make a payment schedule, copy it to the chat, and tick off who has paid.',
+ 'Collect money for a group trip without chasing friends: a free payment schedule with dates, a tracker for who has paid, and a kind reminder you can copy.',
+ 'plane', '''
+<p class="lead">The person who books is the person who’s out of pocket. Don’t be a bank for your friends. Agree on dates and amounts first, collect the deposit, and only then press “book”.</p>''' + COLLECT + '''
+<h2>Three rules that save you</h2>
+<ol><li><strong>No deposit, no place.</strong> “I’m definitely in” isn’t a payment. A small deposit tells you who’s really coming before you book for that number.</li><li><strong>Your last date comes before theirs.</strong> If the house wants its final payment on the 30th, ask your friends for the 20th.</li><li><strong>Say the refund rule at the start.</strong> The simplest one: if you drop out, you get back whatever can be recovered, or whatever your replacement pays.</li></ol>
+<h2>Where to keep the money</h2>
+<ul><li><strong>Let people pay the provider directly</strong> whenever that’s possible. Many tours and some hotels take separate payments, and then there’s nothing to collect.</li><li><strong>Keep trip money apart from your own.</strong> A separate account or savings pot makes it easy to see what’s there.</li><li><strong>Know what a friends payment covers.</strong> Venmo, for example, says its Purchase Protection <a href="https://venmo.com/purchaseprotection" rel="noopener">doesn’t cover payments to friends and family</a>. That’s fine for someone you know well. It’s a poor way to pay a stranger.</li></ul>
+<h2>When someone doesn’t pay</h2>
+<p>Remind them once, privately, and assume they forgot. If the date passes again, call. There may be a reason they don’t want to type. Offer smaller payments if you can afford to, and give them a day after which you’ll offer their place to someone else. Then do it. Here are <a href="../how-to-travel-with-friends/">words for that message</a>.</p>
+<h2>If you’re paying someone you’ve only met online</h2>
+<p>Don’t send trip money to a person you haven’t met. Book your own bed and ticket in your own name, and split shared things when you’re there. More in the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
+ [('How much deposit should I ask for on a group trip?', 'Enough to cover each person’s share of anything you can’t get refunded in the first booking. That way a dropout doesn’t cost you or the others money.'),
+  ('How do I ask friends to pay for a trip upfront?', 'Give the full price, the dates and the reason together: “It’s 750 each, 150 by Friday to hold the house. I’ll book once everyone’s deposit is in.”')],
+ ('A place opened up? Offer it to someone who wants to go.', 'Post your trip free'))),
+
+ dict(day='2027-01-06', group='Trips for your kind of group',
+  next=['vacation-with-another-family', 'group-trip-meal-planner', 'find-a-date-that-works-for-everyone', 'collect-money-for-a-group-trip'],
+  mention={
+   'vacation-with-another-family': 'Bringing three generations? See the <a href="../family-reunion-trip-planner/">family reunion trip planner</a>.',
+   'birthday-trip-ideas': 'If the whole family’s coming, split it by household with the <a href="../family-reunion-trip-planner/">family reunion trip planner</a>.',
+   'group-trip-ideas': 'Planning for grandparents and toddlers at once? Start with the <a href="../family-reunion-trip-planner/">family reunion trip planner</a>.'},
+  guide=('family-reunion-trip-planner', 'Family Reunion Trip Planner: Costs by Household and Timeline', 'Family reunion trip planner',
+ 'Split the cost by household, then follow a timeline from a year out.',
+ 'Plan a family reunion trip: a free calculator that splits shared costs by household, with children counted your way, plus a timeline and how to share the jobs.',
+ 'lake', '''
+<p class="lead">Your aunt wants a cruise, your brother has three kids and no money, and Grandma only wants everybody in one room. You can do this. Start with what it costs each household.</p>''' + REUNION + '''
+<h2>A fair way to split it</h2>
+<p>Splitting by household sounds simple, but then Aunt June pays the same as a family of five. Splitting by person charges a baby like a grown-up. Counting children as half is a good place to start. If some relatives earn far more than others, someone may want to put in extra. Let them offer, quietly.</p>
+<h2>When to do what</h2>
+<ul><li><strong>A year before:</strong> choose the date. Offer two or three weekends and let people mark them in the <a href="../find-a-date-that-works-for-everyone/">date finder</a>. School holidays decide most of it.</li><li><strong>Nine months before:</strong> choose the place and set a price limit. Big houses for a dozen people go early.</li><li><strong>Six months before:</strong> collect deposits, then book.</li><li><strong>Three months before:</strong> ask about food, stairs, wheelchairs, cots and medicine.</li><li><strong>One month before:</strong> share the plan, the rooms and the <a href="../group-trip-meal-planner/">cooking turns</a>.</li><li><strong>The week before:</strong> send one message with the address, the arrival times and one phone number to call.</li></ul>
+<h2>Choosing the place</h2>
+<ul><li><strong>Closest for the people who find travel hardest.</strong> That’s usually the oldest and the youngest.</li><li><strong>One big shared room.</strong> It matters more than a pool. It’s where the reunion happens.</li><li><strong>A bedroom and bathroom downstairs,</strong> with no steps to the front door.</li><li><strong>Several small places next to each other</strong> can beat one huge house. Everybody gets their own door to close.</li></ul>
+<h2>Plan one thing a day</h2>
+<p>One meal or one outing with everyone, and the rest is free. Take the big family photo on the first full day, while people are still clean and all there. Ask one person to record the oldest relatives telling a story. In ten years, that’s what you’ll be glad you did.</p>
+<h2>Don’t do it all yourself</h2>
+<p>Hand out jobs by name: one for money, one for food, one for the children’s games, one for rides from the airport. “Can everyone help?” means nobody will.</p>''',
+ [('How do you split the cost of a family reunion?', 'Count each adult as one and each child as half, divide the shared costs by the total, and charge each household for its people. Check privately whether anyone needs a lower price.'),
+  ('How far ahead should you plan a family reunion trip?', 'About a year if people are traveling or you need a large house. The date is the hardest part, so settle that first.')],
+ ('For the trips your family won’t come on.', 'Find a travel buddy free'))),
+
+ dict(day='2027-01-07', group='Where to go',
+  next=['travel-buddy-for-greece', 'travel-buddy-for-europe', 'travel-buddy-for-portugal', 'find-a-travel-buddy'],
+  mention={
+   'travel-buddy-for-europe': 'Only want one country, with trains between the famous cities? See <a href="../travel-buddy-for-italy/">finding a travel buddy for Italy</a>.',
+   'travel-buddy-for-greece': 'Going on to Italy? Here’s <a href="../travel-buddy-for-italy/">how to find a travel buddy for Italy</a>.',
+   'travel-buddy-for-portugal': 'Choosing between the two? Compare it with <a href="../travel-buddy-for-italy/">Italy with a travel buddy</a>.'},
+  guide=('travel-buddy-for-italy', 'Find a Travel Buddy for Italy: Trains, Costs and Venice Rules', 'Find a travel buddy for Italy',
+ 'An easy route by train, what’s cheaper for two, and the Venice day fee.',
+ 'How to find a travel buddy for Italy: write your post, follow an easy train route, see what’s cheaper shared, and check the 2027 Venice day-visitor fee.',
+ 'canal', '''
+<p class="lead">Italy is easy alone until dinner. Half the menu is made for sharing, and the boat, the driver and the good room are all priced for two. It’s a very good country to have one other person in.</p>
+<h2>Write your post</h2>
+<p>Change anything, then copy it to wherever you’re asking: a group chat, a forum or <a href="../">RoamMate</a>.</p>''' + post('Italy', 'early October', '10 days', 'Rome, Florence and Venice by train, long lunches, one museum a day', 'five cities in a week') + '''
+<h2>A route two people can agree on</h2>
+<ul><li><strong>Rome, 4 nights.</strong> Enough for the big sights and one day of doing nothing useful.</li><li><strong>Florence, 3 nights.</strong> About an hour and a half from Rome by fast train. Go into the hills for a day.</li><li><strong>Venice, 2 or 3 nights.</strong> About two hours more. Stay the night, because it’s a different city once the day visitors leave.</li></ul>
+<p>Prefer the south? Naples is a little over an hour from Rome by fast train, and it’s the way in to Pompeii and the Amalfi Coast. Choose north or south. Both in ten days is mostly luggage.</p>
+<h2>What’s cheaper with a buddy</h2>
+<ul><li><strong>Rooms.</strong> A twin often costs little more than a single. Say “two beds” when you book, because a “double” means one.</li><li><strong>A car in Tuscany.</strong> Split it for two or three days, not the whole trip. Many old towns keep cars out of the center and fine you by camera, so ask your hotel where to park.</li><li><strong>A driver or a boat on the Amalfi Coast.</strong> Painful for one, reasonable for three or four.</li><li><strong>Dinner.</strong> One starter, one pasta, one main, two forks.</li></ul>
+<p>Trains and museum tickets cost the same alone, so book your own and keep your own.</p>
+<h2>The Venice day fee in 2027</h2>
+<p>Day visitors pay to enter Venice’s old city on 72 days between March 26 and August 15, 2027, from 8:30 to 16:30. It’s 5 euros if you pay at least ten days ahead, and 10 euros after that. The city hadn’t published every detail when we checked in December 2026, including how overnight guests register, so look at the <a href="https://live.comune.venezia.it/it/2026/10/contributo-di-accesso-la-giunta-approva-il-calendario-2027-72-giornate-da-venerdi-santo" rel="noopener">city’s announcement</a> (in Italian) and the <a href="https://cda.veneziaunica.it/en" rel="noopener">official booking site</a> before you go.</p>
+<h2>When to go</h2>
+<p>April to early June and September to October are kindest: warm, busy but bearable. July and August are hot and crowded. Around August 15 many Italians are on holiday, so some family restaurants in the cities close.</p>
+<h2>Ask each other first</h2>
+<ol><li>How many churches and museums a day before you’ve had enough?</li><li>Is lunch a sandwich on a step, or two hours at a table?</li><li>Will you book the big sights ahead, or queue?</li><li>What does dinner cost on a normal night?</li><li>Is an afternoon apart fine? (Say yes.)</li></ol>
+<h2>Meeting someone new</h2>
+<p>Have a video call before you book anything. Meet in a busy square in the daytime, start with your own rooms, and keep your own tickets. Go through the <a href="../travel-buddy-safety/">safety checklist</a> together, and see whether you’d get along with the <a href="../travel-compatibility-quiz/">compatibility quiz</a>.</p>''',
+ [('Is Italy good for solo travelers?', 'Yes. Trains link the main cities, the centers are walkable, and there are walking tours and food classes to meet people. A buddy mostly helps with room prices, cars, boats and dinner.'),
+  ('How many days do you need in Italy with a friend?', 'Nine or ten days suits Rome, Florence and Venice at a pace two people can enjoy. With a week, choose two cities.')],
+ ('Someone else is looking at the same train times.', 'Find an Italy buddy free'))),
 ]
