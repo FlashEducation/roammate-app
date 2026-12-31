@@ -166,3 +166,25 @@ const show=()=>{$('out').textContent=text();$('said').textContent='Nothing here 
 $('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(text());$('said').textContent='Copied. Paste it into your notes, then take a screenshot in case you’ve no signal.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy it from the menu.'}};show();
 }
 </script>'''
+
+# (what you want, picks for anyone, picks if women-only): name, link, why
+APPS = [
+ ('Someone to plan a trip with', [['GAFFL', 'https://www.gogaffl.com/', 'search your destination for trips and travelers'], ['Tourlina', 'https://tourlina.com/', 'put in a country and dates, then swipe'], ['RoamMate (ours)', '../', 'nobody can message you until you’ve both said yes']], [['NomadHer', 'https://www.nomadher.com/', 'women only, with a camera check'], ['Travel Ladies', 'https://travelladies.app/', 'city chats, and free stays with other women']]),
+ ('People to fill a trip I’ve planned', [['RoamMate (ours)', '../', 'post the trip, and you choose who joins'], ['GAFFL', 'https://www.gogaffl.com/', 'list it by destination'], ['Mirotrip', 'https://www.mirotrip.com/', 'post dates, budget and pace']], [['NomadHer', 'https://www.nomadher.com/', 'has travel buddy posts'], ['Travel Ladies', 'https://travelladies.app/', 'post in the chat for your city']]),
+ ('Something to do tonight, where I am', [['Nomadtable', 'https://nomadtable.app/', 'join plans that travelers nearby have posted'], ['Fairytrail', 'https://www.fairytrail.app/', 'has a map of meetups']], [['NomadHer', 'https://www.nomadher.com/', 'runs meetups for women'], ['Travel Ladies', 'https://travelladies.app/', 'ask in the city chat']]),
+ ('A trip someone else runs', [['WeRoad', 'https://www.weroad.com', 'group tours by age, with a leader'], ['JoinMyTrip', 'https://www.joinmytrip.com/', 'small trips led by travelers']], [['Women-only tour companies', '../solo-travel-groups-for-women/', 'four of them, and what to ask first']]),
+ ('Friends near home to travel with later', [['Meetup', 'https://www.meetup.com/', 'try a hiking or travel group first']], [['Meetup', 'https://www.meetup.com/', 'search for women’s hiking or travel groups']]),
+]
+APPS_TOOL = '''
+<form class="tool" id="tool" aria-label="Which travel buddy app fits you">
+ <label for="want">What are you looking for?</label><select id="want"></select>
+ <p style="margin-top:14px"><label class="tick"><input type="checkbox" id="women"> I’d like it to be women only</label></p>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const A=APPS_DATA,$=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);A.forEach((a,i)=>$('want').append(new Option(a[0],i)));
+const show=()=>{const l=A[$('want').value][$('women').checked?2:1];$('out').replaceChildren(el('strong',{textContent:l.length>1?'Start with these':'Start with this'}),...l.map(x=>{const p=el('p'),k=el('a',{href:x[1],textContent:x[0]});if(x[1][0]==='h')k.rel='noopener';p.append(k,': '+x[2]+'.');return p}),el('p',{textContent:'Search your real place and month on each before you make a full profile.'}))};
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''.replace('APPS_DATA', json.dumps(APPS, ensure_ascii=False))

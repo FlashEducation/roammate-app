@@ -1,4 +1,4 @@
-from say import SAY_TOOL
+from say import APPS_TOOL, SAY_TOOL
 """A third set of guides: planning tools, common situations and more destinations. Same shape as more_guides.py."""
 
 STEPS = [
@@ -149,17 +149,22 @@ $('far').onchange=$('kind').onchange=show;$('tool').onsubmit=e=>e.preventDefault
 </script>'''
 
 PLANNING = [
-('travel-buddy-apps', 'Travel Buddy Apps Compared: Which One Fits Your Trip?', 'Travel buddy apps compared',
- 'Eleven places to find company, what each is for, and how to choose. We make one of them.',
- 'An honest comparison of travel buddy apps and sites, including GAFFL, TripBFF, Going Solo, Tourlina, NomadHer and RoamMate: who each is for and how it works.',
+('travel-buddy-apps', 'Best Travel Buddy Apps in 2027, Compared Honestly', 'Travel buddy apps compared',
+ 'Fifteen places to find company, what each is for, and how to choose. We make one of them.',
+ 'Fifteen travel buddy apps and sites compared by one of them: GAFFL, Nomadtable, Tourlina, NomadHer, TripBFF, RoamMate and more. Two questions to find yours.',
  'sunset', '''
 <p class="lead">We make RoamMate, so we’re not neutral. We’ve put what each service says about itself, linked to it, and told you when another one is the better choice. Checked on their own websites in December 2026.</p>
+<h2>Which one is for you?</h2>''' + APPS_TOOL + '''
 <h2>The short version</h2>
-<ul><li><strong>You want a women-only space:</strong> NomadHer.</li><li><strong>You want someone else to run the trip:</strong> WeRoad or JoinMyTrip.</li><li><strong>You want company in your own city:</strong> Meetup.</li><li><strong>You want a buddy or a small group where both sides choose:</strong> RoamMate or Tourlina.</li><li><strong>You want the biggest crowd today:</strong> not us. RoamMate is new, and the older ones have more people.</li></ul>
+<ul><li><strong>You want a women-only space:</strong> NomadHer or Travel Ladies.</li><li><strong>You’re already there and want plans tonight:</strong> Nomadtable.</li><li><strong>You want someone else to run the trip:</strong> WeRoad or JoinMyTrip.</li><li><strong>You want company in your own city:</strong> Meetup.</li><li><strong>You want a buddy or a small group where both sides choose:</strong> RoamMate or Tourlina.</li><li><strong>You want the biggest crowd today:</strong> not us. RoamMate is new, and the older ones have more people.</li></ul>
 <h2>Apps for finding a person</h2>
 <h3><a href="https://www.gogaffl.com/" rel="noopener">GAFFL</a></h3><p>Search a destination, look through trips, locals and nearby travelers, then connect and chat. It says it has had over 90,000 trips. Good for joining plans that already exist.</p>
 <h3><a href="https://tourlina.com/" rel="noopener">Tourlina</a></h3><p>Enter a country and dates, then swipe. It began as a women-only app and says it has been open to men since 2024. It says its team checks every new user. Free to find a companion, with a paid upgrade.</p>
 <h3><a href="https://nomadher.com/" rel="noopener">NomadHer</a></h3><p>Women only, with a camera check before anyone can send a message. It has travel buddy posts, meetups and paid experiences led by local women.</p>
+<h3><a href="https://travelladies.app/" rel="noopener">Travel Ladies</a></h3><p>Women only. City chats for the places you’re going, travel buddies, and free stays with women who host.</p>
+<h3><a href="https://nomadtable.app/" rel="noopener">Nomadtable</a></h3><p>For once you’re there. Travelers near you post a dinner, a hike or a night out, and you tap join. It says it has over two million users, which matters a lot for this kind of app.</p>
+<h3><a href="https://www.mirotrip.com/" rel="noopener">Mirotrip</a></h3><p>Post a trip with your dates, budget and pace, or see who’s going where. It says it’s free. In December 2026 it said an Android app was still to come.</p>
+<h3><a href="https://trespot.com/" rel="noopener">Trespot</a></h3><p>Calls itself a travel dating app, with city chats and an AI trip planner. Look here if you’d like a date. Skip it if you only want a friend to go hiking with.</p>
 <h3><a href="https://www.fairytrail.app/" rel="noopener">Fairytrail</a></h3><p>A friend-making app for solo travelers and nomads, with a buddy finder and a meetup map. Free to start.</p>
 <h3><a href="https://tripbff.com/" rel="noopener">TripBFF</a></h3><p>For solo travelers looking for friends. You add your interests and a wishlist of places, and it suggests people. There are groups, trip plans and nearby travelers too. Free, with paid subscriptions, and rated 18+.</p>
 <h3><a href="https://goingsolo.app/" rel="noopener">Going Solo</a></h3><p>Location groups, a feed and shared trip plans, with buddy matching as a paid extra. It added identity checks in 2026. Rated 18+.</p>
