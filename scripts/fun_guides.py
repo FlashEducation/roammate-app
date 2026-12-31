@@ -1,0 +1,250 @@
+"""A fourth set of guides: things to play and pass on, and more kinds of trip. Same shape as more_guides.py."""
+
+COUNTDOWN = '''
+<form class="tool" id="tool" aria-label="Trip countdown">
+ <div id="out" role="status"></div>
+ <div class="pair" style="margin-top:22px"><div><label for="where">Where to?</label><input id="where" maxlength="40" autocomplete="off" value="Lisbon"></div><div><label for="when">When do you leave?</label><input type="date" id="when"></div></div>
+ <p class="acts"><a class="btn dark" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Send to the group</a><button type="button" class="btn plain" id="copy">Copy the link</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),pad=n=>String(n).padStart(2,'0');
+const d=new Date();d.setDate(d.getDate()+60);$('when').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const read=()=>{const m=/^#(\\d{4}-\\d{2}-\\d{2})~(.{1,200})$/.exec(location.hash);if(!m)return;try{$('where').value=decodeURIComponent(m[2]).slice(0,40);$('when').value=m[1]}catch{}};
+const link=()=>'https://roamsquad.app/trip-countdown/#'+$('when').value+'~'+encodeURIComponent($('where').value.trim()||'Our trip');
+const JOB=[[90,'Plenty of time. Book the thing that sells out.'],[30,'Check passports and entry rules, if nobody has.'],[14,'Time to divide up the packing list.'],[7,'Do your laundry. You know you’ll need it.'],[2,'Save the tickets offline and charge everything.'],[1,'Go to bed. You won’t sleep, but go to bed.']];
+function show(){const out=$('out'),[y,m,x]=$('when').value.split('-').map(Number),place=$('where').value.trim()||'Our trip';
+ if(!(y>1900)){out.textContent='Choose the day you leave.';return}
+ const now=new Date(),days=Math.round((Date.UTC(y,m-1,x)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+ const big=days>1?days+' days':days===1?'1 day':days===0?'Today!':'You’ve left',job=days>0?JOB.find(j=>days>=j[0]):null;
+ out.replaceChildren(el('span',{textContent:place}),el('strong',{className:'count',textContent:big}),el('p',{textContent:days>0?(days>13?'That’s '+Math.floor(days/7)+' weeks'+(days%7?' and '+days%7+(days%7===1?' day':' days'):'')+'. ':'')+(job?job[1]:''):days===0?'Passport, phone, card. Go.':'Hope it was a good one. Where next?'}));
+ $('wa').href='https://wa.me/?text='+encodeURIComponent((days>0?(days===1?'1 day':days+' days')+' until '+place+'! ':place+'! ')+link())}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link());$('said').textContent='Copied. Anyone who opens it sees your countdown.'}catch{$('said').textContent=link()}};
+$('where').oninput=$('when').onchange=show;$('tool').onsubmit=e=>e.preventDefault();addEventListener('hashchange',()=>{read();show()});read();show();
+}
+</script>'''
+
+ROAD = {
+    'Easy ones': ['What’s the best meal you’ve ever had on a trip?', 'Which song do you never skip?', 'What did you want to be when you were eight?', 'What’s your worst travel story?', 'What’s a small thing that makes your day?', 'Which town have we passed that you’d actually live in?', 'What did you eat all the time as a kid?', 'What’s the best thing you own that cost almost nothing?'],
+    'Funny ones': ['What’s the dumbest thing you’ve ever packed?', 'Who in this car would last longest on a desert island?', 'What’s your most useless talent?', 'What’s the worst haircut you’ve had, and is there a photo?', 'Which snack says the most about a person?', 'What have you pretended to like for years?', 'If this trip were a film, what would go wrong next?', 'What’s the pettiest thing you’re still annoyed about?'],
+    'Deeper ones': ['When did you last change your mind about something big?', 'What’s something you’re glad didn’t work out?', 'Who taught you the most, outside your family?', 'What would you do with a year off and enough money?', 'What do people often get wrong about you?', 'What’s a decision you’d make again without thinking?', 'When do you feel most like yourself?', 'What are you looking forward to, apart from the next stop?'],
+    'For couples': ['What was your first impression of me, honestly?', 'Which of our trips would you do again tomorrow?', 'What do I do that always makes you laugh?', 'What’s something new you’d like us to try this year?', 'What’s your favorite ordinary day we’ve had?', 'Where should we be ten years from now?'],
+    'For people who’ve just met': ['How did you end up on this trip?', 'What’s the longest you’ve been away from home?', 'What’s one thing you always do in a new city?', 'Are you a window or an aisle person, and why?', 'What would your friends warn us about?', 'What’s next after this trip?'],
+}
+RATHER = {
+    'Places': ['live a year by the sea|live a year in the mountains', 'visit every country once|visit one country a hundred times', 'see the northern lights|swim over a coral reef', 'have a week in a tiny village|have a week in the biggest city on earth', 'travel only in summer|travel only in winter', 'sleep in the desert|sleep in a treehouse'],
+    'On the way': ['take a 12-hour bus|take three flights with long waits', 'always have the middle seat|always have the last boarding group', 'lose your suitcase|lose your phone', 'arrive five hours early|arrive with five minutes to spare', 'drive the whole way|never touch the map or the music', 'have no wifi for two weeks|have no hot showers for two weeks'],
+    'With people': ['travel with someone who’s always late|travel with someone who plans every minute', 'share a room with a snorer|share a room with someone who sets six alarms', 'go with your best friend|go with five interesting strangers', 'eat every meal together|meet only for dinner', 'be the one who plans|be the one who follows', 'get lost with someone calm|find the way with someone cross'],
+    'Food': ['eat only street food|eat only in restaurants', 'try everything once|find one favorite and stick to it', 'give up coffee for the trip|give up dessert for the trip', 'cook together every night|never cook at all', 'eat the spiciest dish on the menu|eat the one nobody can translate'],
+}
+
+
+def deck(kinds, label, lead):
+    """A form that deals one card at a time from the lists printed further down the page."""
+    return f'''
+<form class="tool" id="tool" aria-label="{label}">
+ <label for="kind">Which kind?</label><select id="kind"><option>All of them</option>''' + ''.join(f'<option>{k}</option>' for k in kinds) + f'''</select>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="submit" class="btn dark">Next one</button><button type="button" class="btn plain" id="send">{lead}</button></p><p id="said" role="status"></p>
+</form>
+<script>
+addEventListener('DOMContentLoaded',()=>{{
+const $=i=>document.getElementById(i);let left=[],now='';
+const cards=()=>[...document.querySelectorAll('.deck')].filter(l=>$('kind').value==='All of them'||l.dataset.kind===$('kind').value).flatMap(l=>[...l.children].map(x=>x.textContent));
+const next=()=>{{if(!left.length)left=cards().filter(x=>x!==now);now=left.splice(Math.floor(Math.random()*left.length),1)[0];$('out').replaceChildren(Object.assign(document.createElement('strong'),{{className:'big',textContent:now}}));$('said').textContent=''}};
+$('tool').onsubmit=e=>{{e.preventDefault();next()}};$('kind').onchange=()=>{{left=[];next()}};
+$('send').onclick=async()=>{{const t=now+' '+document.querySelector('link[rel=canonical]').href;if(navigator.share&&matchMedia('(pointer:coarse)').matches){{navigator.share({{text:t}}).catch(()=>{{}});return}}try{{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it in the chat.'}}catch{{$('said').textContent=t}}}};next();
+}});
+</script>'''
+
+
+ROAD_LISTS = ''.join(f'<h3>{k}</h3><ul class="deck" data-kind="{k}">' + ''.join(f'<li>{q}</li>' for q in v) + '</ul>' for k, v in ROAD.items())
+RATHER_LISTS = ''.join(f'<h3>{k}</h3><ul class="deck" data-kind="{k}">' + ''.join('<li>Would you rather {} or {}?</li>'.format(*q.split('|')) for q in v) + '</ul>' for k, v in RATHER.items())
+ROAD_N, RATHER_N = sum(map(len, ROAD.values())), sum(map(len, RATHER.values()))
+
+IDEAS = [
+    ('Rent one big house', 'Pick somewhere dull and pretty with a big kitchen. The house is the trip.', 'cheap', 'short', 'calm'),
+    ('Walk an easy multi-day trail', 'Choose a route with luggage transfer, so you carry lunch and nothing else.', 'mid', 'week', 'active'),
+    ('Food weekend in one city', 'One market, one cooking class, one long dinner. Walk between them.', 'mid', 'short', 'calm'),
+    ('Cabin and hikes', 'A cabin near a trailhead. Whoever’s keen goes up, and whoever isn’t lights the fire.', 'cheap', 'short', 'active'),
+    ('Road trip with three stops', 'Not seven stops. Three, with two nights in each.', 'mid', 'week', 'calm'),
+    ('Surf or dive course', 'Everyone’s a beginner together, which is the fun of it.', 'mid', 'week', 'active'),
+    ('Ski week in an apartment', 'Share the cooking and pick a resort with things to do off the slopes.', 'high', 'week', 'active'),
+    ('Sail with a skipper', 'Split by cabin, a boat with a skipper can be closer to a hotel in price than you’d think.', 'high', 'week', 'calm'),
+    ('Camp by a lake', 'One night if you’re unsure, two if you’re not. Borrow the tents.', 'cheap', 'short', 'active'),
+    ('Night train to somewhere', 'The journey is half the trip, and it saves a night’s hotel.', 'mid', 'short', 'calm'),
+    ('City swap', 'Stay with the friend who moved away. Bring dinner, and sleep on the floor.', 'cheap', 'short', 'calm'),
+    ('Bike between towns', 'Flat, short days with a proper lunch. E-bikes keep everyone together.', 'mid', 'week', 'active'),
+    ('Two weeks, one country', 'Go slowly enough that people can join for only half.', 'high', 'week', 'calm'),
+    ('Volunteer or work week', 'Trail repair or a harvest. Useful, sociable and usually cheap.', 'cheap', 'week', 'active'),
+]
+IDEA_CARDS = ''.join(f'<li data-c="{c}" data-l="{n}" data-m="{m}"><strong>{t}.</strong> {d}</li>' for t, d, c, n, m in IDEAS)
+IDEA_TOOL = '''
+<form class="tool" id="tool" aria-label="Group trip idea finder">
+ <div class="pair"><div><label for="c">Budget</label><select id="c"><option value="">Any</option><option value="cheap">Low</option><option value="mid">Medium</option><option value="high">High</option></select></div><div><label for="l">How long</label><select id="l"><option value="">Any</option><option value="short">A weekend</option><option value="week">A week or more</option></select></div><div><label for="m">Mood</label><select id="m"><option value="">Any</option><option value="calm">Easygoing</option><option value="active">Active</option></select></div></div>
+ <p id="n" role="status" style="margin-top:16px"></p><ul id="ideas">''' + IDEA_CARDS + '''</ul>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),all=[...$('ideas').children];
+const show=()=>{let n=0;all.forEach(x=>{const ok=['c','l','m'].every(k=>!$(k).value||x.dataset[k]===$(k).value);x.hidden=!ok;n+=ok});$('n').textContent=n?n+(n===1?' idea':' ideas'):'Nothing fits all three. Change one of them.'};
+$('tool').onchange=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
+FUN = [
+('trip-countdown', 'Trip Countdown: How Many Days Until We Go?', 'Trip countdown',
+ 'Count the days, then send the countdown to everyone who’s coming.',
+ 'A free trip countdown. Enter where you’re going and when, see how many days are left, and send the live countdown to your whole group. No app needed.',
+ 'sunset', '''
+<p class="lead">Type in the place and the day. Send the link, and everyone who opens it sees the same trip counting down.</p>''' + COUNTDOWN + '''
+<h2>Keep it where you’ll see it</h2>
+<ul><li><strong>iPhone:</strong> copy your link, open it in Safari, tap Share, then Add to Home Screen.</li><li><strong>Android:</strong> open your link in Chrome, tap the menu, then Add to Home screen.</li><li><strong>Group chat:</strong> pin the message with the link in it.</li></ul>
+<p>The place and date are inside the link itself. We don’t store them.</p>
+<h2>What to do while you wait</h2>
+<ul><li>More than three months: use the <a href="../trip-planning-checklist/">trip planning checklist</a> to put a date on every job.</li><li>About a month: agree on the days with the <a href="../group-trip-itinerary-template/">itinerary template</a>.</li><li>Two weeks: divide up the <a href="../group-trip-packing-list/">packing list</a>.</li><li>In the car: have some <a href="../road-trip-questions/">road trip questions</a> ready.</li></ul>''',
+ [('How do I share a trip countdown with friends?', 'Enter the place and date, then press Send to the group or Copy the link. Anyone who opens the link sees the same countdown, with no app or account.'),
+  ('Does the countdown include today?', 'It counts the days from today until the day you leave, so tomorrow shows as 1 day.')],
+ ('Counting down alone? Someone else is going that week too.', 'See who’s going free')),
+
+('road-trip-questions', f'{ROAD_N} Road Trip Questions for Friends, Couples and Strangers', 'Road trip questions',
+ 'Funny, easy and deeper questions for the car. One at a time or the whole list.',
+ f'{ROAD_N} road trip questions for friends, couples and people who’ve just met: easy, funny and deeper ones. Deal them one at a time or read the whole list.',
+ 'canal', '''
+<p class="lead">For the hour after the playlist runs out. The passenger reads them, the driver goes last, and anyone can pass.</p>''' + deck(ROAD, 'Road trip question cards', 'Send this one') + '''
+<h2>The whole list</h2>''' + ROAD_LISTS + '''
+<h2>How to not make it weird</h2>
+<ul><li>Start with easy ones. Save the deeper ones for after dark, when nobody can see each other’s faces.</li><li>Whoever asks also answers.</li><li>“Pass” is a complete answer.</li><li>If a question starts a good story, forget the list.</li></ul>
+<h2>Before the next stop</h2>
+<p>Settle the fuel with the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>, or argue about <a href="../would-you-rather-travel-questions/">would you rather: travel edition</a>.</p>''',
+ [('What are good road trip questions for people who don’t know each other well?', 'Ask about trips and small habits before anything personal: how they ended up on this trip, what they always do in a new city, or their worst travel story.'),
+  ('How do you keep a long drive fun?', 'Switch the front seat, the music and the game every couple of hours, stop before people need to, and let someone sleep without teasing them.')],
+ ('Good questions need good company. Fill the back seat.', 'Post your road trip free')),
+
+('would-you-rather-travel-questions', f'Would You Rather: Travel Edition ({RATHER_N} Questions)', 'Would you rather: travel edition',
+ 'Quick questions that tell you who you’re really going on holiday with.',
+ f'{RATHER_N} would you rather travel questions about places, journeys, food and the people you go with. Deal one at a time, send one to a friend, or read them all.',
+ 'santorini', '''
+<p class="lead">It’s a silly game that tells you a lot. Someone who’d rather lose their phone than their suitcase is a different travel companion from someone who wouldn’t.</p>''' + deck(RATHER, 'Would you rather travel cards', 'Send this one') + '''
+<h2>All the questions</h2>''' + RATHER_LISTS + '''
+<h2>How to play</h2>
+<ol><li>Read one out. Everyone points left or right on three.</li><li>Whoever’s in the smaller group has to explain.</li><li>No “it depends”.</li></ol>
+<h2>Now the useful version</h2>
+<p>If you’re planning a trip with these people, the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a> asks the eight that matter and tells you what to talk about before you book.</p>''',
+ [('What is a good would you rather question about travel?', 'One where both sides cost you something: travel with someone who’s always late, or with someone who plans every minute?'),
+  ('Can you play this with people you just met?', 'Yes. The questions are light, so it works well on a first evening or a long drive.')],
+ ('Rather go with five interesting strangers? You can.', 'Meet travelers free')),
+
+('group-trip-ideas', 'Group Trip Ideas for Friends and Adults, by Budget', 'Group trip ideas',
+ 'Fourteen ideas you can sort by budget, length and mood.',
+ 'Group trip ideas for friends and adults that you can sort by budget, length and mood, from a cabin weekend to a week on a boat, and how to choose one.',
+ 'lake', '''
+<p class="lead">The best group trip isn’t the most exciting place. It’s the one where nobody has to agree all day long. These are chosen for that.</p>''' + IDEA_TOOL + '''
+<h2>How to choose without forty messages</h2>
+<ol><li>Ask for budgets and dates first, with these <a href="../group-trip-survey-questions/">survey questions</a>.</li><li>Pick three ideas that fit the lowest budget.</li><li>Everyone gets one vote and one veto. No reasons needed for the veto.</li><li>Book the place to stay the same day. A trip with a deposit happens.</li></ol>
+<h2>What works for bigger groups</h2>
+<p>From about eight people, stay in one place and let people come and go. Moving a big group from town to town is a job, and it’ll be yours. Choose somewhere with things to do in different directions, and cook more than you book.</p>
+<h2>What works when budgets differ</h2>
+<p>Keep the shared part cheap, such as a house and groceries, and make the expensive bits optional. The <a href="../group-trip-budget-template/">budget calculator</a> shows what each person really pays.</p>''',
+ [('What is a good trip for a group of friends?', 'A shared house with one easy activity a day suits most groups, because people can join in or not. Add a cook’s night and a free afternoon.'),
+  ('What are cheap group trip ideas?', 'A cabin or camping weekend, visiting a friend in another city, or one big house in a less famous area. Splitting a house and groceries keeps costs down.')],
+ ('Picked one? Post it and fill the last spots.', 'Post your trip free')),
+
+('single-supplement', 'Single Supplement: What It Is and How to Avoid It', 'The single supplement',
+ 'Why going alone costs more, and six ways around it.',
+ 'What is a single supplement, why do tours and cruises charge it, and how can you avoid it? Six ways to pay less when you travel on your own.',
+ 'santorini', '''
+<p class="lead">A single supplement is the extra you pay on a tour, cruise or package for having a room to yourself. Prices are usually “per person, two sharing”, so when you’re one, they charge you for some or all of the empty bed.</p>
+<h2>How much is it?</h2>
+<p>It varies a lot. It can be nothing, a fixed fee or, on some cruises, close to a second full fare. Always work it out as a share of the price. A supplement of 400 on a 1,000 trip means you’re paying 40% more than the person next to you at dinner.</p>
+<h2>Six ways to avoid it</h2>
+<ol><li><strong>Ask to be matched.</strong> Many tour companies pair solo travelers of the same gender, and you pay nothing extra. Ask what happens if they can’t find anyone. With some, you keep the room at no charge.</li><li><strong>Look for “no single supplement” dates.</strong> They’re more common outside busy months.</li><li><strong>Ask late.</strong> If a departure isn’t full, the company may drop the fee. They can only say no.</li><li><strong>Choose single rooms and solo cabins.</strong> Some ships and smaller hotels have rooms built and priced for one. They go early.</li><li><strong>Go independently.</strong> Hostels with private rooms and guesthouses often price by room or bed, not by couple.</li><li><strong>Bring your own roommate.</strong> Find a travel buddy, share the twin room, and nobody pays the extra.</li></ol>
+<h2>When it’s worth paying</h2>
+<p>If you sleep badly, snore, or need an hour alone to be nice to people, pay it and don’t feel guilty. Think of it as the cost of sleep, divided by the number of nights.</p>
+<h2>Sharing with someone you haven’t met</h2>
+<p>Talk before you agree. Ask about snoring, alarms, smoking and bedtime. If you found each other yourselves, meet first and read the <a href="../travel-buddy-safety/">safety checklist</a>. Then agree who gets which bed, and how you’ll split anything extra, before you check in.</p>''',
+ [('What does single supplement mean?', 'It’s the extra charge a solo traveler pays for having a room or cabin alone, because the advertised price is per person with two people sharing.'),
+  ('Can a single supplement be waived?', 'Often. Look for dates advertised without one, ask to be matched with a roommate, or ask the company directly when a departure isn’t full.')],
+ ('Share the twin room and skip the extra. Find someone with the same dates.', 'Find a travel buddy free')),
+
+('solo-travel-over-50', 'Solo Travel Over 50 and 60: Groups, Costs and Confidence', 'Solo travel over 50',
+ 'Groups that fit your pace, how to pay less for one, and an easy first trip.',
+ 'Solo travel over 50, 60 and beyond: how to choose a group that fits your pace, avoid the single supplement, sort insurance and plan an easy first trip.',
+ 'waterfall', '''
+<p class="lead">Maybe your partner doesn’t like flying, or isn’t here any more. Maybe your friends keep saying “next year”. You have the time, and quite possibly the best years for it. You don’t have to do it alone, and you don’t have to do it on a coach.</p>
+<h2>Three ways to go</h2>
+<ul><li><strong>A small-group tour.</strong> Everything’s arranged and there’s company at dinner. Ask how many people, what ages have booked and how far you’ll walk each day.</li><li><strong>One base, day trips.</strong> A week or two in one pleasant town with good trains. You unpack once, and the café knows you by Wednesday.</li><li><strong>With one other person.</strong> Same pace, same budget, separate rooms. The company without the coach.</li></ul>
+<h2>Ask about pace, not age</h2>
+<p>There are 70-year-olds who’ll walk you off a mountain and 45-year-olds with bad knees. “Gentle” means nothing in a brochure. Ask: how many kilometers, how many stairs, how many hotel changes, and is there a slower option that day?</p>
+<h2>What to sort out early</h2>
+<ul><li><strong>Insurance.</strong> Prices rise with age and health conditions, and some policies have an upper age. Get quotes before you pay a deposit, and declare everything.</li><li><strong>Medicine.</strong> Carry it in its packaging, in your hand luggage, with a copy of the prescription. Check it’s allowed where you’re going.</li><li><strong>The single supplement.</strong> It can add a lot. Here’s <a href="../single-supplement/">how to avoid it</a>.</li><li><strong>Your phone.</strong> Learn maps, translation and video calls at home, where it doesn’t matter if it goes wrong.</li></ul>
+<h2>A good first trip</h2>
+<p>Four nights, one city, a direct journey, a hotel near the center with a lift. Book a small guided walk for the first morning. If you enjoy it, the next one can be bigger. If you don’t, you’ve lost a long weekend.</p>
+<h2>Finding company</h2>
+<p>Walking groups, choirs, language classes and volunteering are full of people who’d travel if somebody asked. Ask. If you look online, take your time: anyone who hurries you, wants money or won’t have a video call isn’t your travel companion. The <a href="../travel-buddy-safety/">safety checklist</a> covers the rest.</p>''',
+ [('Is it safe to travel alone over 60?', 'Many people do it happily. Choose a well-connected place, stay central, keep someone at home informed, and sort out insurance and medicine before you book.'),
+  ('How do I find a travel companion my age?', 'Start with clubs and classes you already enjoy, then small-group tours, then travel buddy apps where you can say your pace and budget. Meet or have a video call before planning anything big.')],
+ ('Say your pace and your budget, and find someone who travels the same way.', 'Find a travel companion')),
+
+('find-a-hiking-buddy', 'How to Find a Hiking Buddy (and Check They’re a Good One)', 'How to find a hiking buddy',
+ 'Where to look, what to ask, and a first hike that tests it safely.',
+ 'How to find a hiking buddy: where to look, five questions that tell you if your pace matches, a safe first hike, and what to share before a longer trail.',
+ 'mountains', '''
+<p class="lead">Your friends say they love hiking. They mean the lunch. Here’s how to find someone who means the hill.</p>
+<h2>Where to look</h2>
+<ul><li><strong>Hiking clubs.</strong> Go on two or three group walks, and notice who you end up walking next to. That’s your person.</li><li><strong>Local meetup groups.</strong> Good for trying out company with no commitment.</li><li><strong>Volunteer trail days.</strong> People who’ll dig a drainage ditch on a Saturday tend to be reliable.</li><li><strong>Climbing gyms and outdoor shops.</strong> Look at the noticeboard, and ask the staff.</li><li><strong>Travel buddy apps,</strong> when the trail is far from home. Post the route and dates, not “anyone like hiking?”</li></ul>
+<h2>Five questions that tell you everything</h2>
+<ol><li>What was your last long day out: distance, climb and time?</li><li>Do you like to stop a lot or keep moving?</li><li>What makes you turn back?</li><li>What’s in your bag for a bad day?</li><li>Summit or lunch spot?</li></ol>
+<p>The third matters most. You want someone who’s turned back before and isn’t embarrassed about it.</p>
+<h2>Do a boring hike first</h2>
+<p>Pick a busy, signed trail in daylight that you could do alone. Drive there separately. You’ll know within two hours whether your pace matches and whether the quiet is comfortable.</p>
+<h2>Before a longer trail</h2>
+<ul><li>Walk at the speed of the slowest person, and put them in front.</li><li>Each carry your own map, water, light, food and warm layer. Don’t split essentials between bags.</li><li>Swap emergency contacts and anything medical that matters.</li><li>Leave your route and return time with someone at home.</li><li>Agree now on a turn-around time, and stick to it whatever the view’s doing.</li></ul>
+<p>Sharing a tent or a car with someone new? Read the <a href="../travel-buddy-safety/">safety checklist</a> first.</p>''',
+ [('How do I find someone to go hiking with?', 'Join a local hiking club or meetup and go on a few group walks. You’ll soon see whose pace matches yours. For a trail far from home, post your exact route and dates where other hikers look.'),
+  ('Is it safe to hike with someone you just met?', 'Start with a busy, signed trail in daylight, travel there separately, carry your own essentials, and tell someone at home who you’re with and when you’ll be back.')],
+ ('Got a trail and dates? Find someone who means the hill.', 'Find a hiking buddy free')),
+
+('ski-trip-with-friends', 'How to Plan a Ski Trip With Friends (Without the Arguments)', 'How to plan a ski trip with friends',
+ 'Mixed levels, shared chalets and a budget people can say yes to.',
+ 'How to plan a ski trip with friends: choosing a resort for mixed levels, what it really costs per person, sharing a chalet, and keeping everyone happy.',
+ 'mountains', '''
+<p class="lead">A ski trip has more ways to go wrong than most: it’s expensive, everyone’s a different level, and there’s one bathroom. It’s also the best week of the winter if you sort out four things first.</p>
+<h2>1. Get the real price out early</h2>
+<p>People hear “the chalet’s 300 each” and find out about the other half later. Put it all in one message:</p>
+<ul><li>Travel, and the transfer up the mountain.</li><li>Room.</li><li>Lift pass. Fewer days is fine. Not everyone wants six.</li><li>Ski or board, boots and helmet hire.</li><li>Lessons for beginners.</li><li>Food. Lunch on the mountain adds up fast.</li></ul>
+<p>Put your own numbers in the <a href="../group-trip-budget-template/">budget calculator</a> and send round the total, not the nice part.</p>
+<h2>2. Choose for the beginners</h2>
+<p>Good skiers have fun almost anywhere. Beginners don’t. Look for a resort with a proper nursery area, gentle runs all the way down, and something to do for people who’ve had enough. Then everyone can meet for lunch.</p>
+<h2>3. Book lessons, not a patient friend</h2>
+<p>Nobody has ever thanked their partner for teaching them to ski. Book beginners into a class for the mornings. They learn faster, and the friendship survives.</p>
+<h2>4. Settle the house before you arrive</h2>
+<ul><li>Who’s in which room, and who pays less for the bunk. Use the <a href="../room-split-calculator/">room split calculator</a>.</li><li>A cooking list: two people a night, and the rest wash up.</li><li>A shower order. Really.</li></ul>
+<h2>On the mountain</h2>
+<ul><li>Set one meeting place and one time each day, and don’t wait at the top in the cold.</li><li>Let people ski in twos and threes at their own level.</li><li>Check your insurance covers winter sports, and off-piste if you’re going there.</li><li>Off marked runs, avalanche risk is real. Go with a guide and the right equipment, or stay on the piste.</li></ul>
+<h2>Someone’s dropped out?</h2>
+<p>An empty bed in a chalet is expensive for everyone. Here’s <a href="../friend-canceled-trip/">what to do when a friend cancels</a>.</p>''',
+ [('How many people is best for a ski trip?', 'Six to eight fills a chalet or large apartment well, and leaves enough people at each level that nobody skis alone.'),
+  ('How do you plan a ski trip for different levels?', 'Pick the resort for the least experienced person, book beginners into morning lessons, and agree on one place to meet for lunch.')],
+ ('One bed left in the chalet? Fill it with someone who skis your speed.', 'Post your ski trip free')),
+
+('travel-buddy-for-europe', 'Find a Travel Buddy for Europe: Trains, Routes and Costs', 'Find a travel buddy for Europe',
+ 'Three easy routes, train or plane, and how to join up for part of the way.',
+ 'Looking for a travel buddy for Europe? Three routes that are easy to share, rail pass or single tickets, the 90-day rule, and what to agree on first.',
+ 'canal', '''
+<p class="lead">“Europe” is about forty trips pretending to be one. You’ll find a buddy much faster if you say “Prague to Budapest, first two weeks of May” than “backpacking Europe this summer”.</p>
+<h2>Three routes that are easy to share</h2>
+<ul><li><strong>Central, ten days:</strong> Berlin, Prague, Vienna, Budapest. Short train rides, kinder prices, plenty of people doing the same thing.</li><li><strong>South, two weeks:</strong> Barcelona, the south of France, Cinque Terre, Florence, Rome. Hotter, busier and dearer. Best in May or late September.</li><li><strong>Slow, any length:</strong> one region and one kind of day. The Balkans by bus, the Alps on foot, or Portugal by the sea.</li></ul>
+<p>All of them have big stations in the middle, so someone can join for four days and leave again.</p>
+<h2>Rail pass or single tickets?</h2>
+<p>Add up single tickets first. If your dates are fixed, fares booked early are often cheaper than a pass. A pass pays off when you want to change your mind a lot. Some fast and night trains need a paid seat reservation even with a pass. If you travel together, agree on one or the other, or you’ll never be on the same train.</p>
+<h2>The 90-day rule</h2>
+<p>Many visitors from outside the EU can spend up to 90 days in any 180 in the Schengen area, which is most of the countries you’ll have on your list. It’s one total across all of them and not 90 days each. Rules depend on your passport, so check the <a href="https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en" rel="noopener">European Commission’s page</a> and your own government’s advice.</p>
+<h2>What to agree on</h2>
+<ul><li>Nights per city. Three is a good minimum if you want to like each other.</li><li>Dorm, private room or apartment.</li><li>Museums. One a day at most, and you can go to different ones.</li><li>Cooking. Making dinner twice a week pays for a train.</li><li>What happens if one of you wants to stay longer. Say now that it’s fine.</li></ul>
+<h2>Meet at the first stop</h2>
+<p>Book your own first two nights, meet for a walk and dinner, and only then book the next bit together. The <a href="../travel-buddy-safety/">safety checklist</a> and the <a href="../travel-compatibility-quiz/">compatibility quiz</a> both take a few minutes.</p>''',
+ [('How do I find someone to travel Europe with?', 'Name a route and two weeks, then post it where travelers look: buddy apps, hostel boards and travel communities. It’s easier to find someone for part of the way than for the whole trip.'),
+  ('What is the best route for a first trip around Europe?', 'Berlin, Prague, Vienna and Budapest is an easy one: short train rides, reasonable prices and lots of other travelers.')],
+ ('Name your route and your weeks. See who’s on the same train.', 'Find a buddy for Europe')),
+]

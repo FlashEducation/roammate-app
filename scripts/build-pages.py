@@ -2,6 +2,7 @@
 """Writes the website's guide pages and sitemap into docs/. Run after editing a guide."""
 import html, json, pathlib, re
 
+from fun_guides import FUN
 from more_guides import MORE
 from planning_guides import PLANNING
 from shareable_guides import SHAREABLE
@@ -153,15 +154,16 @@ ACTIONS = {
     'travel-buddy-safety': ('On RoamMate, nobody can message you until you’ve both said yes.', 'Create a free profile'),
 }
 
-PAGES += [g[:8] for g in MORE + SHAREABLE + PLANNING]
-ACTIONS.update({g[0]: g[8] for g in MORE + SHAREABLE + PLANNING})
+PAGES += [g[:8] for g in MORE + SHAREABLE + PLANNING + FUN]
+ACTIONS.update({g[0]: g[8] for g in MORE + SHAREABLE + PLANNING + FUN})
 
 # How the list of all guides is grouped, and which guides point to one another.
 GROUPS = [
-    ('Find people to travel with', ['find-a-travel-buddy', 'no-one-to-travel-with', 'travel-buddy-apps', 'travel-compatibility-quiz', 'group-trips-for-solo-travelers', 'travel-with-strangers', 'travel-buddy-safety', 'group-trips-in-your-30s-and-40s', 'solo-travel-groups-for-women']),
-    ('Free tools for planning together', ['group-trip-itinerary-template', 'group-trip-budget-template', 'split-trip-costs', 'room-split-calculator', 'road-trip-gas-split-calculator', 'trip-planning-checklist', 'group-trip-packing-list', 'group-trip-survey-questions', 'group-trip-names']),
-    ('Going solo, going together', ['first-solo-trip', 'make-friends-while-traveling', 'organize-a-group-trip', 'how-to-travel-with-friends', 'friend-canceled-trip']),
-    ('Where to go', ['travel-buddy-for-japan', 'travel-buddy-for-thailand', 'travel-buddy-for-vietnam', 'travel-buddy-for-bali', 'travel-buddy-for-portugal', 'travel-buddy-for-iceland']),
+    ('Find people to travel with', ['find-a-travel-buddy', 'no-one-to-travel-with', 'travel-buddy-apps', 'travel-compatibility-quiz', 'group-trips-for-solo-travelers', 'travel-with-strangers', 'travel-buddy-safety', 'group-trips-in-your-30s-and-40s', 'solo-travel-groups-for-women', 'solo-travel-over-50', 'find-a-hiking-buddy']),
+    ('Free tools for planning together', ['group-trip-itinerary-template', 'group-trip-budget-template', 'split-trip-costs', 'room-split-calculator', 'road-trip-gas-split-calculator', 'trip-planning-checklist', 'group-trip-packing-list', 'group-trip-survey-questions', 'trip-countdown']),
+    ('For the car and the group chat', ['road-trip-questions', 'would-you-rather-travel-questions', 'group-trip-names', 'group-trip-ideas']),
+    ('Going solo, going together', ['first-solo-trip', 'make-friends-while-traveling', 'organize-a-group-trip', 'how-to-travel-with-friends', 'friend-canceled-trip', 'ski-trip-with-friends', 'single-supplement']),
+    ('Where to go', ['travel-buddy-for-europe', 'travel-buddy-for-japan', 'travel-buddy-for-thailand', 'travel-buddy-for-vietnam', 'travel-buddy-for-bali', 'travel-buddy-for-portugal', 'travel-buddy-for-iceland']),
 ]
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 BY_SLUG = {p[0]: p for p in PAGES}
@@ -190,6 +192,8 @@ def page(p):
          'mainEntityOfPage': url, 'author': {'@type': 'Organization', 'name': 'RoamMate', 'url': SITE}, 'publisher': {'@type': 'Organization', 'name': 'Flash Education LLC'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'RoamMate', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]}
+    if 'id="tool"' in body:
+        data['@graph'].append({'@type': 'WebApplication', 'name': h1, 'description': desc, 'url': url, 'applicationCategory': 'TravelApplication', 'operatingSystem': 'Any', 'browserRequirements': 'Requires JavaScript', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}})
     ld = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     ask, go = ACTIONS[slug]
     prompt = f'<aside class="ask"><p><strong>{ask}</strong></p>{button(go)}</aside>'
