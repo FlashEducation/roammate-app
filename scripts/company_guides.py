@@ -42,13 +42,16 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 </script>'''
 
 COMPANY = [
-('festival-buddy', 'Find a Festival Buddy: Who to Go With When Friends Won’t', 'Find a festival buddy',
+('festival-buddy', 'Find a Festival Buddy in 2027: Who to Go With, and Dates', 'Find a festival buddy',
  'Got a ticket and nobody to go with? Where to find people, and how to share a tent.',
  'No one to go to a festival or concert with? Where to find a festival buddy, how to meet safely, what to agree on, and how to share a tent and the drive.',
  'festival', '''
 <p class="lead">Your friends like the band. They don’t like the band enough to sleep in a field. Thousands of other people have the same problem and the same ticket.</p>
 <h2>Where to find someone with the same ticket</h2>
 <ul><li><strong>The festival’s own community.</strong> Many have official groups or forums, often with a thread for people going alone. Start there.</li><li><strong>The artist’s fans.</strong> A fan group will have twenty people going to your exact date.</li><li><strong>Ride-share threads.</strong> People with a car and a spare seat want company and gas money.</li><li><strong>Volunteering.</strong> Many festivals swap shifts for a ticket, and you get a team on day one.</li><li><strong>A travel buddy app.</strong> Post the festival name, the days and what you need: a ride, a camp or a friend for one act.</li></ul>
+<h2>Big festivals in 2027, and when they are</h2>
+<ul><li><strong><a href="https://www.coachella.com/" rel="noopener">Coachella</a>, California:</strong> April 9 to 11 and 16 to 18.</li><li><strong><a href="https://www.nojazzfest.com/" rel="noopener">New Orleans Jazz Fest</a>:</strong> April 22 to May 2. A city festival, so you’ll want a room and not a tent.</li><li><strong><a href="https://www.glastonburyfestivals.co.uk/info/" rel="noopener">Glastonbury</a>, England:</strong> June 23 to 27. Sold out, with a resale of returned tickets in spring. Tickets carry your photo, so you can’t use a stranger’s.</li><li><strong><a href="https://www.electricforest.com/" rel="noopener">Electric Forest</a>, Michigan:</strong> June 24 to 27.</li><li><strong><a href="https://www.tomorrowland.com/" rel="noopener">Tomorrowland</a>, Belgium:</strong> July 16 to 18 and 23 to 25.</li><li><strong><a href="https://szigetfestival.com/en/" rel="noopener">Sziget</a>, Budapest:</strong> August 10 to 14.</li><li><strong><a href="https://www.bonnaroo.com/" rel="noopener">Bonnaroo</a>, Tennessee:</strong> taking 2027 off.</li></ul>
+<p>Dates are from the festivals’ own sites, December 2026. Look for company as soon as you’ve got a ticket. Rooms and rides fill up long before the music starts.</p>
 <h2>What to agree on</h2>
 <ol><li><strong>Which acts you won’t miss.</strong> You don’t need the same list, just one or two in common.</li><li><strong>Front, middle or near the bar.</strong> This matters more than taste in music.</li><li><strong>What time you’ll sleep.</strong></li><li><strong>Drink and drugs.</strong> Say plainly what you do and don’t want around you.</li><li><strong>What happens when you lose each other.</strong> You will.</li></ol>
 <h2>Sharing a tent or a ride</h2>

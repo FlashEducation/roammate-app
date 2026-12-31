@@ -50,6 +50,7 @@ DATES = '''
   <label for="trip">What’s the trip?</label><input id="trip" maxlength="60" placeholder="Lake weekend">
   <h3>1. Add the dates you’re thinking of</h3>
   <div class="add"><input id="opt" maxlength="40" aria-label="A date or weekend" placeholder="Fri 14 to Mon 17 May"><button type="button" class="btn dark" id="addopt">Add</button></div>
+  <p id="longs" style="margin-top:10px"><label for="long">Or add a US long weekend</label><select id="long"><option value="">Choose one</option></select></p>
   <div id="opts"></div>
   <h3>2. Send this to everyone</h3>
   <p class="acts"><button type="button" class="btn dark" id="send">Share the link</button><button type="button" class="btn dark" id="copy">Copy the link</button></p>
@@ -91,6 +92,8 @@ if(theirs&&theirs.d.length){
  const add=()=>{const v=clean($('opt').value,40);if(!v)return;if(plan.d.length>11)return say('Twelve dates is plenty. Remove one first.');if(!plan.d.includes(v))plan.d.push(v);$('opt').value='';draw();$('opt').focus()};
  const ready=()=>plan.d.length>1||(say('Add at least two dates first.'),false);
  $('trip').value=plan.t;$('back').value=plan.b;$('trip').oninput=()=>{plan.t=clean($('trip').value,60);save()};$('back').oninput=()=>{plan.b=$('back').value;tally()};
+ const LONG=[['2027-01-15','Jan 15 to 18, MLK weekend'],['2027-02-12','Feb 12 to 15, Presidents’ Day'],['2027-05-28','May 28 to 31, Memorial Day'],['2027-06-18','June 18 to 20, Juneteenth'],['2027-07-02','July 2 to 5, Fourth of July'],['2027-09-03','Sept 3 to 6, Labor Day'],['2027-10-08','Oct 8 to 11, Columbus Day'],['2027-11-25','Nov 25 to 28, Thanksgiving']].filter(x=>new Date(x[0])>new Date());
+ if(!LONG.length)$('longs').remove();else{$('long').append(...LONG.map(x=>new Option(x[1])));$('long').onchange=()=>{const v=$('long').value;if(!v)return;$('opt').value=v;add();$('long').value='';$('long').focus()}}
  $('addopt').onclick=add;$('opt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
  $('copy').onclick=()=>{if(ready())put(link(),'Copied. Send it to everyone who might come.')};
  if(!navigator.share)$('send').remove();else $('send').onclick=()=>{if(ready())navigator.share({title:plan.t||'When can you make it?',text:'When can you make it? Tap your answers and send them back.',url:link()}).catch(()=>{})};
