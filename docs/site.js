@@ -31,7 +31,7 @@ if (LIVE) document.querySelectorAll('.pick a').forEach((e) => (e.href = 'https:/
       const [p_page, p_design] = (localStorage.getItem('rm-landing') || page + '/' + design).split('/');
       // Search engines run the page too, and they are not visitors.
       const robot = navigator.webdriver || /bot|crawl|spider|google-|lighthouse|headless|facebookexternal|preview/i.test(navigator.userAgent);
-      if (location.hostname !== 'roamsquad.app' || robot) return;
+      if (location.hostname !== 'roamsquad.app' || robot || document.documentElement.className === 'embed') return;
       fetch(API, {
         method: 'POST',
         keepalive: true,

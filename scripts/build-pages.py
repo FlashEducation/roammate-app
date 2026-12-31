@@ -57,12 +57,12 @@ PAGES = [
 <p>“Anyone want to travel somewhere?” rarely gets an answer. A real plan does. Before you look for company, write down:</p>
 <ul><li><strong>Where and when.</strong> A region and a two-week window are enough.</li><li><strong>Your daily budget,</strong> including where you’d sleep.</li><li><strong>Your pace.</strong> Up at six for the trail, or a slow breakfast and one museum?</li><li><strong>What you won’t compromise on,</strong> such as your own room or no overnight buses.</li></ul>
 <h2>Where to look</h2>
-<ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> Hiking, diving, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> On <a href="../">RoamMate</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
+<ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> Hiking, diving, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> We’ve <a href="../travel-buddy-apps/">compared eight of them</a>. On <a href="../">RoamMate</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
 <h2>Seven questions to ask before you book</h2>
 <ol><li>What does a perfect day on this trip look like?</li><li>What do you expect to spend per day?</li><li>Shared room, separate beds, or separate rooms?</li><li>How do you feel about splitting up for an afternoon?</li><li>Early starts or late nights?</li><li>What annoyed you about the last person you traveled with?</li><li>What happens if one of us has to cancel?</li></ol>
 <p>The sixth tells you the most. Listen for how they talk about someone who isn’t there.</p>
 <h2>Try something small first</h2>
-<p>Have a video call, then share a day hike or a weekend if you live near each other. If you don’t, begin the trip with a few nights in a busy city, with separate rooms you can each cancel. Our <a href="../travel-buddy-safety/">travel buddy safety checklist</a> covers the rest.</p>
+<p>Take the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a> together. Have a video call, then share a day hike or a weekend if you live near each other. If you don’t, begin the trip with a few nights in a busy city, with separate rooms you can each cancel. Our <a href="../travel-buddy-safety/">travel buddy safety checklist</a> covers the rest.</p>
 <h2>A message you can copy</h2>
 <blockquote>Hi! I’m planning eight days in northern Spain in mid-May: trains, small towns, two or three day hikes. Mid-range budget, own rooms. Looking for one or two people who like early walks and long dinners. Want to have a quick call and see if we’d get along?</blockquote>''',
  [('How do I find someone to travel with?', 'Decide your dates, region, budget and pace first, then share that plan with friends of friends, clubs, travel communities or a travel buddy app. A specific plan gets far more replies than a general one.'),
@@ -77,7 +77,7 @@ PAGES = [
 <div class="cols"><div><h3>Organized tour</h3><p>A company sets the route, books everything and sends a guide. You pay more and decide less, and there’s someone to call when a bus breaks down.</p></div><div><h3>Traveler-led trip</h3><p>One person has a plan and some free spots. You share the costs and the decisions. It’s usually cheaper and more flexible, and it depends on the people.</p></div></div>
 <p>If it’s your first time in a difficult destination, a tour can be worth the price. If you’re comfortable booking your own train, a traveler-led trip often feels more like traveling with friends.</p>
 <h2>What to check before you join</h2>
-<ul><li><strong>Exact dates,</strong> and whether you can arrive late or leave early.</li><li><strong>How many people,</strong> and who is already going. Four to six is easy to seat, drive and agree with.</li><li><strong>What it costs,</strong> and what that includes.</li><li><strong>Who decides</strong> when the group disagrees.</li><li><strong>How it’s booked.</strong> Be wary of anyone who wants the full amount sent to them before you’ve spoken.</li></ul>
+<ul><li><strong>Exact dates,</strong> and whether you can arrive late or leave early.</li><li><strong>How many people,</strong> and who is already going. Four to six is easy to seat, drive and agree with.</li><li><strong>What it costs,</strong> and what that includes. On a tour, ask about the <a href="../single-supplement/">single supplement</a>.</li><li><strong>Who decides</strong> when the group disagrees.</li><li><strong>How it’s booked.</strong> Be wary of anyone who wants the full amount sent to them before you’ve spoken.</li></ul>
 <h2>How to be the person everyone’s glad came</h2>
 <ul><li>Say your limits early: money, food, sleep, heights.</li><li>Pay your share the day you owe it.</li><li>Take one job, such as finding dinner or reading the map.</li><li>Take an afternoon alone when you need one. Say so, and go.</li></ul>
 <h2>Joining a trip on RoamMate</h2>
@@ -166,6 +166,8 @@ GROUPS = [
     ('Where to go', ['travel-buddy-for-europe', 'travel-buddy-for-japan', 'travel-buddy-for-thailand', 'travel-buddy-for-vietnam', 'travel-buddy-for-bali', 'travel-buddy-for-portugal', 'travel-buddy-for-iceland']),
 ]
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
+# Tools other websites may show on their own pages, and how tall each needs to be.
+EMBED = {'split-trip-costs': 680, 'group-trip-budget-template': 980, 'road-trip-gas-split-calculator': 750, 'room-split-calculator': 890, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900}
 BY_SLUG = {p[0]: p for p in PAGES}
 assert sorted(BY_SLUG) == sorted(x for _, g in GROUPS for x in g), 'every guide belongs to one group'
 
@@ -196,6 +198,9 @@ def page(p):
         data['@graph'].append({'@type': 'WebApplication', 'name': h1, 'description': desc, 'url': url, 'applicationCategory': 'TravelApplication', 'operatingSystem': 'Any', 'browserRequirements': 'Requires JavaScript', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}})
     ld = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     ask, go = ACTIONS[slug]
+    if slug in EMBED:
+        code = e(f'<iframe src="{url}?embed" title="{h1}" width="100%" height="{EMBED[slug]}" style="border:0" loading="lazy"></iframe>')
+        body += f'<details class="embed-code"><summary>Put this on your own website</summary><p>It’s free to use. Copy this into your page:</p><textarea readonly rows="5" aria-label="Code to copy" onfocus="this.select()">{code}</textarea></details>'
     prompt = f'<aside class="ask"><p><strong>{ask}</strong></p>{button(go)}</aside>'
     cut = body.index('<h2>', body.index('<h2>', body.index('</form>') if '</form>' in body else 0) + 4)
     body = body[:cut] + prompt + body[cut:]
@@ -214,7 +219,7 @@ def page(p):
 <link rel="icon" href="../icon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../guide.css">
+<script>if(/[?&]embed/.test(location.search))document.documentElement.className='embed'</script><link rel="stylesheet" href="../guide.css">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article">
@@ -238,7 +243,7 @@ def page(p):
 <section class="more"><h2>More travel guides</h2><div class="gs">{others}</div><p class="all"><a href="../guides/">See all travel guides</a></p></section>
 </main>
 <div class="stick">{button(go)}</div>
-<footer><span>© 2026 Flash Education LLC</span><a href="../">Home</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
+<p class="by"><a href="{url}" target="_blank" rel="noopener">Free tool by RoamMate</a></p><footer><span>© 2026 Flash Education LLC</span><a href="../">Home</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
 <script src="../site.js"></script>
 </body>
 </html>

@@ -45,3 +45,5 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:36px max(5vw,2
 @media print{header,.top,.ask,.cta,.more,.stick,.share,footer,.tool .btn,article>:not(.tool){display:none!important}.tool{background:none;padding:0}}
 @media(max-width:480px){.names{columns:1}}
 #out:first-child{border:0;padding-top:0;margin-top:0}@media(max-width:600px){.top{min-height:190px;padding-top:28px;padding-bottom:28px}article{padding-top:28px}}
+.by{display:none}.embed-code{margin-top:36px}.embed-code textarea{width:100%;font:14px/1.5 ui-monospace,Menlo,monospace;padding:12px;border:1.5px solid #94a3b8;border-radius:12px;color:var(--ink);margin-top:10px}
+.embed header,.embed .top,.embed article>:not(.tool),.embed .cta,.embed .more,.embed .stick,.embed footer{display:none!important}.embed article{padding:0;max-width:none}.embed .tool{margin:0;border-radius:16px}.embed .by{display:block;text-align:center;font-size:15px;padding:12px}
