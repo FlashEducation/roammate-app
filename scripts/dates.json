@@ -224,9 +224,19 @@
   "mark": "2d7411f5bfc3f7ea",
   "published": "2026-12-30"
  },
+ "travel-buddy-for-costa-rica": {
+  "changed": "2026-12-30",
+  "mark": "2ce647582dd4cb30",
+  "published": "2026-12-30"
+ },
  "travel-buddy-for-europe": {
   "changed": "2026-12-30",
   "mark": "110bf34d996c14d2",
+  "published": "2026-12-30"
+ },
+ "travel-buddy-for-greece": {
+  "changed": "2026-12-30",
+  "mark": "0e7ac553a24d2d57",
   "published": "2026-12-30"
  },
  "travel-buddy-for-iceland": {
@@ -237,6 +247,16 @@
  "travel-buddy-for-japan": {
   "changed": "2026-12-30",
   "mark": "bbabe307e0b6347a",
+  "published": "2026-12-30"
+ },
+ "travel-buddy-for-morocco": {
+  "changed": "2026-12-30",
+  "mark": "16892330af3e13f7",
+  "published": "2026-12-30"
+ },
+ "travel-buddy-for-new-zealand": {
+  "changed": "2026-12-30",
+  "mark": "0bf403d6d2e28c2e",
   "published": "2026-12-30"
  },
  "travel-buddy-for-portugal": {

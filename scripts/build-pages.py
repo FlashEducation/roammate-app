@@ -4,6 +4,7 @@ import datetime, hashlib, html, json, pathlib, re
 from urllib.parse import quote
 
 from company_guides import COMPANY
+from country_guides import COUNTRY
 from crew_guides import CREW
 from fun_guides import FUN
 from more_guides import MORE
@@ -159,7 +160,7 @@ ACTIONS = {
     'travel-buddy-safety': ('On RoamMate, nobody can message you until you’ve both said yes.', 'Create a free profile'),
 }
 
-PAGES += [g[:8] for g in MORE + SHAREABLE + PLANNING + FUN + PLAY + COMPANY + CREW]
+PAGES += [g[:8] for g in MORE + SHAREABLE + PLANNING + FUN + PLAY + COMPANY + CREW + COUNTRY]
 # Which picture each guide uses, where it isn't the one written with the guide. scenes.py draws them.
 PICTURE = {
     'group-trip-itinerary-template': 'table', 'group-trip-budget-template': 'boat', 'group-trip-packing-list': 'camp', 'group-trips-in-your-30s-and-40s': 'boat',
@@ -170,7 +171,7 @@ PICTURE = {
     'ski-trip-with-friends': 'snow', 'travel-buddy-for-europe': 'train', 'road-trip-games': 'road', 'travel-bucket-list': 'dunes', 'group-trip-role-quiz': 'beach', 'group-trip-agreement': 'table',
 }
 PAGES = [p[:5] + (PICTURE.get(p[0], p[5]),) + tuple(p[6:]) for p in PAGES]
-ACTIONS.update({g[0]: g[8] for g in MORE + SHAREABLE + PLANNING + FUN + PLAY + COMPANY + CREW})
+ACTIONS.update({g[0]: g[8] for g in MORE + SHAREABLE + PLANNING + FUN + PLAY + COMPANY + CREW + COUNTRY})
 
 # How the list of all guides is grouped, and which guides point to one another.
 GROUPS = [
@@ -180,7 +181,7 @@ GROUPS = [
     ('Free tools for planning together', ['find-a-date-that-works-for-everyone', 'group-trip-itinerary-template', 'group-trip-budget-template', 'split-trip-costs', 'room-split-calculator', 'road-trip-gas-split-calculator', 'trip-planning-checklist', 'group-trip-packing-list', 'group-trip-survey-questions', 'group-trip-agreement', 'trip-countdown']),
     ('For the car and the group chat', ['group-trip-role-quiz', 'road-trip-questions', 'road-trip-games', 'would-you-rather-travel-questions', 'group-trip-names', 'travel-captions', 'group-trip-ideas', 'travel-bucket-list']),
     ('Going solo, going together', ['first-solo-trip', 'make-friends-while-traveling', 'organize-a-group-trip', 'how-to-travel-with-friends', 'friend-canceled-trip', 'single-supplement', 'flying-alone-first-time', 'solo-travel-packing-list', 'solo-travel-tips', 'hostel-etiquette', 'solo-spring-break']),
-    ('Where to go', ['travel-buddy-for-europe', 'travel-buddy-for-japan', 'travel-buddy-for-thailand', 'travel-buddy-for-vietnam', 'travel-buddy-for-bali', 'travel-buddy-for-portugal', 'travel-buddy-for-iceland']),
+    ('Where to go', ['travel-buddy-for-europe', 'travel-buddy-for-japan', 'travel-buddy-for-thailand', 'travel-buddy-for-vietnam', 'travel-buddy-for-bali', 'travel-buddy-for-portugal', 'travel-buddy-for-iceland', 'travel-buddy-for-greece', 'travel-buddy-for-morocco', 'travel-buddy-for-costa-rica', 'travel-buddy-for-new-zealand']),
 ]
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 # Tools other websites may show on their own pages, and how tall each needs to be.
@@ -247,7 +248,7 @@ def page(p):
 <link rel="icon" href="../icon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<script>if(/[?&]embed/.test(location.search))document.documentElement.className='embed'</script><link rel="stylesheet" href="../guide.css">
+<script>if(/[?&]embed/.test(location.search))document.documentElement.className='embed'</script><link rel="preload" as="image" href="../img/{photo}.jpg" fetchpriority="high"><link rel="alternate" type="application/rss+xml" title="RoamMate travel guides" href="../feed.xml"><link rel="stylesheet" href="../guide.css">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="article">
@@ -337,6 +338,13 @@ def entry(u, day):
     pic = f'<image:image><image:loc>{SITE}img/share/{u[:-1]}.jpg</image:loc></image:image>' if u[:-1] in BY_SLUG else ''
     return f'  <url><loc>{SITE}{u}</loc><lastmod>{day}</lastmod>{pic}</url>\n'
 (DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(entry(u, d) for u, d in urls) + '</urlset>\n')
+# The newest guides first, for feed readers and search engines.
+def item(p):
+    day = datetime.datetime.fromisoformat(seen[p[0]]['published'] + 'T12:00:00+00:00')
+    return f'<item><title>{html.escape(p[2])}</title><link>{SITE}{p[0]}/</link><guid>{SITE}{p[0]}/</guid><pubDate>{day:%a, %d %b %Y %H:%M:%S} +0000</pubDate><description>{html.escape(p[4])}</description></item>\n'
+newest = sorted(reversed(PAGES), key=lambda p: seen[p[0]]['published'], reverse=True)[:30]
+(DOCS / 'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>RoamMate travel guides</title><link>{SITE}guides/</link><atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/><description>Guides and free tools for solo travelers and group trips</description><language>en-us</language>\n' + ''.join(map(item, newest)) + '</channel></rss>\n')
+
 print(len(PAGES), 'guides written')
 
 # What a wrong address shows: the same list of guides, kept out of search results.
