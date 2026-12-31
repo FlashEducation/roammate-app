@@ -1,3 +1,4 @@
+from say import SAY_TOOL
 """A third set of guides: planning tools, common situations and more destinations. Same shape as more_guides.py."""
 
 STEPS = [
@@ -227,11 +228,13 @@ PLANNING = [
   ('How do I get people to answer?', 'Keep it to five or six questions, offer choices, and set a day when you’ll book with whoever has replied.')],
  ('Half the group dropped out? Fill the seats with people who mean it.', 'Post your trip free')),
 
-('how-to-travel-with-friends', 'How to Travel With Friends and Stay Friends', 'How to travel with friends',
- 'Money, mornings and time apart: the small rules that save a friendship.',
- 'How to travel with friends and stay friends: agree on money and mornings, plan time apart, handle the annoying moments, and know when to say no.',
+('how-to-travel-with-friends', 'How to Travel With Friends and Stay Friends: What to Say', 'How to travel with friends',
+ 'The small rules that save a friendship, and words for the awkward bits.',
+ 'How to travel with friends and stay friends, plus messages to copy: when they owe you money, are always late, cost too much or aren’t invited.',
  'santorini', '''
 <p class="lead">You know your friends at dinner. You don’t know them at 6 a.m. in an airport with no coffee. Most trips that go wrong go wrong over small things nobody said out loud.</p>
+<h2>What to say when it’s awkward</h2>
+<p>Choose what’s happening, and copy a message you can send. Money and lateness can go in a text. For anything that might hurt, say it out loud and use this to plan your words.</p>''' + SAY_TOOL + '''
 <h2>Before you book</h2>
 <ul><li><strong>Say your number.</strong> Not “I don’t want to spend loads”, but 70 a day.</li><li><strong>Say your worst habit.</strong> “I’m slow in the morning” is charming in advance and infuriating on the day.</li><li><strong>Decide who decides.</strong> One person per day chooses. The others don’t complain, because tomorrow it’s them.</li><li><strong>Keep it small.</strong> Four is easy. Eight needs an organizer and a restaurant that takes bookings.</li></ul>
 <h2>Put time apart in the plan</h2>
@@ -242,7 +245,9 @@ PLANNING = [
 <ol><li>Eat something. Really.</li><li>Take two hours alone.</li><li>Say the small, specific thing: “Can we agree on a time to leave?” Leave their personality out of it.</li></ol>
 <h2>When it’s kinder to say no</h2>
 <p>If one of you wants clubs and hostels and the other wants spas and silence, you can be great friends who don’t travel together. Do a long weekend, or meet for part of the trip. The <a href="../travel-compatibility-quiz/">compatibility quiz</a> is a painless way to find out.</p>''',
- [('Why do friends fall out on trips?', 'Usually money, pace and too much time together, and usually because nobody said what they wanted first. Agree on a daily budget and plan time apart.'),
+ [('How do I ask a friend to pay me back for a trip?', 'Privately, with the exact amount and a date: “Your share still open is $120. Could you send it by Friday?” Offer to check the sum together. If nothing happens, ask once more and suggest paying in parts.'),
+  ('How do I tell a friend they’re not invited on a trip?', 'Tell them yourself, before they hear it from someone else. Keep it short, don’t list reasons, and suggest something you’d really like to do with them.'),
+  ('Why do friends fall out on trips?', 'Usually money, pace and too much time together, and usually because nobody said what they wanted first. Agree on a daily budget and plan time apart.'),
   ('How many people is best for a trip with friends?', 'Three to five is easiest. You fit in one car, one table and one apartment, and it’s still possible to agree on dinner.')],
  ('Right trip, wrong friends? Meet people who want the same one.', 'Find travelers free')),
 

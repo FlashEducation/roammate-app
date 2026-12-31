@@ -1,3 +1,4 @@
+from say import CALL_TOOL
 """More guide pages for build-pages.py: planning tools, kinds of traveler, and destinations.
 
 Each entry: slug, browser title, heading, card text, description, photo, body, questions.
@@ -186,15 +187,16 @@ MORE = [
   ('Can I join a women’s group trip on my own?', 'Yes. Most women on these trips book alone. Ask about room sharing and the single supplement before you pay.')],
  ('Nobody can message you until you’ve both said yes.', 'Create a free profile')),
 
-('travel-with-strangers', 'Traveling With Strangers: How It Works and What to Expect', 'Traveling with strangers',
- 'What the first day is really like, and how to give a new group a good start.',
- 'Thinking about traveling with strangers? What to expect on the first day, how to pick the right people, and simple rules that keep a new group happy.',
+('travel-with-strangers', 'Traveling With Strangers: What to Expect and What to Ask', 'Traveling with strangers',
+ 'What the first day is like, and questions for your first call together.',
+ 'Thinking about traveling with strangers? What the first day is like, questions to ask on a first group call, and simple rules that keep a new group happy.',
  'mountains', '''
 <p class="lead">For the first two hours it’s a bit awkward. Then somebody gets lost or orders the wrong thing, and it isn’t. Traveling with people you’ve just met is mostly a matter of choosing well and surviving that first dinner.</p>
 <h2>Why people do it</h2>
 <ul><li>Friends can’t get the same weeks off.</li><li>Rooms, cars and boats are cheaper shared.</li><li>You meet each other as you are now, not as you were at school.</li></ul>
 <h2>Pick the trip before the people</h2>
 <p>Liking the same music won’t help when one of you wants to walk 20 km a day. Match on dates, budget and pace first. Then have one group call. You’re only checking two things: can everyone talk, and does anyone talk over everyone?</p>
+<h2>Questions for your first call</h2>''' + CALL_TOOL + '''
 <h2>Four rules worth agreeing on early</h2>
 <ol><li><strong>Leaving time means leaving.</strong> Wait ten minutes, then go. They’ll catch up.</li><li><strong>Anyone can skip anything</strong> without explaining.</li><li><strong>Costs get written down the same day.</strong></li><li><strong>Say the small thing early.</strong> “Could we have quiet after eleven?” is easy on day one and hard on day six.</li></ol>
 <h2>The first day</h2>

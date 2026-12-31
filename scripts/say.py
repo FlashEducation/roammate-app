@@ -1,0 +1,63 @@
+# Two small tools: words for an awkward moment between friends, and questions for a first group call.
+import json
+
+SAY = [
+ ('They owe you money', 'Hi {n}! I’m closing the trip costs this week. Your share still open is {x}. Could you send it by {d}? If I’ve got the sum wrong, tell me and we’ll look at it together.',
+  '{n}, I’m still short {x} from the trip, and I need it back. Can you send it by {d}? If all of it at once is hard, tell me what works and we’ll split it up.'),
+ ('It costs more than you want to spend', 'I’d love to come, {n}, but that’s over what I can spend. My limit is {x}, all in. Is there a cheaper version, or should I join for part of it?',
+  '{n}, I can’t do this one at that price. {x} is my real limit, so please don’t book me in above it. If that doesn’t work for the group, go without me and no hard feelings.'),
+ ('They’re always late', '{n}, can we agree on one thing? We say a time, wait ten minutes, then go, and whoever’s late catches up. It’d take the stress out of mornings for me.',
+  '{n}, we’ve lost a good part of a few days to waiting. From tomorrow I’m leaving at the time we agree on. Come with me or meet me there. Both are fine.'),
+ ('You want some time alone', 'I’m having a great time, {n}, and I need a few quiet hours. I’m going off by myself this afternoon. Dinner together tonight?',
+  '{n}, I need tomorrow to myself. It’s nothing you did. I get worn out when I’m with people all day. Let’s meet for dinner.'),
+ ('You don’t want to share a room', 'One thing before we book, {n}: I sleep badly when I share, so I’d like my own room. I’ll pay the difference.',
+  '{n}, I’m booking my own room for this trip. I’ll cover what it adds, so your cost stays the same.'),
+ ('They want to bring someone', 'Thanks for asking first, {n}. This one’s planned around the people already in it, so I’d rather keep it as it is. Let’s plan another one with them.',
+  '{n}, I’m going to say no to adding anyone. The beds, the car and the costs are settled for this group. I’d be glad to meet them another time.'),
+ ('You’re not inviting them', '{n}, I wanted to tell you myself: a few of us are going away soon, and we’ve kept it small. I’d love to do something with you, though. Are you free next month?',
+  '{n}, you may hear about a trip a few of us are taking. I didn’t include you, and I’d rather you heard it from me. I think we’d want different things from it.'),
+ ('You need to drop out', '{n}, I’m so sorry, but I can’t make the trip. I know that affects everyone. Tell me what can’t be refunded and I’ll pay my share, and I’ll help find someone for my place.',
+  '{n}, I have to pull out of the trip, and it’s final. I’ll pay my share of anything you can’t get back. Send me the amount and I’ll settle it by {d}.'),
+ ('Nobody’s helping you plan', 'Hi all! I’ve done most of the planning so far, and I could use a hand. Can one person take food, one take transport and one take the money? Pick one by {d}.',
+  'Hi all. I can’t plan this alone. I’ve stopped booking until three people take a job each: food, transport and money. If nobody has by {d}, let’s call it off and stay friends.'),
+]
+SAY_TOOL = '''
+<form class="tool" id="tool" aria-label="What to say to a friend about a trip">
+ <label for="case">What’s going on?</label><select id="case"></select>
+ <div class="pair" style="margin-top:14px"><div><label for="name">Their name</label><input id="name" maxlength="30" autocomplete="off" placeholder="Optional"></div><div><label for="tone">How to say it</label><select id="tone"><option value="1">Gently</option><option value="2">Firmly</option></select></div>
+ <div id="xbox"><label for="sum">Amount</label><input id="sum" maxlength="20" value="$120"></div><div id="dbox"><label for="day">By when</label><input id="day" maxlength="30" value="Friday"></div></div>
+ <blockquote id="out" role="status"></blockquote>
+ <p class="acts"><button type="submit" class="btn dark">Copy it</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const S=SAY_DATA,$=i=>document.getElementById(i),v=(i,d)=>$(i).value.replace(/\\s+/g,' ').trim()||d;
+S.forEach((s,i)=>$('case').append(new Option(s[0],i)));
+const raw=()=>S[$('case').value][$('tone').value];
+const text=()=>{const n=v('name','');let t=raw().replace(/\\{x\\}/g,()=>v('sum','what we agreed')).replace(/\\{d\\}/g,()=>v('day','the end of the week'));t=n?t.replace(/\\{n\\}/g,()=>n):t.replace(/^Hi \\{n\\}!/,'Hi!').replace(/^\\{n\\}, /,'').replace(/, \\{n\\}(?=[,.:?!])/,'');return t[0].toUpperCase()+t.slice(1)};
+const show=()=>{const r=raw();$('xbox').hidden=!r.includes('{x}');$('dbox').hidden=!r.includes('{d}');$('out').textContent=text();$('said').textContent=''};
+$('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(text());$('said').textContent='Copied. Read it once more before you send it.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy it from the menu.'}};show();
+}
+</script>'''.replace('SAY_DATA', json.dumps(SAY, ensure_ascii=False))
+
+CALL = {
+ 'To break the ice': ['What’s the best meal you’ve had on a trip?', 'What do you always pack and never use?', 'Where have you been that you’d never go back to?', 'What went wrong on your last trip?', 'What are you looking forward to most on this one?', 'Window, aisle, or do you not care?'],
+ 'How you travel': ['What time do you get up when nobody makes you?', 'How many hours can you walk before you get grumpy?', 'Do you like a plan, or do you like to see what happens?', 'What do you do with a rainy day?', 'How much time alone do you need?', 'What’s your idea of a good evening?'],
+ 'Money and rooms': ['What do you want to spend a day, not counting getting there?', 'Would you share a room, and with whom?', 'Is there anything you’d happily spend a lot on?', 'How do you like to split a restaurant bill?', 'By when could you pay for your part?'],
+ 'Things to know early': ['Is there anything you can’t eat?', 'Is there anything the rest of us should know so we can plan well?', 'What annoys you in other travelers?', 'What would make you go home early?', 'If two of us disagree, how do we decide?'],
+}
+CALL_TOOL = '''
+<form class="tool" id="tool" aria-label="Questions for a first group call">
+ <p style="margin-top:0">Eight questions fill about half an hour with four people. Everybody answers, the person who asked goes last.</p>
+ <ol id="out" aria-live="polite"></ol>
+ <p class="acts"><button type="submit" class="btn dark">Copy these eight</button><button type="button" class="btn plain" id="again">Give me others</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const C=CALL_DATA,$=i=>document.getElementById(i),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let now=C.flatMap(g=>g.slice(0,2));
+const show=()=>{$('out').replaceChildren(...now.map(q=>Object.assign(document.createElement('li'),{textContent:q})));$('said').textContent=''};
+$('again').onclick=()=>{now=C.flatMap(g=>mix(g.filter(q=>!now.includes(q))).slice(0,2));show()};
+$('tool').onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText('For our call:\\n'+now.map((q,i)=>(i+1)+'. '+q).join('\\n'));$('said').textContent='Copied. Send them round before the call.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy them from the menu.'}};show();
+}
+</script>'''.replace('CALL_DATA', json.dumps(list(CALL.values()), ensure_ascii=False))
