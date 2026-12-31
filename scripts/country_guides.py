@@ -39,7 +39,7 @@ COUNTRY = [
 <h2>Without a car</h2>
 <p>It works. Buses link the main towns, and you can share a car with people from your hostel for the bits in between. Post the leg you need: “Queenstown to Milford and back, any day that week, will pay for fuel.” The <a href="../road-trip-buddy/">road trip buddy guide</a> tells you what to check about a driver.</p>
 <h2>Before you go</h2>
-<ul><li>Many visitors who don’t need a visa still need an NZeTA and pay a visitor levy. The British government’s <a href="{GOV}new-zealand/entry-requirements" rel="noopener">New Zealand page</a> says to allow up to 72 hours for it. Check the rules for your own passport, and apply only on the official site.</li><li>There’s also a traveler declaration to fill in before you arrive.</li><li>The most famous multi-day walks need hut bookings in season, and they go fast. Sort this out before flights.</li></ul>
+<ul><li>Many visitors who don’t need a visa still need an NZeTA and pay a visitor levy, which was <a href="https://www.mbie.govt.nz/immigration-and-tourism/tourism/tourism-funding/international-visitor-conservation-and-tourism-levy/information-for-visitors" rel="noopener">NZ$100 each</a> when we checked in December 2026. The British government’s <a href="{GOV}new-zealand/entry-requirements" rel="noopener">New Zealand page</a> says to allow up to 72 hours for it. Check the rules for your own passport, and apply only on the official site.</li><li>There’s also a traveler declaration to fill in before you arrive.</li><li>The most famous multi-day walks need hut bookings in season, and they go fast. Sort this out before flights.</li></ul>
 <h2>Walking together</h2>
 <p>The weather turns quickly, even in summer. Leave your plan with someone, carry your own warm layer and food, and agree on a turn-around time. See <a href="../find-a-hiking-buddy/">how to find a hiking buddy</a>.</p>
 <h2>Meet before you share a van</h2>
@@ -84,7 +84,7 @@ COUNTRY = [
 <h2>Good to know as a pair</h2>
 <ul><li>That page explains the laws on relationships. It says same-sex relations are illegal, and that the law on unmarried couples doesn’t generally apply to foreign visitors. Read it and decide together what you’re comfortable with.</li><li>Women often get more unwanted attention when alone. Walking as a pair helps, and so does ignoring it.</li><li>Cover shoulders and knees away from the beach towns. Everyone, not only women.</li></ul>
 <h2>When to go</h2>
-<p>March to May and September to November are easier on you than high summer, when the inland cities and the desert are very hot. Winter days can be lovely, and desert nights are cold. Ramadan next begins in February 2027. It’s a special time to visit, but some cafes close in the day and hours change.</p>
+<p>March to May and September to November are easier on you than high summer, when the inland cities and the desert are very hot. Winter days can be lovely, and desert nights are cold. Ramadan is expected from about February 8 to March 9, 2027. The exact days depend on the moon. It’s a special time to visit, but some cafes close in the day and hours change.</p>
 <h2>What to agree on</h2>
 <ul><li>Who haggles. One of you will love it.</li><li>How much shopping, and who’s carrying the lamp.</li><li>Stomachs: street food from day one, or build up to it?</li><li>One hour apart every day. The medina is loud.</li></ul>
 <p>Then go through the <a href="../travel-buddy-safety/">safety checklist</a>, and book your own rooms for the first nights.</p>''',

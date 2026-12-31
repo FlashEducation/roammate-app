@@ -150,13 +150,18 @@ SHAREABLE = [
 <h2>How much for wear on the car?</h2>
 <p>Outdoor clubs have been working this out for years, because they carpool every weekend. The <a href="https://www.wasatchmountainclub.org/carpool-rates-and-guidelines" rel="noopener">Wasatch Mountain Club</a> in Utah suggests 15 to 20 cents a mile on the highway, plus the fuel, split by everyone in the car. On rougher roads it suggests more. To use that, put 0.15 in the wear box.</p>
 <p>The driver’s own share of it isn’t money anyone hands over. It’s what the drive costs them. Whatever you choose, say it before you leave, not at the last gas stop.</p>
+<h2>Should you use the IRS mileage rate?</h2>
+<p>The US tax office sets a rate every year for people who use their own car for work. For 2027 it’s <a href="https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027" rel="noopener">76.5 cents a mile</a>. It already includes the fuel, along with insurance, repairs and the car losing value.</p>
+<p>So on a 300-mile weekend it comes to $229.50, or about $57 each for four people. That’s what the drive really costs an owner. It’s a lot to ask of friends, because the driver owns the car anyway.</p>
+<p>There’s a fairer number in the same announcement. The rate for medical trips, 22.5 cents a mile, is based only on the costs that go up as you drive. The same weekend is then $67.50, or about $17 each. Whichever you use, don’t add gas on top, or you’ll pay for the fuel twice.</p>
 <h2>The sum, if you want to do it yourself</h2>
 <p>In miles: distance divided by MPG, times the price per gallon, divided by the number of people. In kilometers: distance times L/100 km, divided by 100, times the price per liter, divided by the number of people.</p>
 <h2>Leave some room</h2>
 <p>A full car with bags on the roof uses more than the number in the brochure, and so do mountains and air conditioning. Add about 10%, plus whatever you’ll spend getting lost.</p>
 <h2>Is it cheaper than the train?</h2>
 <p>For one person, often not. With three or four, usually. An empty seat is the most expensive thing in the car, so if you’re two, think about <a href="../organize-a-group-trip/">finding two more</a>. For everything else on the trip, use the <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
- [('Should the driver pay for gas?', 'It’s up to the group. In a rental, splitting evenly is simplest. If it’s the driver’s own car, many groups cover the driver’s share of gas to make up for wear and the driving.'),
+ [('How much should I pay a friend per mile for driving?', 'Splitting the gas is the usual way. For a fixed amount, the 2027 IRS rate based on running costs is 22.5 cents a mile, fuel included, shared by everyone in the car. The full business rate of 76.5 cents also covers owning the car.'),
+  ('Should the driver pay for gas?', 'It’s up to the group. In a rental, splitting evenly is simplest. If it’s the driver’s own car, many groups cover the driver’s share of gas to make up for wear and the driving.'),
   ('How do you split gas when someone rides only part of the way?', 'Share each stretch between the people who were in the car for it. If three people share the first 100 miles and two share the next 100, the third person pays a third of the first stretch and nothing for the second. The calculator does this for you.'),
   ('How much should passengers pay for wear and tear?', 'There’s no fixed rule. One outdoor club suggests 15 to 20 cents a mile on the highway, on top of fuel, split between everyone in the car. Agree on it before the trip.'),
   ('How do I work out gas cost per person?', 'Divide the distance by your MPG, multiply by the price of a gallon, then divide by the number of people paying.')],
