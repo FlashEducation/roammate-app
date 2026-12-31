@@ -54,7 +54,7 @@ $('names').oninput=rows;$('more').onclick=()=>{costs.push({what:'',who:people()[
 
 # slug, browser title, heading, card text, description, photo, body, questions
 PAGES = [
-('find-a-travel-buddy', 'How to Find a Travel Buddy for Your Next Trip', 'How to find a travel buddy',
+('find-a-travel-buddy', 'How to Find a Travel Buddy (With a Free Post Writer)', 'How to find a travel buddy',
  'Where to look, what to ask first, and how to tell if you’ll travel well together.',
  'Need someone to travel with? Where to find a travel buddy, what to write, the questions to ask before you book, and how to try a short trip first.',
  'waterfall', '''
@@ -62,15 +62,38 @@ PAGES = [
 <h2>Settle your own plan first</h2>
 <p>“Anyone want to travel somewhere?” rarely gets an answer. A real plan does. Before you look for company, write down:</p>
 <ul><li><strong>Where and when.</strong> A region and a two-week window are enough.</li><li><strong>Your daily budget,</strong> including where you’d sleep.</li><li><strong>Your pace.</strong> Up at six for the trail, or a slow breakfast and one museum?</li><li><strong>What you won’t compromise on,</strong> such as your own room or no overnight buses.</li></ul>
+<h2>Write your post</h2>
+<p>Fill this in and copy the result. It says the things people need to know before they can say yes.</p>
+<form class="tool" id="tool" aria-label="Travel buddy post writer">
+ <div class="pair"><div><label for="where">Where</label><input id="where" value="northern Spain" maxlength="60" autocomplete="off"></div><div><label for="when">When</label><input id="when" value="mid-May" maxlength="40" autocomplete="off"></div>
+ <div><label for="long">How long</label><input id="long" value="8 days" maxlength="30" autocomplete="off"></div><div><label for="need">Looking for</label><select id="need"><option>one person</option><option selected>one or two people</option><option>a small group</option></select></div>
+ <div><label for="money">Budget</label><select id="money"><option value="Keeping it cheap">Cheap</option><option value="Mid-range budget" selected>Mid-range</option><option value="Happy to spend on comfort">Comfortable</option></select></div><div><label for="sleep">Sleeping</label><select id="sleep"><option>own rooms</option><option>hostel dorms</option><option>separate beds in a shared room</option><option>camping</option></select></div></div>
+ <p style="margin-top:14px"><label for="like">What you’ll do</label><input id="like" value="trains, small towns, a few day hikes" maxlength="100" autocomplete="off"></p>
+ <p><label for="not">What you won’t</label><input id="not" value="nightclubs or 5 a.m. starts" maxlength="80" autocomplete="off"></p>
+ <blockquote id="out" role="status"></blockquote>
+ <p class="acts"><button type="button" class="btn dark" id="copy">Copy my post</button><span id="said" role="status"></span></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),v=i=>$(i).value.trim().replace(/[.]+$/,'');
+const text=()=>{const plan=[v('long'),v('where')&&'in '+v('where'),v('when')&&(/^\\d/.test(v('when'))?'from ':'in ')+v('when')].filter(Boolean).join(' ');
+ return `Hi! I’m planning ${plan||'a trip'}${v('like')?': '+v('like'):''}. ${v('money')}, ${v('sleep')}.${v('not')?` Not planning on ${v('not')}.`:''} Looking for ${v('need')} who’d enjoy the same. Want to have a quick call and see if we’d get along?`};
+const show=()=>{$('out').textContent=text();$('said').textContent=''};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('said').textContent='Copied.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy it from the menu.'}};
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>
 <h2>Where to look</h2>
-<ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> <a href="../find-a-hiking-buddy/">Hiking</a>, <a href="../find-a-dive-buddy/">diving</a>, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived. It’s especially easy in <a href="../travel-buddy-for-bali/">Bali</a> and <a href="../travel-buddy-for-costa-rica/">Costa Rica</a>.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> We’ve <a href="../travel-buddy-apps/">compared eight of them</a>. On <a href="../">RoamMate</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
+<ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> <a href="../find-a-hiking-buddy/">Hiking</a>, <a href="../find-a-dive-buddy/">diving</a>, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived. It’s especially easy in <a href="../travel-buddy-for-bali/">Bali</a> and <a href="../travel-buddy-for-costa-rica/">Costa Rica</a>.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> We’ve <a href="../travel-buddy-apps/">compared eleven of them</a>. On <a href="../">RoamMate</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
 <h2>Seven questions to ask before you book</h2>
 <ol><li>What does a perfect day on this trip look like?</li><li>What do you expect to spend per day?</li><li>Shared room, separate beds, or separate rooms?</li><li>How do you feel about splitting up for an afternoon?</li><li>Early starts or late nights?</li><li>What annoyed you about the last person you traveled with?</li><li>What happens if one of us has to cancel?</li></ol>
 <p>The sixth tells you the most. Listen for how they talk about someone who isn’t there.</p>
 <h2>Try something small first</h2>
 <p>Take the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a> together. Have a video call, then share a day hike or a weekend if you live near each other. If you don’t, begin the trip with a few nights in a busy city, with separate rooms you can each cancel. Our <a href="../travel-buddy-safety/">travel buddy safety checklist</a> covers the rest.</p>
-<h2>A message you can copy</h2>
-<blockquote>Hi! I’m planning eight days in northern Spain in mid-May: trains, small towns, two or three day hikes. Mid-range budget, own rooms. Looking for one or two people who like early walks and long dinners. Want to have a quick call and see if we’d get along?</blockquote>''',
+<h2>If nobody answers</h2>
+<p>It’s usually the post, not you. Change one thing and try again:</p>
+<ul><li><strong>Too vague.</strong> “Asia sometime this year” gives nobody anything to check against a calendar. Name a place and a month.</li><li><strong>Too fixed.</strong> If every night is already booked, there’s no room for another person. Say what’s still open.</li><li><strong>Too early or too late.</strong> A year ahead, people nod and forget. A week ahead, they can’t get the time off.</li><li><strong>One place only.</strong> Post it in two or three, and tell your friends to pass it on.</li><li><strong>Too big an ask.</strong> Offer three days of your trip instead of all ten. It’s much easier to say yes to a weekend.</li></ul>
+<p>Still nobody? Book the part you’d happily do alone. A trip that’s definitely happening is easier to join. Here’s <a href="../no-one-to-travel-with/">how to go anyway</a>.</p>''',
  [('How do I find someone to travel with?', 'Decide your dates, region, budget and pace first, then share that plan with friends of friends, clubs, travel communities or a travel buddy app. A specific plan gets far more replies than a general one.'),
   ('How early should I start looking?', 'Two to three months before you leave gives you time to talk, meet or call, and still book at sensible prices.')]),
 
@@ -301,6 +324,7 @@ ABOUT = '''
 <p class="lead">RoamMate helps people who want to travel find someone to go with. You make a profile, look through solo travelers and open trips, and you can only talk once both sides say yes.</p>
 <h2>Who makes it</h2>
 <p>RoamMate is made by Flash Education LLC. It’s new, so in some places you’ll be one of the first people there. We’d rather tell you that than show you made-up travelers.</p>
+<p>A few other travel apps have names like ours, and we’re not connected to any of them. Ours is RoamMate Travel, and its only website is roamsquad.app.</p>
 <h2>How the guides are put together</h2>
 <ul><li><strong>Things that change get checked.</strong> For entry rules, seasons and train times we look for an official or first-hand source, and link to it so you can check too. Always look again before you book.</li><li><strong>If we can’t confirm something, we leave it out.</strong></li><li><strong>No paid recommendations.</strong> The guides have no affiliate links, and nobody has paid to be in them. When we compare RoamMate with other apps, we say which one is ours and when another is the better choice.</li><li><strong>Example figures are examples.</strong> The numbers already filled into our calculators aren’t real prices.</li></ul>
 <h2>The free tools</h2>
@@ -314,7 +338,7 @@ def about():
     title, desc = 'About RoamMate and How We Make Our Travel Guides', 'Who makes RoamMate, how our travel guides are checked, what the free tools do with what you type, and how to tell us about a mistake.'
     e, first = html.escape, PAGES[0]
     s = page(first)
-    ld = json.dumps({'@context': 'https://schema.org', '@type': 'AboutPage', 'name': title, 'url': SITE + 'about/', 'mainEntity': {'@type': 'Organization', 'name': 'RoamMate', 'url': SITE, 'logo': SITE + 'apple-touch-icon.png', 'parentOrganization': {'@type': 'Organization', 'name': 'Flash Education LLC'}}})
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'AboutPage', 'name': title, 'url': SITE + 'about/', 'mainEntity': {'@type': 'Organization', 'name': 'RoamMate', 'alternateName': 'RoamMate Travel', 'url': SITE, 'logo': SITE + 'apple-touch-icon.png', 'parentOrganization': {'@type': 'Organization', 'name': 'Flash Education LLC'}}})
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: f'<script type="application/ld+json">{ld}</script>', s, flags=re.S)
     s = s.replace(e(first[1]), title).replace(e(first[4]), desc).replace(f'{SITE}{first[0]}/', SITE + 'about/').replace(f'img/share/{first[0]}.jpg', 'img/share/home.jpg').replace('content="article"', 'content="website"')
     s = re.sub(r'<h1>.*?</h1>', '<h1>About RoamMate</h1>', s)
