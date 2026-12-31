@@ -1123,4 +1123,38 @@ LATER = [
   ('How far ahead do you apply for The Wave?', 'Four months. Enter at any time in January for a permit in May. The draw is on the first of the next month. There’s also a daily draw for people already in the area.'),
   ('Can friends each enter the same lottery?', 'Often yes, but one person usually can’t be on two entries. Read the rules for that trail before you name a second leader.')],
  ('Got a permit and an empty place?', 'Find a hiking buddy free'))),
+
+ dict(day='2027-01-26', group='Where to go',
+  next=['travel-buddy-safety', 'solo-travel-groups-for-women', 'travel-buddy-for-thailand', 'find-a-backpacking-buddy'],
+  mention={
+   'solo-travel-groups-for-women': 'Thinking about India? See <a href="../travel-buddy-for-india/">how to find a travel buddy for India</a>.',
+   'travel-buddy-for-thailand': 'Want something louder? Here’s <a href="../travel-buddy-for-india/">a travel buddy for India</a>.',
+   'find-a-backpacking-buddy': 'For the overnight trains, see <a href="../travel-buddy-for-india/">finding a buddy for India</a>.',
+   'travel-buddy-for-morocco': 'If you love the markets, look at <a href="../travel-buddy-for-india/">India</a> next.'},
+  guide=('travel-buddy-for-india', 'Find a Travel Buddy for India: Route, Trains and Safety', 'Find a travel buddy for India',
+ 'A two-week route to share, how the trains work, and honest advice on safety.',
+ 'Find a travel buddy for India: a two-week route through Delhi, Agra and Rajasthan, sharing drivers and trains, 2027 festival dates and honest safety advice.',
+ 'dunes', '''
+<p class="lead">India is wonderful and a lot, often in the same minute. With two of you, one can argue about the fare while the other guards the bags and finds the tea.</p>
+<h2>Write your post</h2>''' + post('Delhi, Agra and Rajasthan', 'November', 'two weeks', 'forts, food, slow mornings, one night in the desert', 'rushing to a new city every day') + '''
+<h2>Two weeks that are easy to share</h2>
+<ol><li><strong>Delhi, two nights.</strong> Land, sleep, and do one thing. The city can wait until you’ve had breakfast.</li><li><strong>Agra, one night.</strong> See the Taj Mahal when it opens in the morning. It’s closed on Fridays, so plan around that.</li><li><strong>Jaipur, three nights.</strong> Forts, block-printed cloth and rooftop dinners.</li><li><strong>Pushkar or Bundi, two nights.</strong> Somewhere small, to get your breath back.</li><li><strong>Udaipur, three nights.</strong> Lakes and quiet lanes.</li><li><strong>Jodhpur, two nights,</strong> then a flight back to Delhi.</li></ol>
+<p>Not your India? In Kerala you’d share a boat on the backwaters, and in Ladakh a jeep over the passes. Say which one you mean in the first line, because they’re completely different trips.</p>
+<h2>What’s worth sharing</h2>
+<ul><li><strong>A car with a driver.</strong> The usual way around Rajasthan, and priced for the car. Three people pay a third each.</li><li><strong>Train tickets.</strong> Good trains sell out weeks ahead. Book as soon as you’ve agreed on dates, and ask for berths together. Air-conditioned classes are the easy choice for a first night train.</li><li><strong>Rooms.</strong> Old mansions turned into hotels often have big family rooms. Two people in one is a bargain.</li><li><strong>Guides.</strong> Pay for one at the big forts, and split it.</li><li><strong>Dinner.</strong> Four people can order eight things.</li></ul>
+<h2>Safety, honestly</h2>
+<p>Most visits go well, and people are often very kind. Women also get stared at, followed and harassed, and there have been serious attacks on Indian and foreign women. The <a href="https://www.gov.uk/foreign-travel-advice/india/safety-and-security" rel="noopener">British government’s advice</a> says so plainly and is worth reading before you decide. Company helps, if it’s the right company.</p>
+<ul><li>Arrive in daylight, or book the hotel’s own pickup for the first night.</li><li>Use app taxis, and share the trip with each other and with someone at home.</li><li>Don’t take unlit streets or empty beaches, even as two.</li><li>Save 112, the national emergency number.</li><li><strong>Check your buddy as carefully as the place.</strong> Don’t choose somebody because you’re nervous. Have a video call, book your own room, and use the <a href="../travel-buddy-safety/">safety checklist</a>. Some women prefer <a href="../solo-travel-groups-for-women/">a women’s group</a> for a first trip.</li></ul>
+<h2>Scams you’ll meet by day two</h2>
+<p>“Your hotel has burned down.” “The ticket office is closed today, come with me.” “My cousin has a shop.” Smile, keep walking, and check with your hotel by phone. It’s much easier with someone beside you to say “hm”.</p>
+<h2>When to go</h2>
+<ul><li><strong>October to March:</strong> dry and pleasant in the north and in Rajasthan. December and January nights are colder than you’d think, and fog in Delhi delays trains and flights.</li><li><strong>April to June:</strong> very hot.</li><li><strong>June to September:</strong> the monsoon in most of the country. Ladakh is at its best.</li><li><strong>Holi, around March 22, 2027.</strong> Colored powder everywhere. Go with a group you trust or to a hotel’s own party, because street crowds can get rough, most of all for women.</li><li><strong>Diwali, October 29, 2027.</strong> Lamps, sweets and fireworks. Trains and rooms fill up early.</li></ul>
+<h2>Visa and health</h2>
+<p>Most visitors need a visa before they fly. Tourists from many countries can apply online, for 30 days, one year or five years. Use only <a href="https://indianvisaonline.gov.in/evisa/tvoa.html" rel="noopener">the Indian government’s site</a>, because there are many copies of it. See a travel clinic a couple of months before. Bring something for an upset stomach, and drink water you know is safe. You’ll each be grateful to the other one at least once.</p>
+<h2>What to agree on</h2>
+<ul><li>How many days in each place. Three stops in a week is plenty.</li><li>What you do when one of you has had enough. An afternoon in a cool room isn’t giving up.</li><li>Who does the bargaining, and when to stop. Fifty rupees isn’t worth twenty minutes.</li><li>Street food or restaurants, and whether you’re both eating meat.</li></ul>''',
+ [('Is India safe for solo female travelers?', 'Many women travel there alone and love it, and harassment is common. Plan your arrival, use app taxis, stay somewhere well reviewed by women, and read your government’s advice. For a first trip, a good companion or a women’s group makes it easier.'),
+  ('How do I find a travel buddy for India?', 'Post your dates, your route and your pace. Have a video call, book separate rooms at first, and meet at your hotel in Delhi or in another public place in daylight.'),
+  ('How long do you need for the Golden Triangle?', 'Delhi, Agra and Jaipur take five to seven days without rushing. Two weeks gives you time for more of Rajasthan.')],
+ ('Two of you, one driver, eight dishes.', 'Find a buddy for India'))),
 ]
