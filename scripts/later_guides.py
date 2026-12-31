@@ -261,7 +261,40 @@ LATER = [
   ('Is 2027 a Holy Year on the Camino?', 'Yes. July 25, the feast of St. James, is a Sunday in 2027. More people than usual are expected, so book beds early for Easter and July.')],
  ('Starting the same week? Find out before you fly.', 'Find a Camino buddy free'))),
 
- dict(day='2027-01-04', group='Free tools for planning together',
+ dict(day='2027-01-04', group='Where to go',
+  next=['find-a-hiking-buddy', 'find-a-backpacking-buddy', 'travel-buddy-for-costa-rica', 'travel-buddy-safety'],
+  mention={
+   'find-a-hiking-buddy': 'Dreaming of Machu Picchu? Permits are going now. Here’s <a href="../travel-buddy-for-peru/">finding an Inca Trail buddy</a>.',
+   'find-a-backpacking-buddy': 'Heading for South America? See <a href="../travel-buddy-for-peru/">a travel buddy for Peru</a>.',
+   'travel-buddy-for-costa-rica': 'Going further south? Here’s <a href="../travel-buddy-for-peru/">finding a buddy for Peru</a>.'},
+  guide=('travel-buddy-for-peru', 'Find a Travel Buddy for Peru and the Inca Trail in 2027', 'Find a travel buddy for Peru',
+ 'Trail permits carry your name, so find your person before you book.',
+ 'How to find a travel buddy for Peru or an Inca Trail hiking partner in 2027: permits, altitude, an easy two-week route, a post to copy, and what to agree on.',
+ 'mountains', '''
+<p class="lead">On most trips you can book now and find company later. The Inca Trail doesn’t work like that. Every permit has a name on it, so your buddy needs one too, for the same day.</p>
+<h2>Write your post</h2>
+<p>Say trek or no trek, and which week. It’s the first thing anyone will ask.</p>''' + post('Peru', 'May', 'two weeks', 'Cusco, the Inca Trail or a shorter walk, a few very long lunches', 'rushing up to altitude') + '''
+<h2>If you want the Inca Trail</h2>
+<p>These points come from <a href="https://www.atlasandboots.com/travel-blog/inca-trail-permits-2027-everything-you-need-to-know/" rel="noopener">a December 2026 guide to the 2027 permits</a>. Ask your operator to confirm them.</p>
+<ul><li><strong>You can’t walk it by yourselves.</strong> You book through a licensed operator, and they get the permit.</li><li><strong>There are about 200 places a day for hikers</strong> on the four-day route. The limit is 500 people, and that includes guides, cooks and porters.</li><li><strong>2027 permits went on sale in December 2026.</strong> Popular dates can sell out months ahead.</li><li><strong>It closes every February.</strong></li><li><strong>A permit can’t simply be passed to someone else.</strong> If one of you drops out, you can’t just put a friend in the space.</li></ul>
+<p>So do it in this order. Agree on a date and two spare ones. Choose one operator. Send both sets of passport details on the same day. Don’t book flights that can’t be refunded until each of you has the permit confirmed in writing.</p>
+<h2>If it’s sold out, or you’d rather not</h2>
+<p>There’s a shorter version of the trail with its own daily limit, and other treks near Cusco. Or take the train to Machu Picchu and keep your knees. Entry to Machu Picchu itself is a separate ticket for a set time and route, so buy the same one as each other.</p>
+<h2>Two weeks that are easy to share</h2>
+<ol><li><strong>Lima, two nights.</strong> Sea level, wonderful food, and lots of flights. Meet here.</li><li><strong>The Sacred Valley, three nights.</strong> Lower than Cusco, so it’s a gentler place to get used to the height.</li><li><strong>Machu Picchu,</strong> by train or on foot.</li><li><strong>Cusco, three nights.</strong> Markets, ruins and good coffee.</li><li><strong>Arequipa or Lake Titicaca</strong> with the days you have left. The lake is higher than Cusco.</li></ol>
+<p>May to September is the dry season around Cusco, with cold nights. It’s also the busiest.</p>
+<h2>Plan the height together</h2>
+<p>The British government calls altitude sickness <a href="{GOV}peru/health" rel="noopener">a serious risk</a> in Cusco and Puno. The <a href="https://wwwnc.cdc.gov/travel/page/travel-to-high-altitudes" rel="noopener">CDC’s advice</a> is to go up gradually, and to skip alcohol and hard exercise for the first 48 hours. See a doctor before you go if you have a health condition.</p>
+<p>It has nothing to do with who’s fitter. Agree now that if one of you feels bad, you both stop going up. It’s much easier to say in Lima than on a mountain.</p>
+<h2>What else to agree on</h2>
+<ul><li>Trek, train, or one of each and meet at the top?</li><li>A tent for two with someone you’ve just met, or pay for your own?</li><li>What happens to the deposit if one of you cancels?</li><li>Taxis: book through an app or your hotel. The same government <a href="{GOV}peru/safety-and-security" rel="noopener">warns about fake ones</a>, and says protests can stop the trains.</li></ul>
+<p>Go for a long walk together before you share a tent. If you live far apart, have a video call, and go through the <a href="../travel-buddy-safety/">safety checklist</a>.</p>'''.replace('{GOV}', 'https://www.gov.uk/foreign-travel-advice/'),
+ [('Can you hike the Inca Trail alone?', 'Not independently. You need a permit and a licensed operator. You can join a group on your own, though, and many people do.'),
+  ('How do I find a hiking partner for the Inca Trail?', 'Post your exact dates in a hiking club or on a travel buddy app, agree on one operator, and book on the same day. Permits are in each person’s name and can’t simply be transferred.'),
+  ('How far ahead should I book the Inca Trail?', 'Several months for the dry season, from May to September. Permits for 2027 went on sale in December 2026, and the trail closes in February.')],
+ ('Same week, same operator, same mountain.', 'Find a buddy for Peru'))),
+
+ dict(day='2027-01-05', group='Free tools for planning together',
   next=['group-trip-packing-list', 'split-trip-costs', 'group-trip-itinerary-template', 'vacation-with-another-family'],
   mention={
    'group-trip-packing-list': 'Cooking at the house? The <a href="../group-trip-meal-planner/">group trip meal planner</a> shares out the dinners and the washing up.',
@@ -286,7 +319,7 @@ LATER = [
   ('What are easy meals for a big group on vacation?', 'Things people finish themselves: tacos, baked potatoes, pizza, burgers, or a big pot of chili or curry with rice. They cope with fussy eaters and late arrivals.')],
  ('There’s a spare chair at dinner. Find someone who’d like it.', 'Post your trip free'))),
 
- dict(day='2027-01-05', group='Free tools for planning together',
+ dict(day='2027-01-06', group='Free tools for planning together',
   next=['room-split-calculator', 'split-trip-costs', 'group-trip-agreement', 'group-trip-meal-planner'],
   mention={
    'room-split-calculator': 'Couples and singles in one house? <a href="../split-costs-couples-and-singles/">Compare three fair ways to split it</a>.',
@@ -309,7 +342,7 @@ LATER = [
   ('How do you split an Airbnb with one couple and one single person?', 'By person, each pays a third. By room, the couple pays half between them and the single person pays half. Half and half puts the single person at about 42% and each of the couple at about 29%.')],
  ('Tired of being the odd one out? Meet other people going solo.', 'Find travelers free'))),
 
- dict(day='2027-01-06', group='Free tools for planning together',
+ dict(day='2027-01-07', group='Free tools for planning together',
   next=['friend-canceled-trip', 'group-trip-agreement', 'group-trip-budget-template', 'split-costs-couples-and-singles'],
   mention={
    'organize-a-group-trip': 'Collect before you book. This <a href="../collect-money-for-a-group-trip/">payment schedule and tracker</a> keeps it friendly.',
@@ -333,7 +366,7 @@ LATER = [
   ('How do I ask friends to pay for a trip upfront?', 'Give the full price, the dates and the reason together: “It’s 750 each, 150 by Friday to hold the house. I’ll book once everyone’s deposit is in.”')],
  ('A place opened up? Offer it to someone who wants to go.', 'Post your trip free'))),
 
- dict(day='2027-01-07', group='Trips for your kind of group',
+ dict(day='2027-01-08', group='Trips for your kind of group',
   next=['vacation-with-another-family', 'group-trip-meal-planner', 'find-a-date-that-works-for-everyone', 'collect-money-for-a-group-trip'],
   mention={
    'vacation-with-another-family': 'Bringing three generations? See the <a href="../family-reunion-trip-planner/">family reunion trip planner</a>.',
@@ -358,7 +391,7 @@ LATER = [
   ('How far ahead should you plan a family reunion trip?', 'About a year if people are traveling or you need a large house. The date is the hardest part, so settle that first.')],
  ('For the trips your family won’t come on.', 'Find a travel buddy free'))),
 
- dict(day='2027-01-08', group='Where to go',
+ dict(day='2027-01-09', group='Where to go',
   next=['travel-buddy-for-greece', 'travel-buddy-for-europe', 'travel-buddy-for-portugal', 'find-a-travel-buddy'],
   mention={
    'travel-buddy-for-europe': 'Only want one country, with trains between the famous cities? See <a href="../travel-buddy-for-italy/">finding a travel buddy for Italy</a>.',
@@ -389,7 +422,7 @@ LATER = [
   ('How many days do you need in Italy with a friend?', 'Nine or ten days suits Rome, Florence and Venice at a pace two people can enjoy. With a week, choose two cities.')],
  ('Someone else is looking at the same train times.', 'Find an Italy buddy free'))),
 
- dict(day='2027-01-09', group='Company for one kind of trip',
+ dict(day='2027-01-10', group='Company for one kind of trip',
   next=['festival-buddy', 'find-a-travel-buddy', 'solo-travel-groups-for-women', 'travel-with-strangers'],
   mention={
    'festival-buddy': 'Prefer football to bands? Here’s <a href="../womens-world-cup-2027-travel-buddy/">finding company for the 2027 Women’s World Cup</a>.',
@@ -418,7 +451,7 @@ LATER = [
   ('Can I go to the Women’s World Cup alone?', 'Yes, and supporters’ groups make it easy to meet people. A travel buddy helps most with the cost of rooms and with getting home after night games.')],
  ('Same team, same city, one spare bed.', 'Find a World Cup buddy free'))),
 
- dict(day='2027-01-10', group='Free tools for planning together',
+ dict(day='2027-01-11', group='Free tools for planning together',
   next=['room-split-calculator', 'split-costs-couples-and-singles', 'split-trip-costs', 'group-trip-meal-planner'],
   mention={
    'room-split-calculator': 'If people come and go, use the calculator that <a href="../split-rental-by-nights/">splits a rental by nights stayed</a>.',
@@ -442,7 +475,7 @@ LATER = [
   ('Should someone who stays one night pay the cleaning fee?', 'Usually yes, an equal part, because the place needs the same cleaning. Many groups let a one-night guest off. Decide before the trip.')],
  ('Someone left early? There’s a bed going spare.', 'Post your trip free'))),
 
- dict(day='2027-01-11', group='For the car and the group chat',
+ dict(day='2027-01-12', group='For the car and the group chat',
   next=['travel-bucket-list', 'group-trip-ideas', 'trip-countdown', 'no-one-to-travel-with'],
   mention={
    'travel-bucket-list': 'Can’t choose? Let the <a href="../random-trip-picker/">random trip picker</a> do it.',
