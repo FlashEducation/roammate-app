@@ -54,18 +54,35 @@ GAS = '''
  <div><label for="car">Rental car, if any</label><input id="car" type="number" min="0" step="any" value="0" inputmode="decimal"></div></div>
  <label class="tick"><input type="checkbox" id="back" checked> Drive there and back</label>
  <label class="tick"><input type="checkbox" id="free"> The driver doesn’t pay for gas</label>
+ <label class="tick"><input type="checkbox" id="part"> Someone’s only riding part of the way</label>
+ <div id="riders"></div>
  <div id="out" role="status"></div>
+ <p class="acts"><button type="button" class="btn dark" id="copy">Copy for the group chat</button><span id="said" role="status"></span></p>
 </form>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),v=i=>Math.max(0,+$(i).value||0),f=x=>x.toFixed(2);
 function label(){const k=$('unit').value==='km';$('ldist').textContent=k?'One-way distance, km':'One-way distance, miles';$('leff').textContent=k?'Fuel use, L/100 km':'Fuel economy, MPG';$('lprice').textContent=k?'Fuel price per liter':'Gas price per gallon'}
-function show(){const k=$('unit').value==='km',p=Math.min(20,Math.max(1,Math.floor(+$('people').value)||1)),d=v('dist')*($('back').checked?2:1),e=v('eff'),out=$('out');
- if(!e){out.textContent='Add how much fuel your car uses.';return}
+const who=[];
+function riders(d,k,p){const box=$('riders');if(!$('part').checked||p<2){box.replaceChildren();return}
+ while(who.length<p)who.push({n:who.length?'Person '+(who.length+1):'Driver',a:null,b:null});
+ const key=[p,k,d].join();if(box.dataset.key===key&&box.children.length)return;box.dataset.key=key;
+ const u=k?'km':'mile';box.replaceChildren(el('p',{textContent:`The whole drive is ${Math.round(d)} ${k?'km':'miles'}. Say where each person got in and got out. The driver’s in the car all the way.`}),...who.slice(0,p).map((w,i)=>{const r=el('div',{className:'xt'});
+ const box2=(t,val,set,num)=>{const l=el('label',{textContent:t}),q=el('input',{value:val});if(!num)l.style.flex='1.35';else Object.assign(q,{type:'number',min:0,step:'any',inputMode:'decimal'});q.oninput=()=>set(q.value);l.append(q);return l};
+ r.append(box2(i?'Name':'Driver',w.n,v=>w.n=v));if(i)r.append(box2('In at '+u,w.a??0,v=>w.a=v===''?null:+v,1),box2('Out at '+u,w.b??Math.round(d),v=>w.b=v===''?null:+v,1));return r}))}
+function legs(d,p,fuel,other,free){const on=who.slice(0,p).map((w,i)=>{const a=i?Math.min(d,Math.max(0,w.a??0)):0,b=i&&w.b!=null&&w.b<Math.round(d)?Math.min(d,Math.max(0,w.b)):d;return [Math.min(a,b),Math.max(a,b)]}),owe=on.map(()=>other/p),cut=[...new Set([0,d,...on.flat()])].sort((x,y)=>x-y);
+ for(let j=1;j<cut.length;j++){const a=cut[j-1],b=cut[j],here=on.map((_,i)=>i).filter(i=>on[i][0]<=a&&on[i][1]>=b),pay=free&&here.length>1?here.filter(i=>i):here;pay.forEach(i=>owe[i]+=fuel*(b-a)/d/pay.length)}return owe}
+let said='';
+const text=()=>said+'\\nWorked out at https://roamsquad.app/road-trip-gas-split-calculator/';
+const copy=async()=>{const t=text();try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren('Copy this: ',a);a.select()}};
+function show(){$('said').textContent='';const k=$('unit').value==='km',p=Math.min(20,Math.max(1,Math.floor(+$('people').value)||1)),d=v('dist')*($('back').checked?2:1),e=v('eff'),out=$('out');
+ riders(d,k,p);$('copy').disabled=!e;if(!e){out.textContent='Add how much fuel your car uses.';return}
  const used=k?d*e/100:d/e,fuel=used*v('price'),other=v('tolls')+v('car'),free=$('free').checked&&p>1,rider=(free?fuel/(p-1):fuel/p)+other/p,driver=(free?0:fuel/p)+other/p;
- out.replaceChildren(el('strong',{textContent:free?`Each passenger pays ${f(rider)}, the driver pays ${f(driver)}`:`Each person pays ${f(rider)}`}),el('p',{textContent:`${Math.round(d).toLocaleString('en-US')} ${k?'km':'miles'}, about ${used.toFixed(1)} ${k?'liters':'gallons'}. Gas ${f(fuel)}, everything ${f(fuel+other)}.`}))}
+ const sum=`${Math.round(d).toLocaleString('en-US')} ${k?'km':'miles'}, about ${used.toFixed(1)} ${k?'liters':'gallons'}. Gas ${f(fuel)}, everything ${f(fuel+other)}.`;
+ if($('part').checked&&p>1&&d){const o=legs(d,p,fuel,other,free);said='Who owes what for the drive:\\n'+o.map((x,i)=>'• '+(who[i].n||'Person '+(i+1))+': '+f(x)).join('\\n')+'\\n'+sum;out.replaceChildren(...o.map((x,i)=>{const q=el('p');q.append(el('strong',{textContent:(who[i].n||'Person '+(i+1))+': '}),f(x));return q}),el('p',{textContent:sum}));return}
+ const head=free?`Each passenger pays ${f(rider)}, the driver pays ${f(driver)}`:`Each person pays ${f(rider)}`;said='The drive: '+head+'.\\n'+sum;out.replaceChildren(el('strong',{textContent:head}),el('p',{textContent:sum}))}
 $('unit').onchange=()=>{const k=$('unit').value==='km';$('dist').value=k?560:350;$('eff').value=k?7.5:28;$('price').value=k?1.7:3.5;label();show()};
-$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();label();show();
+$('copy').onclick=copy;$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();label();show();
 }
 </script>'''
 
@@ -121,7 +138,7 @@ SHAREABLE = [
  'canal', '''
 <p class="lead">Put in the drive and the car, and get what each person owes. It works in miles or kilometers. The prices are only examples, so use what your pump says.</p>''' + GAS + '''
 <h2>How to split gas fairly</h2>
-<ul><li><strong>Rental car.</strong> Split everything evenly: car, gas, tolls, parking. Nobody’s car is wearing out.</li><li><strong>Someone’s own car.</strong> Many groups let the driver off the gas, because tires, servicing and the driving aren’t free. Tick the box above to see it.</li><li><strong>Someone joins halfway.</strong> Work out the two legs separately, with the people who were in the car for each.</li></ul>
+<ul><li><strong>Rental car.</strong> Split everything evenly: car, gas, tolls, parking. Nobody’s car is wearing out.</li><li><strong>Someone’s own car.</strong> Many groups let the driver off the gas, because tires, servicing and the driving aren’t free. Tick the box above to see it.</li><li><strong>Someone joins halfway.</strong> Tick “part of the way” and say where each person got in and out. Every mile is shared by whoever was in the car for it.</li></ul>
 <h2>The sum, if you want to do it yourself</h2>
 <p>In miles: distance divided by MPG, times the price per gallon, divided by the number of people. In kilometers: distance times L/100 km, divided by 100, times the price per liter, divided by the number of people.</p>
 <h2>Leave some room</h2>
@@ -129,6 +146,7 @@ SHAREABLE = [
 <h2>Is it cheaper than the train?</h2>
 <p>For one person, often not. With three or four, usually. An empty seat is the most expensive thing in the car, so if you’re two, think about <a href="../organize-a-group-trip/">finding two more</a>. For everything else on the trip, use the <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
  [('Should the driver pay for gas?', 'It’s up to the group. In a rental, splitting evenly is simplest. If it’s the driver’s own car, many groups cover the driver’s share of gas to make up for wear and the driving.'),
+  ('How do you split gas when someone rides only part of the way?', 'Share each stretch between the people who were in the car for it. If three people share the first 100 miles and two share the next 100, the third person pays a third of the first stretch and nothing for the second. The calculator does this for you.'),
   ('How do I work out gas cost per person?', 'Divide the distance by your MPG, multiply by the price of a gallon, then divide by the number of people paying.')],
  ('Got a spare seat? Fill it and everyone pays less.', 'Post your road trip free')),
 

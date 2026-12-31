@@ -185,7 +185,7 @@ GROUPS = [
 ]
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 # Tools other websites may show on their own pages, and how tall each needs to be.
-EMBED = {'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 680, 'group-trip-budget-template': 980, 'road-trip-gas-split-calculator': 750, 'room-split-calculator': 890, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900}
+EMBED = {'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 680, 'group-trip-budget-template': 980, 'road-trip-gas-split-calculator': 960, 'room-split-calculator': 1090, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900}
 BY_SLUG = {p[0]: p for p in PAGES}
 
 # When each guide was first published and last really changed, kept in dates.json.

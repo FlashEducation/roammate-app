@@ -30,25 +30,33 @@ $('go').onchange=show;$('tool').onsubmit=e=>e.preventDefault();show();
 
 ROOMS = '''
 <form class="tool" id="tool" aria-label="Room split calculator">
- <div class="pair"><div><label for="total">Total price of the stay</label><input id="total" type="number" min="0" step="any" value="1200" inputmode="decimal"></div><div><label for="way">How to split</label><select id="way"><option value="person">By person and bed</option><option value="room">By room</option></select></div></div>
+ <div class="pair"><div><label for="total">Total price</label><input id="total" type="number" min="0" step="any" value="1200" inputmode="decimal"></div><div><label for="way">How to split</label><select id="way"><option value="person">By person</option><option value="room">By room</option></select></div></div>
+ <label class="tick"><input type="checkbox" id="kids"> Kids are coming (they count as half)</label>
+ <label class="tick"><input type="checkbox" id="part"> Someone’s staying fewer nights</label>
  <div id="rows"></div>
  <p class="acts"><button type="button" class="btn dark" id="more">Add a room</button></p>
  <div id="out" role="status"></div>
+ <p class="acts"><button type="button" class="btn dark" id="copy">Copy for the group chat</button><span id="said" role="status"></span></p>
 </form>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);
 const KIND=[['Best room',1.25],['Normal room',1],['Small room',.8],['Sofa bed or bunk',.6]];
-const rooms=[{n:'Balcony room',p:2,k:0},{n:'Back bedroom',p:2,k:1},{n:'Living room',p:1,k:3}];
+const rooms=[{n:'Balcony room',p:2,k:0,c:0,t:3},{n:'Back bedroom',p:2,k:1,c:0,t:3},{n:'Living room',p:1,k:3,c:0,t:3}];
 function rows(){$('rows').replaceChildren(...rooms.map((r,i)=>{const d=el('div',{className:'cost'});
  const n=el('input',{value:r.n,ariaLabel:'Room name'});n.oninput=()=>{r.n=n.value;show()};
  const k=el('select',{ariaLabel:'Kind of room, '+r.n});KIND.forEach(([t],j)=>k.append(el('option',{textContent:t,value:j,selected:j===r.k})));k.onchange=()=>{r.k=+k.value;show()};
- const p=el('input',{type:'number',min:1,max:12,value:r.p,inputMode:'numeric',ariaLabel:'People in '+r.n});p.oninput=()=>{r.p=Math.min(12,Math.max(1,Math.floor(+p.value)||1));show()};
- const x=el('button',{type:'button',className:'del',textContent:'Remove'});x.onclick=()=>{rooms.splice(i,1);rows()};d.append(n,k,p,x);return d}));show()}
-function show(){const t=Math.max(0,+$('total').value||0),person=$('way').value==='person',w=r=>KIND[r.k][1]*(person?r.p:1),all=rooms.reduce((a,r)=>a+w(r),0),out=$('out');
+ const x=el('button',{type:'button',className:'del',textContent:'Remove'});x.onclick=()=>{rooms.splice(i,1);rows()};d.style.gridTemplateColumns='1.2fr 1fr';d.append(n,k);
+ const extra=(t,key,min,max)=>{const l=el('label',{textContent:t}),q=el('input',{type:'number',min,max,value:r[key],inputMode:'numeric'});q.oninput=()=>{r[key]=Math.min(max,Math.max(min,Math.floor(+q.value)||min));show()};l.append(q);return l};
+ const kids=$('kids').checked,m=el('div',{className:'xt'});m.append(extra(kids?'Adults':'People','p',1,12));if(kids)m.append(extra('Kids','c',0,8));if($('part').checked)m.append(extra('Nights','t',1,60));m.append(x);d.append(m);return d}));show()}
+const lines=()=>{const t=Math.max(0,+$('total').value||0),person=$('way').value==='person',c=r=>$('kids').checked?r.c:0,heads=r=>r.p+c(r)/2,w=r=>KIND[r.k][1]*(person?heads(r):1)*($('part').checked?r.t:1),all=rooms.reduce((a,r)=>a+w(r),0);
+ return rooms.map(r=>{const m=t*w(r)/all,a=m/heads(r),kid=c(r),many=r.p+kid>1;return [(r.n||'Room')+': ',a.toFixed(2)+(kid?' per adult, '+(a/2).toFixed(2)+' per child':r.p>1?' each':'')+(many?' ('+m.toFixed(2)+' for the room)':'')]})};
+const text=()=>'Who pays what for the house:\\n'+lines().map(l=>'• '+l.join('')).join('\\n')+'\\nWorked out at https://roamsquad.app/room-split-calculator/';
+const copy=async()=>{const t=text();try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren('Copy this: ',a);a.select()}};
+function show(){const out=$('out');$('said').textContent='';$('copy').disabled=!rooms.length;
  if(!rooms.length){out.textContent='Add a room to start.';return}
- out.replaceChildren(...rooms.map(r=>{const c=t*w(r)/all,q=el('p');q.append(el('strong',{textContent:(r.n||'Room')+': '}),(c/r.p).toFixed(2)+(r.p>1?' each ('+c.toFixed(2)+' for the room)':''));return q}))}
-$('total').oninput=$('way').onchange=show;$('more').onclick=()=>{rooms.push({n:'Room '+(rooms.length+1),p:2,k:1});rows()};$('tool').onsubmit=e=>e.preventDefault();rows();
+ out.replaceChildren(...lines().map(([a,b])=>{const q=el('p');q.append(el('strong',{textContent:a}),b);return q}))}
+$('total').oninput=$('way').onchange=show;$('kids').onchange=$('part').onchange=rows;$('copy').onclick=copy;$('more').onclick=()=>{rooms.push({n:'Room '+(rooms.length+1),p:2,k:1,c:0,t:3});rows()};$('tool').onsubmit=e=>e.preventDefault();rows();
 }
 </script>'''
 
@@ -74,7 +82,7 @@ f.onchange=link;f.onsubmit=async e=>{e.preventDefault();try{await navigator.clip
 PLANNING = [
 ('travel-buddy-apps', 'Travel Buddy Apps Compared: Which One Fits Your Trip?', 'Travel buddy apps compared',
  'Eight places to find company, what each is for, and how to choose. We make one of them.',
- 'An honest comparison of travel buddy apps and sites, including GAFFL, JoinMyTrip, Tourlina, NomadHer, Fairytrail and RoamMate: who each is for and how it works.',
+ 'An honest comparison of travel buddy apps and sites, including GAFFL, TripBFF, Going Solo, Tourlina, NomadHer and RoamMate: who each is for and how it works.',
  'sunset', '''
 <p class="lead">We make RoamMate, so we’re not neutral. We’ve put what each service says about itself, linked to it, and told you when another one is the better choice. Checked on their own websites in December 2026.</p>
 <h2>The short version</h2>
@@ -84,6 +92,9 @@ PLANNING = [
 <h3><a href="https://tourlina.com/" rel="noopener">Tourlina</a></h3><p>Enter a country and dates, then swipe. It began as a women-only app and says it has been open to men since 2024. It says its team checks every new user. Free to find a companion, with a paid upgrade.</p>
 <h3><a href="https://nomadher.com/" rel="noopener">NomadHer</a></h3><p>Women only, with a camera check before anyone can send a message. It has travel buddy posts, meetups and paid experiences led by local women.</p>
 <h3><a href="https://www.fairytrail.app/" rel="noopener">Fairytrail</a></h3><p>A friend-making app for solo travelers and nomads, with a buddy finder and a meetup map. Free to start.</p>
+<h3><a href="https://tripbff.com/" rel="noopener">TripBFF</a></h3><p>For solo travelers looking for friends. You add your interests and a wishlist of places, and it suggests people. There are groups, trip plans and nearby travelers too. Free, with paid subscriptions, and rated 18+.</p>
+<h3><a href="https://goingsolo.app/" rel="noopener">Going Solo</a></h3><p>Location groups, a feed and shared trip plans, with buddy matching as a paid extra. It added identity checks in 2026. Rated 18+.</p>
+<h3><a href="http://wesolo.com/" rel="noopener">We Solo</a></h3><p>Conversations by destination, plus trips you can invite people to. Its verified badge comes with paid membership, so a missing badge may only mean someone hasn’t paid. Rated 13+, so check ages.</p>
 <h3><a href="../">RoamMate</a> (ours)</h3><p>Swipe on solo travelers and on open group trips. A trip has to like you back before you’re in, and nobody can message you until you’ve both said yes. Each trip has a group chat and shared costs. It’s free in the browser, with an optional paid plan. The weak spot: it’s new, so you may not find your destination yet, and there are no background checks.</p>
 <h2>Services for joining a group</h2>
 <h3><a href="https://www.joinmytrip.com/" rel="noopener">JoinMyTrip</a></h3><p>Small group trips led by “TripLeaders”, priced per trip. More choice than one tour company, and more structure than finding a stranger yourself.</p>
@@ -117,14 +128,16 @@ PLANNING = [
  'lake', '''
 <p class="lead">Two people get the balcony, one gets the sofa next to the fridge, and somebody suggests splitting it evenly. Put the rooms in here instead.</p>''' + ROOMS + '''
 <h2>By person or by room?</h2>
-<ul><li><strong>By person and bed</strong> suits a house you all share. Everyone pays for the kitchen, pool and living room, and pays a bit more or less for where they sleep.</li><li><strong>By room</strong> suits a hotel. A person alone in a double pays for the whole room, as they would at the front desk.</li></ul>
+<ul><li><strong>By person</strong> suits a house you all share. Everyone pays for the kitchen, pool and living room, and pays a bit more or less for where they sleep.</li><li><strong>By room</strong> suits a hotel. A person alone in a double pays for the whole room, as they would at the front desk.</li></ul>
 <h2>How the sum works</h2>
-<p>A normal room counts as 1. The best room counts as 1.25, a small one 0.8 and a sofa bed 0.6. We multiply by the number of people if you split by person, then share out the total in those proportions. The weights are our suggestion, so talk about it if they don’t fit your house.</p>
+<p>A normal room counts as 1. The best room counts as 1.25, a small one 0.8 and a sofa bed 0.6. We multiply by the number of people if you split by person, then share out the total in those proportions. A child counts as half a person. If someone leaves early, we also multiply by the nights they stay. The weights are our suggestion, so talk about it if they don’t fit your house.</p>
 <h2>A couple in one room, a friend alone in another</h2>
 <p>This is the one that causes arguments. If you split by room, the friend pays double what each half of the couple does. If you split by person, the couple pays more for one bed. For a shared house, by person is usually kinder. For hotel rooms, by room is usually fairer. Pick before you see the prices.</p>
 <h2>Settle it before you arrive</h2>
 <p>Choose rooms and prices when you book, not in the hallway with your bags. If two people want the best room, let them bid for it. The extra comes off everyone else’s share. For the rest of the trip, use the <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
  [('Should couples pay more for a shared vacation rental?', 'Each person using the house usually pays a share, so a couple pays two shares and may pay a little less each for sharing a bed. Agree on it before you book.'),
+  ('How do you split a vacation rental with kids?', 'A common way is to count each child as half an adult, so a family of four counts as three. Babies in a travel crib often go free. Agree on the ages first, because a 16-year-old eats and showers like an adult.'),
+  ('What if someone stays fewer nights?', 'Charge by the night: multiply each person’s share by the nights they stay. The people staying longer pay a bit more. If you only took the bigger house because of them, ask for a full share instead.'),
   ('How do you split a vacation rental with different rooms?', 'Rate each room, for example 1.25 for the best and 0.6 for a sofa bed, multiply by the people in it, and divide the total in those proportions. The calculator on this page does that.')],
  ('One more person makes every room cheaper.', 'Post your trip free')),
 
