@@ -425,6 +425,13 @@ newest = sorted(reversed(PAGES), key=lambda p: seen[p[0]]['published'], reverse=
 
 print(len(PAGES), 'guides written')
 
+# The list AI assistants read: every guide in its group, with what it does.
+llms = DOCS / 'llms.txt'
+s = llms.read_text()
+top, end = s.index('## Pages'), s.index('- Privacy Policy:')
+lists = ''.join(f'### {h}\n\n' + ''.join(f'- [{BY_SLUG[x][2]}]({SITE}{x}/): {BY_SLUG[x][4]}\n' for x in g) + '\n' for h, g in GROUPS)
+llms.write_text(s[:top] + f'## Pages\n\nThe tools on these pages are free and need no account.\n\n- [Home]({SITE})\n- [All travel guides]({SITE}guides/)\n- [About RoamMate]({SITE}about/): who makes it and how the guides are checked\n\n{lists}### Legal\n\n' + s[end:])
+
 # What a wrong address shows: the same list of guides, kept out of search results.
 missing = (DOCS / 'guides' / 'index.html').read_text()
 missing = re.sub(r'<script type="application/ld\+json">.*?</script>|<link rel="canonical"[^>]*>|<meta property="og:[^>]*>|<meta name="(?:twitter|description)[^>]*>', '', missing, flags=re.S)

@@ -19,72 +19,98 @@ RoamMate+ is the paid upgrade. It adds unlimited likes, swipe rewind, and seeing
 
 ## Pages
 
-- Landing page: https://roamsquad.app/
-- How to find a travel buddy: https://roamsquad.app/find-a-travel-buddy/
-- Group trips for solo travelers: https://roamsquad.app/group-trips-for-solo-travelers/
-- How to organize a group trip: https://roamsquad.app/organize-a-group-trip/
-- Trip cost splitter (free tool): https://roamsquad.app/split-trip-costs/
-- Travel buddy safety checklist: https://roamsquad.app/travel-buddy-safety/
-- All travel guides: https://roamsquad.app/guides/
-- Group trip itinerary template: https://roamsquad.app/group-trip-itinerary-template/
-- Group trip budget template: https://roamsquad.app/group-trip-budget-template/
-- Group trip packing list: https://roamsquad.app/group-trip-packing-list/
-- Group trips in your 30s and 40s: https://roamsquad.app/group-trips-in-your-30s-and-40s/
-- Solo travel groups for women: https://roamsquad.app/solo-travel-groups-for-women/
-- Traveling with strangers: https://roamsquad.app/travel-with-strangers/
-- How to make friends while traveling: https://roamsquad.app/make-friends-while-traveling/
-- Find a travel buddy for Japan: https://roamsquad.app/travel-buddy-for-japan/
-- Find a travel buddy for Thailand: https://roamsquad.app/travel-buddy-for-thailand/
-- Find a travel buddy for Portugal: https://roamsquad.app/travel-buddy-for-portugal/
-- Travel compatibility quiz: https://roamsquad.app/travel-compatibility-quiz/
-- Road trip gas split calculator: https://roamsquad.app/road-trip-gas-split-calculator/
-- Group trip names: https://roamsquad.app/group-trip-names/
-- No one to travel with?: https://roamsquad.app/no-one-to-travel-with/
-- Travel buddy apps compared: https://roamsquad.app/travel-buddy-apps/
-- Trip planning checklist: https://roamsquad.app/trip-planning-checklist/
-- Room split calculator: https://roamsquad.app/room-split-calculator/
-- Group trip survey questions: https://roamsquad.app/group-trip-survey-questions/
-- How to travel with friends: https://roamsquad.app/how-to-travel-with-friends/
-- Your friend canceled the trip: https://roamsquad.app/friend-canceled-trip/
-- Your first solo trip: https://roamsquad.app/first-solo-trip/
-- Find a travel buddy for Vietnam: https://roamsquad.app/travel-buddy-for-vietnam/
-- Find a travel buddy for Bali: https://roamsquad.app/travel-buddy-for-bali/
-- Find a travel buddy for Iceland: https://roamsquad.app/travel-buddy-for-iceland/
-- Trip countdown: https://roamsquad.app/trip-countdown/
-- Road trip questions: https://roamsquad.app/road-trip-questions/
-- Would you rather: travel edition: https://roamsquad.app/would-you-rather-travel-questions/
-- Group trip ideas: https://roamsquad.app/group-trip-ideas/
-- The single supplement: https://roamsquad.app/single-supplement/
-- Solo travel over 50: https://roamsquad.app/solo-travel-over-50/
-- How to find a hiking buddy: https://roamsquad.app/find-a-hiking-buddy/
-- How to plan a ski trip with friends: https://roamsquad.app/ski-trip-with-friends/
-- Find a travel buddy for Europe: https://roamsquad.app/travel-buddy-for-europe/
-- Travel captions for your photos: https://roamsquad.app/travel-captions/
-- Road trip games: https://roamsquad.app/road-trip-games/
-- Travel bucket list: https://roamsquad.app/travel-bucket-list/
-- Which friend are you on a group trip?: https://roamsquad.app/group-trip-role-quiz/
-- Group trip agreement: https://roamsquad.app/group-trip-agreement/
-- Find a festival buddy: https://roamsquad.app/festival-buddy/
-- How to find a cruise buddy: https://roamsquad.app/cruise-buddy/
-- How to find a dive buddy: https://roamsquad.app/find-a-dive-buddy/
-- Find a road trip buddy: https://roamsquad.app/road-trip-buddy/
-- Hostel etiquette: https://roamsquad.app/hostel-etiquette/
-- Solo travel packing list: https://roamsquad.app/solo-travel-packing-list/
-- Flying alone for the first time: https://roamsquad.app/flying-alone-first-time/
-- Solo spring break: https://roamsquad.app/solo-spring-break/
-- Find a date that works for everyone: https://roamsquad.app/find-a-date-that-works-for-everyone/
-- Girls trip ideas: https://roamsquad.app/girls-trip-ideas/
-- Guys trip ideas: https://roamsquad.app/guys-trip-ideas/
-- Birthday trip ideas: https://roamsquad.app/birthday-trip-ideas/
-- Planning a bachelorette trip: https://roamsquad.app/bachelorette-trip-planning/
-- Going on vacation with another family: https://roamsquad.app/vacation-with-another-family/
-- Solo travel tips: https://roamsquad.app/solo-travel-tips/
-- Find a backpacking buddy: https://roamsquad.app/find-a-backpacking-buddy/
-- About RoamMate: https://roamsquad.app/about/
-- Find a travel buddy for Greece: https://roamsquad.app/travel-buddy-for-greece/
-- Find a travel buddy for New Zealand: https://roamsquad.app/travel-buddy-for-new-zealand/
-- Find a travel buddy for Costa Rica: https://roamsquad.app/travel-buddy-for-costa-rica/
-- Find a travel buddy for Morocco: https://roamsquad.app/travel-buddy-for-morocco/
+The tools on these pages are free and need no account.
+
+- [Home](https://roamsquad.app/)
+- [All travel guides](https://roamsquad.app/guides/)
+- [About RoamMate](https://roamsquad.app/about/): who makes it and how the guides are checked
+
+### Find people to travel with
+
+- [How to find a travel buddy](https://roamsquad.app/find-a-travel-buddy/): Need someone to travel with? Where to find a travel buddy, what to write, the questions to ask before you book, and how to try a short trip first.
+- [No one to travel with?](https://roamsquad.app/no-one-to-travel-with/): No one to travel with? Why it’s so common, five ways to go anyway, how to ask people so they answer, and how to find company without a big tour.
+- [Travel buddy apps compared](https://roamsquad.app/travel-buddy-apps/): An honest comparison of travel buddy apps and sites, including GAFFL, TripBFF, Going Solo, Tourlina, NomadHer and RoamMate: who each is for and how it works.
+- [Travel compatibility quiz](https://roamsquad.app/travel-compatibility-quiz/): A free travel compatibility quiz. Answer eight questions, send your link to a friend or travel buddy, and see your match and what to talk about first.
+- [Group trips for solo travelers](https://roamsquad.app/group-trips-for-solo-travelers/): Going solo but don’t want to go alone? Compare organized tours with traveler-led group trips, and see what to check before you join a group.
+- [Traveling with strangers](https://roamsquad.app/travel-with-strangers/): Thinking about traveling with strangers? What the first day is like, questions to ask on a first group call, and simple rules that keep a new group happy.
+- [Traveling with someone you met online](https://roamsquad.app/travel-buddy-safety/): Is it safe to travel with someone you met online? A checklist for before you meet and on the trip, warning signs, and a note to leave with someone at home.
+- [Group trips in your 30s and 40s](https://roamsquad.app/group-trips-in-your-30s-and-40s/): Want a group trip in your 30s or 40s without the party hostel? How to choose a tour or a small group, what to ask, and how to start your own.
+- [Solo travel groups for women](https://roamsquad.app/solo-travel-groups-for-women/): Solo travel groups for women: companies with women-only trips, an email to copy with what to ask before booking, and how to keep your own way out.
+- [Solo travel over 50](https://roamsquad.app/solo-travel-over-50/): Solo travel over 50, 60 and beyond: how to choose a group that fits your pace, avoid the single supplement, sort insurance and plan an easy first trip.
+
+### Trips for your kind of group
+
+- [Girls trip ideas](https://roamsquad.app/girls-trip-ideas/): Where to go on a girls trip: 12 places by mood, from Nashville to Sedona, plus cheap weekend ideas. Tick your favorites and send the group a vote.
+- [Guys trip ideas](https://roamsquad.app/guys-trip-ideas/): Guys trip ideas beyond the same old bar: ten places from Moab to Kansas City, twelve things to do, and how to get everyone to vote, commit and pay.
+- [Birthday trip ideas](https://roamsquad.app/birthday-trip-ideas/): Birthday trip ideas for a 30th, 40th, 50th or a trip alone: eleven places to vote on, ideas by group size and season, and who pays for the birthday person.
+- [Planning a bachelorette trip](https://roamsquad.app/bachelorette-trip-planning/): Who pays for a bachelorette trip? Work out what each guest pays with the bride’s share included or not, then use the timeline and copy the message.
+- [Going on vacation with another family](https://roamsquad.app/vacation-with-another-family/): How to go on vacation with another family and stay friends: splitting the house and food fairly, bedtimes and rules, time apart, and childcare swaps.
+
+### Company for one kind of trip
+
+- [Find a road trip buddy](https://roamsquad.app/road-trip-buddy/): How to find a road trip buddy or partner: where to look, what to ask before you share a car, how to split costs, and how to try a short drive first.
+- [How to find a hiking buddy](https://roamsquad.app/find-a-hiking-buddy/): How to find a hiking buddy: where to look, five questions that tell you if your pace matches, a safe first hike, and what to share before a longer trail.
+- [Find a backpacking buddy](https://roamsquad.app/find-a-backpacking-buddy/): How to find a backpacking buddy for a leg, a trek or a longer trip: where to look, what to ask, how to handle money, and how to part ways without a fight.
+- [Find a festival buddy](https://roamsquad.app/festival-buddy/): No one to go to a festival or concert with? Where to find a festival buddy, how to meet safely, what to agree on, and how to share a tent and the drive.
+- [How to find a cruise buddy](https://roamsquad.app/cruise-buddy/): How to find a cruise buddy. See what sharing a cabin saves compared with sailing solo, where to look, what to ask first, and what happens if one cancels.
+- [How to find a dive buddy](https://roamsquad.app/find-a-dive-buddy/): How to find a dive buddy: clubs, dive centers and trips for solo divers, what to ask someone new, and what to agree on before you get in the water.
+- [How to plan a ski trip with friends](https://roamsquad.app/ski-trip-with-friends/): What does a group ski trip cost per person? Work it out for beginners, renters and non-skiers, then plan the resort, rooms and lessons with friends.
+
+### Free tools for planning together
+
+- [Find a date that works for everyone](https://roamsquad.app/find-a-date-that-works-for-everyone/): Free tool to find a date that works for everyone. Add a few weekends, send the link, and see which one most people can make. No sign-up or email needed.
+- [Group trip itinerary template](https://roamsquad.app/group-trip-itinerary-template/): A free group trip itinerary template. Fill in your days online, then download it for Google Sheets or Excel, or print it. No sign-up needed.
+- [Group trip budget template](https://roamsquad.app/group-trip-budget-template/): A free group trip budget template and calculator. Enter shared and personal costs, see the price per person, and download it for Google Sheets or Excel.
+- [Split trip costs without the awkward part](https://roamsquad.app/split-trip-costs/): Free trip cost splitter. Add who paid for what and see exactly who owes whom, with simple rules for splitting group travel costs fairly. No sign-up needed.
+- [Room split calculator](https://roamsquad.app/room-split-calculator/): Split the cost of a vacation rental or hotel fairly. Add your rooms, who’s in each and how good they are, and see what each person should pay.
+- [Road trip gas split calculator](https://roamsquad.app/road-trip-gas-split-calculator/): Split gas on a road trip. Enter distance, MPG or L/100 km, gas price, tolls and people, and see what each person pays, with or without the driver.
+- [Trip planning checklist](https://roamsquad.app/trip-planning-checklist/): A free trip planning checklist with dates. Enter the day you leave, see what to do and when, tick it off, print it or add it to your calendar.
+- [Group trip packing list](https://roamsquad.app/group-trip-packing-list/): A printable group trip packing list, split into what the whole group shares, what each person brings, and what to save on your phone before you go.
+- [Group trip survey questions](https://roamsquad.app/group-trip-survey-questions/): A free group trip survey. Tick from 16 questions about dates, budget, rooms and pace, share the form with a link, and friends answer without an account.
+- [Group trip agreement](https://roamsquad.app/group-trip-agreement/): A free group trip agreement template. Fill in budget, bills, dropping out and time apart, then send seven clear, friendly rules to your group chat.
+- [Trip countdown](https://roamsquad.app/trip-countdown/): A free trip countdown. Enter where you’re going and when, see how many days are left, and send the live countdown to your whole group. No app needed.
+
+### For the car and the group chat
+
+- [Which friend are you on a group trip?](https://roamsquad.app/group-trip-role-quiz/): Which friend are you on a group trip? Answer six quick questions to find out if you’re the Organizer, the Peacemaker, the Snack Scout or the Late One.
+- [Road trip questions](https://roamsquad.app/road-trip-questions/): 36 road trip questions for friends, couples and people who’ve just met: easy, funny and deeper ones. Deal them one at a time or read the whole list.
+- [Road trip games](https://roamsquad.app/road-trip-games/): Twelve road trip games for adults, couples and families that need no equipment, plus a free road trip bingo card you can play on your phone or print.
+- [Would you rather: travel edition](https://roamsquad.app/would-you-rather-travel-questions/): 23 would you rather travel questions about places, journeys, food and the people you go with. Deal one at a time, send one to a friend, or read them all.
+- [Group trip names](https://roamsquad.app/group-trip-names/): Funny group trip names for your travel group chat: beach, road trip, cruise, family, birthday, girls’ and guys’ trips, plus a generator that uses your destination.
+- [Travel captions for your photos](https://roamsquad.app/travel-captions/): 44 original travel captions for Instagram: trips with friends, weekends away, solo travel, beaches, mountains and road trips. Tap for one, or see the list.
+- [Group trip ideas](https://roamsquad.app/group-trip-ideas/): Group trip ideas for friends and adults that you can sort by budget, length and mood, then send your favorites to the group chat as a vote.
+- [Travel bucket list](https://roamsquad.app/travel-bucket-list/): Make a travel bucket list for free. Add your own ideas or pick from ours, tick them off, copy or print it. Saved in your browser, with no account needed.
+
+### Going solo, going together
+
+- [Your first solo trip](https://roamsquad.app/first-solo-trip/): Where to go on your first solo trip: 12 easy places from the US, with a picker, what to do on the first evening, what to book and simple safety habits.
+- [How to make friends while traveling](https://roamsquad.app/make-friends-while-traveling/): How to make friends while traveling alone: the places that make it easy, 30 things to say first, and how to turn a chat into a day out together.
+- [How to organize a group trip](https://roamsquad.app/organize-a-group-trip/): Have a trip and spare spots? A step-by-step plan for organizing a group trip: setting dates, finding people to join, choosing who comes and handling money.
+- [How to travel with friends](https://roamsquad.app/how-to-travel-with-friends/): How to travel with friends and stay friends, plus messages to copy: when they owe you money, are always late, cost too much or aren’t invited.
+- [Your friend canceled the trip](https://roamsquad.app/friend-canceled-trip/): Friend canceled or backed out of a trip? Work out their fair share, copy a kind message about the money, and decide whether to go alone or fill the seat.
+- [The single supplement](https://roamsquad.app/single-supplement/): What is a single supplement? Work out what it really costs you per night, then try six ways to avoid it on tours and cruises when you travel alone.
+- [Flying alone for the first time](https://roamsquad.app/flying-alone-first-time/): Flying alone for the first time? Work out when to leave home, then see what happens at the airport step by step, what ID to bring, and tips for nerves.
+- [Solo travel packing list](https://roamsquad.app/solo-travel-packing-list/): A printable solo travel packing list: the backups you need when nobody else has a spare, what to carry, what to leave behind, and what to save on your phone.
+- [Solo travel tips](https://roamsquad.app/solo-travel-tips/): Twenty practical solo travel tips for beginners and introverts: easier first days, eating alone, meeting people on your own terms, staying safe and saving money.
+- [Hostel etiquette](https://roamsquad.app/hostel-etiquette/): Hostel etiquette for first-timers: fifteen dorm rules on lights, alarms, snoring, showers and kitchens, plus how to deal with someone who breaks them.
+- [Solo spring break](https://roamsquad.app/solo-spring-break/): Solo spring break trip ideas for adults 18 and over: seven trips that work well for one, how to keep it cheap, stay safe, and find people to join.
+
+### Where to go
+
+- [Find a travel buddy for Europe](https://roamsquad.app/travel-buddy-for-europe/): Looking for a travel buddy for Europe? Three routes that are easy to share, rail pass or single tickets, the 90-day rule, and what to agree on first.
+- [Find a travel buddy for Japan](https://roamsquad.app/travel-buddy-for-japan/): Looking for a travel buddy for Japan? What to agree on first, a simple first route, train and luggage tips, and how to share a trip there well.
+- [Find a travel buddy for Thailand](https://roamsquad.app/travel-buddy-for-thailand/): Looking for a travel buddy for Thailand? Which coast suits your dates, what to agree on, a two-week route, the arrival card, and staying safe.
+- [Find a travel buddy for Vietnam](https://roamsquad.app/travel-buddy-for-vietnam/): Looking for a travel buddy for Vietnam? Which region suits your month, a two-week route that’s easy to join, motorbike rules, and what to agree on.
+- [Find a travel buddy for Bali](https://roamsquad.app/travel-buddy-for-bali/): Looking for a travel buddy for Bali? Which area suits you both, when to go, visa and tourist levy basics, and what to agree on before sharing a villa.
+- [Find a travel buddy for Portugal](https://roamsquad.app/travel-buddy-for-portugal/): Looking for a travel buddy for Portugal? An easy eight-day route from Lisbon to the Algarve, train or rental car, and what to agree on first.
+- [Find a travel buddy for Iceland](https://roamsquad.app/travel-buddy-for-iceland/): Looking for a travel buddy for Iceland? Why sharing a car matters so much there, a one-week plan, winter or summer, and what to agree on first.
+- [Find a travel buddy for Greece](https://roamsquad.app/travel-buddy-for-greece/): How to find a travel buddy for Greece: which islands suit which people, how many to fit in, when to go, scooters and quad bikes, and what to settle first.
+- [Find a travel buddy for Morocco](https://roamsquad.app/travel-buddy-for-morocco/): How to find a travel buddy for Morocco: an easy route by train and car, sharing a desert trip, picking a guide, Ramadan dates, and what to agree on first.
+- [Find a travel buddy for Costa Rica](https://roamsquad.app/travel-buddy-for-costa-rica/): How to find a travel buddy for Costa Rica: choosing a coast, sharing a car and driver, rainy season, staying safe in the sea, and what to agree on before you go.
+- [Find a travel buddy for New Zealand](https://roamsquad.app/travel-buddy-for-new-zealand/): How to find a travel buddy for New Zealand: sharing a car or campervan, one island or two, what to ask before you live in a van, and how to go without a car.
+
+### Legal
+
 - Privacy Policy: https://roamsquad.app/privacy.html
 - Terms of Service: https://roamsquad.app/terms.html
 
