@@ -53,7 +53,7 @@ BUDGET = '''
  <h3>Shared by the group</h3><div class="pair" id="shared"></div>
  <h3>Each person pays</h3><div class="pair" id="own"></div>
  <div id="out" role="status"></div>
- <p class="acts"><button type="button" class="btn dark" id="csv">Download for Google Sheets or Excel</button><button type="button" class="btn plain" id="copy">Copy for the group chat</button><button type="button" class="del" id="clear">Start again</button></p><p id="said" role="status"></p>
+ <p class="acts"><button type="button" class="btn dark" id="csv">Download for Google Sheets or Excel</button><button type="button" class="btn plain" id="copy">Copy for the group chat</button><button type="button" class="btn plain" id="link">Send it as a link</button><button type="button" class="del" id="clear">Start again</button></p><p id="said" role="status"></p>
 </form>
 <script>
 {
@@ -65,6 +65,10 @@ const put=(box,list,p)=>list.forEach(([t,v],i)=>{const d=el('div');d.append(el('
 put('shared',shared,'s');put('own',own,'o');
 const all=[...$('tool').querySelectorAll('input')];
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)all.forEach(n=>{if(typeof v[n.id]==='string')n.value=v[n.id]})}catch{}
+let shared2=false;const m=/^#b=([0-9.,]{3,300})$/.exec(location.hash);if(m){const v=m[1].split(',');if(v.length===all.length){all.forEach((n,i)=>n.value=v[i]);shared2=true}}
+const address=()=>location.origin+location.pathname+'#b='+all.map(n=>Math.max(0,+n.value||0)).join(',');
+$('link').onclick=async()=>{const u=address();if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Our trip budget',text:'Here’s what I think it’ll cost. Change anything that looks wrong.',url:u});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(u);$('said').textContent='Link copied. Whoever opens it sees these numbers, and can try their own.'}catch{const a=el('textarea',{value:u,rows:3,readOnly:true,ariaLabel:'Copy this link'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
 function sum(){const p=whole('people',50),n=whole('nights',90),times=k=>k==='n'?n:k==='d'?n+1:1;
  const lines=[...shared.map(([t,,k],i)=>[t,val('s'+i)*times(k),val('s'+i)*times(k)/p]),...own.map(([t,,k],i)=>[t,val('o'+i)*times(k)*p,val('o'+i)*times(k)])];
  const each=lines.reduce((a,l)=>a+l[2],0),cushion=each*.1;return{p,n,lines,each,cushion}}
@@ -75,8 +79,8 @@ $('csv').onclick=()=>{const r=sum(),q=s=>'"'+String(s).replace(/"/g,'""')+'"';
  const a=el('a',{href:URL.createObjectURL(new Blob(['\\ufeff'+t.join('\\r\\n')],{type:'text/csv'})),download:'group-trip-budget.csv'});document.body.append(a);a.click();a.remove()};
 $('copy').onclick=async()=>{const r=sum(),t='Trip budget for '+r.p+(r.p===1?' person, ':' people, ')+r.n+(r.n===1?' night':' nights')+', for each of us:\\n'+r.lines.filter(l=>l[2]).map(l=>'• '+l[0].replace(/, (per|whole) .*/,'')+': '+f(l[2])).join('\\n')+'\\nTotal: about '+f(r.each)+'. Plan for '+f(r.each+r.cushion)+' to be safe.\\nWorked out at https://roamsquad.app/group-trip-budget-template/';
  try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:t,rows:8,readOnly:true});a.setAttribute('aria-label','Copy this');a.style.width='100%';$('said').replaceChildren(a);a.select()}};
-$('clear').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}all.forEach(n=>n.value=n.defaultValue);show()};
-$('tool').oninput=()=>{show();try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(all.map(n=>[n.id,n.value]))))}catch{}};$('tool').onsubmit=e=>e.preventDefault();show();
+$('clear').onclick=()=>{if(shared2)history.replaceState(null,'',location.pathname);else try{localStorage.removeItem(KEY)}catch{}all.forEach(n=>n.value=n.defaultValue);show()};
+$('tool').oninput=()=>{show();if(shared2){history.replaceState(null,'',address());return}try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(all.map(n=>[n.id,n.value]))))}catch{}};$('tool').onsubmit=e=>e.preventDefault();show();if(shared2)$('said').textContent='Someone sent you this budget. Try your own numbers, then send your link back.';addEventListener('hashchange',()=>location.reload());
 }
 </script>'''
 
@@ -87,7 +91,7 @@ def checks(title, items):
 
 SHARED = ['First aid kit', 'Plug adapter with several sockets', 'Laundry soap or sheets', 'Portable speaker, if everyone wants one', 'Playing cards', 'Sunscreen, large', 'Corkscrew and a sharp folding knife (checked bag only)', 'Phone mount and charger for the rental car']
 PACKING = '<form class="tool" id="tool" aria-label="Group trip packing list" data-keep onsubmit="return false">' + \
-    '<h3>One for the whole group</h3><p>Write who’s bringing each one.</p><div id="shared">' + ''.join(f'<div class="bring"><label for="b{i}">{t}</label><input id="b{i}" maxlength="24" autocomplete="off" placeholder="Name"></div>' for i, t in enumerate(SHARED)) + '</div><p class="acts"><button type="button" class="btn dark" id="copy">Copy who’s bringing what</button></p><p id="said" role="status"></p>' + \
+    '<h3>One for the whole group</h3><p>Write who’s bringing each one.</p><div id="shared">' + ''.join(f'<div class="bring"><label for="b{i}">{t}</label><input id="b{i}" maxlength="24" autocomplete="off" placeholder="Name"></div>' for i, t in enumerate(SHARED)) + '</div><p class="acts"><button type="button" class="btn dark" id="copy">Copy who’s bringing what</button><button type="button" class="btn plain" id="link">Send it round as a link</button></p><p id="said" role="status"></p>' + \
     checks('One each', ['Passport or ID, and a copy kept somewhere else', 'Bank card and a second one kept apart', 'Insurance details', 'Your own medicine, in its original packaging', 'Phone, cable and power bank', 'Refillable water bottle', 'Shoes you have already walked in', 'Rain jacket', 'Earplugs and an eye mask', 'Small day bag', 'Swimwear', 'A warm layer, even for hot places']) + \
     checks('On your phone before you leave', ['Everyone’s number and an emergency contact for each person', 'Offline map of the area', 'Address of the first night, in the local language', 'Tickets and bookings saved offline', 'Who is on which flight']) + \
     '<p class="acts"><button type="button" class="btn dark" onclick="window.print()">Print the list</button></p></form>' + '''
@@ -95,7 +99,12 @@ PACKING = '<form class="tool" id="tool" aria-label="Group trip packing list" dat
 {
 const $=i=>document.getElementById(i),KEY='rm-bring',rows=[...document.querySelectorAll('.bring')].map(r=>[r.querySelector('label').textContent,r.querySelector('input')]);
 try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))rows.forEach((r,i)=>r[1].value=String(v[i]||''))}catch{}
-$('shared').oninput=()=>{$('said').textContent='';try{localStorage.setItem(KEY,JSON.stringify(rows.map(r=>r[1].value)))}catch{}};
+let given=false;const enc=()=>{let t='';new TextEncoder().encode(JSON.stringify(rows.map(r=>r[1].value.trim()))).forEach(x=>t+=String.fromCharCode(x));return btoa(t).replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'')},address=()=>location.origin+location.pathname+'#w='+enc();
+const m=/^#w=([A-Za-z0-9_-]{8,2000})$/.exec(location.hash);if(m)try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(Array.isArray(v)){rows.forEach((r,i)=>r[1].value=String(v[i]||'').slice(0,24));given=true;$('said').textContent='Someone sent you this list. Put your name beside something, then send your link back.'}}catch{}
+addEventListener('hashchange',()=>location.reload());
+$('link').onclick=async()=>{const u=address();if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Who’s bringing what',text:'Put your name beside something, then send it on.',url:u});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(u);$('said').textContent='Link copied. Whoever opens it can add their name and send it on.'}catch{const a=Object.assign(document.createElement('textarea'),{value:u,rows:3,readOnly:true,ariaLabel:'Copy this link'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+$('shared').oninput=()=>{$('said').textContent='';if(given){history.replaceState(null,'',address());return}try{localStorage.setItem(KEY,JSON.stringify(rows.map(r=>r[1].value)))}catch{}};
 $('copy').onclick=async()=>{const has=rows.filter(r=>r[1].value.trim()),free=rows.filter(r=>!r[1].value.trim());
  const t=['Who’s bringing what:',...has.map(r=>'• '+r[0]+': '+r[1].value.trim()),...(free.length?['','Still needed. Reply to claim one:',...free.map(r=>'• '+r[0])]:[]),'','List from https://roamsquad.app/group-trip-packing-list/'].join('\\n');
  try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=Object.assign(document.createElement('textarea'),{value:t,rows:8,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
@@ -145,7 +154,7 @@ MORE = [
  'lake', '''
 <p class="lead">Six people don’t need six first aid kits. Most of the weight in a group’s bags is the same thing packed over and over. Put names beside the shared things, send it to the chat, then tick off your own.</p>''' + PACKING + '''
 <h2>Put a name beside each shared thing</h2>
-<p>The button above copies the shared list with names, and asks for volunteers for the rest. Anything unclaimed two days before you leave gets bought or skipped.</p>
+<p>Send the link round in turn, one person at a time, and each of you adds a name. Or copy it: that gives you the shared list with names, and asks for volunteers for the rest. Anything unclaimed two days before you leave gets bought or skipped.</p>
 <h2>Pack for the car, not for the house</h2>
 <p>If you’re sharing a car, bags are usually the limit and not seats. Five people with five big suitcases don’t fit in a five-seat car. Agree on one soft bag and one day bag each, and check the trunk size when you book.</p>
 <h2>Plan to do laundry</h2>

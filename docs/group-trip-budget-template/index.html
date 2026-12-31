@@ -34,7 +34,7 @@
  <h3>Shared by the group</h3><div class="pair" id="shared"></div>
  <h3>Each person pays</h3><div class="pair" id="own"></div>
  <div id="out" role="status"></div>
- <p class="acts"><button type="button" class="btn dark" id="csv">Download for Google Sheets or Excel</button><button type="button" class="btn plain" id="copy">Copy for the group chat</button><button type="button" class="del" id="clear">Start again</button></p><p id="said" role="status"></p>
+ <p class="acts"><button type="button" class="btn dark" id="csv">Download for Google Sheets or Excel</button><button type="button" class="btn plain" id="copy">Copy for the group chat</button><button type="button" class="btn plain" id="link">Send it as a link</button><button type="button" class="del" id="clear">Start again</button></p><p id="said" role="status"></p>
 </form>
 <script>
 {
@@ -46,6 +46,10 @@ const put=(box,list,p)=>list.forEach(([t,v],i)=>{const d=el('div');d.append(el('
 put('shared',shared,'s');put('own',own,'o');
 const all=[...$('tool').querySelectorAll('input')];
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)all.forEach(n=>{if(typeof v[n.id]==='string')n.value=v[n.id]})}catch{}
+let shared2=false;const m=/^#b=([0-9.,]{3,300})$/.exec(location.hash);if(m){const v=m[1].split(',');if(v.length===all.length){all.forEach((n,i)=>n.value=v[i]);shared2=true}}
+const address=()=>location.origin+location.pathname+'#b='+all.map(n=>Math.max(0,+n.value||0)).join(',');
+$('link').onclick=async()=>{const u=address();if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Our trip budget',text:'Here’s what I think it’ll cost. Change anything that looks wrong.',url:u});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(u);$('said').textContent='Link copied. Whoever opens it sees these numbers, and can try their own.'}catch{const a=el('textarea',{value:u,rows:3,readOnly:true,ariaLabel:'Copy this link'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
 function sum(){const p=whole('people',50),n=whole('nights',90),times=k=>k==='n'?n:k==='d'?n+1:1;
  const lines=[...shared.map(([t,,k],i)=>[t,val('s'+i)*times(k),val('s'+i)*times(k)/p]),...own.map(([t,,k],i)=>[t,val('o'+i)*times(k)*p,val('o'+i)*times(k)])];
  const each=lines.reduce((a,l)=>a+l[2],0),cushion=each*.1;return{p,n,lines,each,cushion}}
@@ -56,8 +60,8 @@ $('csv').onclick=()=>{const r=sum(),q=s=>'"'+String(s).replace(/"/g,'""')+'"';
  const a=el('a',{href:URL.createObjectURL(new Blob(['\ufeff'+t.join('\r\n')],{type:'text/csv'})),download:'group-trip-budget.csv'});document.body.append(a);a.click();a.remove()};
 $('copy').onclick=async()=>{const r=sum(),t='Trip budget for '+r.p+(r.p===1?' person, ':' people, ')+r.n+(r.n===1?' night':' nights')+', for each of us:\n'+r.lines.filter(l=>l[2]).map(l=>'• '+l[0].replace(/, (per|whole) .*/,'')+': '+f(l[2])).join('\n')+'\nTotal: about '+f(r.each)+'. Plan for '+f(r.each+r.cushion)+' to be safe.\nWorked out at https://roamsquad.app/group-trip-budget-template/';
  try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:t,rows:8,readOnly:true});a.setAttribute('aria-label','Copy this');a.style.width='100%';$('said').replaceChildren(a);a.select()}};
-$('clear').onclick=()=>{try{localStorage.removeItem(KEY)}catch{}all.forEach(n=>n.value=n.defaultValue);show()};
-$('tool').oninput=()=>{show();try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(all.map(n=>[n.id,n.value]))))}catch{}};$('tool').onsubmit=e=>e.preventDefault();show();
+$('clear').onclick=()=>{if(shared2)history.replaceState(null,'',location.pathname);else try{localStorage.removeItem(KEY)}catch{}all.forEach(n=>n.value=n.defaultValue);show()};
+$('tool').oninput=()=>{show();if(shared2){history.replaceState(null,'',address());return}try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(all.map(n=>[n.id,n.value]))))}catch{}};$('tool').onsubmit=e=>e.preventDefault();show();if(shared2)$('said').textContent='Someone sent you this budget. Try your own numbers, then send your link back.';addEventListener('hashchange',()=>location.reload());
 }
 </script>
 <h2>Agree on the daily number first</h2>
