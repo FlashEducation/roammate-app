@@ -179,7 +179,7 @@ PAGES = [
  [('How do I find people to join my trip?', 'Write a specific post with dates, route, cost per person and the kind of trip it is, then share it with friends of friends, clubs and travel apps where people are looking for trips.'),
   ('What is a good size for a group trip?', 'Four to six people works well for most trips. They fit in one car and one rental, and can still agree on dinner.')]),
 
-('split-trip-costs', 'Trip Cost Splitter: Split Group Travel Costs Fairly', 'Split trip costs without the awkward part',
+('split-trip-costs', 'Trip Cost Splitter: Split Group Travel Costs, No Sign-Up', 'Split trip costs without the awkward part',
  'A free calculator that works out who pays whom, plus rules that prevent arguments.',
  'Free trip cost splitter. Add who paid for what and see exactly who owes whom, with simple rules for splitting group travel costs fairly. No sign-up needed.',
  'canal', '<p class="lead">Add the people and what each of them paid. You’ll see who pays whom to make everyone even. Leave people out of the costs they weren’t part of. It’s saved in this browser. If you send the list as a link, it travels inside the link, and we don’t keep a copy.</p>' + SPLITTER + '''
@@ -190,9 +190,13 @@ PAGES = [
 <ul><li><strong>Rooms:</strong> whoever takes the big room or a single pays more.</li><li><strong>Couples:</strong> count two people for food and transport, one room for the room.</li><li><strong>Drinks:</strong> put them on a separate bill, so non-drinkers don’t subsidize the wine.</li><li><strong>Late arrivals:</strong> charge by the night.</li><li><strong>The boat trip two people skipped:</strong> open “For everyone” under that cost and untick them.</li></ul>
 <h2>Paying in another currency</h2>
 <p>Record what actually left your bank account in your own currency, fees included. It avoids arguing about which day’s exchange rate to use.</p>
+<h2>A calculator or an app?</h2>
+<ul><li><strong>Use this page</strong> when one person is keeping track, and nobody wants to install anything. There’s no account, no ads and no limit on costs per day. It won’t remind anyone to pay.</li><li><strong>Use Tricount or Splitwise</strong> when everyone wants to add their own costs as they go. <a href="https://tricount.com/comparisons/tricount-vs-splitwise" rel="noopener">Tricount</a> says it has no daily limit. Splitwise sells <a href="https://www.splitwise.com/pro" rel="noopener">unlimited daily expenses</a> and receipt scanning as part of its paid plan.</li><li><strong>Use a sheet of paper</strong> if there are three of you and it’s a weekend.</li></ul>
+<p>What matters is that it’s written down the same day. People don’t argue about money nearly as much as they argue about who remembers what.</p>
 <h2>Tracking a whole trip</h2>
 <p>You can send the list back and forth as a link, but everyone who opens it gets their own copy, so let one person keep the real one. In <a href="../">RoamMate</a>, each trip has a shared costs tab where everyone adds what they paid to the same list, chooses who it was for and sees the balance.</p>''',
  [('How do you split costs fairly on a group trip?', 'Agree what is shared before you go, record each shared cost when it happens, divide it between the people who used it, and settle up at least once before the last day.'),
+  ('Is there a free Splitwise alternative with no sign-up?', 'Yes. This page splits a whole trip’s costs without an account, an app or a daily limit. It suits one person keeping the list. If everyone needs to add costs from their own phone, use an app such as Tricount.'),
   ('How do you split a cost only some people shared?', 'Divide it only between the people who took part, then add it to everything else before you settle up. In the calculator on this page, untick anyone who wasn’t part of that cost.'),
   ('Should couples pay double on a group trip?', 'For food, tickets and transport, count a couple as two people. For accommodation, it is common to charge by the room.')]),
 
