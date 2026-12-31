@@ -100,7 +100,7 @@ const show=()=>{const p=plan();$('said').textContent='';$('track').replaceChildr
  $('track').append(...names().map(w=>{const q=el('p');q.append(el('strong',{textContent:w}),el('br'));p.forEach((x,i)=>{const l=el('label',{className:'tick'}),b=el('input',{type:'checkbox',checked:!!(Object.hasOwn(paid,w)&&paid[w][i])});b.onchange=e=>{e.stopPropagation();const row=Object.hasOwn(paid,w)&&Array.isArray(paid[w])?paid[w]:[];row[i]=b.checked;paid[w]=row;save()};l.append(b,' '+x.name+': '+f(x.sum));q.append(l,' ')});return q}))};
 const put=async(t,ok)=>{try{await navigator.clipboard.writeText(t);$('said').textContent=ok}catch{const a=el('textarea',{value:t,rows:7,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}},to=()=>{const w=$('where').value.trim();return w?'\\nSend it to: '+w:''};
 $('tool').oninput=e=>{if(e.target.type==='checkbox')return;show();save()};
-$('tool').onsubmit=e=>{e.preventDefault();const p=plan();if(p)put('Paying for the trip, '+f(p.reduce((a,x)=>a+x.sum,0))+' each:\\n'+p.map(x=>'• '+f(x.sum)+' by '+say(x.by)).join('\\n')+to()+'\\nI’ll book once everyone’s deposit is in. If you drop out, you get back whatever we can recover.','Copied. Paste it into your group chat.')};
+$('tool').onsubmit=e=>{e.preventDefault();const p=plan();if(p)put('Paying for the trip, '+f(p.reduce((a,x)=>a+x.sum,0))+' each:\\n'+p.map(x=>'• '+f(x.sum)+' by '+say(x.by)).join('\\n')+to()+'\\nI’ll book once everyone’s deposit is in. If you drop out, you get back whatever we can recover.\\n\\nHow I split it: https://roamsquad.app/collect-money-for-a-group-trip/','Copied. Paste it into your group chat.')};
 $('nudge').onclick=()=>{const p=plan();if(!p)return;const now=new Date();let i=p.findIndex((x,i)=>names().some(w=>!(Object.hasOwn(paid,w)&&paid[w][i])));if(i<0){$('said').textContent='Everyone has paid everything. Go and enjoy it.';return}
  put('Hi! A quick reminder that '+f(p[i].sum)+' for the trip '+(p[i].by<now?'was due on ':'is due by ')+say(p[i].by)+'.'+to()+'\\nIf that date’s hard for you, tell me and we’ll sort something out.','Copied. Still open: '+names().filter(w=>!(Object.hasOwn(paid,w)&&paid[w][i])).join(', ')+'. Send it to them privately.')};
 $('clear').onclick=()=>{paid={};try{localStorage.removeItem(KEY)}catch{}start();show()};show();
@@ -870,7 +870,7 @@ LATER = [
  'Visiting the USA and don’t want to go alone? Find a travel buddy, pick a road or train route, see what sharing a car and a park pass saves, and copy a post.',
  'road', '''
 <p class="lead">America is built for a full car. Motel rooms are often the same price for one as for two, the gas is the same for one as for four, and diner portions were clearly designed for a group.</p>
-<h2>Write your post</h2>''' + post('Las Vegas to the Grand Canyon', 'May', 'eight days', 'Zion, Bryce Canyon and the Grand Canyon, short walks, motels and one great dinner', 'ten-hour driving days or a week in casinos') + '''
+<h2>Write your post</h2>''' + post('Nevada, Utah and Arizona', 'May', 'eight days', 'Las Vegas, Zion, Bryce Canyon and the Grand Canyon, short walks, motels and one great dinner', 'ten-hour driving days or a week in casinos') + '''
 <h2>Two routes that are easy to share</h2>
 <p><strong>The big parks loop, eight days, by car.</strong> Las Vegas, Zion, Bryce Canyon, Page, the Grand Canyon and back to Las Vegas. Fly in and out of the same place, and nobody pays to leave the car somewhere else. The Grand Canyon’s rim is about 7,000 feet up, so it’s cool in spring when Las Vegas is hot.</p>
 <p><strong>The cities, eight days, by train.</strong> Boston, New York, Philadelphia and Washington are on one line. Nobody has to drive, and a car would only get in the way. Book trains early, because the price goes up.</p>
@@ -927,7 +927,7 @@ LATER = [
  'Find a travel buddy for Australia: an east coast route, sharing a campervan, visas, outback and beach safety, and a post to copy for a trip or working holiday.',
  'beach', '''
 <p class="lead">Everyone draws a line around the whole country on the first evening of planning. Then somebody checks the distance. Sydney to Perth is further than London to Moscow, so choose a side and find someone who chose the same one.</p>
-<h2>Write your post</h2>''' + post('Australia’s east coast', 'September', 'three weeks', 'Sydney to Cairns, surf lessons, the reef, a few nights camping', 'driving every day or partying every night') + '''
+<h2>Write your post</h2>''' + post('eastern Australia', 'September', 'three weeks', 'Sydney to Cairns, surf lessons, the reef, a few nights camping', 'driving every day or partying every night') + '''
 <h2>Pick a side</h2>
 <ul><li><strong>The east coast, two to four weeks.</strong> Sydney, Byron Bay, Brisbane, Noosa, the Whitsundays and Cairns. Buses run all the way, and hostels are full of people doing the same thing. The easiest place to find company.</li><li><strong>Melbourne and the south, one week.</strong> The Great Ocean Road and wildlife. Best with a shared car.</li><li><strong>The Red Centre, four or five days.</strong> Uluru and the desert. Fly in, and join a small group or share a car.</li><li><strong>The west, two weeks.</strong> Perth up to Ningaloo Reef. Emptier, wilder, and hard work alone.</li></ul>
 <h2>When to go</h2>
@@ -1085,7 +1085,7 @@ LATER = [
  'Find a travel buddy for Scotland: share a car on the North Coast 500, walk the West Highland Way or do the Edinburgh Fringe, plus 2027 costs and a post to copy.',
  'lake', '''
 <p class="lead">Single-track roads, sheep with right of way, and rain that comes in sideways. In Scotland the best seat is the passenger’s, so take turns.</p>
-<h2>Write your post</h2>''' + post('the North Coast 500, Scotland', 'May', 'eight days', 'small roads, empty beaches, short walks, one distillery', 'rushing round it in three days') + '''
+<h2>Write your post</h2>''' + post('the Scottish Highlands', 'May', 'eight days', 'the North Coast 500 by car, empty beaches, short walks, one distillery', 'rushing round it in three days') + '''
 <h2>Three trips that suit two to four people</h2>
 <ul><li><strong>The North Coast 500, seven to ten days, by car.</strong> A loop of <a href="https://www.northcoast500.com/" rel="noopener">516 miles</a> from Inverness, round the top of the country. The roads are narrow, so two drivers and an early dinner booking make all the difference.</li><li><strong>The West Highland Way, about a week, on foot.</strong> 96 miles from near Glasgow to Fort William. Companies will move your bag for you. You can walk with different people each day and meet the same ones every evening.</li><li><strong>Edinburgh and Skye, six days.</strong> Two in the city, then a car and three or four on the island.</li></ul>
 <h2>What company saves you</h2>
@@ -1181,7 +1181,7 @@ LATER = [
  'How to find a concert buddy when nobody you know is free: where to ask, a post to copy, passing on a spare ticket safely, and what to do if you go alone.',
  'festival', '''
 <p class="lead">You bought two tickets because surely someone would come. It’s now three weeks away, and your best offer is “who are they again?” Around you in that room will be hundreds of people who know every word. You need one of them, slightly earlier.</p>
-<h2>Write your post</h2>''' + post('Chicago, for the Saturday show', 'June 12', 'one night', 'the support act, singing badly, food afterwards', 'standing at the very front, or getting very drunk') + '''
+<h2>Write your post</h2>''' + post('Chicago', 'June', 'one night', 'the Saturday show on the 12th, the support act, singing badly, food afterwards', 'standing at the very front, or getting very drunk') + '''
 <h2>Where to ask</h2>
 <ul><li><strong>The artist’s fan groups.</strong> Look for a thread for your date, or start one: “Going alone on the 12th, who else?” You’ll be surprised.</li><li><strong>Your own wider circle.</strong> Post one line where coworkers, cousins and old classmates will see it. Someone you haven’t spoken to since school knows every B-side.</li><li><strong>The venue’s event page.</strong> The comments are full of people selling tickets, and also of people going on their own.</li><li><strong>Local meetup groups for live music.</strong> Good if you go often, because you’ll see the same people again.</li><li><strong>A travel buddy app,</strong> if the show’s in another city. Post the date and what you’d share: the drive, the room or just the evening.</li></ul>
 <h2>Say these four things</h2>
