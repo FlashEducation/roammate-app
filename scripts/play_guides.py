@@ -172,6 +172,10 @@ PLAY = [
 <h2>The jobs behind the jokes</h2>
 <p>If you want an easy trip, share these out before you go. One name each, and swap halfway if it’s a long one.</p>
 <ul><li><strong>Bookings.</strong> Keeps the confirmations in one place that everybody can open.</li><li><strong>Money.</strong> Writes down who paid for what. The <a href="../split-trip-costs/">cost splitter</a> does the sums.</li><li><strong>Food.</strong> Knows the allergies, and books a table for the night it matters.</li><li><strong>Getting around.</strong> Knows which train, which platform and what time to leave.</li><li><strong>The spare plan.</strong> Has one idea for a rainy day, so nobody has to think in a doorway.</li></ul>
+<h2>When two types travel together</h2>
+<ul><li><strong>Organizer and Late One.</strong> The oldest story there is. Tell the Late One a time that’s twenty minutes early, and never admit it.</li><li><strong>Two Organizers.</strong> Split the trip down the middle: one gets the first half, one the second. No comments from the other side.</li><li><strong>Two Peacemakers.</strong> “I don’t mind.” “I don’t mind either.” You’ll starve. Flip a coin.</li><li><strong>Snack Scout and anyone.</strong> Works every time.</li><li><strong>Two Late Ones.</strong> Book the afternoon flight.</li></ul>
+<h2>How to use it with your group</h2>
+<p>Everyone does the quiz and posts the result without explaining it. Then each person guesses who got what. The arguing is the good part. After that, give the Organizer’s jobs to whoever laughed loudest at them.</p>
 <h2>What a good group needs</h2>
 <p>One Organizer is perfect. Two is a power struggle, and none means you’ll spend the trip deciding. If you’ve got too many Late Ones, book things you can cancel.</p>
 <p>That was the silly quiz. The useful one is the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a>, which compares your answers with a friend’s. If you’re the Organizer, you’ll want the <a href="../group-trip-agreement/">group trip agreement</a> too.</p>''',
