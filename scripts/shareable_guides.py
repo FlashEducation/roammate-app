@@ -52,7 +52,7 @@ GAS = '''
  <div class="pair"><div><label for="unit">Units</label><select id="unit"><option value="us">Miles, MPG, gallons</option><option value="km">Kilometers, L/100 km, liters</option></select></div><div><label for="people">People in the car</label><input id="people" type="number" min="1" max="20" value="4" inputmode="numeric"></div>
  <div><label for="dist" id="ldist"></label><input id="dist" type="number" min="0" step="any" value="350" inputmode="decimal"></div><div><label for="eff" id="leff"></label><input id="eff" type="number" min="0" step="any" value="28" inputmode="decimal"></div>
  <div><label for="price" id="lprice"></label><input id="price" type="number" min="0" step="any" value="3.50" inputmode="decimal"></div><div><label for="tolls">Tolls and parking</label><input id="tolls" type="number" min="0" step="any" value="40" inputmode="decimal"></div>
- <div><label for="car">Rental car, if any</label><input id="car" type="number" min="0" step="any" value="0" inputmode="decimal"></div></div>
+ <div><label for="car">Rental car, if any</label><input id="car" type="number" min="0" step="any" value="0" inputmode="decimal"></div><div><label for="wear" id="lwear"></label><input id="wear" type="number" min="0" step="any" value="0" inputmode="decimal"></div></div>
  <label class="tick"><input type="checkbox" id="back" checked> Drive there and back</label>
  <label class="tick"><input type="checkbox" id="free"> The driver doesn’t pay for gas</label>
  <label class="tick"><input type="checkbox" id="part"> Someone’s only riding part of the way</label>
@@ -63,7 +63,7 @@ GAS = '''
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),v=i=>Math.max(0,+$(i).value||0),f=x=>x.toFixed(2);
-function label(){const k=$('unit').value==='km';$('ldist').textContent=k?'One-way distance, km':'One-way distance, miles';$('leff').textContent=k?'Fuel use, L/100 km':'Fuel economy, MPG';$('lprice').textContent=k?'Fuel price per liter':'Gas price per gallon'}
+function label(){const k=$('unit').value==='km';$('ldist').textContent=k?'One-way distance, km':'One-way distance, miles';$('leff').textContent=k?'Fuel use, L/100 km':'Fuel economy, MPG';$('lprice').textContent=k?'Fuel price per liter':'Gas price per gallon';$('lwear').textContent=k?'Wear on the car, per km':'Wear on the car, per mile'}
 const who=[];
 function riders(d,k,p){const box=$('riders');if(!$('part').checked||p<2){box.replaceChildren();return}
  while(who.length<p)who.push({n:who.length?'Person '+(who.length+1):'Driver',a:null,b:null});
@@ -78,11 +78,11 @@ const text=()=>said+'\\nWorked out at https://roamsquad.app/road-trip-gas-split-
 const copy=async()=>{const t=text();try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren('Copy this: ',a);a.select()}};
 function show(){$('said').textContent='';const k=$('unit').value==='km',p=Math.min(20,Math.max(1,Math.floor(+$('people').value)||1)),d=v('dist')*($('back').checked?2:1),e=v('eff'),out=$('out');
  riders(d,k,p);$('copy').disabled=!e;if(!e){out.textContent='Add how much fuel your car uses.';return}
- const used=k?d*e/100:d/e,fuel=used*v('price'),other=v('tolls')+v('car'),free=$('free').checked&&p>1,rider=(free?fuel/(p-1):fuel/p)+other/p,driver=(free?0:fuel/p)+other/p;
- const sum=`${Math.round(d).toLocaleString('en-US')} ${k?'km':'miles'}, about ${used.toFixed(1)} ${k?'liters':'gallons'}. Gas ${f(fuel)}, everything ${f(fuel+other)}.`;
+ const used=k?d*e/100:d/e,gas=used*v('price'),wear=v('wear')*d,fuel=gas+wear,other=v('tolls')+v('car'),free=$('free').checked&&p>1,rider=(free?fuel/(p-1):fuel/p)+other/p,driver=(free?0:fuel/p)+other/p;
+ const sum=`${Math.round(d).toLocaleString('en-US')} ${k?'km':'miles'}, about ${used.toFixed(1)} ${k?'liters':'gallons'}. Gas ${f(gas)}${wear?', wear '+f(wear):''}, everything ${f(fuel+other)}.`;
  if($('part').checked&&p>1&&d){const o=legs(d,p,fuel,other,free);said='Who owes what for the drive:\\n'+o.map((x,i)=>'• '+(who[i].n||'Person '+(i+1))+': '+f(x)).join('\\n')+'\\n'+sum;out.replaceChildren(...o.map((x,i)=>{const q=el('p');q.append(el('strong',{textContent:(who[i].n||'Person '+(i+1))+': '}),f(x));return q}),el('p',{textContent:sum}));return}
  const head=free?`Each passenger pays ${f(rider)}, the driver pays ${f(driver)}`:`Each person pays ${f(rider)}`;said='The drive: '+head+'.\\n'+sum;out.replaceChildren(el('strong',{textContent:head}),el('p',{textContent:sum}))}
-$('unit').onchange=()=>{const k=$('unit').value==='km';$('dist').value=k?560:350;$('eff').value=k?7.5:28;$('price').value=k?1.7:3.5;label();show()};
+$('unit').onchange=()=>{const k=$('unit').value==='km';$('dist').value=k?560:350;$('eff').value=k?7.5:28;$('price').value=k?1.7:3.5;$('wear').value=+(v('wear')*(k?1/1.609:1.609)).toFixed(2);label();show()};
 $('copy').onclick=copy;$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();label();show();
 }
 </script>'''
@@ -142,11 +142,14 @@ SHAREABLE = [
 
 ('road-trip-gas-split-calculator', 'Road Trip Gas Split Calculator: Cost per Person', 'Road trip gas split calculator',
  'Distance, fuel and people in. What each person owes out.',
- 'Split gas on a road trip. Enter distance, MPG or L/100 km, gas price, tolls and people, and see what each person pays, with or without the driver.',
+ 'Split gas on a road trip or carpool. Enter distance, MPG, gas price, tolls and wear on the car, and see what each person pays, with or without the driver.',
  'canal', '''
 <p class="lead">Put in the drive and the car, and get what each person owes. It works in miles or kilometers. The prices are only examples, so use what your pump says.</p>''' + GAS + '''
 <h2>How to split gas fairly</h2>
-<ul><li><strong>Rental car.</strong> Split everything evenly: car, gas, tolls, parking. Nobody’s car is wearing out.</li><li><strong>Someone’s own car.</strong> Many groups let the driver off the gas, because tires, servicing and the driving aren’t free. Tick the box above to see it.</li><li><strong>Someone joins halfway.</strong> Tick “part of the way” and say where each person got in and out. Every mile is shared by whoever was in the car for it.</li></ul>
+<ul><li><strong>Rental car.</strong> Split everything evenly: car, gas, tolls, parking. Nobody’s car is wearing out.</li><li><strong>Someone’s own car.</strong> Many groups let the driver off the gas, because tires, servicing and the driving aren’t free. Tick the box above to see it. Or put in an amount per mile for wear.</li><li><strong>Someone joins halfway.</strong> Tick “part of the way” and say where each person got in and out. Every mile is shared by whoever was in the car for it.</li></ul>
+<h2>How much for wear on the car?</h2>
+<p>Outdoor clubs have been working this out for years, because they carpool every weekend. The <a href="https://www.wasatchmountainclub.org/carpool-rates-and-guidelines" rel="noopener">Wasatch Mountain Club</a> in Utah suggests 15 to 20 cents a mile on the highway, plus the fuel, split by everyone in the car. On rougher roads it suggests more. To use that, put 0.15 in the wear box.</p>
+<p>The driver’s own share of it isn’t money anyone hands over. It’s what the drive costs them. Whatever you choose, say it before you leave, not at the last gas stop.</p>
 <h2>The sum, if you want to do it yourself</h2>
 <p>In miles: distance divided by MPG, times the price per gallon, divided by the number of people. In kilometers: distance times L/100 km, divided by 100, times the price per liter, divided by the number of people.</p>
 <h2>Leave some room</h2>
@@ -155,6 +158,7 @@ SHAREABLE = [
 <p>For one person, often not. With three or four, usually. An empty seat is the most expensive thing in the car, so if you’re two, think about <a href="../organize-a-group-trip/">finding two more</a>. For everything else on the trip, use the <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
  [('Should the driver pay for gas?', 'It’s up to the group. In a rental, splitting evenly is simplest. If it’s the driver’s own car, many groups cover the driver’s share of gas to make up for wear and the driving.'),
   ('How do you split gas when someone rides only part of the way?', 'Share each stretch between the people who were in the car for it. If three people share the first 100 miles and two share the next 100, the third person pays a third of the first stretch and nothing for the second. The calculator does this for you.'),
+  ('How much should passengers pay for wear and tear?', 'There’s no fixed rule. One outdoor club suggests 15 to 20 cents a mile on the highway, on top of fuel, split between everyone in the car. Agree on it before the trip.'),
   ('How do I work out gas cost per person?', 'Divide the distance by your MPG, multiply by the price of a gallon, then divide by the number of people paying.')],
  ('Got a spare seat? Fill it and everyone pays less.', 'Post your road trip free')),
 
