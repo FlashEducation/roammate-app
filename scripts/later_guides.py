@@ -709,4 +709,88 @@ LATER = [
   ('Which US national parks charge foreign visitors $100?', 'Acadia, Bryce Canyon, Everglades, Glacier, Grand Canyon, Grand Teton, Rocky Mountain, Sequoia and Kings Canyon, Yellowstone, Yosemite, and Zion.'),
   ('Is the $250 pass worth it for two people?', 'For one of the 11 parks, usually not: two people pay about $235 at the gate. From the second big park on, the pass is much cheaper.')],
  ('Fill the car, and split the pass.', 'Find a road trip buddy free'))),
+
+ dict(day='2027-01-18', group='Where to go',
+  next=['share-a-us-national-park-pass', 'road-trip-buddy', 'road-trip-gas-split-calculator', 'find-a-travel-buddy'],
+  mention={
+   'road-trip-buddy': 'Flying in from abroad for it? Start with <a href="../travel-buddy-for-the-usa/">a travel buddy for the USA</a>.',
+   'travel-buddy-for-new-zealand': 'Prefer deserts and diners? See <a href="../travel-buddy-for-the-usa/">finding a buddy for the USA</a>.',
+   'travel-buddy-for-costa-rica': 'Flying through the States? Here’s <a href="../travel-buddy-for-the-usa/">a travel buddy for the USA</a>.'},
+  guide=('travel-buddy-for-the-usa', 'Find a Travel Buddy for the USA: Routes, Parks and Costs', 'Find a travel buddy for the USA',
+ 'Two easy routes, what a shared car saves, and a post to copy.',
+ 'Visiting the USA and don’t want to go alone? Find a travel buddy, pick a road or train route, see what sharing a car and a park pass saves, and copy a post.',
+ 'road', '''
+<p class="lead">America is built for a full car. Motel rooms are often the same price for one as for two, the gas is the same for one as for four, and diner portions were clearly designed for a group.</p>
+<h2>Write your post</h2>''' + post('Las Vegas to the Grand Canyon', 'May', 'eight days', 'Zion, Bryce Canyon and the Grand Canyon, short walks, motels and one great dinner', 'ten-hour driving days or a week in casinos') + '''
+<h2>Two routes that are easy to share</h2>
+<p><strong>The big parks loop, eight days, by car.</strong> Las Vegas, Zion, Bryce Canyon, Page, the Grand Canyon and back to Las Vegas. Fly in and out of the same place, and nobody pays to leave the car somewhere else. The Grand Canyon’s rim is about 7,000 feet up, so it’s cool in spring when Las Vegas is hot.</p>
+<p><strong>The cities, eight days, by train.</strong> Boston, New York, Philadelphia and Washington are on one line. Nobody has to drive, and a car would only get in the way. Book trains early, because the price goes up.</p>
+<p>Look at the distances before you add California. The country is about 2,800 miles wide, and it takes four or five long days to cross.</p>
+<h2>What company saves you</h2>
+<ul><li><strong>The parks.</strong> Visitors from abroad pay an extra $100 each at 11 big parks. One $250 pass can cover everybody in the car. For the loop above, that’s three of the eleven. See <a href="../share-a-us-national-park-pass/">what you’d each pay</a>.</li><li><strong>The room.</strong> Two double beds are normal in motels. Check the bed type before you book, and say so if you’d like your own room.</li><li><strong>The gas.</strong> Put your route into the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>.</li></ul>
+<h2>Before you book</h2>
+<ul><li><strong>ESTA or a visa.</strong> Which one depends on your passport. The British government’s <a href="https://www.gov.uk/foreign-travel-advice/usa/entry-requirements" rel="noopener">USA page</a> explains both, and says neither one guarantees you’ll be let in. Apply for ESTA only on <a href="https://esta.cbp.dhs.gov/" rel="noopener">the official site</a>, because lookalikes charge more.</li><li><strong>Insurance.</strong> Medical care is very expensive. Both of you need cover, not one of you.</li><li><strong>Drivers.</strong> Rental companies often charge more for drivers under 25, and for a second one. Get the full price first.</li><li><strong>Tips and tax.</strong> Neither is in the price on the menu. Agree how you’ll split them, or do it with the <a href="../split-trip-costs/">cost splitter</a>.</li></ul>
+<h2>What to agree on</h2>
+<ul><li>How many hours you’ll drive in a day. Four is pleasant. Eight isn’t.</li><li>Sunrise at the viewpoint, or breakfast.</li><li>One famous sight a day, and time to stop at the odd ones.</li><li>What happens if one of you wants to stay somewhere longer.</li></ul>
+<p>Meet in the first city, spend a day there in your own rooms, and look at each other’s license before you share a car. The <a href="../travel-buddy-safety/">safety checklist</a> has the rest.</p>''',
+ [('How do I find someone to travel the USA with?', 'Post your route, dates and whose car it is. Try hostels in the city you land in, clubs back home and travel buddy apps, then have a video call before you book anything together.'),
+  ('Can you travel the USA without a car?', 'In the northeast, easily: trains link Boston, New York, Philadelphia and Washington. For the national parks in the west, a shared car or a small group tour is much simpler.'),
+  ('How long do you need in the USA?', 'Eight to ten days is enough for one region, such as the southwest parks or the northeast cities. Leave a coast-to-coast trip for when you have a month.')],
+ ('One car, three empty seats, eleven big parks.', 'Find a buddy for the USA'))),
+
+ dict(day='2027-01-19', group='Where to go',
+  next=['travel-buddy-for-japan', 'travel-buddy-for-vietnam', 'solo-travel-tips', 'make-friends-while-traveling'],
+  mention={
+   'travel-buddy-for-japan': 'Adding Seoul? It’s a short flight. See <a href="../travel-buddy-for-south-korea/">a travel buddy for South Korea</a>.',
+   'travel-buddy-for-vietnam': 'Going on to Seoul? Here’s <a href="../travel-buddy-for-south-korea/">a travel buddy for South Korea</a>.',
+   'travel-buddy-for-thailand': 'Want barbecue for two instead? See <a href="../travel-buddy-for-south-korea/">South Korea</a>.'},
+  guide=('travel-buddy-for-south-korea', 'Find a Travel Buddy for South Korea: Seoul, Busan and Jeju', 'Find a travel buddy for South Korea',
+ 'Barbecue is made for two. A ten-day route, 2027 holidays and a post to copy.',
+ 'Find a travel buddy for South Korea: a ten-day route through Seoul, Gyeongju, Busan and Jeju, 2027 holiday dates to avoid, entry rules, and a post to copy.',
+ 'city', '''
+<p class="lead">You can eat very well alone in Seoul. But the best thing on the menu, meat you grill at your own table, often has a minimum order of two. That’s reason enough to find somebody.</p>
+<h2>Write your post</h2>''' + post('South Korea', 'October', 'ten days', 'Seoul, Busan, barbecue, one big hike, a night market', 'a K-pop filming location every single day, or none at all') + '''
+<h2>Ten days that are easy to share</h2>
+<ol><li><strong>Seoul, four nights.</strong> Palaces, markets, late nights, and mountains you can reach by subway. Start here, in your own rooms.</li><li><strong>Gyeongju, one night.</strong> Grassy royal tombs in the middle of town. Rent bikes.</li><li><strong>Busan, three nights.</strong> Beaches, seafood, and houses in every color up the hill.</li><li><strong>Jeju, two nights.</strong> A volcanic island with coast walks. This is the one place a shared car helps.</li></ol>
+<p>Fast trains join Seoul, Gyeongju and Busan, and Jeju is a short flight. Someone could join for only half of it, so say which half.</p>
+<h2>Dates to avoid in 2027</h2>
+<ul><li><strong>Seollal, the Lunar New Year:</strong> February 6 to 9.</li><li><strong>Chuseok, the harvest holiday:</strong> September 14 to 16.</li></ul>
+<p>The whole country goes home to see family, so trains sell out and smaller places close. The <a href="https://www.officeholidays.com/countries/south-korea/2027" rel="noopener">full list of holidays</a> is worth a look. April to early June, and late September to November, are the easiest months to be outside.</p>
+<h2>Getting in</h2>
+<p>South Korea has an online permit called K-ETA, but travelers from 22 countries and regions, the US and UK among them, <a href="https://www.gov.uk/foreign-travel-advice/south-korea/entry-requirements" rel="noopener">don’t need it until December 31, 2027</a>. Check whether yours is on the list, especially if you and your buddy have different passports. You’ll each fill in an arrival card. It’s free online in the three days before you land, or on paper when you get there.</p>
+<h2>Things to sort out as a pair</h2>
+<ul><li><strong>Maps.</strong> Get Naver Map or KakaoMap, which is what people there use.</li><li><strong>Addresses.</strong> Save your hotel’s name in Korean. Taxi drivers may not speak English.</li><li><strong>Spice.</strong> Be honest about how much you can take. One of you will lie.</li><li><strong>Nights.</strong> Going out until four, or up at seven for a mountain? You can do both, though not together.</li><li><strong>Drinks.</strong> Keep yours in sight, and use proper taxis or public transport to get home.</li></ul>
+<p>If you haven’t met before, start with our <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
+ [('Is South Korea good for solo travelers?', 'Yes. It’s easy to get around and there’s plenty to eat alone. Some restaurants, above all barbecue places, want at least two people, so it helps to find company for dinner.'),
+  ('How many days do you need in South Korea?', 'Ten days fits Seoul, Gyeongju, Busan and Jeju without rushing. With five or six, do Seoul and Busan.'),
+  ('How do I find a travel buddy for South Korea?', 'Post your dates, your cities and one thing you’d never miss. Have a video call, meet in Seoul in a public place, and keep your own room at the start.')],
+ ('The grill takes two. Find the other one.', 'Find a buddy for Korea'))),
+
+ dict(day='2027-01-20', group='Where to go',
+  next=['rugby-world-cup-2027-travel-buddy', 'travel-buddy-for-new-zealand', 'find-a-backpacking-buddy', 'road-trip-buddy'],
+  mention={
+   'travel-buddy-for-new-zealand': 'Doing both countries? See <a href="../travel-buddy-for-australia/">a travel buddy for Australia</a>.',
+   'travel-buddy-for-bali': 'Lots of people carry on to Australia. Here’s <a href="../travel-buddy-for-australia/">how to find a buddy there</a>.',
+   'find-a-backpacking-buddy': 'Working holiday coming up? Try <a href="../travel-buddy-for-australia/">a travel buddy for Australia</a>.'},
+  guide=('travel-buddy-for-australia', 'Find a Travel Buddy for Australia: East Coast or Outback', 'Find a travel buddy for Australia',
+ 'Pick a coast, share a car or campervan, and don’t swim where locals don’t.',
+ 'Find a travel buddy for Australia: an east coast route, sharing a campervan, visas, outback and beach safety, and a post to copy for a trip or working holiday.',
+ 'beach', '''
+<p class="lead">Everyone draws a line around the whole country on the first evening of planning. Then somebody checks the distance. Sydney to Perth is further than London to Moscow, so choose a side and find someone who chose the same one.</p>
+<h2>Write your post</h2>''' + post('Australia’s east coast', 'September', 'three weeks', 'Sydney to Cairns, surf lessons, the reef, a few nights camping', 'driving every day or partying every night') + '''
+<h2>Pick a side</h2>
+<ul><li><strong>The east coast, two to four weeks.</strong> Sydney, Byron Bay, Brisbane, Noosa, the Whitsundays and Cairns. Buses run all the way, and hostels are full of people doing the same thing. The easiest place to find company.</li><li><strong>Melbourne and the south, one week.</strong> The Great Ocean Road and wildlife. Best with a shared car.</li><li><strong>The Red Centre, four or five days.</strong> Uluru and the desert. Fly in, and join a small group or share a car.</li><li><strong>The west, two weeks.</strong> Perth up to Ningaloo Reef. Emptier, wilder, and hard work alone.</li></ul>
+<h2>When to go</h2>
+<p>The seasons are upside down if you’re from the north, and the top of the country does its own thing. The south is best from about October to April. The tropical north is easier from about May to October, before the heat, storms and stinging jellyfish.</p>
+<h2>Sharing a campervan</h2>
+<p>It’s the classic way to do it, and a fast way to fall out. Agree on these first: who’s on the insurance, who pays if it’s damaged, how many nights you’ll pay for a proper campsite, and who sleeps next to the fridge. If you’re buying one together, write down who owns how much, and what happens when one of you goes home first.</p>
+<h2>Three things that really matter</h2>
+<ul><li><strong>The sea.</strong> The British government’s <a href="https://www.gov.uk/foreign-travel-advice/australia/safety-and-security" rel="noopener">Australia advice</a> calls rip currents the main hazard for every swimmer. Swim between the red and yellow flags, where the lifeguards are. In the far north, ask about crocodiles before you go near any water.</li><li><strong>The outback.</strong> The same page says to take two spare tires, and extra food, water and fuel, and to tell someone your route. It’s no place for a first drive with a stranger.</li><li><strong>Fires.</strong> They’re a risk above all from November to February. Check the local fire service’s app or site each morning.</li></ul>
+<h2>Getting in</h2>
+<p>Nearly every visitor needs a visa of some kind. British and many European travelers can use the eVisitor, which has no charge. Some others, including Americans, use the ETA app, which <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601" rel="noopener">costs AUD 20</a>. Neither lets you work, so for that you’ll need a working holiday visa. Declare any food you bring, even an apple. The fines are real.</p>
+<p>Coming for the rugby in October 2027? We have <a href="../rugby-world-cup-2027-travel-buddy/">a guide for that</a>. Meeting someone new? Read the <a href="../travel-buddy-safety/">safety checklist</a> first.</p>''',
+ [('Is Australia good for solo travelers?', 'Yes, above all the east coast, where hostels, buses and surf lessons make it easy to meet people. Company saves the most on cars, campervans and remote areas.'),
+  ('How do I find someone to share a campervan with in Australia?', 'Ask in hostels and working holiday groups, or post your dates and route on a travel buddy app. Do a two-night trip in a rented van before you buy or book anything longer.'),
+  ('How long do you need in Australia?', 'Two weeks is enough for one stretch, such as Sydney to Brisbane plus the reef. For the whole east coast, allow three or four.')],
+ ('Pick a side of the country. Someone else did too.', 'Find a buddy for Australia'))),
 ]
