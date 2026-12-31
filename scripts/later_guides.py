@@ -2,6 +2,8 @@
 Pictures are made ahead in a copy of the repo, so nothing here is dated early: SHOW_LATER=1 scripts/share-pictures.py <slug> (and again with --pins), then copy them into docs/img.
 group: heading in GROUPS. next: its four cards. mention: a line added to the end of older guides, so readers can find it."""
 
+import json
+
 from post import post
 
 MEALS = '''
@@ -143,6 +145,62 @@ const show=()=>{const s=S[$('spot').value];$('out').replaceChildren(el('strong',
 $('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(text());$('said').textContent='Copied.'}catch{getSelection().selectAllChildren($('post'));$('said').textContent='Selected. Copy it from the menu.'}};show();
 }
 </script>'''
+
+NIGHTS = '''
+<form class="tool" id="tool" aria-label="Split a rental by nights stayed">
+ <div class="pair"><div><label for="rent">Rent for the whole stay</label><input type="number" id="rent" min="0" step="any" value="1500" inputmode="decimal"></div><div><label for="fee">Cleaning and other fees</label><input type="number" id="fee" min="0" step="any" value="180" inputmode="decimal"></div>
+ <div><label for="n">Nights booked</label><input type="number" id="n" min="1" max="60" value="5" inputmode="numeric"></div><div><label for="how">Split each night</label><select id="how"><option value="night">Between whoever’s there</option><option value="share">By nights stayed</option></select></div></div>
+ <h3>Who stays which nights?</h3><p>Untick the nights someone isn’t there.</p><div id="rows"></div>
+ <div class="add"><input id="who" maxlength="24" aria-label="Name" placeholder="Name"><button type="button" class="btn plain" id="add">Add</button></div>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="submit" class="btn dark">Copy for the group chat</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),f=x=>Math.ceil(x-1e-9).toLocaleString('en-US'),N=()=>Math.min(60,Math.max(1,Math.floor(+$('n').value)||1));
+let P=[{w:'Ana',off:[]},{w:'Ben',off:[]},{w:'Chloe',off:[1,2]},{w:'Dev',off:[4,5]}];
+const sum=()=>{const n=N(),rent=Math.max(0,+$('rent').value||0),fee=Math.max(0,+$('fee').value||0),on=P.map(p=>Array.from({length:n},(_,i)=>!p.off.includes(i+1))),days=on.map(a=>a.filter(Boolean).length),all=days.reduce((a,b)=>a+b,0),here=days.filter(Boolean).length;if(!all)return null;
+ const pay=P.map(()=>0);if($('how').value==='share')days.forEach((d,i)=>{pay[i]=rent*d/all});else{const used=Array.from({length:n},(_,k)=>on.filter(a=>a[k]).length),live=used.filter(Boolean).length;used.forEach((u,k)=>{if(u)on.forEach((a,i)=>{if(a[k])pay[i]+=rent/live/u})})}
+ return P.map((p,i)=>({w:p.w,d:days[i],pay:days[i]?pay[i]+fee/here:0}))};
+const show=()=>{const r=sum();$('said').textContent='';$('out').replaceChildren(...(r?r.map(x=>{const p=el('p');p.append(el('strong',{textContent:x.w+': '+f(x.pay)}),' for '+x.d+(x.d===1?' night':' nights'));return p}):[el('p',{textContent:'Tick at least one night.'})]))};
+const draw=()=>{$('rows').replaceChildren(...P.map((p,i)=>{const d=el('div'),h=el('p'),x=el('button',{type:'button',className:'del',textContent:'Remove',ariaLabel:'Remove '+p.w});h.style.cssText='display:flex;justify-content:space-between;align-items:center;margin:12px 0 0';x.onclick=()=>{P.splice(i,1);draw()};h.append(el('strong',{textContent:p.w}),x);const b=el('div');b.style.cssText='display:flex;flex-wrap:wrap;gap:4px 14px';for(let k=1;k<=N();k++){const l=el('label',{className:'tick'}),c=el('input',{type:'checkbox',checked:!p.off.includes(k),ariaLabel:p.w+', night '+k});c.onchange=()=>{p.off=c.checked?p.off.filter(v=>v!==k):[...p.off,k];show()};l.append(c,' '+k);b.append(l)}d.append(h,b);return d}));show()};
+const add=()=>{const w=$('who').value.trim();if(!w||P.length>19)return;P.push({w,off:[]});$('who').value='';draw();$('who').focus()};
+$('add').onclick=add;$('who').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};$('n').oninput=draw;$('rent').oninput=$('fee').oninput=$('how').onchange=show;
+$('tool').onsubmit=async e=>{e.preventDefault();const r=sum();if(!r)return;const t='The house, split by who’s there each night:\\n'+r.map(x=>'• '+x.w+': '+f(x.pay)+' ('+x.d+(x.d===1?' night)':' nights)')).join('\\n')+'\\nFees are shared equally. Worked out at https://roamsquad.app/split-rental-by-nights/';
+ try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:t,rows:7,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};draw();
+}
+</script>'''
+
+# (place, length: w weekend, l long, m mood, budget 1 to 3, why, guide)
+SPIN = [
+ ('Chicago', 'w', 'city', 2, 'Architecture by boat, deep-dish arguments, a lake that looks like a sea.', ''), ('New Orleans', 'w', 'city', 2, 'Music in the street before lunch.', ''), ('Philadelphia', 'w', 'city', 1, 'History, murals and a market you’ll eat your way through.', ''), ('Montreal', 'w', 'city', 2, 'Bagels, late dinners and a bit of French.', ''), ('Mexico City', 'w', 'city', 1, 'Museums, markets and tacos at midnight.', ''), ('San Antonio', 'w', 'city', 1, 'A river walk, old missions and breakfast tacos.', ''),
+ ('Asheville', 'w', 'outdoors', 2, 'Mountain trails by day, breweries by night.', ''), ('Acadia, Maine', 'w', 'outdoors', 2, 'Granite, ocean and popovers. Go from June to October.', ''), ('Moab, Utah', 'w', 'outdoors', 2, 'Two national parks and a lot of red rock. Skip midsummer.', ''), ('Great Smoky Mountains', 'w', 'outdoors', 1, 'Free to enter, and full of waterfalls. You pay to park.', ''), ('Lake Tahoe', 'w', 'outdoors', 3, 'Swim in summer, ski in winter.', ''),
+ ('San Diego', 'w', 'beach', 2, 'Surf lessons, tacos and easy weather.', ''), ('Outer Banks', 'w', 'beach', 2, 'Long beaches, lighthouses and wild horses.', ''), ('Gulf Shores, Alabama', 'w', 'beach', 1, 'White sand and fried shrimp.', ''), ('Key West', 'w', 'beach', 3, 'Bikes, sunsets and key lime pie.', ''),
+ ('Portland, Oregon', 'w', 'food', 2, 'Food carts, coffee and a very big bookshop.', ''), ('Charleston', 'w', 'food', 3, 'Pretty streets and serious dinners.', ''), ('Kansas City', 'w', 'food', 1, 'Barbecue, twice a day if you’re brave.', ''), ('Québec City', 'w', 'food', 2, 'Old walls, warm bread and snow in the right season.', ''),
+ ('Lisbon and the coast', 'l', 'city', 1, 'Trams, tiles and a beach by train.', 'travel-buddy-for-portugal'), ('Tokyo and Kyoto', 'l', 'city', 3, 'Noodles, temples and trains on time.', 'travel-buddy-for-japan'), ('Berlin, Prague and Vienna', 'l', 'city', 2, 'Three capitals on one train line.', 'travel-buddy-for-europe'), ('Marrakech and Fes', 'l', 'city', 1, 'Get lost in two medinas.', 'travel-buddy-for-morocco'), ('Buenos Aires', 'l', 'city', 1, 'Late dinners, long walks and tango you can just watch.', ''),
+ ('Iceland by car', 'l', 'outdoors', 3, 'Waterfalls, hot pools and weather with opinions.', 'travel-buddy-for-iceland'), ('New Zealand’s South Island', 'l', 'outdoors', 3, 'Lakes and mountains, best with a campervan.', 'travel-buddy-for-new-zealand'), ('Costa Rica', 'l', 'outdoors', 2, 'Sloths, a volcano and a warm sea.', 'travel-buddy-for-costa-rica'), ('The Dolomites', 'l', 'outdoors', 2, 'Mountain huts that serve proper pasta.', ''), ('The Caucasus, Georgia', 'l', 'outdoors', 1, 'Mountain villages, stone towers and enormous dinners. Go in summer.', ''), ('Slovenia', 'l', 'outdoors', 2, 'Lakes, caves and a small capital on a green river.', ''),
+ ('Naxos and Santorini', 'l', 'beach', 2, 'One island for swimming, one for staring.', 'travel-buddy-for-greece'), ('Thailand’s islands', 'l', 'beach', 1, 'Pick one coast and stay a while.', 'travel-buddy-for-thailand'), ('Bali', 'l', 'beach', 1, 'Rice fields, surf lessons and temples.', 'travel-buddy-for-bali'), ('The Yucatán', 'l', 'beach', 2, 'Swim in a cenote, climb nothing, eat everything.', ''),
+ ('Hanoi to Hoi An', 'l', 'food', 1, 'Follow the soup south.', 'travel-buddy-for-vietnam'), ('Oaxaca', 'l', 'food', 1, 'Seven moles, and a reason for each.', ''), ('Bologna and around', 'l', 'food', 2, 'Where the pasta sauce comes from. Easy by train.', ''), ('San Sebastián and Bilbao', 'l', 'food', 3, 'Small plates, one bar at a time.', ''), ('Penang, Malaysia', 'l', 'food', 1, 'Street food worth planning a day around.', ''),
+]
+PICKER = '''
+<form class="tool" id="tool" aria-label="Random trip picker">
+ <div class="pair"><div><label for="long">How long?</label><select id="long"><option value="">I don’t mind</option><option value="w">A long weekend</option><option value="l">A week or more</option></select></div><div><label for="mood">In the mood for</label><select id="mood"><option value="">Surprise me</option><option value="city">A city</option><option value="outdoors">Outdoors</option><option value="beach">A beach</option><option value="food">Food</option></select></div>
+ <div><label for="cash">Spending</label><select id="cash"><option value="3">Whatever it takes</option><option value="2">Not too much</option><option value="1">As little as possible</option></select></div></div>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="submit" class="btn dark">Pick a trip</button><button type="button" class="btn plain" id="copy">Send it to a friend</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const S=SPIN_DATA,$=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);let now=null,seen=[];
+const pool=()=>S.filter(x=>(!$('long').value||x[1]===$('long').value)&&(!$('mood').value||x[2]===$('mood').value)&&x[3]<=+$('cash').value);
+const pick=()=>{const all=pool();$('said').textContent='';if(!all.length){now=null;$('out').replaceChildren(el('p',{textContent:'Nothing fits all three. Change one and try again.'}));return}
+ let left=all.filter(x=>!seen.includes(x[0]));if(!left.length){seen=now?[now[0]]:[];left=all.filter(x=>!seen.includes(x[0]));if(!left.length)left=all}
+ now=left[Math.floor(Math.random()*left.length)];seen.push(now[0]);const p=el('p',{textContent:now[4]});$('out').replaceChildren(el('strong',{className:'count',textContent:now[0]}),p);if(now[5])$('out').append(el('p'));if(now[5])$('out').lastChild.append(el('a',{href:'../'+now[5]+'/',textContent:'See a route, and find someone to go with'}))};
+$('tool').onchange=()=>{seen=[];pick()};$('tool').onsubmit=e=>{e.preventDefault();pick()};
+$('copy').onclick=async()=>{if(!now)return;const t='The internet says we’re going to '+now[0]+'. '+now[4]+' Are you in? You get one veto: https://roamsquad.app/random-trip-picker/';if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Send it before you change your mind.'}catch{const a=el('textarea',{value:t,rows:4,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};pick();
+}
+</script>'''.replace('SPIN_DATA', json.dumps(SPIN, ensure_ascii=False))
 
 LATER = [
  dict(day='2027-01-03', group='Company for one kind of trip',
@@ -330,4 +388,81 @@ LATER = [
  [('Is Italy good for solo travelers?', 'Yes. Trains link the main cities, the centers are walkable, and there are walking tours and food classes to meet people. A buddy mostly helps with room prices, cars, boats and dinner.'),
   ('How many days do you need in Italy with a friend?', 'Nine or ten days suits Rome, Florence and Venice at a pace two people can enjoy. With a week, choose two cities.')],
  ('Someone else is looking at the same train times.', 'Find an Italy buddy free'))),
+
+ dict(day='2027-01-09', group='Company for one kind of trip',
+  next=['festival-buddy', 'find-a-travel-buddy', 'solo-travel-groups-for-women', 'travel-with-strangers'],
+  mention={
+   'festival-buddy': 'Prefer football to bands? Here’s <a href="../womens-world-cup-2027-travel-buddy/">finding company for the 2027 Women’s World Cup</a>.',
+   'girls-trip-ideas': 'Or build it around the football: <a href="../womens-world-cup-2027-travel-buddy/">the Women’s World Cup in Brazil, summer 2027</a>.',
+   'solo-travel-groups-for-women': 'Going to Brazil in summer 2027? See <a href="../womens-world-cup-2027-travel-buddy/">how to find a buddy for the Women’s World Cup</a>.'},
+  guide=('womens-world-cup-2027-travel-buddy', 'Women’s World Cup 2027 in Brazil: Find a Travel Buddy', 'Find a buddy for the 2027 Women’s World Cup',
+ 'Dates, host cities, how far apart they are, and a post to copy.',
+ 'Going to the 2027 Women’s World Cup in Brazil? Find a travel buddy, see the eight host cities and dates, plan flights between them, and check the visa.',
+ 'festival', '''
+<p class="lead">Eight cities, one enormous country, and a month of football from June 24 to July 25, 2027. Your friends will watch it on TV. You’d like to be there. So would plenty of other people without anyone to go with.</p>
+<h2>Write your post</h2>
+<p>Add your team and your cities. That’s what makes the right person answer.</p>''' + post('Brazil for the Women’s World Cup', 'late June', '10 days', 'two or three group games, one or two cities, a couple of beach days', 'a new city every night') + '''
+<h2>Choose cities, not just games</h2>
+<p><a href="https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027/articles/everything-you-need-to-know" rel="noopener">FIFA lists</a> eight host cities. They’re a long way apart, so think of them in groups:</p>
+<ul><li><strong>Southeast:</strong> Rio de Janeiro, São Paulo and Belo Horizonte. The easiest three to combine.</li><li><strong>Northeast:</strong> Salvador, Recife and Fortaleza. Warm and by the sea, but June and July are rainy months in Salvador and Recife.</li><li><strong>South:</strong> Porto Alegre. It’s winter there, so take a proper jacket.</li><li><strong>In the middle:</strong> Brasília, the capital, usually reached by plane.</li></ul>
+<p>Pick one group and stay in it. Following a team can mean a flight between every game, so agree on what you’ll do if yours is sent across the country.</p>
+<h2>Sort these out early</h2>
+<ul><li><strong>Tickets.</strong> FIFA says general tickets and supporter tickets are already on sale. Buy only from FIFA, and each keep your own.</li><li><strong>A visa.</strong> Visitors from the US, Canada and Australia need an electronic one. Start from the <a href="https://www.gov.br/mre/pt-br/consulado-miami/information-about-visas-in-english/electronic-visitor-visa-e-visa" rel="noopener">Brazilian consulate’s page</a>, because copycat sites charge more.</li><li><strong>Beds near a metro or a safe ride home.</strong> Night games finish late.</li><li><strong>Flights inside Brazil,</strong> once you know your cities.</li></ul>
+<h2>Where to find people</h2>
+<ul><li><strong>Your team’s supporters’ group.</strong> They often travel together and know who has a spare bed.</li><li><strong>Your local women’s team.</strong> Ask at the next home game.</li><li><strong>A travel buddy app.</strong> Put the team, the cities and the dates in the first line.</li></ul>
+<h2>Agree before you book</h2>
+<ol><li>How many games, and how much for a ticket?</li><li>If your team goes out, do we stay or go?</li><li>Do we share a room, with separate beds?</li><li>How do we get back after a night game?</li></ol>
+<p>Have a video call first and meet somewhere public. Read your government’s advice for Brazil, and leave the note from our <a href="../travel-buddy-safety/">safety checklist</a> with someone at home.</p>''',
+ [('When and where is the 2027 Women’s World Cup?', 'It runs from June 24 to July 25, 2027, in eight Brazilian cities: Rio de Janeiro, São Paulo, Belo Horizonte, Brasília, Salvador, Recife, Fortaleza and Porto Alegre.'),
+  ('Do Americans need a visa for the Women’s World Cup in Brazil?', 'Yes, at the time of writing in December 2026. US, Canadian and Australian visitors need an electronic visa. Check the consulate’s page before you book.'),
+  ('Can I go to the Women’s World Cup alone?', 'Yes, and supporters’ groups make it easy to meet people. A travel buddy helps most with the cost of rooms and with getting home after night games.')],
+ ('Same team, same city, one spare bed.', 'Find a World Cup buddy free'))),
+
+ dict(day='2027-01-10', group='Free tools for planning together',
+  next=['room-split-calculator', 'split-costs-couples-and-singles', 'split-trip-costs', 'group-trip-meal-planner'],
+  mention={
+   'room-split-calculator': 'If people come and go, use the calculator that <a href="../split-rental-by-nights/">splits a rental by nights stayed</a>.',
+   'split-trip-costs': 'Somebody only there for two nights? <a href="../split-rental-by-nights/">Split the house by nights</a> first.',
+   'ski-trip-with-friends': 'If someone’s joining late, <a href="../split-rental-by-nights/">split the rental by nights stayed</a>.'},
+  guide=('split-rental-by-nights', 'Split an Airbnb by Nights Stayed: Free Calculator', 'Split a rental by nights stayed',
+ 'Someone’s arriving late? Tick who’s there each night and see who pays what.',
+ 'Split an Airbnb or vacation rental when people stay different nights. Tick who’s there each night, share the cleaning fee, and copy the result to the chat.',
+ 'camp', '''
+<p class="lead">Chloe can’t come till Friday. Dev has to leave on Sunday. Nobody wants to do the sum, so someone overpays and says it’s fine. Tick the nights instead.</p>''' + NIGHTS + '''
+<h2>Two ways to count a night</h2>
+<ul><li><strong>Between whoever’s there.</strong> Each night costs the same, and the people in the house that night share it. If two of you have the place to yourselves on Thursday, you pay more for Thursday.</li><li><strong>By nights stayed.</strong> Add up everyone’s nights and charge the same for each one. It’s simpler, and kinder to whoever has to be there on the quiet nights.</li></ul>
+<p>Choose the first if people picked their own dates. Choose the second if somebody arrived early to do the group a favor, such as collecting the keys.</p>
+<h2>Why the cleaning fee is separate</h2>
+<p>It costs the same whether you stay one night or five, so everyone who sleeps there pays an equal part. If someone only comes for one night, you could leave them out of it. Say so before they ask.</p>
+<h2>Was the bigger house for them?</h2>
+<p>If you booked a fourth bedroom because Dev said he was coming, then the fourth bedroom is there all week, whether Dev is or not. It’s fair to ask for more than two nights’ worth. Agree on it when you book, not at checkout.</p>
+<h2>And if the rooms aren’t equal</h2>
+<p>Use the <a href="../room-split-calculator/">room split calculator</a> to price a sofa bed below the big room with the balcony. For food and taxis, the <a href="../split-trip-costs/">trip cost splitter</a> can leave out whoever wasn’t there.</p>''',
+ [('How do you split an Airbnb if someone stays fewer nights?', 'Divide the rent by the number of nights, then split each night between the people who were there. Share the cleaning fee equally between everyone who stayed.'),
+  ('Should someone who stays one night pay the cleaning fee?', 'Usually yes, an equal part, because the place needs the same cleaning. Many groups let a one-night guest off. Decide before the trip.')],
+ ('Someone left early? There’s a bed going spare.', 'Post your trip free'))),
+
+ dict(day='2027-01-11', group='For the car and the group chat',
+  next=['travel-bucket-list', 'group-trip-ideas', 'trip-countdown', 'no-one-to-travel-with'],
+  mention={
+   'travel-bucket-list': 'Can’t choose? Let the <a href="../random-trip-picker/">random trip picker</a> do it.',
+   'group-trip-ideas': 'Nobody can decide? Give everyone one veto and use the <a href="../random-trip-picker/">random trip picker</a>.',
+   'would-you-rather-travel-questions': 'Next, let chance choose the trip with the <a href="../random-trip-picker/">random trip picker</a>.',
+   'no-one-to-travel-with': 'Not sure where to go? Try the <a href="../random-trip-picker/">random trip picker</a>.'},
+  guide=('random-trip-picker', 'Random Trip Generator: Where Should We Go Next?', 'Random trip picker',
+ 'Choose how long and what mood. Get one place, and send it to a friend.',
+ 'A free random trip generator. Choose a weekend or longer, a mood and a budget, get one real idea at a time, and send it to the friend who can’t decide.',
+ 'plane', '''
+<p class="lead">You’ve had the same nine tabs open since Tuesday. Close them. Say how long you’ve got and what you’re in the mood for, and we’ll pick.</p>''' + PICKER + '''
+<h2>The one-veto rule</h2>
+<p>Everyone in the group gets one veto. Press the button, and if nobody uses theirs, that’s where you’re going. It works because a real place gets a real reaction. “Where do you want to go?” gets “I don’t mind”.</p>
+<h2>What to do with an answer you like</h2>
+<ol><li><strong>Check the season.</strong> The picker doesn’t know what month it is. Search the place with your month before you fall in love.</li><li><strong>Look at the price of getting there.</strong> “As little as possible” is about costs once you arrive. The flight is up to where you live.</li><li><strong>Read your government’s travel advice</strong> if it’s another country.</li><li><strong>Give it dates.</strong> Send three weekends round with the <a href="../find-a-date-that-works-for-everyone/">date finder</a>.</li></ol>
+<h2>If you hated every answer</h2>
+<p>Good, you’ve learned something. What did you hope it would say? That’s your trip. Put it on your <a href="../travel-bucket-list/">bucket list</a>, or just book it.</p>
+<h2>If you’ve nobody to send it to</h2>
+<p>Plenty of people have the place and not the person. Here’s <a href="../no-one-to-travel-with/">what to do when you’ve no one to travel with</a>.</p>''',
+ [('How does the random trip picker work?', 'It has a list of places we chose, each marked by length, mood and rough cost. It picks one at random from those that fit your answers, and doesn’t repeat until you’ve seen them all.'),
+  ('How do you decide where to go with friends?', 'Give everyone one veto, then pick at random from places that fit your time and budget. The first place nobody vetoes wins.')],
+ ('You’ve got the place. Now find the person.', 'Find a travel buddy free'))),
 ]
