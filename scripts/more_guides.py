@@ -219,13 +219,19 @@ MORE = [
 <p class="lead">For the first two hours it’s a bit awkward. Then somebody gets lost or orders the wrong thing, and it isn’t. Traveling with people you’ve just met is mostly a matter of choosing well and surviving that first dinner.</p>
 <h2>Why people do it</h2>
 <ul><li>Friends can’t get the same weeks off.</li><li>Rooms, cars and boats are cheaper shared.</li><li>You meet each other as you are now, not as you were at school.</li></ul>
+<h2>Four ways to do it, from easiest to bravest</h2>
+<ol><li><strong>One day.</strong> A hike or a day trip near home. If it’s dull, you’re back for dinner.</li><li><strong>An organized tour.</strong> Someone else does the planning and deals with problems. It costs more, and you don’t choose the people.</li><li><strong>One leg of a longer trip.</strong> You’re both going to Vietnam anyway, so you share a week of it.</li><li><strong>A whole trip you plan together.</strong> The cheapest and the most freedom. It needs the most talking first.</li></ol>
+<p>Nervous? Do them in order. There’s no prize for starting at four.</p>
 <h2>Pick the trip before the people</h2>
 <p>Liking the same music won’t help when one of you wants to walk 20 km a day. Match on dates, budget and pace first. Then have one group call. You’re only checking two things: can everyone talk, and does anyone talk over everyone?</p>
 <h2>Questions for your first call</h2>''' + CALL_TOOL + '''
 <h2>Four rules worth agreeing on early</h2>
-<ol><li><strong>Leaving time means leaving.</strong> Wait ten minutes, then go. They’ll catch up.</li><li><strong>Anyone can skip anything</strong> without explaining.</li><li><strong>Costs get written down the same day.</strong></li><li><strong>Say the small thing early.</strong> “Could we have quiet after eleven?” is easy on day one and hard on day six.</li></ol>
+<ol><li><strong>Leaving time means leaving.</strong> Wait ten minutes, then go. They’ll catch up.</li><li><strong>Anyone can skip anything</strong> without explaining.</li><li><strong>Costs get written down the same day.</strong> Put them in the <a href="../split-trip-costs/">cost splitter</a> while you still remember who paid for the boat.</li><li><strong>Say the small thing early.</strong> “Could we have quiet after eleven?” is easy on day one and hard on day six.</li></ol>
 <h2>The first day</h2>
 <p>Meet somewhere public and easy to find. Do something with a built-in topic, such as a market or a walk, and eat early. Don’t plan anything important for the first morning. Everyone will be tired and too polite to say so.</p>
+<h2>Good signs and bad signs</h2>
+<ul><li><strong>Good:</strong> they ask about your budget, they’ve got questions about you, and they’re fine with a video call.</li><li><strong>Good:</strong> they say no to something. You’ll know their yes means yes.</li><li><strong>Bad:</strong> they won’t show their face, or the story changes.</li><li><strong>Bad:</strong> they want you to send money for a booking you can’t see.</li><li><strong>Bad:</strong> they push for one shared room when you’ve asked for two.</li></ul>
+<p>One bad sign is enough. You don’t owe a stranger a reason.</p>
 <h2>When it isn’t working</h2>
 <p>Sometimes you just don’t click. Take a day apart, meet for dinner, and see. If something feels wrong and not merely annoying, leave. That’s easy if you kept your own room, money and ticket, which is why the <a href="../travel-buddy-safety/">safety checklist</a> starts there.</p>''',
  [('Is it weird to travel with strangers?', 'No. It’s how most organized tours work, and lots of travelers team up on the road. The first day can be awkward, so plan something simple to do together.'),
@@ -242,10 +248,17 @@ MORE = [
 <h2>What to say first</h2>
 <p>Ask for a small opinion, not a life story. Choose where you are, and borrow a line:</p>''' + LINES_TOOL + '''
 <p>The ones that invite someone along work best: “I’m going to find dinner in twenty minutes. Want to come?” It’s specific, it’s soon, and it’s easy to say no to. If you get one-word answers, smile and leave it there.</p>
+<h2>If the first try goes nowhere</h2>
+<p>It’s usually timing, not you. People are tired, on the phone to home, or half packed. Try again at a better moment: breakfast, while a pot boils, or in any line that isn’t moving. If one place feels quiet, change the place before you decide it’s you.</p>
 <h2>Turn a chat into a plan</h2>
 <p>“We should hang out” disappears. “I’m taking the 9:40 to the falls tomorrow, there’s room for you” doesn’t. Swap numbers while you’re still talking.</p>
+<h2>Easy things to suggest</h2>
+<ul><li>Dinner in twenty minutes, at the place around the corner.</li><li>Cooking together, with one person buying and one person chopping.</li><li>Sharing a taxi to the thing you’re both going to anyway.</li><li>Sunset somewhere high up, with snacks.</li><li>A market tomorrow morning, then you each go your own way.</li></ul>
+<p>Keep the first one short and public, with an obvious end. If it goes well, you’ll both invent a reason to carry on. If anything feels off, you don’t need a reason to leave. Meet people in busy places and keep your own way home.</p>
 <h2>Stay a little longer</h2>
 <p>Two nights in each town means starting over every other day. Stay four or five in one place, and you’ll be the person who knows where the good coffee is.</p>
+<h2>Keep in touch without the effort</h2>
+<p>Make a small group chat on the last day and put one photo in it. Then send something a month later that only they’d understand. That’s the whole trick, and it’s how the next trip gets planned.</p>
 <h2>Or meet someone before you go</h2>
 <p>You can arrive with a plan already made. Look for people heading there in the same weeks, talk first, and meet for one day before you commit to more. Here’s <a href="../find-a-travel-buddy/">how to find a travel buddy</a>.</p>''',
  [('How do introverts make friends while traveling?', 'Choose something with a shared task and the same people each day, such as a course or a multi-day walk. You won’t have to start from nothing every evening.'),
@@ -273,7 +286,7 @@ MORE = [
 
 ('travel-buddy-for-thailand', 'Find a Travel Buddy for Thailand: Islands, Seasons, Safety', 'Find a travel buddy for Thailand',
  'Pick the right coast for your month, then find someone with the same plan.',
- 'Looking for a travel buddy for Thailand? Which coast suits your dates, what to agree on, a two-week route, the arrival card, and staying safe.',
+ 'Looking for a travel buddy for Thailand? Which coast suits your dates, a two-week route, the new 30-day limit, the arrival card, and staying safe.',
  'sunset', '''
 <p class="lead">Thailand is where a lot of people travel alone for the first time, and few stay alone for long. The trick is finding someone who wants the same Thailand: temples and night markets, quiet islands, or the full moon.</p>
 <h2>Match your month to a coast</h2>
@@ -284,10 +297,14 @@ MORE = [
 <p>Bangkok for three nights, Chiang Mai for four, then one or two islands for a week. People often join for just the north or just the islands, so say which half you’re looking for company on. Here’s <a href="../find-a-backpacking-buddy/">how to find a backpacking buddy</a> for one leg.</p>
 <h2>What to agree on</h2>
 <ul><li>Hostel, guesthouse or resort.</li><li>Party nights: how many, if any.</li><li>Scooters. If one of you won’t ride, plan without them. Check your license and whether your insurance covers it.</li><li>Animals. Decide together what you’re comfortable visiting.</li></ul>
+<h2>Check your days: 30, not 60</h2>
+<p>Older guides may promise 60 days without a visa. That changed. The <a href="https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements" rel="noopener">British government says</a> that from September 15, 2026, visitors using the visa exemption get up to 30 days, for tourism only. It also says that arriving by land that way is normally limited to two entries a year. That advice is written for British passports, so check the rule for yours. If you and your buddy have different passports, check both before you plan a long trip.</p>
+<h2>Going on to Cambodia?</h2>
+<p>Don’t plan on the bus. When we checked on December 30, 2026, <a href="https://www.gov.uk/foreign-travel-advice/thailand" rel="noopener">the same advice</a> said that land crossings between Thailand and Cambodia were suspended after fighting along the border. It advised against all but essential travel within 20 km of it, and to some areas near the Malaysian border. Read the latest version before you book, because it can affect your insurance.</p>
 <h2>Before you fly</h2>
 <p>Everyone who isn’t a Thai national has to register online with the Thailand Digital Arrival Card within three days before arriving. Use the official site, <a href="https://tdac.immigration.go.th" rel="noopener">tdac.immigration.go.th</a>, and check entry rules for your passport at the same time.</p>
 <h2>Meet well</h2>
-<p>Have a video call first, meet somewhere busy, and book your own first nights. Watch your drinks, and keep your own passport. Our <a href="../travel-buddy-safety/">safety checklist</a> has the rest.</p>''',
+<p>Have a video call first, meet somewhere busy, and book your own first nights. Watch your drinks, especially at beach parties. Never leave your passport as a deposit for a scooter or a jet ski. Our <a href="../travel-buddy-safety/">safety checklist</a> has the rest.</p>''',
  [('Is Thailand good for a first solo trip?', 'It’s one of the most popular choices: well-worn routes, lots of places to stay at every budget and plenty of other travelers. Take the usual care with money, drinks and scooters.'),
   ('How long do I need in Thailand?', 'Two weeks is comfortable for Bangkok, the north and one or two islands. With one week, choose either the north or the islands.')],
  ('Say which weeks and which coast, and find someone on the same plan.', 'Find a buddy for Thailand')),
@@ -304,6 +321,9 @@ MORE = [
 <p>Direct trains from Lisbon to Faro take about three hours on the faster service and three and a half on the Intercity, according to <a href="https://www.seat61.com/trains-and-routes/lisbon-to-faro-by-train.htm" rel="noopener">Seat 61</a>, which also explains the cheaper advance fares. Two people are fine by train. With three or more, or if you want the small beaches, a shared car starts to make sense. Many motorways have electronic tolls, so ask the rental company how they’re charged.</p>
 <h2>When to go</h2>
 <p>July and August are hot, busy and at their most expensive on the south coast. Late spring and early autumn are easier for walking and for finding rooms together. The Atlantic is cold all year. Bring that up before someone plans five beach days.</p>
+<p>Two good reasons to pick June: Lisbon’s street parties around June 12 and 13, and Porto’s on the night of June 23. Both cities fill up, so book rooms first and argue about sardines later.</p>
+<h2>Two things to know before you go</h2>
+<ul><li><strong>Pena Palace in Sintra sells tickets for a set date and time.</strong> Buy yours together on the <a href="https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/" rel="noopener">official site</a>, and leave Lisbon earlier than feels necessary.</li><li><strong>The sea is stronger than it looks.</strong> The British government’s <a href="https://www.gov.uk/foreign-travel-advice/portugal/safety-and-security" rel="noopener">Portugal advice</a> says a red flag means stay out and a yellow one means only paddle. It also warns about rocks falling from cliffs, especially in the Algarve. Don’t put your towel underneath one.</li></ul>
 <h2>What to settle first</h2>
 <ul><li>Who drives, and that every driver is on the rental contract.</li><li>Surfing, hiking or lying down.</li><li>Late dinners. If one of you eats at six, say so.</li><li>How you’re splitting the car if someone joins halfway. The <a href="../split-trip-costs/">cost splitter</a> helps.</li></ul>''',
  [('Is Portugal good for solo travelers?', 'Yes. Lisbon, Porto and Lagos have plenty of places to stay with shared spaces, distances are short, and trains and buses link the main towns.'),
