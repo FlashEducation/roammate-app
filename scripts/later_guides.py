@@ -202,6 +202,34 @@ $('copy').onclick=async()=>{if(!now)return;const t='The internet says we’re go
 }
 </script>'''.replace('SPIN_DATA', json.dumps(SPIN, ensure_ascii=False))
 
+HIKE = '''
+<form class="tool" id="tool" aria-label="Hiking time and turn-around calculator">
+ <div class="pair"><div><label for="unit">Units</label><select id="unit"><option value="mi">Miles and feet</option><option value="km">Kilometers and meters</option></select></div><div><label for="kind">The route</label><select id="kind"><option value="back">Out and back</option><option value="loop">A loop or one way</option></select></div>
+ <div><label for="dist">Whole distance, <span id="du">miles</span></label><input type="number" id="dist" min="0" step="any" value="8" inputmode="decimal"></div><div><label for="up">Total climb, <span id="uu">feet</span></label><input type="number" id="up" min="0" step="any" value="2000" inputmode="decimal"></div>
+ <div><label for="pace">The slower one’s pace</label><select id="pace"><option value="2">Gentle</option><option value="2.5" selected>Steady</option><option value="3">Quick</option></select></div><div><label for="rest">Breaks</label><select id="rest"><option value="5">Hardly any</option><option value="10" selected>10 minutes an hour</option><option value="20">Lots, and lunch</option></select></div>
+ <div><label for="go">Start walking</label><input type="time" id="go" value="09:00"></div><div><label for="dark">It gets dark at</label><input type="time" id="dark" value="18:00"></div></div>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="submit" class="btn dark">Copy the plan</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),mins=i=>{const m=/^(\\d+):(\\d+)/.exec($(i).value);return m?+m[1]*60+ +m[2]:null},clock=m=>{m=Math.round(m/5)*5;return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m%1440<720?' a.m.':' p.m.')},span=m=>{m=Math.round(m/5)*5;const h=Math.floor(m/60);return (h?h+(h===1?' hour':' hours'):'')+(h&&m%60?' ':'')+(m%60?m%60+' minutes':'')||'no time'};
+let lines=[];
+const show=()=>{const km=$('unit').value==='km',mph=+$('pace').value*(km?5/3:1),d=Math.max(0,+$('dist').value||0),climb=Math.max(0,+$('up').value||0)/(km?600:2000)*60,r=1+$('rest').value/60,go=mins('go'),dark=mins('dark'),back=$('kind').value==='back';$('du').textContent=km?'km':'miles';$('uu').textContent=km?'meters':'feet';$('said').textContent='';
+ if(!d||go===null||dark===null||dark<=go){lines=[];$('out').replaceChildren(el('p',{textContent:!d?'Put in the distance.':'Choose a start time that’s before dark.'}));return}
+ const total=(d/mph*60+climb)*r,home=back?d/2/mph*60*r:0,end=go+total,safe=dark-60;
+ lines=['About '+span(total)+', breaks included.'];
+ if(end<=safe)lines.push('Start at '+clock(go)+' and you’re done around '+clock(end)+'.');else lines.push('That’s too late a start. You’d finish around '+(end<1440?clock(end):'midnight or later')+', and it’s dark at '+clock(dark)+'.');
+ const last=safe-total;if(last>=240)lines.push('Latest start, with an hour to spare: '+clock(Math.floor(last/5)*5)+'.');else lines.push('It’s too long for one day at this pace. Pick a shorter route.');
+ if(back&&last>=240&&safe-home>go)lines.push('Turn around by '+clock(Math.floor((safe-home)/5)*5)+', wherever you are.');
+ lines=lines.map(x=>x.replace(/\\.\\.$/,'.'));
+ $('out').replaceChildren(el('strong',{textContent:lines[0]}),...lines.slice(1).map(t=>el('p',{textContent:t})))};
+$('unit').onchange=()=>{const km=$('unit').value==='km',f=(i,k)=>{$(i).value=Math.round(+$(i).value*k*10)/10};f('dist',km?1.609:1/1.609);$('up').value=Math.round($('up').value*(km?.3048:1/.3048)/10)*10;show()};
+$('tool').oninput=e=>{if(e.target.id!=='unit')show()};$('tool').onsubmit=async e=>{e.preventDefault();if(!lines.length)return;const t='Our hike: '+$('dist').value+' '+$('du').textContent+', '+$('up').value+' '+$('uu').textContent+' of climbing.\\n'+lines.map(x=>'• '+x).join('\\n');
+ try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Send it to your buddy, and to someone at home.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};show();
+}
+</script>'''
+
 LATER = [
  dict(day='2027-01-03', group='Company for one kind of trip',
   next=['travel-buddy-for-morocco', 'festival-buddy', 'road-trip-buddy', 'find-a-travel-buddy'],
@@ -498,4 +526,30 @@ LATER = [
  [('How does the random trip picker work?', 'It has a list of places we chose, each marked by length, mood and rough cost. It picks one at random from those that fit your answers, and doesn’t repeat until you’ve seen them all.'),
   ('How do you decide where to go with friends?', 'Give everyone one veto, then pick at random from places that fit your time and budget. The first place nobody vetoes wins.')],
  ('You’ve got the place. Now find the person.', 'Find a travel buddy free'))),
+
+ dict(day='2027-01-13', group='Free tools for planning together',
+  next=['find-a-hiking-buddy', 'travel-buddy-for-peru', 'find-a-backpacking-buddy', 'trip-planning-checklist'],
+  mention={
+   'find-a-hiking-buddy': 'Not sure how long it’ll take the two of you? Use the <a href="../hiking-time-calculator/">hiking time calculator</a>.',
+   'find-a-backpacking-buddy': 'Planning a day on foot? The <a href="../hiking-time-calculator/">hiking time calculator</a> gives you a turn-around time.',
+   'travel-buddy-for-new-zealand': 'For day walks, work out a turn-around time with the <a href="../hiking-time-calculator/">hiking time calculator</a>.'},
+  guide=('hiking-time-calculator', 'Hiking Time Calculator With a Turn-Around Time', 'Hiking time calculator',
+ 'How long it takes at the slower one’s pace, and when to turn around.',
+ 'Free hiking time calculator for two or more. Enter distance and climb, use the slower walker’s pace, and get a finish time, latest start and turn-around time.',
+ 'mountains', '''
+<p class="lead">One of you says four hours. The other says “same as last time”, which was seven. Put the route in, and use the slower person’s pace, because that’s the speed you’ll be going.</p>''' + HIKE + '''
+<h2>How it works it out</h2>
+<p>It starts from <a href="https://en.wikipedia.org/wiki/Naismith%27s_rule" rel="noopener">Naismith’s rule</a>, which Scottish hill walkers have used since 1892: an hour for every 3 miles (5 km), plus an hour for every 2,000 feet (600 m) you climb. That rule is for fit people who don’t stop. So “steady” here is slower, and breaks are added on top.</p>
+<p>It’s still a guess. Snow, mud, scrambling, heat, height and a heavy pack all make it longer. If the trail sign or a ranger says something else, believe them.</p>
+<h2>Why you need a turn-around time</h2>
+<p>The top always looks twenty minutes away. If you’ve picked the time at breakfast, nobody has to be the one who ruins it. The <a href="https://www.nps.gov/articles/hiking-safety.htm" rel="noopener">US National Park Service</a> says the same: set a time, and stick to it. It also says to let the slowest hiker set the pace and walk near the front.</p>
+<p>In a canyon it works backward. The easy half comes first, and the climb is on the way home. This calculator puts the climb in the first half, so for a canyon choose “a loop or one way”, and turn around when a third of your time has gone.</p>
+<h2>If your paces don’t match</h2>
+<ul><li>Pick a route the slower one will enjoy, not survive.</li><li>Give the faster one the heavier bag. It’s only fair.</li><li>Meet at junctions, never after them.</li><li>Stay together when the weather turns or the light goes.</li></ul>
+<h2>Before you set off</h2>
+<p>Send the plan to someone who isn’t coming, with the trail’s name and the time to start worrying. Each carry a light, water and a warm layer. Walking with someone new? Read <a href="../find-a-hiking-buddy/">how to find a hiking buddy</a> first.</p>''',
+ [('How do you calculate hiking time?', 'Allow an hour for every 3 miles (5 km) and another hour for every 2,000 feet (600 m) of climbing. Then add breaks, and more time for rough ground or a slower walker.'),
+  ('How long does it take to hike 5 miles?', 'On fairly flat ground, about two to two and a half hours for most people, with short breaks. Each 1,000 feet of climbing adds around half an hour.'),
+  ('What is a turn-around time in hiking?', 'The time you’ll head back even if you haven’t reached the top. Take the time it gets dark, leave an hour spare, and subtract how long the way back takes.')],
+ ('Got the route, but nobody to walk it with?', 'Find a hiking buddy free'))),
 ]
