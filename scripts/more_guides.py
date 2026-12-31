@@ -167,7 +167,9 @@ MORE = [
 <h2>Plan to do laundry</h2>
 <p>For anything over a week, pack for five or six days and wash once. Book one place with a washing machine around the middle of the trip.</p>
 <h2>Check the rules for your destination</h2>
-<p>Medicine that’s ordinary at home can be restricted elsewhere, and airlines differ on bag sizes and power banks. Check your airline and the destination’s official site before you pack.</p>''',
+<ul><li><strong>Power banks and spare batteries go in your carry-on,</strong> never in a checked bag. That’s <a href="https://www.faa.gov/hazmat/packsafe/lithium-batteries" rel="noopener">the rule in the US</a>, and most airlines say the same. Some limit how many you can bring, so don’t give one friend everybody’s.</li><li><strong>Big shared liquids go in a checked bag.</strong> If nobody’s checking one, buy the sunscreen there.</li><li><strong>Knives and corkscrews with blades</strong> have to be checked too.</li><li><strong>Medicine</strong> that’s ordinary at home can be restricted elsewhere. Check the destination’s official site, and carry your own, in its box.</li></ul>
+<h2>One checked bag between four</h2>
+<p>If your fare only includes a small bag, don’t pay for four big ones. Pay for one checked bag, put in the shared things, the liquids and the boots, and split the fee. Leave some room for the way home, because somebody always buys a bowl. The person whose name is on it shouldn’t be the one with the tightest connection.</p>''',
  [('What do people forget most on group trips?', 'Usually the boring things: a plug adapter, earplugs for shared rooms, a second bank card, and saving the first address offline.'),
   ('How do you decide who brings what?', 'List everything the group needs only one of, post it in the group chat and let people claim items by name.')],
  ('Bags packed, seats empty? Find people going the same way.', 'Find travelers free')),
