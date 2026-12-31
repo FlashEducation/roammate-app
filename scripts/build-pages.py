@@ -5,6 +5,7 @@ import html, json, pathlib, re
 from fun_guides import FUN
 from more_guides import MORE
 from planning_guides import PLANNING
+from play_guides import PLAY
 from shareable_guides import SHAREABLE
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
@@ -154,14 +155,14 @@ ACTIONS = {
     'travel-buddy-safety': ('On RoamMate, nobody can message you until you’ve both said yes.', 'Create a free profile'),
 }
 
-PAGES += [g[:8] for g in MORE + SHAREABLE + PLANNING + FUN]
-ACTIONS.update({g[0]: g[8] for g in MORE + SHAREABLE + PLANNING + FUN})
+PAGES += [g[:8] for g in MORE + SHAREABLE + PLANNING + FUN + PLAY]
+ACTIONS.update({g[0]: g[8] for g in MORE + SHAREABLE + PLANNING + FUN + PLAY})
 
 # How the list of all guides is grouped, and which guides point to one another.
 GROUPS = [
     ('Find people to travel with', ['find-a-travel-buddy', 'no-one-to-travel-with', 'travel-buddy-apps', 'travel-compatibility-quiz', 'group-trips-for-solo-travelers', 'travel-with-strangers', 'travel-buddy-safety', 'group-trips-in-your-30s-and-40s', 'solo-travel-groups-for-women', 'solo-travel-over-50', 'find-a-hiking-buddy']),
-    ('Free tools for planning together', ['group-trip-itinerary-template', 'group-trip-budget-template', 'split-trip-costs', 'room-split-calculator', 'road-trip-gas-split-calculator', 'trip-planning-checklist', 'group-trip-packing-list', 'group-trip-survey-questions', 'trip-countdown']),
-    ('For the car and the group chat', ['road-trip-questions', 'would-you-rather-travel-questions', 'group-trip-names', 'group-trip-ideas']),
+    ('Free tools for planning together', ['group-trip-itinerary-template', 'group-trip-budget-template', 'split-trip-costs', 'room-split-calculator', 'road-trip-gas-split-calculator', 'trip-planning-checklist', 'group-trip-packing-list', 'group-trip-survey-questions', 'group-trip-agreement', 'trip-countdown']),
+    ('For the car and the group chat', ['group-trip-role-quiz', 'road-trip-questions', 'road-trip-games', 'would-you-rather-travel-questions', 'group-trip-names', 'travel-captions', 'group-trip-ideas', 'travel-bucket-list']),
     ('Going solo, going together', ['first-solo-trip', 'make-friends-while-traveling', 'organize-a-group-trip', 'how-to-travel-with-friends', 'friend-canceled-trip', 'ski-trip-with-friends', 'single-supplement']),
     ('Where to go', ['travel-buddy-for-europe', 'travel-buddy-for-japan', 'travel-buddy-for-thailand', 'travel-buddy-for-vietnam', 'travel-buddy-for-bali', 'travel-buddy-for-portugal', 'travel-buddy-for-iceland']),
 ]

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Bucket List Maker With Ideas (Free and Printable) | RoamMate</title>
+<meta name="description" content="Make a travel bucket list for free. Add your own ideas or pick from ours, tick them off, copy or print it. Saved in your browser, with no account needed.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0A1B2E">
+<link rel="canonical" href="https://roamsquad.app/travel-bucket-list/">
+<link rel="icon" href="../icon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>if(/[?&]embed/.test(location.search))document.documentElement.className='embed'</script><link rel="stylesheet" href="../guide.css">
+<meta property="og:title" content="Travel Bucket List Maker With Ideas (Free and Printable)">
+<meta property="og:description" content="Make a travel bucket list for free. Add your own ideas or pick from ours, tick them off, copy or print it. Saved in your browser, with no account needed.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roamsquad.app/travel-bucket-list/">
+<meta property="og:image" content="https://roamsquad.app/img/share/travel-bucket-list.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="RoamMate">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Travel bucket list", "description": "Make a travel bucket list for free. Add your own ideas or pick from ours, tick them off, copy or print it. Saved in your browser, with no account needed.", "image": "https://roamsquad.app/img/mountains.jpg", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://roamsquad.app/travel-bucket-list/", "author": {"@type": "Organization", "name": "RoamMate", "url": "https://roamsquad.app/"}, "publisher": {"@type": "Organization", "name": "Flash Education LLC"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RoamMate", "item": "https://roamsquad.app/"}, {"@type": "ListItem", "position": 2, "name": "Travel bucket list", "item": "https://roamsquad.app/travel-bucket-list/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should I put on a travel bucket list?", "acceptedAnswer": {"@type": "Answer", "text": "Things you’d be sorry to have missed, written as experiences: sleep on a night train, swim in a lake before breakfast, join a trip where you know nobody. Mix big ones with a few you could do this month."}}, {"@type": "Question", "name": "Is my list saved?", "acceptedAnswer": {"@type": "Answer", "text": "It’s saved in the browser you’re using, on that device. We can’t see it. Clearing your browser data removes it, so copy or print it if you want to keep it."}}]}, {"@type": "WebApplication", "name": "Travel bucket list", "description": "Make a travel bucket list for free. Add your own ideas or pick from ours, tick them off, copy or print it. Saved in your browser, with no account needed.", "url": "https://roamsquad.app/travel-bucket-list/", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+</head>
+<body>
+<header><nav aria-label="Main"><a class="logo" href="../"><svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#235377"/><rect x="44" y="26" width="12" height="9" rx="3" fill="#fff"/><rect x="33" y="33" width="34" height="37" rx="8" fill="#5FE3F2"/><g transform="translate(50 51.500) rotate(42) scale(1.180) translate(-12 -12)"><path d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z" fill="#16304F"/></g></svg>RoamMate</a><a class="wide" href="../guides/">Travel guides</a><a class="btn" data-go data-soon href="../app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a></nav></header>
+<main>
+<div class="top" style="background-image:linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82)),url(../img/mountains.jpg)"><h1>Travel bucket list</h1></div>
+<article>
+<p class="lead">A bucket list isn’t a competition, and it doesn’t have to be expensive. Write down things you’d honestly be sorry to have missed. We’ve put in three to start you off, so remove any that aren’t you.</p>
+<form class="tool" id="tool" aria-label="Travel bucket list maker">
+ <label for="new">Add something to your list</label>
+ <div class="add"><input id="new" maxlength="90" autocomplete="off" placeholder="Sleep on a night train"><button type="submit" class="btn dark">Add</button></div>
+ <ul class="checks" id="mine"></ul>
+ <p id="said" role="status"></p>
+ <p class="acts"><button type="button" class="btn plain" id="copy">Copy my list</button><button type="button" class="btn plain" onclick="window.print()">Print</button></p>
+</form>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),KEY='rm-bucket';
+let list=[{t:'See the northern lights',d:false},{t:'Join a trip with people I haven’t met',d:false},{t:'Cook a dish where it comes from',d:false}];
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))list=s.filter(x=>x&&typeof x.t==='string').slice(0,200).map(x=>({t:x.t.slice(0,90),d:!!x.d}))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(list))}catch{}};
+function show(){$('mine').replaceChildren(...list.map((x,i)=>{const l=el('li',{className:'row'}),a=el('label'),c=el('input',{type:'checkbox',checked:x.d});c.onchange=()=>{x.d=c.checked;save();count()};a.append(c,el('span',{textContent:x.t}));const r=el('button',{type:'button',className:'del',textContent:'Remove'});r.setAttribute('aria-label','Remove '+x.t);r.onclick=()=>{list.splice(i,1);save();show()};l.append(a,r);return l}));count()}
+function count(){const n=list.filter(x=>x.d).length;$('said').textContent=list.length?n+' of '+list.length+' done. Your list is saved in this browser only.':'Your list is empty. Add the first thing.'}
+const add=t=>{t=t.trim();if(!t||list.some(x=>x.t.toLowerCase()===t.toLowerCase())||list.length>=200)return;list.push({t:t.slice(0,90),d:false});save();show()};
+$('tool').onsubmit=e=>{e.preventDefault();add($('new').value);$('new').value='';$('new').focus()};
+$('copy').onclick=async()=>{const t='My travel bucket list:\n'+list.map(x=>(x.d?'✓ ':'• ')+x.t).join('\n');try{await navigator.clipboard.writeText(t);$('said').textContent='Copied.'}catch{$('said').textContent='Your browser blocked copying. Use Print instead.'}};
+document.querySelectorAll('.ideas li').forEach(l=>{const t=l.textContent,b=el('button',{type:'button',className:'plus',textContent:'Add'});b.setAttribute('aria-label','Add '+t);b.onclick=()=>{add(t);b.textContent='Added';b.disabled=true};l.append(' ',b)});show();
+});
+</script>
+<h2>Ideas to add</h2><h3>Small and close</h3><ul class="ideas"><li>Camp somewhere you can see the stars</li><li>Take the first train of the day without checking where it goes</li><li>Swim in a lake before breakfast</li><li>Visit every town with a funny name near home</li><li>Spend a night in a lighthouse or a lock-keeper’s cottage</li><li>Walk home from another town</li></ul><h3>Food</h3><ul class="ideas"><li>Take a cooking class from someone’s grandmother</li><li>Eat at a table with strangers</li><li>Order the dish you can’t pronounce</li><li>Pick fruit and make jam from it</li><li>Have breakfast at a fish market</li></ul><h3>Big journeys</h3><ul class="ideas"><li>Cross a whole country by train</li><li>Walk a trail that takes more than five days</li><li>See the sun at midnight</li><li>Sail somewhere overnight</li><li>Spend a month in one place and learn to say hello properly</li><li>Drive a coast road from one end to the other</li></ul><h3>With people</h3><ul class="ideas"><li>Join a trip where you know nobody</li><li>Take your parents somewhere they’ve always talked about</li><li>Meet an online friend in their own city</li><li>Organize one trip and let everyone else relax</li><li>Go back to a place with someone who’s never seen it</li></ul><h3>Brave ones</h3><ul class="ideas"><li>Eat dinner alone in a nice restaurant</li><li>Travel for a week with only a small bag</li><li>Learn to dive, sail or ski as an adult</li><li>Go somewhere without a plan for the second day</li><li>Turn your phone off for a weekend</li></ul>
+<aside class="ask"><p><strong>Someone else has the same line on their list.</strong></p><a class="btn" data-go data-soon href="../app/">Find them free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a></aside><h2>How to make a list you’ll actually use</h2>
+<ul><li><strong>Write the thing, not the place.</strong> “See a glacier up close” gives you ten countries to choose from. “Iceland” gives you one.</li><li><strong>Make a third of it cheap and near.</strong> Then you can start this month.</li><li><strong>Put one name beside each.</strong> Who would you like to do it with? Send it to them.</li><li><strong>Cross things off that you’ve gone off.</strong> You’re allowed.</li></ul>
+<h2>Turn one line into a trip</h2>
+<p>Pick the easiest thing on your list. Give it a month and a rough price with the <a href="../group-trip-budget-template/">budget calculator</a>, then start the <a href="../trip-countdown/">countdown</a>. If you’re waiting for somebody to go with, <a href="../no-one-to-travel-with/">don’t</a>.</p>
+<h2>Common questions</h2><details><summary>What should I put on a travel bucket list?</summary><p>Things you’d be sorry to have missed, written as experiences: sleep on a night train, swim in a lake before breakfast, join a trip where you know nobody. Mix big ones with a few you could do this month.</p></details><details><summary>Is my list saved?</summary><p>It’s saved in the browser you’re using, on that device. We can’t see it. Clearing your browser data removes it, so copy or print it if you want to keep it.</p></details>
+<div class="share" data-share><span>Share this</span><button type="button" data-native hidden>Share</button><a data-to="https://wa.me/?text=%t%20%u">WhatsApp</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=%u">Facebook</a><a data-to="https://x.com/intent/tweet?text=%t&amp;url=%u">X</a><a data-to="mailto:?subject=%t&amp;body=%u">Email</a><button type="button" data-copy>Copy link</button><span role="status"></span></div></article>
+<section class="cta"><div><h2>Find your people, then go</h2><p>RoamMate is a free app for meeting travel buddies and joining group trips. For travelers 18 and over.</p>
+<p class="acts"><a class="btn" data-go data-soon href="../app/">Find them free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a><span data-soon>Works in your browser. iPhone app coming soon.</span><a class="btn line" data-go data-live hidden href="../app/">Use it in your browser</a></p></div></section>
+<section class="more"><h2>More travel guides</h2><div class="gs"><a class="g" href="../group-trip-role-quiz/"><img src="../img/small/santorini.jpg" alt="" loading="lazy" width="400" height="260"><b>Which friend are you on a group trip?</b><span>Organizer, Peacemaker, Snack Scout or the Late One? Six questions.</span></a><a class="g" href="../road-trip-questions/"><img src="../img/small/canal.jpg" alt="" loading="lazy" width="400" height="260"><b>Road trip questions</b><span>Funny, easy and deeper questions for the car. One at a time or the whole list.</span></a><a class="g" href="../road-trip-games/"><img src="../img/small/canal.jpg" alt="" loading="lazy" width="400" height="260"><b>Road trip games</b><span>Twelve games that need nothing but a car, plus a bingo card to tap or print.</span></a><a class="g" href="../travel-compatibility-quiz/"><img src="../img/small/santorini.jpg" alt="" loading="lazy" width="400" height="260"><b>Travel compatibility quiz</b><span>Eight questions. Send your answers to a friend and see how well you’d travel together.</span></a></div><p class="all"><a href="../guides/">See all travel guides</a></p></section>
+</main>
+<div class="stick"><a class="btn" data-go data-soon href="../app/">Find them free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a></div>
+<p class="by"><a href="https://roamsquad.app/travel-bucket-list/" target="_blank" rel="noopener">Free tool by RoamMate</a></p><footer><span>© 2026 Flash Education LLC</span><a href="../">Home</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
+<script src="../site.js"></script>
+</body>
+</html>
