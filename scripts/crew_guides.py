@@ -298,6 +298,10 @@ CREW = [
 <ol start="11"><li><strong>Make lunch the big meal.</strong> It’s cheaper, and full of people on their own.</li><li><strong>Ask for the bar or the window.</strong></li><li><strong>Markets and food halls</strong> solve it completely.</li></ol>
 <h2>Staying safe</h2>
 <ol start="14"><li><strong>Keep a second card and some cash apart</strong> from your wallet.</li><li><strong>Look up directions indoors,</strong> then walk as if you live there.</li><li><strong>Don’t tell strangers where you’re staying</strong> or that you’re alone.</li><li><strong>Trust the uncomfortable feeling.</strong> You can be rude. You’ll never see them again.</li></ol>
+<h2>What to say when people ask</h2>
+<ul><li><strong>“Just the one?”</strong> “Yes, by the window, please.”</li><li><strong>“Are you here on your own?”</strong> from someone nice: “For today, yes. How about you?”</li><li><strong>“Are you here on your own?”</strong> from someone who isn’t: “No, I’m meeting a friend.” You don’t owe anybody the truth about that.</li><li><strong>“Aren’t you scared?”</strong> from your aunt: “A bit. I’ll send you a photo when I get there.”</li></ul>
+<h2>Small things nobody tells you</h2>
+<ul><li>There’s nobody to watch your bag. Pick a small one that fits in the bathroom with you.</li><li>Take your own photo by asking someone who’s just asked you to take theirs.</li><li>Lock up your passport and carry a photo of it, unless the law there says to carry the real one.</li><li>Learn “no, thank you” first, then “please”, then “delicious”.</li><li>If you get sick, tell the front desk. You need one person in the building who knows.</li></ul>
 <h2>Money and energy</h2>
 <ol start="18"><li><strong>Stay longer in fewer places.</strong> Cheaper, calmer, and people start to say hello.</li><li><strong>Plan one lazy day in every four.</strong> Being the only one who decides is tiring.</li><li><strong>Share the expensive bits.</strong> A taxi, a boat, a day’s car. Ask at breakfast, or find a <a href="../find-a-travel-buddy/">travel buddy</a> for just that part.</li></ol>
 <h2>When you feel lonely</h2>
