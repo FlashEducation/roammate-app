@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Writes the website's guide pages and sitemap into docs/. Run after editing a guide."""
-import datetime, hashlib, html, json, pathlib, re
+import datetime, hashlib, html, json, os, pathlib, re
 from urllib.parse import quote
 
 from company_guides import COMPANY
 from country_guides import COUNTRY
 from crew_guides import CREW
 from fun_guides import FUN
+from later_guides import LATER
 from more_guides import MORE
 from planning_guides import PLANNING
 from post import ALSO, STARTERS, post
@@ -253,7 +254,17 @@ for n, p in enumerate(PAGES):
         first, second, rest = p[6].split('<h2>', 2)
         section = 'Write your post</h2>\n<p>Change anything, then copy it to wherever you’re asking: a group chat, a forum or <a href="../">RoamMate</a>.' + ALSO.get(p[0], '') + '</p>' + post(*STARTERS[p[0]]) + '\n'
         PAGES[n] = p[:6] + ('<h2>'.join([first, second, section, rest]),) + p[7:]
+# Guides whose day has come.
+due = [x for x in LATER if x['day'] <= TODAY or os.environ.get('SHOW_LATER')]
+for x in due:
+    slug = x['guide'][0]
+    PAGES.append(x['guide'][:8]); ACTIONS[slug] = x['guide'][8]
+    next(g for h, g in GROUPS if h == x['group']).append(slug)
+for n, p in enumerate(PAGES):
+    PAGES[n] = p[:6] + (p[6] + ''.join('\n<p>' + x['mention'][p[0]] + '</p>' for x in due if p[0] in x['mention']),) + p[7:]
 BY_SLUG = {p[0]: p for p in PAGES}
+NEXT.update({x['guide'][0]: [n for n in x['next']] for x in due})
+assert all(n in BY_SLUG for v in NEXT.values() for n in v), 'a guide points to one that is not out yet'
 
 # When each guide was first published and last really changed, kept in dates.json.
 DATES = pathlib.Path(__file__).with_name('dates.json')
@@ -274,7 +285,9 @@ def card(slug, up):
 offered = [x for picks in NEXT.values() for x in picks]
 assert sorted(NEXT) == sorted(BY_SLUG), 'every guide needs its own four in next_guides.py'
 assert all(len(set(v)) == 4 and k not in v for k, v in NEXT.items()), 'four different guides each'
-assert all(offered.count(x) >= 3 for x in BY_SLUG), [x for x in BY_SLUG if offered.count(x) < 3]
+late = {x['guide'][0] for x in LATER}
+assert all(offered.count(x) >= 3 for x in BY_SLUG if x not in late), [x for x in BY_SLUG if offered.count(x) < 3]
+assert all(len(x['mention']) >= 3 for x in LATER), 'a new guide is mentioned in three older ones'
 
 def button(text):
     return f'<a class="btn" data-go data-soon href="../app/">{text}</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a>'
