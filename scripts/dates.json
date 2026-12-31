@@ -25,8 +25,8 @@
   "published": "2026-12-30"
  },
  "find-a-date-that-works-for-everyone": {
-  "changed": "2026-12-30",
-  "mark": "77430c4c0b357875",
+  "changed": "2026-12-31",
+  "mark": "244d70138fe68aa5",
   "published": "2026-12-30"
  },
  "find-a-dive-buddy": {
@@ -75,8 +75,8 @@
   "published": "2026-12-30"
  },
  "group-trip-ideas": {
-  "changed": "2026-12-30",
-  "mark": "487bde1afbc5a286",
+  "changed": "2026-12-31",
+  "mark": "81bc989d0063ee5d",
   "published": "2026-12-30"
  },
  "group-trip-itinerary-template": {
@@ -110,8 +110,8 @@
   "published": "2026-12-30"
  },
  "group-trips-in-your-30s-and-40s": {
-  "changed": "2026-12-30",
-  "mark": "b54cc91fe9e30966",
+  "changed": "2026-12-31",
+  "mark": "5143c664a307b2ef",
   "published": "2026-12-30"
  },
  "guys-trip-ideas": {
@@ -135,8 +135,8 @@
   "published": "2026-12-30"
  },
  "no-one-to-travel-with": {
-  "changed": "2026-12-30",
-  "mark": "8a077da66dc55c08",
+  "changed": "2026-12-31",
+  "mark": "ad1f13f05c0798eb",
   "published": "2026-12-30"
  },
  "organize-a-group-trip": {
@@ -303,6 +303,11 @@
   "changed": "2026-12-30",
   "mark": "abdd3c91ecd34254",
   "published": "2026-12-30"
+ },
+ "vacation-day-planner": {
+  "changed": "2026-12-31",
+  "mark": "e21d8d13dc1a30b9",
+  "published": "2026-12-31"
  },
  "vacation-with-another-family": {
   "changed": "2026-12-30",
