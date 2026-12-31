@@ -29,7 +29,9 @@ if (LIVE) document.querySelectorAll('.pick a').forEach((e) => (e.href = 'https:/
       // The app reads this when a profile is finished, to count a sign-up for the page that led to it.
       if (event === 'visit') localStorage.setItem('rm-landing', page + '/' + design);
       const [p_page, p_design] = (localStorage.getItem('rm-landing') || page + '/' + design).split('/');
-      if (location.hostname !== 'roamsquad.app' || navigator.webdriver) return;
+      // Search engines run the page too, and they are not visitors.
+      const robot = navigator.webdriver || /bot|crawl|spider|google-|lighthouse|headless|facebookexternal|preview/i.test(navigator.userAgent);
+      if (location.hostname !== 'roamsquad.app' || robot) return;
       fetch(API, {
         method: 'POST',
         keepalive: true,
