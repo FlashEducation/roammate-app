@@ -187,9 +187,11 @@ PLANNING = [
  'canal', '''
 <p class="lead">Put in the day you leave. Every job gets a date, and anything you should have done already says so. Add the lot to your calendar and stop thinking about it.</p>''' + CHECKLIST + '''
 <h2>The three that catch people out</h2>
-<ul><li><strong>Passports.</strong> Some countries want six months left after you arrive, and renewing can take weeks. Check everyone’s now, not only yours.</li><li><strong>Entry rules.</strong> A visa, an online form or neither, depending on your passport. Use the government’s own site. Lookalike sites charge for free forms.</li><li><strong>Insurance.</strong> Buy it soon after you book, so you’re covered if you have to cancel. Check that it covers what you’ll actually do, scooters included.</li></ul>
+<ul><li><strong>Passports.</strong> Some countries want six months left after you arrive, and renewing can take weeks. Check everyone’s now, not only yours.</li><li><strong>Entry rules.</strong> A visa, an online form or neither, depending on your passport. Use the government’s own site. Lookalike sites charge for free forms. They change, too: Thailand cut its visa-free stay to 30 days in September 2026.</li><li><strong>Insurance.</strong> Buy it soon after you book, so you’re covered if you have to cancel. Check that it covers what you’ll actually do, scooters included.</li></ul>
 <h2>Planning with a group</h2>
 <p>Give each job one name, not “us”. Ask the awkward questions early with these <a href="../group-trip-survey-questions/">group trip survey questions</a>, agree on a number with the <a href="../group-trip-budget-template/">budget calculator</a>, and put the days in the <a href="../group-trip-itinerary-template/">itinerary template</a>.</p>
+<h2>Changing planes in the Middle East?</h2>
+<p>As of December 30, 2026, the <a href="https://www.gov.uk/foreign-travel-advice/japan" rel="noopener">British government’s travel advice</a> warns that trouble in the Middle East has closed airspace and delayed or canceled flights, even for people going somewhere else. Check the advice for every country you change planes in, ask your insurer what’s covered, and book the whole journey on one ticket if you can. Then a missed connection is the airline’s problem and not only yours.</p>
 <h2>Leaving in two weeks?</h2>
 <p>Do these five today: passport and entry rules, transport, the first night, insurance, and anything that sells out. Everything else can be worked out on the way.</p>''',
  [('How far in advance should I plan a trip?', 'Three to four months is comfortable for a trip abroad, mostly because of passports, visas and flight prices. A weekend away needs a week or two.'),
@@ -320,7 +322,7 @@ PLANNING = [
 <h2>What else to agree on</h2>
 <ul><li>Night trains and sleeper buses: yes, or never again?</li><li>Hostels, homestays or hotels.</li><li>Ha Long Bay: day trip or a night on a boat. Cabins are usually priced for two, so this is where a buddy saves you money.</li><li>How long you’ll stop to have clothes made in Hoi An.</li></ul>
 <h2>Before you go</h2>
-<p>Whether you need a visa depends on your passport. Use your own government’s advice, and the official e-visa site it links to, because lookalikes charge more. Then go through the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
+<p>Whether you need a visa depends on your passport. Use your own government’s advice, and the official e-visa site it links to, because lookalikes charge more. Flying into Ho Chi Minh City? Vietnam now encourages everyone to fill in a digital arrival card before landing there. The British government’s <a href="https://www.gov.uk/foreign-travel-advice/vietnam/entry-requirements" rel="noopener">Vietnam page</a> said in December 2026 that it wasn’t compulsory yet, but could be. Then go through the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
  [('How long do you need in Vietnam?', 'Two weeks covers the north, center and south at a fair pace. With one week, choose one region and stay there.'),
   ('Is Vietnam good for solo travelers?', 'Yes. The route is well worn, there are places to stay at every budget, and it’s easy to meet people going the same way. Traffic is the main thing to be careful about.')],
  ('Heading north or south? Post your dates and find someone going the same way.', 'Find a buddy for Vietnam')),

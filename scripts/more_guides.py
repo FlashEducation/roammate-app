@@ -279,7 +279,7 @@ MORE = [
 <h2>When to go together</h2>
 <p>Cherry blossom season in spring and the autumn leaves are the famous times, so rooms go early and cost more. The holiday week from late April into early May is also very busy with local travelers. If your dates can move, early summer and early December are calmer.</p>
 <h2>Plan to split up</h2>
-<p>It’s a very good country to be apart in for a day. Choose a meeting point and a time, share your locations, and compare notes over ramen. Check entry rules and travel advice on the <a href="https://www.japan.travel/en/plan/" rel="noopener">official Japan travel site</a>.</p>''',
+<p>It’s a very good country to be apart in for a day. Choose a meeting point and a time, share your locations, and compare notes over ramen. You can fill in the immigration and customs forms online before you fly, with the Japanese government’s Visit Japan Web. It’s quicker than writing on your knee. Check entry rules and travel advice on the <a href="https://www.japan.travel/en/plan/" rel="noopener">official Japan travel site</a>.</p>''',
  [('Is Japan good for solo travelers?', 'Yes. Public transport is excellent and eating alone is completely normal. A buddy mostly adds shared dishes, shared rooms and company in the evenings.'),
   ('How do I find someone to travel to Japan with?', 'Fix your dates, a rough route and a daily budget, then look for people with the same weeks. Try a video call, and start with a few days together before you commit to the whole trip.')],
  ('Going to Japan? Post your dates and see who wants to come.', 'Find a buddy for Japan')),
