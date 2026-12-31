@@ -1,6 +1,7 @@
 """A sixth set of guides: finding company for one kind of trip, and going alone. Same shape as more_guides.py."""
 from say import DORM_TOOL
 from more_guides import checks
+from spring_break import LISTS as SPRING_LISTS, TOOL as SPRING_TOOL
 
 SOLO_PACK = '<form class="tool" id="tool" aria-label="Solo travel packing list" data-keep onsubmit="return false">' + \
     checks('Because nobody has a spare', ['A second bank card, kept in a different bag', 'Power bank and its cable', 'A paper copy of your passport and bookings', 'A little local cash for the first hour', 'Your own medicine, plus painkillers and bandages', 'A door wedge or small padlock', 'A light with batteries in it']) + \
@@ -216,15 +217,16 @@ COMPANY = [
   ('Can I ask for help at the airport?', 'Yes. Ask airline staff at bag drop or the gate anything you like. If you need assistance because of a disability or health condition, arrange it with the airline before you travel.')],
  ('Flying alone doesn’t mean arriving to nobody.', 'Meet travelers free')),
 
-('solo-spring-break', 'Solo Spring Break 2027: Trip Ideas When Friends Can’t Come', 'Solo spring break',
+('solo-spring-break', 'Solo Spring Break 2027: Dates by College and Trip Ideas', 'Solo spring break',
  'Seven trips that work for one, on a student budget, and how to find company.',
- 'Solo spring break 2027 for adults 18 and over: seven trips that work for one, when colleges are off, how to keep it cheap and safe, and how to find people.',
+ 'Spring break 2027 dates for 39 colleges. See who’s off the same week as you, then pick from seven trips that work for one, for adults 18 and over.',
  'beach', '''
 <p class="lead">Your roommates are going home, going broke or going somewhere you’d hate. You’ve still got a week. A solo spring break doesn’t have to mean sitting alone at a loud resort. In fact, please don’t do that one.</p>
 <h2>When is spring break in 2027?</h2>
-<p>It depends on your college, and that’s often the whole problem. These are from the universities’ own calendars, checked on December 30, 2026:</p>
-<ul><li><strong>Early, around March 6 to 14:</strong> <a href="https://registrar.asu.edu/academic-calendar" rel="noopener">Arizona State</a> (7 to 14), <a href="https://www.bu.edu/reg/calendars/" rel="noopener">Boston University</a> (6 to 14) and <a href="https://www.rit.edu/calendar" rel="noopener">RIT</a> (7 to 14).</li><li><strong>Middle, around March 13 to 21:</strong> <a href="https://registrar.utexas.edu/calendars/26-27" rel="noopener">Texas at Austin</a> (15 to 20), <a href="https://registrar.vanderbilt.edu/calendars/2026-27-academic.php" rel="noopener">Vanderbilt</a> (13 to 21), <a href="https://www.uc.edu/about/registrar/calendars/academic-year-calendars/2026-2027.html" rel="noopener">Cincinnati</a> (15 to 21) and <a href="https://www.hofstra.edu/academics/calendar/spring-2027/" rel="noopener">Hofstra</a> (14 to 20).</li><li><strong>Late, around March 20 to 28:</strong> <a href="https://secfac.wisc.edu/academic-calendar/" rel="noopener">Wisconsin–Madison</a> (20 to 28), which runs into Easter on March 28.</li></ul>
-<p>So a friend at Arizona State and a friend at Wisconsin have no break days in common. Check your own calendar, then look for someone on your week and not just someone you know.</p>
+<p>Most of the colleges we checked are off in the week of March 8 or the week of March 15. A few go later, and Cornell waits until the end of March. Pick your college and a friend’s to see if you’re off together.</p>''' + SPRING_TOOL + '''
+<h2>Spring break 2027 dates by college</h2>
+<p>Dates are in March unless we say otherwise. They come from each university’s own calendar, checked on December 31, 2026. Law, medical and other schools can differ, and dates do change, so open the link before you book.</p>''' + SPRING_LISTS + '''
+<p>Easter is March 28, so the last two weeks can be busier and cost more. Not on the list? Search your college’s name with “academic calendar 2026–27”.</p>
 <h2>Friends at different colleges?</h2>
 <ul><li><strong>Meet for the weekend that touches.</strong> An early break can end on the same weekend a middle one starts, such as March 13 and 14.</li><li><strong>Go to them.</strong> Their classes, your holiday. Free bed, and you see their real life.</li><li><strong>Save the big one for May.</strong> After finals, everybody’s free and prices are lower. Pick it now with the <a href="../find-a-date-that-works-for-everyone/">date finder</a>.</li></ul>
 <h2>Seven that work for one</h2>
@@ -236,7 +238,8 @@ COMPANY = [
 <ul><li>Keep your drink with you, and stop before you need to.</li><li>Have your way home sorted before you go out.</li><li>Share your location with one friend, and agree when you’ll check in.</li><li>If a new group wants to go somewhere else, you can say no and see them tomorrow.</li></ul>
 <h2>Find people before you go</h2>
 <p>Ask in your college’s outdoor or travel club, or post your week on a travel buddy app. RoamMate is for people 18 and over, and you can’t be messaged unless you’ve both said yes. Meet in public, book your own bed, and read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
- [('Where should I go for spring break by myself?', 'Somewhere with a built-in group: a volunteer week, a surf or dive camp, or a sociable hostel in a walkable city. Party resorts are the hardest places to be alone.'),
+ [('When is spring break 2027 for colleges?', 'It depends on the college. Of the 39 calendars we checked, 32 have the week of March 8 or March 15 off. Six are off the week of March 22, and Cornell runs from March 27 to April 4.'),
+  ('Where should I go for spring break by myself?', 'Somewhere with a built-in group: a volunteer week, a surf or dive camp, or a sociable hostel in a walkable city. Party resorts are the hardest places to be alone.'),
   ('Is a solo spring break sad?', 'Only if you copy a group trip without the group. Choose something you’d want to do anyway, where other people come alone too.')],
  ('Same week off, same idea. Find out who else is going.', 'Find spring break company')),
 ]
