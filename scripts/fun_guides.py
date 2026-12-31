@@ -77,17 +77,31 @@ IDEAS = [
     ('Bike between towns', 'Flat, short days with a proper lunch. E-bikes keep everyone together.', 'mid', 'week', 'active'),
     ('Two weeks, one country', 'Go slowly enough that people can join for only half.', 'high', 'week', 'calm'),
     ('Volunteer or work week', 'Trail repair or a harvest. Useful, sociable and usually cheap.', 'cheap', 'week', 'active'),
+    ('Rent a canal boat', 'Four miles an hour, everybody steers badly, and there’s a pub by every other lock.', 'mid', 'week', 'calm'),
+    ('Go and see one big game', 'Any sport, any city. Buy the tickets first and plan everything else around them.', 'mid', 'short', 'active'),
+    ('Off-season beach town', 'Half price, empty sand, sweaters and fries.', 'cheap', 'short', 'calm'),
+    ('Hot springs and nothing else', 'A town with warm water and a good bakery. Book treatments early.', 'mid', 'short', 'calm'),
+    ('A festival with proper beds', 'Rent a house nearby instead of a tent. You’ll outlast everyone.', 'high', 'short', 'active'),
+    ('An island with one road', 'Rent scooters or bikes and swim at whatever’s next.', 'mid', 'week', 'active'),
+    ('National park lodge', 'Book far ahead, stay inside the park, and be first on the trail.', 'high', 'short', 'active'),
+    ('A house swap for a week', 'Trade homes with friends in another city. The stay is free and so is the kitchen.', 'cheap', 'week', 'calm'),
+    ('Learn one thing together', 'Pottery, pasta, sailing, a language. Come home slightly less bad at it.', 'high', 'short', 'calm'),
+    ('Someone’s home town', 'One friend plays guide. Every embarrassing landmark, every old bar.', 'cheap', 'short', 'active'),
 ]
-IDEA_CARDS = ''.join(f'<li data-c="{c}" data-l="{n}" data-m="{m}"><strong>{t}.</strong> {d}</li>' for t, d, c, n, m in IDEAS)
+IDEA_CARDS = ''.join(f'<li data-c="{c}" data-l="{n}" data-m="{m}"><label><input type="checkbox"><span><strong>{t}.</strong> {d}</span></label></li>' for t, d, c, n, m in IDEAS)
 IDEA_TOOL = '''
 <form class="tool" id="tool" aria-label="Group trip idea finder">
  <div class="pair"><div><label for="c">Budget</label><select id="c"><option value="">Any</option><option value="cheap">Low</option><option value="mid">Medium</option><option value="high">High</option></select></div><div><label for="l">How long</label><select id="l"><option value="">Any</option><option value="short">A weekend</option><option value="week">A week or more</option></select></div><div><label for="m">Mood</label><select id="m"><option value="">Any</option><option value="calm">Easygoing</option><option value="active">Active</option></select></div></div>
- <p id="n" role="status" style="margin-top:16px"></p><ul id="ideas">''' + IDEA_CARDS + '''</ul>
+ <p id="n" role="status" style="margin-top:16px"></p><ul id="ideas" class="checks pick">''' + IDEA_CARDS + '''</ul>
+ <p class="acts"><button type="button" class="btn dark" id="copy">Copy my picks as a vote</button></p><p id="said" role="status">Tick two to five ideas, then send them to the group.</p>
 </form>
 <script>
 {
 const $=i=>document.getElementById(i),all=[...$('ideas').children];
 const show=()=>{let n=0;all.forEach(x=>{const ok=['c','l','m'].every(k=>!$(k).value||x.dataset[k]===$(k).value);x.hidden=!ok;n+=ok});$('n').textContent=n?n+(n===1?' idea':' ideas'):'Nothing fits all three. Change one of them.'};
+$('copy').onclick=async()=>{const p=all.filter(x=>x.querySelector('input').checked);if(p.length<2){$('said').textContent='Tick at least two ideas first.';return}
+ const t='Which trip? Reply with a number, and one you’d veto.\\n'+p.map((x,i)=>(i+1)+'. '+x.querySelector('strong').textContent.replace(/[.]$/,'')).join('\\n')+'\\nIdeas from https://roamsquad.app/group-trip-ideas/';
+ try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=Object.assign(document.createElement('textarea'),{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
 $('tool').onchange=show;$('tool').onsubmit=e=>e.preventDefault();show();
 }
 </script>'''
@@ -151,11 +165,11 @@ FUN = [
   ('Can you play this with people you just met?', 'Yes. The questions are light, so it works well on a first evening or a long drive.')],
  ('Rather go with five interesting strangers? You can.', 'Meet travelers free')),
 
-('group-trip-ideas', 'Group Trip Ideas for Friends and Adults, by Budget', 'Group trip ideas',
- 'Fourteen ideas you can sort by budget, length and mood.',
- 'Group trip ideas for friends and adults that you can sort by budget, length and mood, from a cabin weekend to a week on a boat, and how to choose one.',
+('group-trip-ideas', f'{len(IDEAS)} Group Trip Ideas for Friends and Adults, by Budget', 'Group trip ideas',
+ 'Sort them by budget, length and mood, then send your picks as a vote.',
+ 'Group trip ideas for friends and adults that you can sort by budget, length and mood, then send your favorites to the group chat as a vote.',
  'lake', '''
-<p class="lead">The best group trip isn’t the most exciting place. It’s the one where nobody has to agree all day long. These are chosen for that.</p>''' + IDEA_TOOL + '''
+<p class="lead">The best group trip isn’t the most exciting place. It’s the one where nobody has to agree all day long. These are chosen for that. Tick the ones you like and send them to your group as a vote.</p>''' + IDEA_TOOL + '''
 <h2>How to choose without forty messages</h2>
 <ol><li>Ask for budgets and dates first, with these <a href="../group-trip-survey-questions/">survey questions</a>.</li><li>Pick three ideas that fit the lowest budget.</li><li>Everyone gets one vote and one veto. No reasons needed for the veto. There are more by occasion: <a href="../girls-trip-ideas/">girls trips</a>, <a href="../guys-trip-ideas/">guys trips</a> and <a href="../birthday-trip-ideas/">birthdays</a>.</li><li>Book the place to stay the same day. A trip with a deposit happens.</li></ol>
 <h2>What works for bigger groups</h2>

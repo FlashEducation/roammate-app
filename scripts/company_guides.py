@@ -8,6 +8,21 @@ SOLO_PACK = '<form class="tool" id="tool" aria-label="Solo travel packing list" 
     checks('On your phone', ['Offline map with your first address saved', 'Emergency contact on your lock screen', 'Embassy or consulate number', 'Location sharing with one person at home', 'Photos of your bag and what’s in it']) + \
     '<p class="acts"><button type="button" class="btn dark" onclick="window.print()">Print the list</button></p></form>'
 
+CABIN = '''
+<form class="tool" id="tool" aria-label="Cruise cabin cost calculator">
+ <div class="pair"><div><label for="fare">Fare per person, two sharing</label><input type="number" id="fare" min="0" step="any" value="900" inputmode="decimal"></div><div><label for="tax">Taxes and port fees, per person</label><input type="number" id="tax" min="0" step="any" value="150" inputmode="decimal"></div>
+ <div><label for="sup">Solo supplement, %</label><input type="number" id="sup" min="0" max="300" step="any" value="100" inputmode="decimal"></div><div><label for="solo">Solo cabin price, if there is one</label><input type="number" id="solo" min="0" step="any" placeholder="Optional" inputmode="decimal"></div></div>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),val=i=>Math.max(0,+$(i).value||0),f=x=>Math.round(x).toLocaleString('en-US');
+function show(){const share=val('fare')+val('tax'),alone=val('fare')*(1+val('sup')/100)+val('tax'),solo=val('solo'),best=solo?Math.min(alone,solo):alone,save=best-share;
+ $('out').replaceChildren(el('strong',{textContent:save>=1?'Sharing saves you '+f(save):'Sharing doesn’t save you anything'}),el('p',{textContent:'Sharing a cabin: '+f(share)+' each'}),el('p',{textContent:'A normal cabin to yourself: '+f(alone)}),...(solo?[el('p',{textContent:'A solo cabin: '+f(solo)})]:[]),el('p',{textContent:'Tips, drinks and insurance are extra either way.'}))}
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
 COMPANY = [
 ('festival-buddy', 'Find a Festival Buddy: Who to Go With When Friends Won’t', 'Find a festival buddy',
  'Got a ticket and nobody to go with? Where to find people, and how to share a tent.',
@@ -28,11 +43,11 @@ COMPANY = [
   ('How do I find people to go to a concert with?', 'Try the artist’s fan groups and the venue or tour’s own pages, and post your exact date. Meet somewhere public first and keep your own ticket and way home.')],
  ('Going to a festival this year? Post it and find your camp.', 'Find a festival buddy free')),
 
-('cruise-buddy', 'How to Find a Cruise Buddy (and Split the Cabin)', 'How to find a cruise buddy',
+('cruise-buddy', 'Find a Cruise Buddy: Cabin Share Calculator and Checklist', 'How to find a cruise buddy',
  'Share the cabin, skip the solo fee, and still get your own space.',
- 'How to find a cruise buddy: where to look, what to ask before sharing a cabin, how to split the fare fairly, and what to do if one of you has to cancel.',
+ 'How to find a cruise buddy. See what sharing a cabin saves compared with sailing solo, where to look, what to ask first, and what happens if one cancels.',
  'boat', '''
-<p class="lead">Cruise fares are usually priced for two in a cabin, so going alone can cost far more per person. A cruise buddy fixes that. You’ll also be sharing a very small room, so choose carefully.</p>
+<p class="lead">Cruise fares are usually priced for two in a cabin, so going alone can cost far more per person. A cruise buddy fixes that. You’ll also be sharing a very small room, so choose carefully. First, see whether sharing is worth it. The amounts are only examples. Put in the ones from your sailing.</p>''' + CABIN + '''
 <h2>Where to look</h2>
 <ul><li><strong>Roll calls.</strong> Cruise forums run a thread for each sailing, where passengers say hello before they board. Look for yours.</li><li><strong>Solo cruise groups.</strong> Some travel agents organize groups for people sailing alone and can match roommates. Ask what happens if yours drops out.</li><li><strong>Friends of friends.</strong> Someone’s aunt has been wanting to do this for years.</li><li><strong>Travel buddy apps.</strong> Post the ship, the date and whether you’re after a roommate or just company at dinner.</li></ul>
 <h2>Roommate, or just company?</h2>

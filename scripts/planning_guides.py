@@ -79,6 +79,55 @@ f.onchange=link;f.onsubmit=async e=>{e.preventDefault();try{await navigator.clip
 }
 </script>'''
 
+DROPOUT = '''
+<form class="tool" id="tool" aria-label="Trip cancellation share calculator">
+ <div class="pair"><div><label for="cost">Shared bookings, total</label><input type="number" id="cost" min="0" step="any" value="1200" inputmode="decimal"></div><div><label for="n">People, counting them</label><input type="number" id="n" min="2" max="40" value="4" inputmode="numeric"></div>
+ <div><label for="back">Refunded because they left</label><input type="number" id="back" min="0" step="any" value="0" inputmode="decimal"></div><div><label for="new">Paid by a replacement</label><input type="number" id="new" min="0" step="any" value="0" inputmode="decimal"></div></div>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="button" class="btn dark" id="copy">Copy a message to them</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);
+const val=i=>Math.max(0,+$(i).value||0),f=x=>x.toLocaleString('en-US',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2}),r=x=>Math.round(x*100)/100;
+let msg='';
+function show(){const n=Math.min(40,Math.max(2,Math.floor(+$('n').value)||2)),share=val('cost')/n,saved=val('back')+val('new'),owe=r(Math.max(0,share-saved)),more=r(owe/(n-1));
+ $('said').textContent='';
+ $('out').replaceChildren(el('strong',{textContent:owe?'They’d owe '+f(owe):'They’d owe nothing'}),el('p',{textContent:owe?'If they pay it, nobody else pays more. If they don’t, everyone still going pays '+f(more)+' extra.':'The refund or the replacement covers their share, so nobody still going pays more.'}));
+ msg=owe?'Sorry you can’t make it! Here are the numbers. The shared bookings are '+f(val('cost'))+', so your share is '+f(r(share))+'.'+(saved?' We’ve been able to recover '+f(saved)+'.':' None of it can be refunded so far.')+'\\nThat leaves '+f(owe)+'. If someone takes your place, or we get a refund, that comes off.':'Sorry you can’t make it! Your share of the bookings is covered, so you don’t owe anything.'}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('said').textContent='Copied. Change anything you like before you send it.'}catch{const a=el('textarea',{value:msg,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
+FIRST = [
+    ('In the US', 'City', 'Chicago', 'Trains run from both airports into the center, and the lakefront is an easy walk by yourself.', 'an architecture tour on the river'),
+    ('In the US', 'City', 'Boston', 'Small, old and walkable, with public transport from the airport.', 'a food walk in the North End'),
+    ('In the US', 'Nature', 'Bar Harbor, Maine', 'Acadia National Park is next door, and a free bus runs from about mid-June to early October, so you can manage without a car then. You need a park pass.', 'a sunset boat trip'),
+    ('In the US', 'Beach', 'San Diego', 'The airport is right by downtown, and there’s a trolley and plenty of beach to pick from.', 'a group surf lesson, or tacos at a counter'),
+    ('Short flight', 'City', 'Montreal', 'A metro, long café mornings, and people who switch to English kindly.', 'a food tour in Mile End'),
+    ('Short flight', 'City', 'Québec City', 'The old town is compact enough that getting lost takes effort.', 'an evening walking tour inside the walls'),
+    ('Short flight', 'Nature', 'Banff, Canada', 'Shuttles run from Calgary airport and local buses reach many of the trails. You need a national park pass.', 'a small-group wildlife or hiking tour'),
+    ('Short flight', 'Beach', 'San Juan, Puerto Rico', 'City and beach together, and US citizens don’t need a passport.', 'a salsa class for beginners'),
+    ('Long flight', 'City', 'Edinburgh', 'A tram from the airport, one walkable center, and pubs where a solo dinner is ordinary.', 'a storytelling walk in the Old Town'),
+    ('Long flight', 'City', 'Lisbon', 'A metro from the airport, and lots of other people traveling alone. Bring shoes for the hills.', 'a small-plates food tour'),
+    ('Long flight', 'Nature', 'Reykjavik', 'Day tours collect you in town, so you see waterfalls without driving on ice.', 'an hour in a public hot pool, where people chat'),
+    ('Long flight', 'Beach', 'Cascais, Portugal', 'A small seaside town on a direct train line from Lisbon.', 'a sunset walk along the seafront, then the train to Lisbon for dinner'),
+]
+FIRST_LIST = ''.join(f'<h3>{r}</h3><ul>' + ''.join(f'<li class="first" data-r="{r}" data-k="{k}"><strong>{n}.</strong> {w} First evening: {e}.</li>' for a, k, n, w, e in FIRST if a == r) + '</ul>' for r in dict.fromkeys(x[0] for x in FIRST))
+FIRST_TOOL = '''
+<form class="tool" id="tool" aria-label="First solo trip picker">
+ <div class="pair"><div><label for="far">How far?</label><select id="far">''' + ''.join(f'<option>{r}</option>' for r in dict.fromkeys(x[0] for x in FIRST)) + '''</select></div><div><label for="kind">What sort of place?</label><select id="kind"><option>City</option><option>Nature</option><option>Beach</option></select></div></div>
+ <div id="out" role="status"></div>
+</form>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const $=i=>document.getElementById(i);
+const show=()=>{$('out').replaceChildren(...[...document.querySelectorAll('.first')].filter(l=>l.dataset.r===$('far').value&&l.dataset.k===$('kind').value).map(l=>{const p=document.createElement('p');p.append(...[...l.childNodes].map(n=>n.cloneNode(true)));return p}))};
+$('far').onchange=$('kind').onchange=show;$('tool').onsubmit=e=>e.preventDefault();show();
+});
+</script>'''
+
 PLANNING = [
 ('travel-buddy-apps', 'Travel Buddy Apps Compared: Which One Fits Your Trip?', 'Travel buddy apps compared',
  'Eight places to find company, what each is for, and how to choose. We make one of them.',
@@ -178,37 +227,39 @@ PLANNING = [
   ('How many people is best for a trip with friends?', 'Three to five is easiest. You fit in one car, one table and one apartment, and it’s still possible to agree on dinner.')],
  ('Right trip, wrong friends? Meet people who want the same one.', 'Find travelers free')),
 
-('friend-canceled-trip', 'Friend Canceled the Trip Last Minute? What to Do Now', 'Your friend canceled the trip',
- 'What to check first, who owes what, and how to still go.',
- 'Friend canceled a trip last minute? What to check in the first hour, how to deal with the money, and whether to go alone or find someone else.',
+('friend-canceled-trip', 'Friend Backed Out of the Trip? Work Out Who Pays What', 'Your friend canceled the trip',
+ 'Work out their share, copy the message, and still go.',
+ 'Friend canceled or backed out of a trip? Work out their fair share, copy a kind message about the money, and decide whether to go alone or fill the seat.',
  'waterfall', '''
-<p class="lead">First: that’s rotten, and you’re allowed to be annoyed. Second: don’t cancel anything tonight. You have more choices than it feels like.</p>
+<p class="lead">First: that’s rotten, and you’re allowed to be annoyed. Second: don’t cancel anything tonight. You have more choices than it feels like. Start with the number. These amounts are only examples.</p>''' + DROPOUT + '''
 <h2>In the first hour</h2>
 <ol><li><strong>Find out what’s booked, and in whose name.</strong> Rooms, flights, car, tickets.</li><li><strong>Look up each cancellation deadline.</strong> Some rooms can still be canceled free until a day or two before.</li><li><strong>Don’t let them cancel a shared booking</strong> before you’ve checked it won’t cancel yours too.</li></ol>
 <h2>Change it, don’t scrap it</h2>
 <ul><li>Ask the hotel to switch two beds to one, or to move you to a smaller room.</li><li>Ask the airline about a name change or credit. Many tickets can’t be transferred, but asking is free.</li><li>If your friend is the main driver on the car, call the rental company before you arrive.</li><li>Read the insurance policy. It may cover your friend for illness and not cover you for their change of mind.</li></ul>
 <h2>Who pays for what?</h2>
-<p>A fair starting point: whoever drops out still covers their share of anything that can’t be refunded or refilled. If you find someone to take the place, that share comes off. Send them the numbers, not a paragraph:</p>
+<p>A fair starting point: whoever drops out still covers their share of anything that can’t be refunded or refilled. If you find someone to take the place, that share comes off. If they’re ill or grieving, you may decide not to ask at all, and that’s for the group to agree on. Otherwise send the numbers, not a paragraph:</p>
 <ul><li>“The room’s 240 and can’t be refunded, so your half is 120. If I find someone to take it, you won’t owe me anything.”</li></ul>
 <h2>Go alone</h2>
 <p>It’s often a better trip than you expect. Keep the plan, drop the bits that only they wanted, and book something with other people for the first evening. Here’s a gentle guide to a <a href="../first-solo-trip/">first solo trip</a>.</p>
 <h2>Or fill the seat</h2>
 <p>Post the exact trip: dates, place, what’s paid, what it costs to join. It’s easier to find someone for a real plan leaving soon than for a vague idea. Don’t skip the checks because you’re in a hurry. Have the video call, offer separate rooms, and use the <a href="../travel-buddy-safety/">safety checklist</a>.</p>
 <h2>Next time</h2>
-<p>Agree on a drop-out date before anyone pays, and book rooms you can cancel. It’s the least fun sentence in the group chat, and the most useful.</p>''',
+<p>Agree on a drop-out date before anyone pays (our <a href="../group-trip-agreement/">group trip agreement</a> has a line for it), and book rooms you can cancel. It’s the least fun sentence in the group chat, and the most useful.</p>''',
  [('Should my friend pay if they cancel a trip?', 'It’s reasonable for them to cover their share of anything that can’t be refunded or refilled. If someone takes their place, that share should come off.'),
   ('Should I still go if my friend cancels?', 'If you feel safe and can afford the change in cost, often yes. Rework the rooms, drop what you don’t fancy alone, and plan company for the first evening.')],
  ('You’ve got a plan and an empty seat. Someone’s looking for exactly that.', 'Fill the seat free')),
 
-('first-solo-trip', 'Your First Solo Trip: Where to Go and How to Start', 'Your first solo trip',
- 'Pick somewhere easy, plan the first evening, and let the rest happen.',
- 'Planning your first solo trip? How to pick an easy destination, what to book ahead, how to handle evenings alone, and simple safety habits.',
+('first-solo-trip', 'First Solo Trip: 12 Easy Places to Go and How to Start', 'Your first solo trip',
+ 'Twelve easy places, what to book, and what to do on the first evening.',
+ 'Where to go on your first solo trip: 12 easy places from the US, with a picker, what to do on the first evening, what to book and simple safety habits.',
  'canal', '''
-<p class="lead">Nobody feels ready. You get ready at about lunchtime on day two, when you realize you’ve been fine for a whole day. The trick is making that first day easy.</p>
+<p class="lead">Nobody feels ready. You get ready at about lunchtime on day two, when you realize you’ve been fine for a whole day. The trick is making that first day easy.</p>''' + FIRST_TOOL + '''
 <h2>Pick somewhere easy, not impressive</h2>
 <p>Save the big adventure for trip three. Put it on your <a href="../travel-bucket-list/">bucket list</a> and leave it there for now. For the first one, look for:</p>
 <ul><li>A direct journey that arrives in daylight.</li><li>A center you can walk around.</li><li>A language you can manage, or a place used to visitors. <a href="../travel-buddy-for-greece/">Greece</a> is a gentle start.</li><li>Three to five nights. Long enough to get over the wobble, short enough not to mind if you hate it.</li></ul>
 <p>It can be a city two hours from home. That counts. If you’re going by air, here’s <a href="../flying-alone-first-time/">what happens at the airport, in order</a>.</p>
+<h2>Twelve easy first trips from the US</h2>
+<p>We picked these because you can get from the airport and around without driving, and because eating or touring alone is ordinary there. Check seasons, entry rules and prices before you book.</p>''' + FIRST_LIST + '''
 <h2>Book four things and leave the rest</h2>
 <ol><li>Transport there and back.</li><li>Every night, in one place, in a busy area with recent reviews.</li><li>How you get from the station or airport to the door.</li><li>One thing with other people on the first evening: a food tour, a class, a hostel dinner.</li></ol>
 <h2>Eating alone</h2>
@@ -220,7 +271,7 @@ PLANNING = [
 <p>Most people have an hour, usually early evening, when they wonder why they came. Eat, walk somewhere busy, call someone. It passes. If it doesn’t, you can go home early, and that isn’t failing either.</p>
 <h2>Solo doesn’t have to mean alone all day</h2>
 <p>Plenty of people travel solo and share the good bits. You can do it at any age, too: here’s <a href="../solo-travel-over-50/">solo travel over 50</a>. Here’s <a href="../make-friends-while-traveling/">how to make friends while traveling</a>.</p>''',
- [('Where should I go for my first solo trip?', 'Somewhere easy to reach, walkable and used to visitors, for three to five nights. A city a couple of hours from home is a perfectly good first one.'),
+ [('Where should I go for my first solo trip?', 'Somewhere easy to reach, walkable and used to visitors, for three to five nights. A city a couple of hours from home is a perfectly good first one. From the US, Chicago, Boston, Montreal, Edinburgh and Lisbon are all gentle starts.'),
   ('Is it normal to be nervous before a solo trip?', 'Yes. Most people are, especially the night before and on the first evening. Planning that evening in advance helps the most.')],
  ('Go solo, and still know someone when you land.', 'Meet travelers free')),
 

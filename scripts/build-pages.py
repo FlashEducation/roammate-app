@@ -63,6 +63,29 @@ $('names').oninput=()=>{rows();save()};$('more').onclick=()=>{costs.push({what:'
 }
 </script>'''
 
+INVITE = '''
+<form class="tool" id="tool" aria-label="Group trip invitation writer">
+ <div class="pair"><div><label for="place">Where?</label><input id="place" maxlength="60" value="Algarve by car"></div><div><label for="when">When?</label><input id="when" maxlength="60" value="April 12 to 19"></div>
+ <div><label for="cost">Cost per person</label><input id="cost" maxlength="60" value="about $900 plus flights"></div><div><label for="beds">Sleeping</label><input id="beds" maxlength="60" value="shared house, own rooms"></div>
+ <div><label for="in">In so far</label><input type="number" id="in" min="1" max="40" value="2" inputmode="numeric"></div><div><label for="room">Spots left</label><input type="number" id="room" min="1" max="40" value="3" inputmode="numeric"></div></div>
+ <p style="margin-top:14px"><label for="do">What you’ll do</label><input id="do" maxlength="120" value="morning hikes, beach afternoons"></p>
+ <p><label for="not">What it isn’t</label><input id="not" maxlength="120" value="clubbing"></p>
+ <p><label for="by">Answer by</label><input id="by" maxlength="40" value="Sunday"></p>
+ <blockquote id="out" role="status" style="white-space:pre-line"></blockquote>
+ <p class="acts"><button type="button" class="btn dark" id="copy">Copy the invitation</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);
+const v=i=>$(i).value.trim().replace(/[.]+$/,''),up=s=>s.charAt(0).toUpperCase()+s.slice(1),num=i=>Math.max(1,Math.floor(+$(i).value)||1);
+let msg='';
+function show(){$('said').textContent='';const a=num('in'),b=num('room');
+ msg=[[v('place'),v('when')].filter(Boolean).join(', ')||'Trip plan',v('cost')&&'Cost: '+v('cost'),v('beds')&&'Sleeping: '+v('beds'),v('do')&&'Plan: '+v('do'),v('not')&&'Not planning on: '+v('not'),(a===1?'Just me':a+' of us')+' so far, room for '+b+' more.',v('by')?'In or out by '+v('by')+'? A no is completely fine.':'In or out? A no is completely fine.'].filter(Boolean).map(up).join('\\n');$('out').textContent=msg}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('said').textContent='Copied. Change anything you like before you send it.'}catch{const a=el('textarea',{value:msg,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
 # slug, browser title, heading, card text, description, photo, body, questions
 PAGES = [
 ('find-a-travel-buddy', 'How to Find a Travel Buddy (With a Free Post Writer)', 'How to find a travel buddy',
@@ -125,23 +148,22 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
  [('Can I join a group trip alone?', 'Yes. Many people on group trips come by themselves. Check the group size, the dates, the cost and who is already going before you commit.'),
   ('Are group trips cheaper than traveling solo?', 'They can be, because rooms, cars and taxis are shared. Organized tours can cost more than doing it yourself, since you also pay for the planning and a guide.')]),
 
-('organize-a-group-trip', 'How to Organize a Group Trip and Find People to Join', 'How to organize a group trip',
+('organize-a-group-trip', 'How to Organize a Group Trip (With an Invitation Writer)', 'How to organize a group trip',
  'Fill the spare seats, choose who comes, and keep everyone on the same plan.',
  'Have a trip and spare spots? A step-by-step plan for organizing a group trip: setting dates, finding people to join, choosing who comes and handling money.',
  'mountains', '''
-<p class="lead">Most group trips die in the group chat, somewhere between “we should totally do this” and picking a date. The fix is simple: one person decides the basics, then invites people into a plan that already exists.</p>
+<p class="lead">Most group trips die in the group chat, somewhere between “we should totally do this” and picking a date. The fix is simple: one person decides the basics, then invites people into a plan that already exists. Fill this in and you’ve started.</p>''' + INVITE + '''
 <h2>1. Decide three things yourself</h2>
 <p>Pick the dates, the region and a rough cost per person. Don’t put them to a vote. People can say yes or no to a plan, but few can help you invent one. Stuck for a place? Start with these <a href="../group-trip-ideas/">group trip ideas</a>. If the date is the hard part, offer three weekends with the <a href="../find-a-date-that-works-for-everyone/">date finder</a>.</p>
 <h2>2. Choose a group size</h2>
 <p>Match it to what you’ll share. Five people fit in one car and around one table. Past eight, you need two of everything, and dinner takes an hour to order.</p>
 <h2>3. Write the trip down</h2>
-<p>A good trip post answers the questions people are too polite to ask:</p>
-<blockquote>Algarve by car, April 12 to 19. Lisbon down to Lagos and back. Shared house, own rooms, about $900 each plus flights. Two of us so far, room for three. Morning hikes, beach afternoons, no clubbing.</blockquote>
-<p>“No clubbing” does more work than it seems. Saying what a trip isn’t saves everyone a bad week.</p>
+<p>A good invitation answers the questions people are too polite to ask: what it costs, where they’d sleep and who else is going. The writer at the top of this page covers them all.</p>
+<p>The “what it isn’t” line does more work than it seems. Saying what a trip isn’t saves everyone a bad week.</p>
 <h2>4. Choose who comes</h2>
 <p>Talk to each person before you say yes, and let anyone already going have a say. On <a href="../">RoamMate</a>, nobody joins your trip until you like them back, and you can ask everyone on board to approve new people.</p>
 <h2>5. Get commitment before you book</h2>
-<ul><li>Set a date by which people are in or out.</li><li>Book things that can be canceled for as long as you can.</li><li>Have each person buy their own flight. It’s the clearest yes there is.</li><li>Agree now what happens to someone’s share if they drop out.</li></ul>
+<ul><li>Set a date by which people are in or out.</li><li>Book things that can be canceled for as long as you can.</li><li>Have each person buy their own flight. It’s the clearest yes there is.</li><li>Agree now what happens to someone’s share <a href="../friend-canceled-trip/">if they drop out</a>.</li></ul>
 <h2>6. Plan less than you want to</h2>
 <p>One fixed thing a day is plenty: a ferry, a booking, a hike. Leave the rest open, and make it normal to split up. Track shared spending from the first day with our <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
  [('How do I find people to join my trip?', 'Write a specific post with dates, route, cost per person and the kind of trip it is, then share it with friends of friends, clubs and travel apps where people are looking for trips.'),
