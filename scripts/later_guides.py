@@ -4,6 +4,7 @@ group: heading in GROUPS. next: its four cards. mention: a line added to the end
 
 import json
 
+from crew_guides import BRIDE
 from post import post
 
 MEALS = '''
@@ -379,6 +380,16 @@ $('cal').onclick=()=>{const o=rows.filter(r=>!r.shut);if(!o.length){$('said').te
 show();
 }
 </script>'''
+
+def swap(text, *pairs):
+    for a, b in pairs:
+        assert a in text, a
+        text = text.replace(a, b)
+    return text
+
+# The bachelorette calculator, for the other half.
+GROOM = swap(BRIDE, ('Bachelorette', 'Bachelor party'), ('bachelorette trip', 'bachelor party'), ('the bride', 'the groom'), ('The bride', 'The groom'), ('Her room', 'His room'), ('Her activities', 'His activities'), ('Her dinners', 'His dinners'), ('except her travel', 'except his travel'),
+    ('Decorations and extras, total', 'Rides, drinks for the house, extras, total'), ('dinners and decorations', 'dinners, rides and extras'), ('value="1200"', 'value="1400"'), ('value="90"', 'value="120"'), ('value="140"', 'value="280"'), ('for the guests', 'for the group'), ('Hi everyone! Here’s', 'Right, here’s'), ('/bachelorette-trip-planning/', '/bachelor-party-cost-calculator/'))
 
 LATER = [
  dict(day='2026-12-31', group='Free tools for planning together',
@@ -1187,4 +1198,38 @@ LATER = [
   ('How do I find someone to go to a concert with?', 'Ask in the artist’s fan groups with your exact date, post one line to your wider circle, and use a travel buddy app if the show’s in another city. Say whether you have a spare ticket and what you’re like at a gig.'),
   ('How do I give my spare ticket to somebody else safely?', 'Use the transfer in the ticket company’s own app, after you’ve been paid. Or keep both tickets on your phone and go in together. Never send screenshots.')],
  ('Same band, same night, no company?', 'Find a concert buddy free'))),
+
+ dict(day='2027-01-28', group='Trips for your kind of group',
+  next=['guys-trip-ideas', 'group-trip-names', 'collect-money-for-a-group-trip', 'room-split-calculator'],
+  mention={
+   'guys-trip-ideas': 'Is somebody getting married? Use the <a href="../bachelor-party-cost-calculator/">bachelor party cost calculator</a>.',
+   'bachelorette-trip-planning': 'Know who’s planning the other one? Send them the <a href="../bachelor-party-cost-calculator/">bachelor party cost calculator</a>.',
+   'split-trip-costs': 'Best man? Work out the number first with the <a href="../bachelor-party-cost-calculator/">bachelor party cost calculator</a>.',
+   'group-trip-names': 'If it’s for a wedding, here’s <a href="../bachelor-party-cost-calculator/">what a bachelor party costs each of you</a>.'},
+  guide=('bachelor-party-cost-calculator', 'Bachelor Party Cost Calculator: Who Pays for the Groom?', 'Bachelor party cost calculator',
+ 'What each of you pays with the groom covered, and how to get the money in.',
+ 'Work out what a bachelor party costs each person, with the groom’s share covered or not. Then copy the message, collect deposits, and plan the weekend.',
+ 'sunset', '''
+<p class="lead">Being best man is one speech and forty text messages about money. Do the number first, send it once, and enjoy the rest. The amounts below are only examples, in any currency.</p>''' + GROOM + '''
+<h2>Who pays for the groom?</h2>
+<p>There’s no law. In the US, the group usually covers his room and his share of the big activity, and he pays for his own travel. Three other ways that nobody minds:</p>
+<ul><li><strong>Just the night out.</strong> He pays for his bed, and doesn’t open his wallet on Saturday.</li><li><strong>One round each.</strong> Works for a local night with no hotel.</li><li><strong>He pays his way.</strong> Normal if he’s picked somewhere expensive. Then the group buys him one good dinner.</li></ul>
+<p>Tell him which it is. Otherwise he’ll spend the weekend trying to pay for things.</p>
+<h2>Get the money before you book</h2>
+<p>The best man who puts a house on his own card is an unpaid bank with a hangover. Do it in this order:</p>
+<ol><li>Ask the three people who have to be there for their dates. Ignore everybody else for now.</li><li>Send the whole number, with one date to say yes by.</li><li>Collect a deposit from each person. Whoever pays is coming. Whoever says “100% in” and doesn’t pay isn’t.</li><li>Book the house, with the number of people who’ve paid.</li></ol>
+<p>Say in the first message what happens if somebody drops out. The fair version is that the deposit stays in, unless someone takes the place. The <a href="../group-trip-agreement/">group agreement</a> has the wording.</p>
+<h2>Ask him these four things</h2>
+<ol><li>Who has to be there, and is there anyone who shouldn’t be in the same room?</li><li>What do you really not want? Believe the answer. “Surprise me” isn’t permission for a strip club.</li><li>One big night, or a weekend of doing something?</li><li>Is your father coming? Your brother-in-law? It changes the plan.</li></ol>
+<h2>A weekend that works</h2>
+<ul><li><strong>Friday:</strong> arrive, eat, one place, bed at a silly but survivable hour.</li><li><strong>Saturday morning:</strong> nothing. Someone makes eggs.</li><li><strong>Saturday afternoon:</strong> the thing. Go-karts, a boat, a round of golf, a game. Book it for two o’clock and not ten.</li><li><strong>Saturday night:</strong> a table booked for all of you, then see.</li><li><strong>Sunday:</strong> one long breakfast, then go home while everybody still likes each other.</li></ul>
+<p>Short of ideas? Here are <a href="../guys-trip-ideas/">places to vote on</a>.</p>
+<h2>Bring him back in one piece</h2>
+<ul><li>Book the rides before the first drink. A van with a driver costs less than you’d think, split by eight.</li><li>Nobody drives. Nobody goes home alone.</li><li>If it’s a boat, a quad bike or a gun range, do it sober and first.</li><li>No photos online until he’s seen them.</li><li>Don’t hold it the night before the wedding. Two weeks to two months ahead is kinder to his face.</li></ul>
+<h2>If someone can’t afford it</h2>
+<p>Someone can’t, and he won’t say. Offer a cheaper way in with the first message: “Come for Saturday only”, or “there’ll be drinks at home on the 20th as well”. Then he can choose it without explaining himself.</p>''',
+ [('Who pays for a bachelor party?', 'There’s no fixed rule. In the US, the group usually splits the groom’s room and main activity, and he pays for his own travel. Agree on it before anyone books.'),
+  ('Does the best man pay for the bachelor party?', 'No. The best man organizes it, and the cost is shared by everyone who comes. Collect deposits first, so he isn’t lending money to the whole group.'),
+  ('How far in advance should you plan a bachelor party?', 'Four to six months for a weekend away, so people can get the time off and pay in parts. A local night needs about a month.')],
+ ('Next trip, no wedding required.', 'Find travelers free'))),
 ]
