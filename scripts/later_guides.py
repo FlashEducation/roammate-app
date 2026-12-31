@@ -125,7 +125,56 @@ $('tool').onsubmit=async e=>{e.preventDefault();const p=plan();if(!p)return;cons
 }
 </script>'''
 
+ECLIPSE = '''
+<form class="tool" id="tool" aria-label="Eclipse trip planner and post writer">
+ <label for="spot">Where would you watch it?</label><select id="spot"></select>
+ <div class="pair" style="margin-top:14px"><div><label for="in">Arriving</label><input type="date" id="in" value="2027-07-30" min="2027-07-01" max="2027-08-02"></div><div><label for="off">Leaving</label><input type="date" id="off" value="2027-08-05" min="2027-08-02" max="2027-08-31"></div>
+ <div><label for="need">I need</label><select id="need"><option value="someone to share a room with, separate beds">Someone to share a room</option><option value="people to share a car and the driving">People to share a car</option><option value="company for the day itself">Company for the day</option><option value="one or two people for the whole trip">Company for the whole trip</option></select></div><div><label for="cost">Budget a night</label><input id="cost" maxlength="20" value="$90"></div></div>
+ <div id="out" role="status"></div><blockquote id="post"></blockquote>
+ <p class="acts"><button type="submit" class="btn dark">Copy my post</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const S=[['Tarifa, Spain','a little over 4½ minutes','about 10:45 in the morning','The longest you’ll get in mainland Spain. A small windy town, so beds are the problem.'],['Cádiz, Spain','almost 3 minutes','about 10:45 in the morning','An old city on the sea, with a train station and more places to stay.'],['Málaga, Spain','almost 2 minutes','about 10:48 in the morning','The easiest airport. Go west or south for the day and it lasts longer.'],['Tangier, Morocco','nearly 5 minutes','in the morning','Ferries cross from Tarifa. Bring your passport, and don’t leave the crossing until the day.'],['Luxor, Egypt','more than 6 minutes','about 1 in the afternoon','The longest of all, and very hot. Many tours were already filling up in 2026.']];
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),say=i=>{const [y,m,d]=$(i).value.split('-').map(Number);return y>2000?new Date(y,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'}):''};
+S.forEach((s,i)=>$('spot').append(new Option(s[0],i)));
+const text=()=>'Going to see the total eclipse on August 2, 2027, from '+S[$('spot').value][0]+(say('in')&&say('off')?', there '+say('in')+' to '+say('off'):'')+'. Looking for '+$('need').value+($('cost').value.trim()?'. Budget about '+$('cost').value.trim()+' a night':'')+'. Happy to have a video call first. Who’s in?';
+const show=()=>{const s=S[$('spot').value];$('out').replaceChildren(el('strong',{textContent:'Dark for '+s[1]}),el('p',{textContent:s[2][0].toUpperCase()+s[2].slice(1)+', local time. '+s[3]}));$('post').textContent=text();$('said').textContent=''};
+$('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(text());$('said').textContent='Copied.'}catch{getSelection().selectAllChildren($('post'));$('said').textContent='Selected. Copy it from the menu.'}};show();
+}
+</script>'''
+
 LATER = [
+ dict(day='2027-01-03', group='Company for one kind of trip',
+  next=['travel-buddy-for-morocco', 'festival-buddy', 'road-trip-buddy', 'find-a-travel-buddy'],
+  mention={
+   'travel-buddy-for-morocco': 'Tangier goes dark for nearly five minutes on August 2, 2027. Here’s <a href="../find-an-eclipse-buddy/">how to find someone for the eclipse</a>.',
+   'festival-buddy': 'Going for the sky instead? See <a href="../find-an-eclipse-buddy/">how to find an eclipse buddy for August 2027</a>.',
+   'travel-bucket-list': 'One for the list: <a href="../find-an-eclipse-buddy/">the total solar eclipse of August 2, 2027</a>.',
+   'travel-buddy-for-europe': 'Southern Spain sees a total eclipse on August 2, 2027. Here’s <a href="../find-an-eclipse-buddy/">how to find company for it</a>.'},
+  guide=('find-an-eclipse-buddy', 'Find a Travel Buddy for the August 2027 Solar Eclipse', 'Find an eclipse buddy for August 2, 2027',
+ 'Compare five places, write your post, and share the room or the car.',
+ 'Going to the total solar eclipse on August 2, 2027? Compare Tarifa, Cádiz, Málaga, Tangier and Luxor, then find a travel buddy to share a room or car.',
+ 'dunes', '''
+<p class="lead">On August 2, 2027, the day goes dark over southern Spain, North Africa and Egypt. Your friends think it’s a long way to go for a few minutes. Somebody out there has already asked for the week off.</p>''' + ECLIPSE + '''
+<p>Times are rounded from <a href="https://www.space.com/16-best-places-to-see-2027-total-solar-eclipse" rel="noopener">Space.com</a> and <a href="https://www.timeanddate.com/eclipse/in/egypt/luxor?iso=20270802" rel="noopener">timeanddate.com</a>. A few miles change them, so look up your exact spot on <a href="https://eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle2001/SE2027Aug02Tgoogle.html" rel="noopener">NASA’s map</a>.</p>
+<h2>Close isn’t enough</h2>
+<p>You have to be inside the path. Just outside it, the sun is almost covered and the sky stays light. Seville and Granada are both great cities, and neither is the place to stand that morning. Check the map before you book anything.</p>
+<h2>What’s worth sharing</h2>
+<ul><li><strong>The room.</strong> Beds inside the path are the hard part. Two people can take a twin that one can’t afford.</li><li><strong>The car.</strong> If there’s cloud on the coast, a car lets you move early that morning. Leave hours before, because everyone else has the same idea.</li><li><strong>The waiting.</strong> The moon takes over an hour to cover the sun. It’s better with someone to be nervous with.</li></ul>
+<h2>Where to find people</h2>
+<ul><li><strong>Astronomy clubs.</strong> Yours may be organizing a trip, or know who is.</li><li><strong>Group tours.</strong> <a href="https://nationaleclipse.com/events/2027-total-solar-eclipse-tours.html" rel="noopener">National Eclipse</a> keeps a list by country. Ask whether you’d share a room or pay the single supplement.</li><li><strong>Eclipse groups online.</strong> Say your town and your nights, not just “Spain”.</li><li><strong>A travel buddy app.</strong> Put the date in the first line.</li></ul>
+<h2>Agree on this before you book</h2>
+<ol><li>If the forecast is bad the night before, do we drive or stay?</li><li>What time do we leave in the morning?</li><li>Is anyone taking photos, and will they want quiet?</li><li>What can each of us cancel, and until when?</li></ol>
+<h2>Eyes and heat</h2>
+<p>You need proper eclipse glasses for every moment the sun isn’t completely covered. Sunglasses don’t count. Read <a href="https://science.nasa.gov/eclipses/safety/" rel="noopener">NASA’s safety page</a>, and buy the glasses at home. It’s August, so take water, a hat and some shade, most of all in Egypt. Check your government’s travel advice for the country before you pay.</p>
+<h2>Meeting someone new</h2>
+<p>Have a video call first, meet somewhere public, and keep your own booking and way home. Popular dates attract scams too, so don’t send money to a stranger for a room you can’t check. The <a href="../travel-buddy-safety/">safety checklist</a> has the rest.</p>''',
+ [('Where is the best place to see the 2027 eclipse?', 'Luxor in Egypt has the longest darkness, more than six minutes. Tarifa has the longest in mainland Spain, a little over four and a half. Spain is easier to reach for many people, and cooler.'),
+  ('What time is the eclipse on August 2, 2027, in Spain?', 'In Cádiz, Tarifa and Málaga the sun is fully covered at about 10:45 in the morning, local time. The partial part begins about an hour earlier.'),
+  ('Can I go to see the eclipse alone?', 'Yes. You’ll be among crowds of people who came for the same thing. A buddy mainly helps with the price of a room and a car.')],
+ ('August 2, 2027. Someone else needs half a room.', 'Find an eclipse buddy free'))),
+
  dict(day='2027-01-02', group='Company for one kind of trip',
   next=['find-a-hiking-buddy', 'find-a-backpacking-buddy', 'travel-with-strangers', 'solo-travel-packing-list'],
   mention={
@@ -154,7 +203,7 @@ LATER = [
   ('Is 2027 a Holy Year on the Camino?', 'Yes. July 25, the feast of St. James, is a Sunday in 2027. More people than usual are expected, so book beds early for Easter and July.')],
  ('Starting the same week? Find out before you fly.', 'Find a Camino buddy free'))),
 
- dict(day='2027-01-03', group='Free tools for planning together',
+ dict(day='2027-01-04', group='Free tools for planning together',
   next=['group-trip-packing-list', 'split-trip-costs', 'group-trip-itinerary-template', 'vacation-with-another-family'],
   mention={
    'group-trip-packing-list': 'Cooking at the house? The <a href="../group-trip-meal-planner/">group trip meal planner</a> shares out the dinners and the washing up.',
@@ -179,7 +228,7 @@ LATER = [
   ('What are easy meals for a big group on vacation?', 'Things people finish themselves: tacos, baked potatoes, pizza, burgers, or a big pot of chili or curry with rice. They cope with fussy eaters and late arrivals.')],
  ('There’s a spare chair at dinner. Find someone who’d like it.', 'Post your trip free'))),
 
- dict(day='2027-01-04', group='Free tools for planning together',
+ dict(day='2027-01-05', group='Free tools for planning together',
   next=['room-split-calculator', 'split-trip-costs', 'group-trip-agreement', 'group-trip-meal-planner'],
   mention={
    'room-split-calculator': 'Couples and singles in one house? <a href="../split-costs-couples-and-singles/">Compare three fair ways to split it</a>.',
@@ -202,7 +251,7 @@ LATER = [
   ('How do you split an Airbnb with one couple and one single person?', 'By person, each pays a third. By room, the couple pays half between them and the single person pays half. Half and half puts the single person at about 42% and each of the couple at about 29%.')],
  ('Tired of being the odd one out? Meet other people going solo.', 'Find travelers free'))),
 
- dict(day='2027-01-05', group='Free tools for planning together',
+ dict(day='2027-01-06', group='Free tools for planning together',
   next=['friend-canceled-trip', 'group-trip-agreement', 'group-trip-budget-template', 'split-costs-couples-and-singles'],
   mention={
    'organize-a-group-trip': 'Collect before you book. This <a href="../collect-money-for-a-group-trip/">payment schedule and tracker</a> keeps it friendly.',
@@ -226,7 +275,7 @@ LATER = [
   ('How do I ask friends to pay for a trip upfront?', 'Give the full price, the dates and the reason together: “It’s 750 each, 150 by Friday to hold the house. I’ll book once everyone’s deposit is in.”')],
  ('A place opened up? Offer it to someone who wants to go.', 'Post your trip free'))),
 
- dict(day='2027-01-06', group='Trips for your kind of group',
+ dict(day='2027-01-07', group='Trips for your kind of group',
   next=['vacation-with-another-family', 'group-trip-meal-planner', 'find-a-date-that-works-for-everyone', 'collect-money-for-a-group-trip'],
   mention={
    'vacation-with-another-family': 'Bringing three generations? See the <a href="../family-reunion-trip-planner/">family reunion trip planner</a>.',
@@ -251,7 +300,7 @@ LATER = [
   ('How far ahead should you plan a family reunion trip?', 'About a year if people are traveling or you need a large house. The date is the hardest part, so settle that first.')],
  ('For the trips your family won’t come on.', 'Find a travel buddy free'))),
 
- dict(day='2027-01-07', group='Where to go',
+ dict(day='2027-01-08', group='Where to go',
   next=['travel-buddy-for-greece', 'travel-buddy-for-europe', 'travel-buddy-for-portugal', 'find-a-travel-buddy'],
   mention={
    'travel-buddy-for-europe': 'Only want one country, with trains between the famous cities? See <a href="../travel-buddy-for-italy/">finding a travel buddy for Italy</a>.',
@@ -260,7 +309,7 @@ LATER = [
   guide=('travel-buddy-for-italy', 'Find a Travel Buddy for Italy: Trains, Costs and Venice Rules', 'Find a travel buddy for Italy',
  'An easy route by train, what’s cheaper for two, and the Venice day fee.',
  'How to find a travel buddy for Italy: write your post, follow an easy train route, see what’s cheaper shared, and check the 2027 Venice day-visitor fee.',
- 'canal', '''
+ 'train', '''
 <p class="lead">Italy is easy alone until dinner. Half the menu is made for sharing, and the boat, the driver and the good room are all priced for two. It’s a very good country to have one other person in.</p>
 <h2>Write your post</h2>
 <p>Change anything, then copy it to wherever you’re asking: a group chat, a forum or <a href="../">RoamMate</a>.</p>''' + post('Italy', 'early October', '10 days', 'Rome, Florence and Venice by train, long lunches, one museum a day', 'five cities in a week') + '''
