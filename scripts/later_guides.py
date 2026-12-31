@@ -233,7 +233,7 @@ $('tool').oninput=e=>{if(e.target.id!=='unit')show()};$('tool').onsubmit=async e
 
 LEAVE = '''
 <form class="tool" id="tool" aria-label="Vacation day planner for 2027">
- <div class="pair"><div><label for="n">Days of leave you can use</label><input type="number" id="n" min="1" max="30" value="10" inputmode="numeric"></div><div><label for="c">Holidays in</label><select id="c"><option value="us">United States</option><option value="uk">England and Wales</option></select></div></div>
+ <div class="pair"><div><label for="n">Days of leave you can use</label><input type="number" id="n" min="1" max="30" value="10" inputmode="numeric"></div><div><label for="c">Holidays in</label><select id="c"><option value="us">United States</option><option value="uk">England and Wales</option><option value="sc">Scotland</option><option value="ni">Northern Ireland</option></select></div></div>
  <p style="margin-top:14px"><label for="w">What would you like?</label><select id="w"><option value="l">Lots of long weekends</option><option value="k">Trips of about a week</option><option value="b">One big trip</option></select></p>
  <details class="for" style="margin-top:14px"><summary>Which holidays does your job give you?</summary><div id="hs" style="margin-top:10px"></div></details>
  <div id="out" role="status"></div>
@@ -244,7 +244,11 @@ LEAVE = '''
 const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),M=['Jan','Feb','March','April','May','June','July','Aug','Sept','Oct','Nov','Dec'],DAY=864e5,at=s=>Date.parse(s+'T00:00Z'),d=t=>new Date(t),md=t=>M[d(t).getUTCMonth()]+' '+d(t).getUTCDate(),days=k=>k+(k===1?' day':' days');
 /* date, name, 1 if most jobs give it */
 const H={us:[['2027-01-01','New Year’s Day',1],['2027-01-18','Martin Luther King Jr. Day',0],['2027-02-15','Presidents’ Day',0],['2027-03-26','Good Friday',0],['2027-05-31','Memorial Day',1],['2027-06-18','Juneteenth',0],['2027-07-05','Independence Day',1],['2027-09-06','Labor Day',1],['2027-10-11','Columbus Day',0],['2027-11-11','Veterans Day',0],['2027-11-25','Thanksgiving',1],['2027-11-26','the day after Thanksgiving',1],['2027-12-24','Christmas',1],['2027-12-31','New Year’s Eve',0]],
-uk:[['2027-01-01','New Year’s Day',1],['2027-03-26','Good Friday',1],['2027-03-29','Easter Monday',1],['2027-05-03','the early May holiday',1],['2027-05-31','the late May holiday',1],['2027-08-30','the August holiday',1],['2027-12-27','Christmas',1],['2027-12-28','Boxing Day',1],['2028-01-03','New Year',1]]};
+uk:[['2027-01-01','New Year’s Day',1],['2027-03-26','Good Friday',1],['2027-03-29','Easter Monday',1],['2027-05-03','the early May holiday',1],['2027-05-31','the late May holiday',1],['2027-08-30','the August holiday',1],['2027-12-27','Christmas',1],['2027-12-28','Boxing Day',1],['2028-01-03','New Year',1]],
+sc:[['2027-01-01','New Year’s Day',1],['2027-01-04','January 2',1],['2027-03-26','Good Friday',1],['2027-05-03','the early May holiday',1],['2027-05-31','the late May holiday',1],['2027-08-02','the August holiday',1],['2027-11-30','St Andrew’s Day',0],['2027-12-27','Christmas',1],['2027-12-28','Boxing Day',1],['2028-01-03','New Year',1],['2028-01-04','January 2, 2028',1]],
+ni:[['2027-01-01','New Year’s Day',1],['2027-03-17','St Patrick’s Day',1],['2027-03-26','Good Friday',1],['2027-03-29','Easter Monday',1],['2027-05-03','the early May holiday',1],['2027-05-31','the late May holiday',1],['2027-07-12','the July 12 holiday',1],['2027-08-30','the August holiday',1],['2027-12-27','Christmas',1],['2027-12-28','Boxing Day',1],['2028-01-03','New Year',1]]};
+/* Where the year starts and stops: the first day after the New Year holiday, and the last day of the next one. */
+const ENDS={us:['2027-01-04','2028-01-02'],uk:['2027-01-04','2028-01-03'],sc:['2027-01-05','2028-01-04'],ni:['2027-01-04','2028-01-03']};
 const range=(a,b)=>a===b?md(a):md(a)+' to '+(d(a).getUTCMonth()===d(b).getUTCMonth()?d(b).getUTCDate():md(b));
 /* Every stretch from the first day off to the last, with what it costs. */
 const windows=(off,from,to,min,max)=>{const w=[];for(let s=from;s<=to;s+=DAY){if(off(s-DAY)&&s>from)continue;let cost=0;for(let e=s,n=1;e<=to&&n<=max;e+=DAY,n++){if(!off(e))cost++;if(n>=min&&!off(e+DAY)&&cost)w.push({s,e,n,cost})}}return w};
@@ -252,13 +256,13 @@ const pick=(w,N,gap)=>{const best=new Map,go=(i,b)=>{while(i<w.length&&w[i].cost
 /* Spend what's left where the year is emptiest. */
 const fill=(plan,w,left,from,to)=>{for(;;){let top=null,far=0;for(const x of w){if(x.cost>left)continue;const g=Math.min(x.s-from,to-x.e,...plan.map(p=>x.s>p.e?x.s-p.e:x.e<p.s?p.s-x.e:0))/DAY;if(g>=14&&(!top||x.cost<top.cost||x.cost===top.cost&&g>far)){top=x;far=g}}if(!top)return plan.sort((a,b)=>a.s-b.s);plan.push(top);left-=top.cost}};
 let plan=[],head='',big=false;
-const ticks=()=>$('hs').replaceChildren(...H[$('c').value].filter(h=>h[0]>'2027-01-02').map(h=>{const l=el('label',{className:'tick'}),i=el('input',{type:'checkbox',checked:!!h[2],value:h[0]});l.append(i,' '+h[1][0].toUpperCase()+h[1].slice(1)+', '+md(at(h[0])));return l}));
-const show=()=>{$('said').textContent='';const N=Math.min(30,Math.floor(+$('n').value||0)),on=[...$('hs').querySelectorAll('input')].filter(i=>i.checked).map(i=>i.value),set=new Set([...on,'2027-01-01'].map(at)),names=new Map(H[$('c').value].map(h=>[at(h[0]),h[1]])),off=t=>[0,6].includes(d(t).getUTCDay())||set.has(t);
- const now=new Date,today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),from=Math.max(at('2027-01-04'),today+DAY),to=at($('c').value==='uk'?'2028-01-03':'2028-01-02');plan=[];big=$('w').value==='b';
+const ticks=()=>$('hs').replaceChildren(...H[$('c').value].filter(h=>h[0]>=ENDS[$('c').value][0]).map(h=>{const l=el('label',{className:'tick'}),i=el('input',{type:'checkbox',checked:!!h[2],value:h[0]});l.append(i,' '+h[1][0].toUpperCase()+h[1].slice(1)+', '+md(at(h[0])));return l}));
+const show=()=>{$('said').textContent='';const N=Math.min(30,Math.floor(+$('n').value||0)),on=[...$('hs').querySelectorAll('input')].filter(i=>i.checked).map(i=>i.value),[first,last]=ENDS[$('c').value],set=new Set([...on,...H[$('c').value].map(h=>h[0]).filter(x=>x<first)].map(at)),names=new Map(H[$('c').value].map(h=>[at(h[0]),h[1]])),off=t=>[0,6].includes(d(t).getUTCDay())||set.has(t);
+ const now=new Date,today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),from=Math.max(at(first),today+DAY),to=at(last);plan=[];big=$('w').value==='b';
  if(N<1)head='Put in how many days you can take.';
  else{if(big){const w=windows(off,from,to,1,70).filter(x=>x.cost<=N).sort((a,b)=>b.n-a.n||a.cost-b.cost||a.s-b.s);for(const x of w)if(plan.length<3&&plan.every(p=>x.s>p.e+21*DAY||x.e<p.s-21*DAY))plan.push(x);plan.sort((a,b)=>a.s-b.s)}
   else{const short=windows(off,from,to,4,5),cheap=short.filter(x=>x.cost===1).filter((x,i,a)=>!a.some(y=>y.s<x.s&&y.e>=x.s)),long=$('w').value==='l',left=()=>N-plan.reduce((a,x)=>a+x.cost,0);
-   plan=long?pick(cheap,N,12):pick(windows(off,from,to,9,10),N,28);plan=fill(plan,long?[...cheap,...short.filter(x=>x.cost===2&&x.n===4&&d(x.s).getUTCDay()===5)]:cheap,left(),from,to)}
+   plan=long?pick(cheap,N,12):pick(windows(off,from,to,9,$('c').value==='sc'?11:10),N,28);plan=fill(plan,long?[...cheap,...short.filter(x=>x.cost===2&&x.n===4&&d(x.s).getUTCDay()===5)]:cheap,left(),from,to)}
   const used=plan.reduce((a,x)=>a+x.cost,0),got=plan.reduce((a,x)=>a+x.n,0);
   head=!plan.length?(big||$('w').value==='l'?'Nothing fits in what’s left of the year.':'A whole week off takes four or five days of leave. Try long weekends.'):big?'Up to '+days(Math.max(...plan.map(x=>x.n)))+' off in a row. Pick one.':days(used)+' of leave, '+days(got)+' off.'+(used<N?' You’d have '+days(N-used)+' left.':'')}
  $('out').replaceChildren(el('strong',{textContent:head}),el('ol',{}));
@@ -401,7 +405,7 @@ LATER = [
    'group-trips-in-your-30s-and-40s': 'Counting every day of leave? The <a href="../vacation-day-planner/">vacation day planner</a> makes ten of them go further.'},
   guide=('vacation-day-planner', '2027 Vacation Day Planner: Make the Most of Your PTO', '2027 vacation day planner',
  'Turn nine days of leave into 29 days off. See which to book, and ask your friends.',
- 'See which days to book off in 2027 to get the longest breaks from your PTO. Turn nine vacation days into 29 days off, in the US, England or Wales. Free.',
+ 'See which days to book off in 2027 to get the longest breaks from your PTO. Turn nine vacation days into 29 days off, in the US or any part of the UK. Free.',
  'beach', '''
 <p class="lead">Ten days of leave sounds like two weeks. Put them next to the right holidays and you get seven long weekends, or 18 days in a row. Tell it what you’ve got, and it’ll tell you what to ask your boss for.</p>''' + LEAVE + '''
 <h2>The best days to book in 2027, in the US</h2>
@@ -410,7 +414,11 @@ LATER = [
 <p>The best value of the year is Thanksgiving week. Book Monday to Wednesday, November 22 to 24, and you’re off for nine days. If you get all the <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="noopener">federal holidays</a>, add January 15, February 12, June 17 and October 8 to the list.</p>
 <h2>The best days to book in England and Wales</h2>
 <ul><li><strong>March 22 to 25:</strong> four days of leave, ten days off, up to Easter Monday.</li><li><strong>April 30, May 28 and August 27:</strong> one day each, for a four-day weekend.</li><li><strong>December 29 to 31:</strong> three days of leave, ten days off, because Christmas and New Year both fall on weekends and <a href="https://www.gov.uk/bank-holidays" rel="noopener">the bank holidays move</a>.</li></ul>
-<p>Scotland and Northern Ireland have some different holidays, so check yours.</p>
+<h2>The best days to book in Scotland</h2>
+<ul><li><strong>April 30, May 28 and July 30:</strong> one day each, for a four-day weekend. The August holiday is August 2, four weeks before England’s.</li><li><strong>March 22 to 25:</strong> four days of leave, nine days off. Easter Monday isn’t a bank holiday in Scotland.</li><li><strong>November 29:</strong> one day, four days off, if your job gives you St Andrew’s Day on the Tuesday.</li><li><strong>December 29 to 31:</strong> three days of leave, 11 days off, because January 2 is a holiday too and moves to Tuesday, January 4.</li></ul>
+<h2>The best days to book in Northern Ireland</h2>
+<ul><li><strong>March 18 to 25:</strong> six days of leave, 13 days off, from St Patrick’s Day to Easter Monday.</li><li><strong>July 9:</strong> one day, four days off, because July 12 is a Monday.</li><li><strong>April 30, May 28 and August 27:</strong> one day each, for a four-day weekend.</li><li><strong>December 29 to 31:</strong> three days of leave, ten days off.</li></ul>
+<p>A bank holiday isn’t always a day off. Your job decides, so check your contract, then untick any you don’t get.</p>
 <h2>How to ask for the days</h2>
 <ul><li><strong>Ask in January.</strong> Everybody at work can see the same calendar. The first person to ask usually gets Thanksgiving week.</li><li><strong>Offer something back.</strong> “I’d like July 2. I can cover the Friday before Labor Day.”</li><li><strong>Check two rules.</strong> How many days carry over to next year, and whether there are weeks when nobody can be off.</li><li><strong>Don’t spend it all.</strong> Keep a day or two for the plumber, a funeral or a Tuesday when you can’t face it.</li></ul>
 <h2>The cheap weeks aren’t always the easy ones</h2>
@@ -418,7 +426,8 @@ LATER = [
 <h2>Now find out who’s coming</h2>
 <p>Press “Ask my friends” and send your breaks to the group chat before their calendars fill up. When two or three dates look possible, settle it with the <a href="../find-a-date-that-works-for-everyone/">date finder</a>. If the answer is silence, <a href="../no-one-to-travel-with/">here’s how to go anyway</a>.</p>''',
  [('How can I get the most days off in 2027?', 'Book the days beside a public holiday. In the US, one day of leave next to Memorial Day, July 4, Labor Day, Thanksgiving and Christmas gives you 21 days off for five days of leave.'),
-  ('Which week in 2027 gives the most time off for the least leave?', 'In the US, Thanksgiving week: three days of leave, November 22 to 24, give you nine days off if your job gives you the Friday. In England and Wales, December 29 to 31 give you ten.'),
+  ('Which week in 2027 gives the most time off for the least leave?', 'In the US, Thanksgiving week: three days of leave, November 22 to 24, give you nine days off if your job gives you the Friday. In England and Wales, December 29 to 31 give you ten. In Scotland the same three days give you 11.'),
+  ('How many bank holidays are there in the UK in 2027?', 'Eight in England and Wales, nine in Scotland and ten in Northern Ireland. Christmas Day and Boxing Day fall on a weekend, so those holidays move to Monday, December 27 and Tuesday, December 28.'),
   ('Does the planner save my answers?', 'No. It works in your browser and nothing is sent to us. Copy your breaks or add them to your calendar to keep them.')],
  ('Days booked. Now, who’s coming?', 'Find a travel buddy free'))),
 
