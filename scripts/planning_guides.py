@@ -392,6 +392,9 @@ PLANNING = [
 <h2>Summer or winter?</h2>
 <ul><li><strong>June to August:</strong> very long days, open roads, highest prices.</li><li><strong>September to March:</strong> a chance of northern lights, short days in midwinter, and roads that can close with little warning.</li></ul>
 <p>Highland roads, marked with an F, are for four-wheel drives only and open for just part of the summer. In any season, check <a href="https://umferdin.is/en" rel="noopener">Iceland’s official road conditions</a> every morning before you set off, and be willing to stay put.</p>
+<h2>Pick your month together</h2>
+<ul><li><strong>February and March:</strong> snow, ice caves and northern lights, with more daylight than in December. Drive only if one of you is used to ice. If not, take day tours from Reykjavik.</li><li><strong>May and September:</strong> the sensible months. Open roads, lower prices and fewer buses at the waterfalls. In September you might get the lights as well.</li><li><strong>June and July:</strong> it hardly gets dark. You can walk to a waterfall at eleven at night and have it to yourselves. Bring an eye mask.</li></ul>
+<p>Northern lights need darkness, a clear sky and luck. Don’t let anyone plan a week around one evening. Go for the rest of it, and be pleased if the sky joins in.</p>
 <h2>One week, two ways</h2>
 <ul><li><strong>South coast and back.</strong> Reykjavik, the Golden Circle, Vik and the glacier lagoon. Less driving, more stopping. Best for a first trip, and for winter.</li><li><strong>The whole ring road.</strong> Possible in a week in summer, but it’s a lot of car. Ten days is kinder, and only do it with people whose music you like.</li></ul>
 <h2>What to agree on</h2>
