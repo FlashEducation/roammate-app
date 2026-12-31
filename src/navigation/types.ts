@@ -26,6 +26,7 @@ export type RootStackParamList = {
   TripVotes: undefined;
   BlockedUsers: undefined;
   Credits: undefined;
+  EmailSettings: undefined;
   SetNewPassword: undefined;
 };
 

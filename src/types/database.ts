@@ -515,6 +515,19 @@ export type Database = {
     };
     Views: Record<never, never>;
     Functions: {
+      my_email_preferences: {
+        Args: Record<string, never>;
+        Returns: { messages: boolean; activity: boolean }[];
+      };
+      set_my_email_preferences: {
+        Args: { p_messages: boolean; p_activity: boolean };
+        Returns: undefined;
+      };
+      mark_thread_seen: { Args: { p_thread_id: string }; Returns: undefined };
+      count_site_event: {
+        Args: { p_page: string; p_design: string; p_event: string };
+        Returns: undefined;
+      };
       discover_profiles: {
         Args: {
           p_profile_type: ProfileType;

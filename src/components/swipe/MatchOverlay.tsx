@@ -48,65 +48,72 @@ export function MatchOverlay({
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onKeepExploring}>
       <LinearGradient colors={['#0B1220', '#12263F']} className="flex-1 px-8 py-16">
-        <View className="flex-1 items-center justify-center">
-          <Text className="text-center text-4xl font-extrabold text-brand-300">
-            Trip Match!
-          </Text>
-          <Text className="mt-2 text-center text-base text-white/80">
-            {isGroup ? 'You matched with a trip!' : 'You matched with a traveler!'}
-          </Text>
+        <View className="w-full max-w-[520px] flex-1 self-center">
+          <View className="flex-1 items-center justify-center">
+            <Text className="text-center text-4xl font-extrabold text-brand-300">
+              Trip Match!
+            </Text>
+            <Text className="mt-2 text-center text-base text-white/80">
+              {isGroup ? 'You matched with a trip!' : 'You matched with a traveler!'}
+            </Text>
 
-          <View className="mt-10 flex-row items-center justify-center">
-            <Avatar uri={me?.avatar_url ?? null} name={me?.full_name ?? null} size={112} ring />
-            <View className="z-10 -mx-5 h-12 w-12 items-center justify-center rounded-full bg-brand-400">
-              <Ionicons name="heart" size={22} color={colors.ink} />
+            <View className="mt-10 flex-row items-center justify-center">
+              <Avatar
+                uri={me?.avatar_url ?? null}
+                name={me?.full_name ?? null}
+                size={112}
+                ring
+              />
+              <View className="z-10 -mx-5 h-12 w-12 items-center justify-center rounded-full bg-brand-400">
+                <Ionicons name="heart" size={22} color={colors.ink} />
+              </View>
+              <Avatar uri={match.avatar_url} name={matchName} size={112} ring />
             </View>
-            <Avatar uri={match.avatar_url} name={matchName} size={112} ring />
+
+            <View className="mt-6 flex-row items-start justify-center">
+              <View className="w-32 items-center">
+                <Text className="text-base font-bold text-white" numberOfLines={1}>
+                  You
+                </Text>
+                <Text className="text-xs text-white/60">
+                  {me?.profile_type === 'GROUP' ? 'Group trip' : 'Solo traveler'}
+                </Text>
+              </View>
+              <View className="w-32 items-center">
+                <Text className="text-center text-base font-bold text-white" numberOfLines={2}>
+                  {matchName}
+                </Text>
+                {isGroup && match.group_size ? (
+                  <>
+                    <Text className="text-xs text-white/60">
+                      {pluralize(match.group_size, 'traveler')}
+                    </Text>
+                    <View className="mt-2">
+                      <AvatarStack uris={memberAvatars} extraCount={memberOverflow} size={26} />
+                    </View>
+                  </>
+                ) : null}
+              </View>
+            </View>
+
+            <View className="mt-8 w-full">
+              <CheckRow
+                label={isGroup ? 'Solo traveler + group trip' : 'You both swiped right'}
+              />
+              <CheckRow label="Shared travel vibe" />
+              <CheckRow label="Ready to plan together" />
+            </View>
           </View>
 
-          <View className="mt-6 flex-row items-start justify-center">
-            <View className="w-32 items-center">
-              <Text className="text-base font-bold text-white" numberOfLines={1}>
-                You
-              </Text>
-              <Text className="text-xs text-white/60">
-                {me?.profile_type === 'GROUP' ? 'Group trip' : 'Solo traveler'}
-              </Text>
-            </View>
-            <View className="w-32 items-center">
-              <Text className="text-center text-base font-bold text-white" numberOfLines={2}>
-                {matchName}
-              </Text>
-              {isGroup && match.group_size ? (
-                <>
-                  <Text className="text-xs text-white/60">
-                    {pluralize(match.group_size, 'traveler')}
-                  </Text>
-                  <View className="mt-2">
-                    <AvatarStack uris={memberAvatars} extraCount={memberOverflow} size={26} />
-                  </View>
-                </>
-              ) : null}
-            </View>
-          </View>
-
-          <View className="mt-8 w-full">
-            <CheckRow
-              label={isGroup ? 'Solo traveler + group trip' : 'You both swiped right'}
+          <View>
+            <Button
+              label={isGroup ? 'View Trip & Chat' : 'Say Hello'}
+              onPress={onOpenChat}
+              icon="chatbubble-ellipses"
             />
-            <CheckRow label="Shared travel vibe" />
-            <CheckRow label="Ready to plan together" />
+            <View className="h-3" />
+            <Button label="Keep Exploring" onPress={onKeepExploring} variant="ghost" />
           </View>
-        </View>
-
-        <View>
-          <Button
-            label={isGroup ? 'View Trip & Chat' : 'Say Hello'}
-            onPress={onOpenChat}
-            icon="chatbubble-ellipses"
-          />
-          <View className="h-3" />
-          <Button label="Keep Exploring" onPress={onKeepExploring} variant="ghost" />
         </View>
       </LinearGradient>
     </Modal>

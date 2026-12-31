@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Cost Splitter: Split Group Travel Costs Fairly | RoamMate</title>
+<meta name="description" content="Free trip cost splitter. Add who paid for what and see exactly who owes whom, with simple rules for splitting group travel costs fairly. No sign-up needed.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0A1B2E">
+<link rel="canonical" href="https://roamsquad.app/split-trip-costs/">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../guide.css">
+<meta property="og:title" content="Trip Cost Splitter: Split Group Travel Costs Fairly">
+<meta property="og:description" content="Free trip cost splitter. Add who paid for what and see exactly who owes whom, with simple rules for splitting group travel costs fairly. No sign-up needed.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://roamsquad.app/split-trip-costs/">
+<meta property="og:image" content="https://roamsquad.app/img/canal.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Split trip costs without the awkward part", "description": "Free trip cost splitter. Add who paid for what and see exactly who owes whom, with simple rules for splitting group travel costs fairly. No sign-up needed.", "image": "https://roamsquad.app/img/canal.jpg", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://roamsquad.app/split-trip-costs/", "author": {"@type": "Organization", "name": "RoamMate", "url": "https://roamsquad.app/"}, "publisher": {"@type": "Organization", "name": "Flash Education LLC"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RoamMate", "item": "https://roamsquad.app/"}, {"@type": "ListItem", "position": 2, "name": "Split trip costs without the awkward part", "item": "https://roamsquad.app/split-trip-costs/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you split costs fairly on a group trip?", "acceptedAnswer": {"@type": "Answer", "text": "Agree what is shared before you go, record each shared cost when it happens, divide it between the people who used it, and settle up at least once before the last day."}}, {"@type": "Question", "name": "Should couples pay double on a group trip?", "acceptedAnswer": {"@type": "Answer", "text": "For food, tickets and transport, count a couple as two people. For accommodation, it is common to charge by the room."}}]}]}</script>
+</head>
+<body>
+<header><nav aria-label="Main"><a class="logo" href="../"><svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#235377"/><rect x="44" y="26" width="12" height="9" rx="3" fill="#fff"/><rect x="33" y="33" width="34" height="37" rx="8" fill="#5FE3F2"/><g transform="translate(50 51.500) rotate(42) scale(1.180) translate(-12 -12)"><path d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z" fill="#16304F"/></g></svg>RoamMate</a><a class="wide" href="../#guides">Travel guides</a><a class="btn" data-go data-soon href="../app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a></nav></header>
+<main>
+<div class="top" style="background-image:linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82)),url(../img/canal.jpg)"><h1>Split trip costs without the awkward part</h1></div>
+<article><p class="lead">Add the people and what each of them paid. You’ll see who pays whom to make everyone even. Nothing you type leaves this page.</p>
+<form class="tool" id="tool" aria-label="Trip cost splitter">
+ <label for="names">Who is on the trip? Separate names with commas.</label>
+ <input id="names" value="Ana, Ben, Chloe" autocomplete="off">
+ <div id="rows"></div>
+ <button type="button" class="btn dark" id="more">Add a cost</button>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i);
+const people=()=>[...new Set($('names').value.split(',').map(s=>s.trim()).filter(Boolean))];
+const costs=[{what:'Rental car',who:'Ana',amt:'240'},{what:'First night',who:'Ben',amt:'150'}];
+const el=(t,p={})=>Object.assign(document.createElement(t),p);
+function rows(){const list=people();$('rows').replaceChildren(...costs.map((c,i)=>{
+ const r=el('div',{className:'cost'});
+ const what=el('input',{value:c.what,ariaLabel:'What it was for',placeholder:'What for'});what.oninput=()=>c.what=what.value;
+ const who=el('select',{ariaLabel:'Who paid'});if(!list.includes(c.who))c.who=list[0]||'';
+ list.forEach(n=>who.append(el('option',{textContent:n,value:n,selected:n===c.who})));who.onchange=()=>{c.who=who.value;sum()};
+ const amt=el('input',{type:'number',min:0,step:'0.01',inputMode:'decimal',value:c.amt,ariaLabel:'Amount paid',placeholder:'0.00'});amt.oninput=()=>{c.amt=amt.value;sum()};
+ const del=el('button',{type:'button',textContent:'Remove',className:'del'});del.onclick=()=>{costs.splice(i,1);rows()};
+ r.append(what,who,amt,del);return r}));sum()}
+function sum(){const list=people(),out=$('out');
+ if(list.length<2){out.textContent='Add at least two people.';return}
+ const cents=costs.map(c=>Math.max(0,Math.round((+c.amt||0)*100))),total=cents.reduce((a,b)=>a+b,0);
+ const base=Math.floor(total/list.length),extra=total%list.length,bal={};
+ list.forEach((n,i)=>bal[n]=-(base+(i<extra?1:0)));costs.forEach((c,i)=>{if(c.who in bal)bal[c.who]+=cents[i]});
+ const owe=list.filter(n=>bal[n]<0).sort((a,b)=>bal[a]-bal[b]),due=list.filter(n=>bal[n]>0).sort((a,b)=>bal[b]-bal[a]),pay=[];
+ while(owe.length&&due.length){const a=owe[0],b=due[0],x=Math.min(-bal[a],bal[b]);pay.push([a,b,x]);bal[a]+=x;bal[b]-=x;if(!bal[a])owe.shift();if(!bal[b])due.shift()}
+ const f=x=>(x/100).toFixed(2);
+ out.replaceChildren(el('strong',{textContent:`Total ${f(total)}, about ${f(total/list.length)} each`}),...(pay.length?pay.map(([a,b,x])=>el('p',{textContent:`${a} pays ${b} ${f(x)}`})):[el('p',{textContent:'Everyone is even.'})]))}
+$('names').oninput=rows;$('more').onclick=()=>{costs.push({what:'',who:people()[0]||'',amt:''});rows()};$('tool').onsubmit=e=>e.preventDefault();rows();
+}
+</script>
+<h2>Agree on this before you leave</h2>
+<ul><li><strong>What’s shared.</strong> Usually rooms, cars, fuel, taxis and groceries.</li><li><strong>What isn’t.</strong> Usually flights, drinks, souvenirs and tours only some people take.</li><li><strong>When you settle up.</strong> Halfway and on the last day works better than “later”.</li></ul>
+<aside class="ask"><p><strong>Keep the whole trip’s costs, chat and people in one place.</strong></p><a class="btn" data-go data-soon href="../app/">Start a trip free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a></aside><h2>When an even split isn’t fair</h2>
+<p>Splitting everything equally is quick, and fine when people spend alike. Change it when they don’t:</p>
+<ul><li><strong>Rooms:</strong> whoever takes the big room or a single pays more.</li><li><strong>Couples:</strong> count two people for food and transport, one room for the room.</li><li><strong>Drinks:</strong> put them on a separate bill, so non-drinkers don’t subsidize the wine.</li><li><strong>Late arrivals:</strong> charge by the night.</li></ul>
+<h2>Paying in another currency</h2>
+<p>Record what actually left your bank account in your own currency, fees included. It avoids arguing about which day’s exchange rate to use.</p>
+<h2>Tracking a whole trip</h2>
+<p>This calculator splits every cost evenly and forgets it when you close the page. In <a href="../">RoamMate</a>, each trip has a shared costs tab where everyone can add what they paid, choose who it was for and see the balance.</p>
+<h2>Common questions</h2><details><summary>How do you split costs fairly on a group trip?</summary><p>Agree what is shared before you go, record each shared cost when it happens, divide it between the people who used it, and settle up at least once before the last day.</p></details><details><summary>Should couples pay double on a group trip?</summary><p>For food, tickets and transport, count a couple as two people. For accommodation, it is common to charge by the room.</p></details></article>
+<section class="cta"><div><h2>Find your people, then go</h2><p>RoamMate is a free app for meeting travel buddies and joining group trips. For travelers 18 and over.</p>
+<p class="acts"><a class="btn" data-go data-soon href="../app/">Start a trip free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a><span data-soon>Works in your browser. iPhone app coming soon.</span><a class="btn line" data-go data-live hidden href="../app/">Use it in your browser</a></p></div></section>
+<section class="more"><h2>More travel guides</h2><div class="gs"><a class="g" href="../find-a-travel-buddy/"><img src="../img/waterfall.jpg" alt="" loading="lazy" width="400" height="260"><b>How to find a travel buddy</b><span>Where to look, what to ask first, and how to tell if you’ll travel well together.</span></a><a class="g" href="../group-trips-for-solo-travelers/"><img src="../img/santorini.jpg" alt="" loading="lazy" width="400" height="260"><b>Group trips for solo travelers</b><span>Tour or shared trip? How to pick a group, and what to check before you say yes.</span></a><a class="g" href="../organize-a-group-trip/"><img src="../img/mountains.jpg" alt="" loading="lazy" width="400" height="260"><b>How to organize a group trip</b><span>Fill the spare seats, choose who comes, and keep everyone on the same plan.</span></a><a class="g" href="../travel-buddy-safety/"><img src="../img/lake.jpg" alt="" loading="lazy" width="400" height="260"><b>Traveling with someone you met online</b><span>A checklist for before you meet, the first day, and when something feels off.</span></a></div></section>
+</main>
+<div class="stick"><a class="btn" data-go data-soon href="../app/">Start a trip free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a></div>
+<footer><span>© 2026 Flash Education LLC</span><a href="../">Home</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
+<script src="../site.js"></script>
+</body>
+</html>

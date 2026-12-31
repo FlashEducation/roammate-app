@@ -10,13 +10,33 @@
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-/* The app is one phone-width column (see src/lib/platformSetup.web.ts). The
-   transform makes full-screen sheets fill the column, not the window. */
+/* On a phone the app fills the screen; between the two, it is one column. On a
+   computer it is a website (see src/navigation/SiteFrame.web.tsx). The transform
+   makes full-screen sheets fill the column, not the window. */
 html{height:100%;overflow:hidden;background:linear-gradient(180deg,#0A1B2E,#123A5C) fixed}
 html body{position:fixed;inset:0;margin:auto;overflow:hidden;max-width:480px;transform:translateZ(0);background:#0B1220;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 #root{display:flex;height:100%}
-@media(min-width:481px){html body{width:480px;max-height:920px;box-shadow:0 20px 60px rgba(3,10,20,.5)}}
-@media(min-width:481px) and (min-height:921px){body{border-radius:32px}}
+@media(min-width:481px) and (max-width:767px){html body{width:480px;max-height:920px;box-shadow:0 20px 60px rgba(3,10,20,.5)}}
+#root>*{min-width:0}
+.site,.site-page{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;width:100%}
+@media(min-width:768px){
+html{background:#F1F5F9}html body{max-width:none;background:#F1F5F9}
+.site{align-items:center}
+html .spaced{padding-top:28px}
+.site-head{width:100%;background:#fff;border-bottom:1px solid #E2E8F0;flex:none}
+.site-head nav{display:flex;align-items:center;gap:clamp(4px,1.2vw,14px);max-width:1140px;height:72px;margin:auto;padding:0 24px;font-size:16px}
+.site-logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:800;font-size:21px}
+.site-head a,.site-head button{color:#0B1220;text-decoration:none}
+.site-head button,.site-head a:not(.site-logo){min-height:44px;padding:0 14px;border:0;border-radius:99px;background:none;font-family:inherit;font-size:16px;font-weight:600;line-height:44px;cursor:pointer}
+.site-head button:hover,.site-head a:not(.site-logo):hover{background:#F1F5F9}
+.site-head [aria-current]{background:#ECFEFF;color:#0E7490}
+.site-head .site-cta{background:#22D3EE;margin-left:8px;padding:0 20px}.site-head .site-cta:hover{background:#67E8F9}
+.site-head :focus-visible{outline:3px solid #0891B2;outline-offset:2px}
+/* Sheets that rise from the bottom of a phone are windows on a computer. */
+[aria-modal=true] [class*="rounded-t-3xl"]{width:560px;max-width:calc(100% - 48px);align-self:center;margin-block:auto;border-radius:24px}
+[aria-modal=true] :has(>[class*="rounded-t-3xl"])>[aria-label^=Close]{position:absolute;inset:0}
+[aria-modal=true] [class*="rounded-3xl"][class*="w-full"]{max-width:440px}
+}
 input,textarea{outline-color:#0891B2}
 textarea[placeholder^="Type a message"]{outline:0}div:has(>textarea[placeholder^="Type a message"]:focus){box-shadow:0 0 0 2px #0891B2}
 /* Phones never squash text to fit; browsers do, down to nothing. */
@@ -27,10 +47,10 @@ textarea[placeholder^="Type a message"]{outline:0}div:has(>textarea[placeholder^
 .rm-alert::backdrop{background:rgba(11,18,32,.55)}
 .rm-alert h2{margin:0;font-weight:700;font-size:18px;line-height:1.3}.rm-alert p{margin:8px 0 0;font-size:15px;line-height:1.45;white-space:pre-line;color:#475569;overflow-wrap:anywhere}
 .rm-alert div{display:grid;gap:8px;margin-top:20px}.rm-alert .pair{grid-template-columns:1fr 1fr}
-.rm-alert button{min-height:46px;padding:6px 10px;border:0;border-radius:14px;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;background:#22D3EE;color:#0B1220}
+.rm-alert button{min-height:46px;padding:6px 10px;border:0;border-radius:14px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer;background:#22D3EE;color:#0B1220}
 .rm-alert .cancel{background:#F1F5F9}.rm-alert .destructive{background:#FFE4E9;color:#B4133A}
 </style>
-<link rel="preload" href="/app/_expo/static/css/web-2f7252c92d2b0b150d4b3f65fc102bb4.css" as="style"><link rel="stylesheet" href="/app/_expo/static/css/web-2f7252c92d2b0b150d4b3f65fc102bb4.css"></head>
-<body><noscript>RoamMate needs JavaScript to run.</noscript><div id="root"></div><script src="/app/_expo/static/js/web/index-90f90c4d79251b0ba951b18f37703327.js" defer></script>
+<link rel="preload" href="/app/_expo/static/css/web-5bd1b359c0a97049fa7bd92000f41af3.css" as="style"><link rel="stylesheet" href="/app/_expo/static/css/web-5bd1b359c0a97049fa7bd92000f41af3.css"></head>
+<body><noscript>RoamMate needs JavaScript to run.</noscript><div id="root"></div><script src="/app/_expo/static/js/web/index-dab1d07bfd350bba68b5b26400cb8c5b.js" defer></script>
 </body>
 </html>

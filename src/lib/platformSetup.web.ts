@@ -6,7 +6,10 @@ import { Alert, Dimensions, Share, type AlertButton } from 'react-native';
  * Must be imported before any screen: some read the window size as they load.
  */
 
-/** The app is drawn as one phone-width column; web/shell.html styles it. */
+/**
+ * Screens that measure the window were drawn for a phone, so they are told one
+ * phone's width however wide the page is; public/index.html styles the rest.
+ */
 export const MAX_WIDTH = 480;
 const MAX_HEIGHT = 920;
 

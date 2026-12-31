@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Your RoamMate emails - RoamMate</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: #0b1220; color: #fff; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; }
+  main { width: 100%; max-width: 420px; }
+  h1 { font-size: 28px; line-height: 1.2; margin-bottom: 12px; }
+  p { color: #c5d0dc; }
+  a { color: #22d3ee; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .button { display: block; width: 100%; margin-top: 16px; padding: 15px 20px; border: 1px solid #5b6b7d; border-radius: 999px; background: none; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+  .button.main { background: #22d3ee; border-color: #22d3ee; color: #0b1220; }
+  [hidden] { display: none !important; }
+  label { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 16px; border: 1px solid #2b3a4d; border-radius: 16px; cursor: pointer; }
+  label span { flex: 1; }
+  label b { display: block; }
+  label small { color: #c5d0dc; font-size: 14px; }
+  input { width: 24px; height: 24px; accent-color: #22d3ee; flex: none; }
+  #said { min-height: 24px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your RoamMate emails</h1>
+  <p id="lead">Loading your settings.</p>
+  <form id="form" hidden>
+    <label><span><b>Messages</b><small>When you have not opened a new message after a few minutes.</small></span><input type="checkbox" id="messages"></label>
+    <label><span><b>Matches and trips</b><small>New matches, invitations, and people asking to join your trip.</small></span><input type="checkbox" id="activity"></label>
+    <button class="button main" type="submit">Save</button>
+    <button class="button" type="button" id="none">Unsubscribe from both</button>
+  </form>
+  <p id="said" role="status"></p>
+</main>
+<script>
+  // The token after the # reaches these two switches and nothing else, and is
+  // never sent to this site's server.
+  var API = 'https://byangzcqvhoqmscsfflt.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_sCwlCtwl8dBDcaOgMhbQJw_khIEoANA';
+  var token = location.hash.slice(1);
+  var $ = function (id) { return document.getElementById(id); };
+  function call(name, body) {
+    return fetch(API + name, {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ p_token: token }, body)),
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function dead() {
+    $('lead').innerHTML = 'This link is incomplete or no longer works. You can also change your emails in <a href="../app/#open/emails">RoamMate, under Profile</a>.';
+  }
+  function save(messages, activity) {
+    $('said').textContent = 'Saving.';
+    call('set_email_preferences_by_token', { p_messages: messages, p_activity: activity }).then(function (ok) {
+      if (!ok) { $('form').hidden = true; $('said').textContent = ''; return dead(); }
+      $('messages').checked = messages;
+      $('activity').checked = activity;
+      $('said').textContent = messages || activity ? 'Saved.' : 'Done. You will only get emails about signing in and your password.';
+    }).catch(function () { $('said').textContent = 'That did not save. Please try again.'; });
+  }
+  if (!/^[0-9a-f-]{36}$/i.test(token)) {
+    dead();
+  } else {
+    call('email_preferences_by_token').then(function (rows) {
+      if (!rows[0]) return dead();
+      $('messages').checked = rows[0].messages;
+      $('activity').checked = rows[0].activity;
+      $('lead').textContent = 'Choose what we email you about.';
+      $('form').hidden = false;
+    }).catch(function () { $('lead').textContent = 'Your settings could not be loaded. Please refresh the page.'; });
+  }
+  $('form').onsubmit = function (e) { e.preventDefault(); save($('messages').checked, $('activity').checked); };
+  $('none').onclick = function () { save(false, false); };
+</script>
+</body>
+</html>

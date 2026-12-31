@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoamMate: find travel buddies and join group trips</title>
-<meta name="description" content="Traveling solo? Swipe through group trips and travel buddies, match when they like you back, then plan together with group chat and shared costs. Use it in your browser; coming soon to iPhone.">
-<meta name="robots" content="index, follow">
+<title>RoamMate: Travel Buddy App for Solo Travelers and Group Trips</title>
+<meta name="description" content="Find a travel buddy or join a group trip. RoamMate matches solo travelers with people and trips, then gives each group one place to chat and split costs.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0A1B2E">
 <link rel="canonical" href="https://roamsquad.app/">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="img/sunset.jpg">
 <meta property="og:title" content="Swipe solo. Join group trips.">
-<meta property="og:description" content="Meet travel groups and like-minded travelers, then plan the trip together. Create your free RoamMate account.">
+<meta property="og:description" content="Find a travel buddy or join a group trip, then plan it together. A free app for solo travelers.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://roamsquad.app/">
 <meta property="og:image" content="https://roamsquad.app/img/sunset.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"RoamMate","url":"https://roamsquad.app/"},
 {"@type":"SoftwareApplication","name":"RoamMate","operatingSystem":"Web, iOS","applicationCategory":"TravelApplication","url":"https://roamsquad.app/","description":"Find travel buddies and join group trips.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Flash Education LLC"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is RoamMate free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Swiping, matching, chat, trips and shared costs are free, with a daily limit on likes. RoamMate+ is optional."}},
@@ -100,10 +101,22 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .join small,.join small a{color:#cfe0ee;font-size:14px}
 details{border-bottom:1px solid #dbe3ec;padding:4px 0}summary{cursor:pointer;font-weight:700;font-size:19px;padding:16px 0}details p{color:var(--soft);padding-bottom:18px;max-width:44em}
 footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:44px max(5vw,20px)}footer .in{display:flex;flex-wrap:wrap;gap:12px 28px}footer p{flex-basis:100%;font-size:13px}
+.pale{background:var(--pale)}.soon{font-size:22px}nav .btn{min-height:44px;padding:0 20px}
+.gs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 28px;margin-top:36px}.g{grid-column:span 2;text-decoration:none}.g:nth-child(-n+2){grid-column:span 3}
+.g img{width:100%;height:200px;object-fit:cover;border-radius:22px;margin-bottom:14px}.g:nth-child(-n+2) img{height:270px}.g b{display:block;font-size:20px;line-height:1.3}.g:hover b{text-decoration:underline}.g span{color:var(--soft)}
 [hidden]{display:none!important}
-@media(max-width:860px){.split,.org .in,.join .in,.steps,.feat{grid-template-columns:minmax(0,1fr)}nav a:not(.logo):not(.keep){display:none}.steps{gap:34px}}
+@media(max-width:860px){.split,.org .in,.join .in,.steps,.feat{grid-template-columns:minmax(0,1fr)}nav a:not(.logo):not(.keep){display:none}.steps{gap:34px}.gs{grid-template-columns:minmax(0,1fr)}.g,.g:nth-child(-n+2){grid-column:auto}.g img,.g:nth-child(-n+2) img{height:200px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Design B: the choice first, the demo underneath. */
+.pick{display:none}[data-design=b] .split{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:64px}
+[data-design=b] .split h1{max-width:12em;text-wrap:balance}[data-design=b] .hero p.big{margin-inline:auto}[data-design=b] .one{display:none}
+[data-design=b] .pick{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}[data-design=b] nav a:not(.logo):not(.keep){display:none}
+.stick{display:none}.stick.away{visibility:hidden}@media(max-width:860px){.stick{display:block;position:sticky;bottom:0;z-index:9;background:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(11,18,32,.14)}.stick .btn{width:100%}}
 </style>
+<script>
+// Half of visitors see each home page design, and keep the one they saw.
+try{const k='rm-design';let d=new URLSearchParams(location.search).get('design');if(d!=='a'&&d!=='b'){d=localStorage.getItem(k);if(d!=='a'&&d!=='b'){d=Math.random()<.5?'a':'b';localStorage.setItem(k,d)}}document.documentElement.dataset.design=d}catch{}
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -120,14 +133,17 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:44px max(5vw,2
  <div class="in">
   <nav aria-label="Main">
    <a class="logo" href="./"><svg width="38" height="38" aria-hidden="true"><use href="#mark"/></svg>RoamMate</a>
-   <a href="#how">How it works</a><a href="#organize">Organize a trip</a><a href="#questions">Questions</a><a class="keep" href="app/">Log in</a>
+   <a href="#how">How it works</a><a href="#guides">Travel guides</a><a href="#questions">Questions</a><a class="btn keep" data-go data-soon href="app/">Sign up free</a><a class="btn keep" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a>
   </nav>
   <div class="split">
    <div>
-    <h1>Swipe solo.<br>Join <em>group trips.</em></h1>
-    <p class="big">Meet travel groups and like-minded travelers heading where you are. Match, plan it in one chat, and split the costs.</p>
-    <a class="btn" href="app/">Sign up free</a> <a class="btn line" id="store" href="https://apps.apple.com/app/id6846638082" hidden>Get the iPhone app</a>
-    <p class="hint">Works in your browser today. iPhone app coming soon.</p>
+    <h1 id="h1">Swipe solo.<br>Join <em>group trips.</em></h1>
+    <p class="big">RoamMate is the app for finding a travel buddy or a group trip to join. Match with people heading where you are, plan it in one chat, and split the costs.</p>
+    <p class="pick"><a class="btn" data-go href="app/">Find a trip to join</a><a class="btn" data-go href="app/">Fill the spots on mine</a></p>
+    <div class="one"><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Download for iPhone</a>
+    <a class="btn" data-go data-soon href="app/">Sign up free</a> <a class="btn line" href="#how">See how it works</a></div>
+    <p class="hint" data-soon>Free in your browser, no download. iPhone app coming soon.</p>
+    <script>if(document.documentElement.dataset.design==='b')document.getElementById('h1').innerHTML='Don’t skip the trip because <em>nobody can come.</em>'</script>
    </div>
    <div>
     <div class="phone" role="group" aria-label="Interactive demo of the RoamMate app">
@@ -161,7 +177,7 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:44px max(5vw,2
 <section class="band org" id="organize"><div class="in">
  <div><h2>Got a trip and a spare seat? Fill it with people you choose.</h2>
   <p>Post the dates and the destination. When travelers like your trip, you decide who joins, or let everyone on the trip vote. Bring friends along with a private invite link.</p>
-  <a class="btn" href="app/">Post a trip</a></div>
+  <a class="btn" data-go href="app/">Post your trip free</a> <a href="organize-a-group-trip/" style="display:inline-block;padding:14px 10px;font-weight:600">Read the organizer’s guide</a></div>
  <div class="ask"><div class="row"><i style="background-image:url(img/lake.jpg)"></i><div><b>Sofia, 30</b><span>Liked Algarve Road Trip</span></div></div>
   <p style="margin:0">Will hike anything with a view at the top.</p>
   <div class="two"><button id="nt">Not this time</button><button id="lb">Like back</button></div><output id="ares">Example request</output></div>
@@ -177,9 +193,14 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:44px max(5vw,2
  </div>
 </div></section>
 
-<section class="band join" id="join"><div class="in">
- <div><h2>Start in your browser</h2><p>Sign up, swipe, match, chat and plan trips right here, on your phone or computer. Your account, trips and messages will be waiting in the iPhone app when it opens.</p></div>
- <div class="go"><a class="btn" href="app/">Sign up free</a><a class="btn line" href="app/">Log in</a><small>For travelers 18 and over. <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a></small></div>
+<section class="band pale" id="guides"><div class="in">
+ <h2>Travel guides for going with people</h2>
+ <div class="gs"><!--guides--><a class="g" href="find-a-travel-buddy/"><img src="img/waterfall.jpg" alt="" loading="lazy" width="400" height="260"><b>How to find a travel buddy</b><span>Where to look, what to ask first, and how to tell if you’ll travel well together.</span></a><a class="g" href="group-trips-for-solo-travelers/"><img src="img/santorini.jpg" alt="" loading="lazy" width="400" height="260"><b>Group trips for solo travelers</b><span>Tour or shared trip? How to pick a group, and what to check before you say yes.</span></a><a class="g" href="organize-a-group-trip/"><img src="img/mountains.jpg" alt="" loading="lazy" width="400" height="260"><b>How to organize a group trip</b><span>Fill the spare seats, choose who comes, and keep everyone on the same plan.</span></a><a class="g" href="split-trip-costs/"><img src="img/canal.jpg" alt="" loading="lazy" width="400" height="260"><b>Split trip costs without the awkward part</b><span>A free calculator that works out who pays whom, plus rules that prevent arguments.</span></a><a class="g" href="travel-buddy-safety/"><img src="img/lake.jpg" alt="" loading="lazy" width="400" height="260"><b>Traveling with someone you met online</b><span>A checklist for before you meet, the first day, and when something feels off.</span></a><!--/guides--></div>
+</div></section>
+
+<section class="band join" id="app"><div class="in">
+ <div><h2>Take RoamMate with you</h2><p>Swipe trips on the train, get told the moment a group likes you back, and keep the chat and the costs in your pocket.</p></div>
+ <div class="go"><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Download for iPhone</a><a class="btn" data-go data-soon href="app/">Sign up free in your browser</a><a class="btn line" data-go data-live hidden href="app/">Use it in your browser</a><span data-soon>iPhone app coming soon to the App Store.</span><small>Free, for travelers 18 and over. Your browser account works in the iPhone app too. <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a></small></div>
 </div></section>
 
 <section class="band" id="questions"><div class="in">
@@ -191,14 +212,13 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:44px max(5vw,2
  <details><summary>Does RoamMate book flights or hotels?</summary><p>No. It helps you find people, agree on a plan and keep track of shared costs. You book things yourselves.</p></details>
 </div></section>
 </main>
+<div class="stick"><a class="btn" data-go data-soon href="app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a></div>
 
-<footer><div class="in"><span>© 2026 Flash Education LLC</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:lbalogun16@gmail.com">Contact support</a>
+<footer><div class="in"><span>© 2026 Flash Education LLC</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="app/">Log in</a><a href="mailto:lbalogun16@gmail.com">Contact support</a>
 <p>Sunset photo: “Koh Mak (island), Thailand, Sunset on the beach with palms” by Vyacheslav Argenberg, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via Wikimedia Commons, cropped and tinted. World map: @svg-maps/world, CC BY 4.0. Other photos from Unsplash by Margaret Barley, Linh Nguyen, Paul Jarvis, Go Wild and Matteo Minelli.</p></div></footer>
 
 <script>
 {
-// When the app is on the App Store, set this to true to show its button.
-const LIVE=false;
 const $=i=>document.getElementById(i);
 const cards=[
  {k:'Group Trip',r:'2 spots left',n:'Cyclades by Ferry',a:'Santorini, Naxos, Greece',b:'Mar 15 – Mar 26',p:'santorini',g:['Island hopping','Beaches'],m:1},
@@ -232,9 +252,8 @@ $('yes').onclick=()=>swipe(true);$('no').onclick=()=>swipe(false);
 $('okeep').onclick=()=>$('over').classList.remove('on');$('ochat').onclick=()=>{$('over').classList.remove('on');show(2)};
 $('lb').onclick=()=>$('ares').textContent='It’s a match. Sofia is on the trip.';$('nt').onclick=()=>$('ares').textContent='Passed. Sofia won’t be added.';
 deal();trips();chat();
-
-if(LIVE){$('store').hidden=false;document.querySelector('.hero .hint').textContent='Free in your browser and on iPhone.'}
 }
 </script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -131,7 +131,8 @@ export type NotificationTarget =
   | { screen: 'Trip'; groupId: string }
   | { screen: 'TripVotes' }
   | { screen: 'Trips' }
-  | { screen: 'Matches' };
+  | { screen: 'Matches' }
+  | { screen: 'EmailSettings' };
 
 /** Reads where a tapped notification wants to go, ignoring anything malformed. */
 export function targetFromNotification(data: unknown): NotificationTarget | null {

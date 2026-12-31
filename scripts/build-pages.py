@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Writes the website's guide pages and sitemap into docs/. Run after editing a guide."""
+import html, json, pathlib, re
+
+DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
+SITE = 'https://roamsquad.app/'
+DATE = '2026-12-30'
+
+SPLITTER = '''
+<form class="tool" id="tool" aria-label="Trip cost splitter">
+ <label for="names">Who is on the trip? Separate names with commas.</label>
+ <input id="names" value="Ana, Ben, Chloe" autocomplete="off">
+ <div id="rows"></div>
+ <button type="button" class="btn dark" id="more">Add a cost</button>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i);
+const people=()=>[...new Set($('names').value.split(',').map(s=>s.trim()).filter(Boolean))];
+const costs=[{what:'Rental car',who:'Ana',amt:'240'},{what:'First night',who:'Ben',amt:'150'}];
+const el=(t,p={})=>Object.assign(document.createElement(t),p);
+function rows(){const list=people();$('rows').replaceChildren(...costs.map((c,i)=>{
+ const r=el('div',{className:'cost'});
+ const what=el('input',{value:c.what,ariaLabel:'What it was for',placeholder:'What for'});what.oninput=()=>c.what=what.value;
+ const who=el('select',{ariaLabel:'Who paid'});if(!list.includes(c.who))c.who=list[0]||'';
+ list.forEach(n=>who.append(el('option',{textContent:n,value:n,selected:n===c.who})));who.onchange=()=>{c.who=who.value;sum()};
+ const amt=el('input',{type:'number',min:0,step:'0.01',inputMode:'decimal',value:c.amt,ariaLabel:'Amount paid',placeholder:'0.00'});amt.oninput=()=>{c.amt=amt.value;sum()};
+ const del=el('button',{type:'button',textContent:'Remove',className:'del'});del.onclick=()=>{costs.splice(i,1);rows()};
+ r.append(what,who,amt,del);return r}));sum()}
+function sum(){const list=people(),out=$('out');
+ if(list.length<2){out.textContent='Add at least two people.';return}
+ const cents=costs.map(c=>Math.max(0,Math.round((+c.amt||0)*100))),total=cents.reduce((a,b)=>a+b,0);
+ const base=Math.floor(total/list.length),extra=total%list.length,bal={};
+ list.forEach((n,i)=>bal[n]=-(base+(i<extra?1:0)));costs.forEach((c,i)=>{if(c.who in bal)bal[c.who]+=cents[i]});
+ const owe=list.filter(n=>bal[n]<0).sort((a,b)=>bal[a]-bal[b]),due=list.filter(n=>bal[n]>0).sort((a,b)=>bal[b]-bal[a]),pay=[];
+ while(owe.length&&due.length){const a=owe[0],b=due[0],x=Math.min(-bal[a],bal[b]);pay.push([a,b,x]);bal[a]+=x;bal[b]-=x;if(!bal[a])owe.shift();if(!bal[b])due.shift()}
+ const f=x=>(x/100).toFixed(2);
+ out.replaceChildren(el('strong',{textContent:`Total ${f(total)}, about ${f(total/list.length)} each`}),...(pay.length?pay.map(([a,b,x])=>el('p',{textContent:`${a} pays ${b} ${f(x)}`})):[el('p',{textContent:'Everyone is even.'})]))}
+$('names').oninput=rows;$('more').onclick=()=>{costs.push({what:'',who:people()[0]||'',amt:''});rows()};$('tool').onsubmit=e=>e.preventDefault();rows();
+}
+</script>'''
+
+# slug, browser title, heading, card text, description, photo, body, questions
+PAGES = [
+('find-a-travel-buddy', 'How to Find a Travel Buddy for Your Next Trip', 'How to find a travel buddy',
+ 'Where to look, what to ask first, and how to tell if you’ll travel well together.',
+ 'Need someone to travel with? Where to find a travel buddy, what to write, the questions to ask before you book, and how to try a short trip first.',
+ 'waterfall', '''
+<p class="lead">The best travel buddy isn’t the person most like you. It’s someone who wants the same trip: same dates, similar budget, similar pace. Start there and the rest gets much easier.</p>
+<h2>Settle your own plan first</h2>
+<p>“Anyone want to travel somewhere?” rarely gets an answer. A real plan does. Before you look for company, write down:</p>
+<ul><li><strong>Where and when.</strong> A region and a two-week window are enough.</li><li><strong>Your daily budget,</strong> including where you’d sleep.</li><li><strong>Your pace.</strong> Up at six for the trail, or a slow breakfast and one museum?</li><li><strong>What you won’t compromise on,</strong> such as your own room or no overnight buses.</li></ul>
+<h2>Where to look</h2>
+<ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> Hiking, diving, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> On <a href="../">RoamMate</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
+<h2>Seven questions to ask before you book</h2>
+<ol><li>What does a perfect day on this trip look like?</li><li>What do you expect to spend per day?</li><li>Shared room, separate beds, or separate rooms?</li><li>How do you feel about splitting up for an afternoon?</li><li>Early starts or late nights?</li><li>What annoyed you about the last person you traveled with?</li><li>What happens if one of us has to cancel?</li></ol>
+<p>The sixth tells you the most. Listen for how they talk about someone who isn’t there.</p>
+<h2>Try something small first</h2>
+<p>Have a video call, then share a day hike or a weekend if you live near each other. If you don’t, begin the trip with a few nights in a busy city, with separate rooms you can each cancel. Our <a href="../travel-buddy-safety/">travel buddy safety checklist</a> covers the rest.</p>
+<h2>A message you can copy</h2>
+<blockquote>Hi! I’m planning eight days in northern Spain in mid-May: trains, small towns, two or three day hikes. Mid-range budget, own rooms. Looking for one or two people who like early walks and long dinners. Want to have a quick call and see if we’d get along?</blockquote>''',
+ [('How do I find someone to travel with?', 'Decide your dates, region, budget and pace first, then share that plan with friends of friends, clubs, travel communities or a travel buddy app. A specific plan gets far more replies than a general one.'),
+  ('How early should I start looking?', 'Two to three months before you leave gives you time to talk, meet or call, and still book at sensible prices.')]),
+
+('group-trips-for-solo-travelers', 'Group Trips for Solo Travelers: How to Join One', 'Group trips for solo travelers',
+ 'Tour or shared trip? How to pick a group, and what to check before you say yes.',
+ 'Going solo but don’t want to go alone? Compare organized tours with traveler-led group trips, and see what to check before you join a group.',
+ 'santorini', '''
+<p class="lead">You can book your own flight and still have people to eat dinner with. Joining a group trip gives you company without having to talk your friends into the same two weeks off.</p>
+<h2>Two kinds of group trip</h2>
+<div class="cols"><div><h3>Organized tour</h3><p>A company sets the route, books everything and sends a guide. You pay more and decide less, and there’s someone to call when a bus breaks down.</p></div><div><h3>Traveler-led trip</h3><p>One person has a plan and some free spots. You share the costs and the decisions. It’s usually cheaper and more flexible, and it depends on the people.</p></div></div>
+<p>If it’s your first time in a difficult destination, a tour can be worth the price. If you’re comfortable booking your own train, a traveler-led trip often feels more like traveling with friends.</p>
+<h2>What to check before you join</h2>
+<ul><li><strong>Exact dates,</strong> and whether you can arrive late or leave early.</li><li><strong>How many people,</strong> and who is already going. Four to six is easy to seat, drive and agree with.</li><li><strong>What it costs,</strong> and what that includes.</li><li><strong>Who decides</strong> when the group disagrees.</li><li><strong>How it’s booked.</strong> Be wary of anyone who wants the full amount sent to them before you’ve spoken.</li></ul>
+<h2>How to be the person everyone’s glad came</h2>
+<ul><li>Say your limits early: money, food, sleep, heights.</li><li>Pay your share the day you owe it.</li><li>Take one job, such as finding dinner or reading the map.</li><li>Take an afternoon alone when you need one. Say so, and go.</li></ul>
+<h2>Joining a trip on RoamMate</h2>
+<p>Each trip shows where it’s going, when, who’s on it and how many spots are left. Liking a trip sends the group a request, and you’re in when they like you back. Then you get the group chat and shared costs. RoamMate is new, so if you don’t see your destination yet, <a href="../organize-a-group-trip/">post the trip yourself</a>.</p>''',
+ [('Can I join a group trip alone?', 'Yes. Many people on group trips come by themselves. Check the group size, the dates, the cost and who is already going before you commit.'),
+  ('Are group trips cheaper than traveling solo?', 'They can be, because rooms, cars and taxis are shared. Organized tours can cost more than doing it yourself, since you also pay for the planning and a guide.')]),
+
+('organize-a-group-trip', 'How to Organize a Group Trip and Find People to Join', 'How to organize a group trip',
+ 'Fill the spare seats, choose who comes, and keep everyone on the same plan.',
+ 'Have a trip and spare spots? A step-by-step plan for organizing a group trip: setting dates, finding people to join, choosing who comes and handling money.',
+ 'mountains', '''
+<p class="lead">Most group trips die in the group chat, somewhere between “we should totally do this” and picking a date. The fix is simple: one person decides the basics, then invites people into a plan that already exists.</p>
+<h2>1. Decide three things yourself</h2>
+<p>Pick the dates, the region and a rough cost per person. Don’t put them to a vote. People can say yes or no to a plan, but few can help you invent one.</p>
+<h2>2. Choose a group size</h2>
+<p>Match it to what you’ll share. Five people fit in one car and around one table. Past eight, you need two of everything, and dinner takes an hour to order.</p>
+<h2>3. Write the trip down</h2>
+<p>A good trip post answers the questions people are too polite to ask:</p>
+<blockquote>Algarve by car, April 12 to 19. Lisbon down to Lagos and back. Shared house, own rooms, about $900 each plus flights. Two of us so far, room for three. Morning hikes, beach afternoons, no clubbing.</blockquote>
+<p>“No clubbing” does more work than it seems. Saying what a trip isn’t saves everyone a bad week.</p>
+<h2>4. Choose who comes</h2>
+<p>Talk to each person before you say yes, and let anyone already going have a say. On <a href="../">RoamMate</a>, nobody joins your trip until you like them back, and you can ask everyone on board to approve new people.</p>
+<h2>5. Get commitment before you book</h2>
+<ul><li>Set a date by which people are in or out.</li><li>Book things that can be cancelled for as long as you can.</li><li>Have each person buy their own flight. It’s the clearest yes there is.</li><li>Agree now what happens to someone’s share if they drop out.</li></ul>
+<h2>6. Plan less than you want to</h2>
+<p>One fixed thing a day is plenty: a ferry, a booking, a hike. Leave the rest open, and make it normal to split up. Track shared spending from the first day with our <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
+ [('How do I find people to join my trip?', 'Write a specific post with dates, route, cost per person and the kind of trip it is, then share it with friends of friends, clubs and travel apps where people are looking for trips.'),
+  ('What is a good size for a group trip?', 'Four to six people works well for most trips. They fit in one car and one rental, and can still agree on dinner.')]),
+
+('split-trip-costs', 'Trip Cost Splitter: Split Group Travel Costs Fairly', 'Split trip costs without the awkward part',
+ 'A free calculator that works out who pays whom, plus rules that prevent arguments.',
+ 'Free trip cost splitter. Add who paid for what and see exactly who owes whom, with simple rules for splitting group travel costs fairly. No sign-up needed.',
+ 'canal', '<p class="lead">Add the people and what each of them paid. You’ll see who pays whom to make everyone even. Nothing you type leaves this page.</p>' + SPLITTER + '''
+<h2>Agree on this before you leave</h2>
+<ul><li><strong>What’s shared.</strong> Usually rooms, cars, fuel, taxis and groceries.</li><li><strong>What isn’t.</strong> Usually flights, drinks, souvenirs and tours only some people take.</li><li><strong>When you settle up.</strong> Halfway and on the last day works better than “later”.</li></ul>
+<h2>When an even split isn’t fair</h2>
+<p>Splitting everything equally is quick, and fine when people spend alike. Change it when they don’t:</p>
+<ul><li><strong>Rooms:</strong> whoever takes the big room or a single pays more.</li><li><strong>Couples:</strong> count two people for food and transport, one room for the room.</li><li><strong>Drinks:</strong> put them on a separate bill, so non-drinkers don’t subsidize the wine.</li><li><strong>Late arrivals:</strong> charge by the night.</li></ul>
+<h2>Paying in another currency</h2>
+<p>Record what actually left your bank account in your own currency, fees included. It avoids arguing about which day’s exchange rate to use.</p>
+<h2>Tracking a whole trip</h2>
+<p>This calculator splits every cost evenly and forgets it when you close the page. In <a href="../">RoamMate</a>, each trip has a shared costs tab where everyone can add what they paid, choose who it was for and see the balance.</p>''',
+ [('How do you split costs fairly on a group trip?', 'Agree what is shared before you go, record each shared cost when it happens, divide it between the people who used it, and settle up at least once before the last day.'),
+  ('Should couples pay double on a group trip?', 'For food, tickets and transport, count a couple as two people. For accommodation, it is common to charge by the room.')]),
+
+('travel-buddy-safety', 'Travel Buddy Safety: Meeting Someone You Met Online', 'Traveling with someone you met online',
+ 'A checklist for before you meet, the first day, and when something feels off.',
+ 'Is it safe to travel with someone you met online? A practical checklist for checking who they are, meeting in public, keeping your independence and leaving.',
+ 'lake', '''
+<p class="lead">Plenty of good trips start with a message from a stranger. No app or checklist can promise that a person is safe, so set the trip up so that you can always leave.</p>
+<h2>Before you agree to anything</h2>
+<ul><li><strong>Have a video call.</strong> Canada’s official travel advice also suggests <a href="https://travel.gc.ca/travelling/health-safety/dating" rel="noopener">looking someone up and checking their photos</a> before you meet. It’s written for dating, and it fits here too.</li><li><strong>Ask ordinary questions.</strong> Work, home town, past trips. You’re listening for answers that change.</li><li><strong>Keep money separate.</strong> Pay hotels and airlines directly. Don’t send money to someone you haven’t met.</li><li><strong>Keep your documents to yourself.</strong> Nobody needs a photo of your passport to plan a trip with you.</li></ul>
+<h2>The first day</h2>
+<ul><li>Meet somewhere public, in daylight.</li><li>Get there and back on your own.</li><li>Book your own room, at least for the first nights.</li><li>Tell someone at home who you’re meeting, where you’re staying and when you’ll check in.</li></ul>
+<h2>During the trip</h2>
+<ul><li>Carry your own passport, bank card, phone and enough money for one night and a ticket out.</li><li>Share your live location with someone you trust.</li><li>Watch your own drink, and know how you’re getting back.</li><li>Save the local emergency number. In the European Union it’s 112.</li></ul>
+<h2>Reasons to walk away</h2>
+<ul><li>They avoid a video call, or their story keeps changing.</li><li>They push you to share a room, pay early or decide right now.</li><li>They get angry when you say no to something small.</li><li>They want you to stop telling people at home where you are.</li></ul>
+<p>You don’t need proof or a polite reason. Leave first and explain later, or don’t explain. If you’re in danger, call the local emergency number.</p>
+<h2>What RoamMate does, and what it can’t</h2>
+<p>You can only chat once both sides have said yes. You can block or report someone from any card or chat, and blocking removes them from your matches and trips. Reports are reviewed within 24 hours. RoamMate doesn’t run background checks, so please use this list every time.</p>''',
+ [('Is it safe to travel with someone you met online?', 'It carries real risk, and nobody can guarantee a stranger is safe. You lower the risk by having a video call first, meeting in public, booking your own room, keeping your own money and documents, and telling someone at home your plans.'),
+  ('Should I share a room with a travel buddy I just met?', 'Not at first. Book separate rooms for at least the first nights, so either of you can leave easily.')]),
+]
+
+MARK = '<svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#235377"/><rect x="44" y="26" width="12" height="9" rx="3" fill="#fff"/><rect x="33" y="33" width="34" height="37" rx="8" fill="#5FE3F2"/><g transform="translate(50 51.500) rotate(42) scale(1.180) translate(-12 -12)"><path d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z" fill="#16304F"/></g></svg>'
+
+# What each guide asks its reader to do: the line above the button, and the button.
+ACTIONS = {
+    'find-a-travel-buddy': ('Looking for someone to go with? See who else is planning a trip.', 'Find a travel buddy free'),
+    'group-trips-for-solo-travelers': ('Tell travelers where you want to go, and join a group that likes you back.', 'Find a group trip free'),
+    'organize-a-group-trip': ('Already have dates? Post the trip and choose who joins.', 'Post your trip free'),
+    'split-trip-costs': ('Keep the whole trip’s costs, chat and people in one place.', 'Start a trip free'),
+    'travel-buddy-safety': ('On RoamMate, nobody can message you until you’ve both said yes.', 'Create a free profile'),
+}
+
+def button(text):
+    return f'<a class="btn" data-go data-soon href="../app/">{text}</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a>'
+
+def page(p):
+    slug, title, h1, _, desc, photo, body, faq = p
+    url = f'{SITE}{slug}/'
+    e = html.escape
+    data = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Article', 'headline': h1, 'description': desc, 'image': f'{SITE}img/{photo}.jpg', 'datePublished': DATE, 'dateModified': DATE,
+         'mainEntityOfPage': url, 'author': {'@type': 'Organization', 'name': 'RoamMate', 'url': SITE}, 'publisher': {'@type': 'Organization', 'name': 'Flash Education LLC'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'RoamMate', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]},
+        {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]}
+    ld = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    ask, go = ACTIONS[slug]
+    prompt = f'<aside class="ask"><p><strong>{ask}</strong></p>{button(go)}</aside>'
+    cut = body.index('<h2>', body.index('<h2>', body.index('</form>') if '</form>' in body else 0) + 4)
+    body = body[:cut] + prompt + body[cut:]
+    others = ''.join(f'<a class="g" href="../{o[0]}/"><img src="../img/{o[5]}.jpg" alt="" loading="lazy" width="400" height="260"><b>{o[2]}</b><span>{o[3]}</span></a>' for o in PAGES if o[0] != slug)
+    qs = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)} | RoamMate</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0A1B2E">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../guide.css">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}img/{photo}.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{ld}</script>
+</head>
+<body>
+<header><nav aria-label="Main"><a class="logo" href="../">{MARK}RoamMate</a><a class="wide" href="../#guides">Travel guides</a><a class="btn" data-go data-soon href="../app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a></nav></header>
+<main>
+<div class="top" style="background-image:linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82)),url(../img/{photo}.jpg)"><h1>{h1}</h1></div>
+<article>{body}
+<h2>Common questions</h2>{qs}</article>
+<section class="cta"><div><h2>Find your people, then go</h2><p>RoamMate is a free app for meeting travel buddies and joining group trips. For travelers 18 and over.</p>
+<p class="acts">{button(go)}<span data-soon>Works in your browser. iPhone app coming soon.</span><a class="btn line" data-go data-live hidden href="../app/">Use it in your browser</a></p></div></section>
+<section class="more"><h2>More travel guides</h2><div class="gs">{others}</div></section>
+</main>
+<div class="stick">{button(go)}</div>
+<footer><span>© 2026 Flash Education LLC</span><a href="../">Home</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
+<script src="../site.js"></script>
+</body>
+</html>
+'''
+
+for p in PAGES:
+    d = DOCS / p[0]
+    d.mkdir(exist_ok=True)
+    (d / 'index.html').write_text(page(p))
+
+cards = ''.join(f'<a class="g" href="{p[0]}/"><img src="img/{p[5]}.jpg" alt="" loading="lazy" width="400" height="260"><b>{p[2]}</b><span>{p[3]}</span></a>' for p in PAGES)
+home = DOCS / 'index.html'
+s = home.read_text()
+s, n = re.subn(r'(<!--guides-->).*?(<!--/guides-->)', lambda m: m[1] + cards + m[2], s, flags=re.S)
+assert n == 1, 'home page has no guides marker'
+home.write_text(s)
+
+urls = [('', DATE)] + [(p[0] + '/', DATE) for p in PAGES] + [('privacy.html', DATE), ('terms.html', '2026-12-13')]
+(DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
+print(len(PAGES), 'guides written')

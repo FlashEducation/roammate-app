@@ -11,6 +11,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { isWeb } from '@/lib/webUrl';
+
 /**
  * A profile's photos, shown rather than merely stored.
  *
@@ -110,6 +112,22 @@ export function PhotoGallery({
             Paged horizontally so a swipe moves between photos, which is what
             the gesture means everywhere else a photo is full screen.
           */}
+          {isWeb ? (
+            // A mouse cannot page a strip, and a browser ignores its starting point.
+            <View className="flex-1 flex-row items-center justify-center px-3 pb-6 pt-16">
+              <PageArrow back disabled={current === 0} onPress={() => setViewerIndex(current - 1)} />
+              <Image
+                accessibilityIgnoresInvertColors
+                source={{ uri: photos[current] }}
+                style={{ flex: 1, height: '100%' }}
+                resizeMode="contain"
+              />
+              <PageArrow
+                disabled={current === photos.length - 1}
+                onPress={() => setViewerIndex(current + 1)}
+              />
+            </View>
+          ) : (
           <ScrollView
             horizontal
             pagingEnabled
@@ -134,9 +152,34 @@ export function PhotoGallery({
               </View>
             ))}
           </ScrollView>
+          )}
         </View>
       </Modal>
     </>
+  );
+}
+
+function PageArrow({
+  back = false,
+  disabled,
+  onPress,
+}: {
+  back?: boolean;
+  disabled: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={back ? 'Previous photo' : 'Next photo'}
+      disabled={disabled}
+      onPress={onPress}
+      className={`h-12 w-12 items-center justify-center rounded-full bg-white/15 ${
+        disabled ? 'opacity-0' : ''
+      }`}
+    >
+      <Ionicons name={back ? 'chevron-back' : 'chevron-forward'} size={24} color="#FFFFFF" />
+    </Pressable>
   );
 }
 

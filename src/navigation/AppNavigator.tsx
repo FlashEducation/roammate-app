@@ -7,15 +7,18 @@ import { ActivityIndicator, Alert, View } from 'react-native';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { openInviteCode, subscribeInviteLinks } from '@/lib/inviteLinks';
+import { subscribeOpenLinks } from '@/lib/openLinks';
 import { isWeb } from '@/lib/webUrl';
 import { BrowserBack } from '@/navigation/BrowserBack';
 import { MainTabNavigator } from '@/navigation/MainTabNavigator';
+import { SiteFrame } from '@/navigation/SiteFrame';
 import type { RootStackParamList } from '@/navigation/types';
 import { BlockedUsersScreen } from '@/screens/BlockedUsersScreen';
 import { ChatScreen } from '@/screens/ChatScreen';
 import { CreateTripScreen } from '@/screens/CreateTripScreen';
 import { CreditsScreen } from '@/screens/CreditsScreen';
 import { EditProfileScreen } from '@/screens/EditProfileScreen';
+import { EmailSettingsScreen } from '@/screens/EmailSettingsScreen';
 import { LoginScreen } from '@/screens/LoginScreen';
 import { OnboardingScreen } from '@/screens/onboarding/OnboardingScreen';
 import { PaywallScreen } from '@/screens/PaywallScreen';
@@ -27,14 +30,14 @@ import { TripScreen } from '@/screens/TripScreen';
 import { TripVotesScreen } from '@/screens/TripVotesScreen';
 import { WhoLikedYouScreen } from '@/screens/WhoLikedYouScreen';
 import { conversationName, listConversations } from '@/services/matches';
-import { targetFromNotification } from '@/services/notifications';
+import { type NotificationTarget, targetFromNotification } from '@/services/notifications';
 import { previewTripInviteLink, redeemTripInviteLink } from '@/services/trips';
 import { formatTripDates } from '@/utils/format';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 /**
- * Sends a tapped notification to the thread it is about.
+ * Sends a tapped notification, or a link in an email, to what it is about.
  *
  * Mounted inside the navigator so it can navigate, and only once there is a
  * finished profile — before that, the screens it opens do not exist.
@@ -57,8 +60,7 @@ function NotificationRouter() {
       });
     };
 
-    const goTo = ({ data, title }: Notifications.NotificationContent) => {
-      const target = targetFromNotification(data);
+    const goTo = (target: NotificationTarget | null, title?: string | null) => {
       if (!target) return;
 
       if (target.screen === 'Chat') {
@@ -82,21 +84,37 @@ function NotificationRouter() {
         navigation.navigate('Main', { screen: 'Trips' });
         return;
       }
+      if (target.screen === 'EmailSettings') {
+        navigation.navigate('EmailSettings');
+        return;
+      }
       navigation.navigate('Main', { screen: 'Messages' });
     };
 
+    const stopLinks = subscribeOpenLinks(goTo);
+    // A browser has no notifications to tap.
+    if (isWeb) {
+      return () => {
+        active = false;
+        stopLinks();
+      };
+    }
+    const follow = ({ data, title }: Notifications.NotificationContent) =>
+      goTo(targetFromNotification(data), title);
+
     // Tapped while the app was running.
     const subscription = Notifications.addNotificationResponseReceivedListener((response) => {
-      goTo(response.notification.request.content);
+      follow(response.notification.request.content);
     });
 
     // Tapped while the app was closed: the response is waiting at launch.
     void Notifications.getLastNotificationResponseAsync().then((response) => {
-      if (active && response) goTo(response.notification.request.content);
+      if (active && response) follow(response.notification.request.content);
     });
 
     return () => {
       active = false;
+      stopLinks();
       subscription.remove();
     };
   }, [navigation]);
@@ -182,10 +200,14 @@ function InviteLinkRouter() {
             ],
           );
         } catch {
-          Alert.alert('Could not open that invite', 'Please check your connection and try again.', [
-            { text: 'Not now', style: 'cancel' },
-            { text: 'Try again', onPress: () => openInviteCode(code) },
-          ]);
+          Alert.alert(
+            'Could not open that invite',
+            'Please check your connection and try again.',
+            [
+              { text: 'Not now', style: 'cancel' },
+              { text: 'Try again', onPress: () => openInviteCode(code) },
+            ],
+          );
         } finally {
           asking.current = null;
         }
@@ -233,90 +255,116 @@ export function AppNavigator() {
 
   const signedIn = Boolean(session);
   const onboarded = Boolean(profile?.is_onboarded);
+  // The one screen open to somebody not all the way in, in the order below.
+  const gate =
+    signedIn && recovering
+      ? 'SetNewPassword'
+      : !signedIn
+        ? 'Login'
+        : PHONE_VERIFICATION_REQUIRED && !phoneVerified
+          ? 'PhoneVerification'
+          : !onboarded
+            ? 'Onboarding'
+            : null;
 
   return (
     <NavigationContainer documentTitle={{ enabled: false }}>
-      {signedIn && onboarded && !isWeb ? <NotificationRouter /> : null}
+      {signedIn && onboarded ? <NotificationRouter /> : null}
       {signedIn && onboarded ? <BrowserBack /> : null}
       {signedIn && onboarded ? <InviteLinkRouter /> : null}
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {signedIn && recovering ? (
-          // Ahead of the phone gate: the link's whole purpose is the password,
-          // and an unverified traveler can arrive here just as easily.
-          <Stack.Screen name="SetNewPassword" component={SetNewPasswordScreen} />
-        ) : !signedIn ? (
-          <Stack.Screen name="Login" component={LoginScreen} />
-        ) : PHONE_VERIFICATION_REQUIRED && !phoneVerified ? (
-          <Stack.Screen name="PhoneVerification" component={PhoneVerificationScreen} />
-        ) : !onboarded ? (
-          <Stack.Screen name="Onboarding" component={OnboardingScreen} />
-        ) : (
-          <>
-            <Stack.Screen name="Main" component={MainTabNavigator} />
-            <Stack.Screen
-              name="Chat"
-              component={ChatScreen}
-              options={{ animation: 'slide_from_right' }}
-            />
-            <Stack.Screen
-              name="WhoLikedYou"
-              component={WhoLikedYouScreen}
-              options={{ headerShown: true, title: 'Likes you', animation: 'slide_from_right' }}
-            />
-            <Stack.Screen
-              name="Paywall"
-              component={PaywallScreen}
-              options={{ animation: 'slide_from_bottom', presentation: 'modal' }}
-            />
-            <Stack.Screen
-              name="Trip"
-              component={TripScreen}
-              options={{ animation: 'slide_from_right' }}
-            />
-            <Stack.Screen
-              name="CreateTrip"
-              component={CreateTripScreen}
-              options={{ animation: 'slide_from_right' }}
-            />
-            <Stack.Screen
-              name="EditProfile"
-              component={EditProfileScreen}
-              options={{
-                headerShown: true,
-                title: 'Edit profile',
-                animation: 'slide_from_right',
-              }}
-            />
-            <Stack.Screen
-              name="TripVotes"
-              component={TripVotesScreen}
-              options={{
-                headerShown: true,
-                title: 'Who joins the trip',
-                animation: 'slide_from_right',
-              }}
-            />
-            <Stack.Screen
-              name="Credits"
-              component={CreditsScreen}
-              options={{
-                headerShown: true,
-                title: 'Licences & credits',
-                animation: 'slide_from_right',
-              }}
-            />
-            <Stack.Screen
-              name="BlockedUsers"
-              component={BlockedUsersScreen}
-              options={{
-                headerShown: true,
-                title: 'Blocked travelers',
-                animation: 'slide_from_right',
-              }}
-            />
-          </>
-        )}
-      </Stack.Navigator>
+      <SiteFrame gate={gate}>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          {signedIn && recovering ? (
+            // Ahead of the phone gate: the link's whole purpose is the password,
+            // and an unverified traveler can arrive here just as easily.
+            <Stack.Screen name="SetNewPassword" component={SetNewPasswordScreen} />
+          ) : !signedIn ? (
+            <Stack.Screen name="Login" component={LoginScreen} />
+          ) : PHONE_VERIFICATION_REQUIRED && !phoneVerified ? (
+            <Stack.Screen name="PhoneVerification" component={PhoneVerificationScreen} />
+          ) : !onboarded ? (
+            <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+          ) : (
+            <>
+              <Stack.Screen name="Main" component={MainTabNavigator} />
+              <Stack.Screen
+                name="Chat"
+                component={ChatScreen}
+                options={{ animation: 'slide_from_right' }}
+              />
+              <Stack.Screen
+                name="WhoLikedYou"
+                component={WhoLikedYouScreen}
+                options={{
+                  headerShown: true,
+                  title: 'Likes you',
+                  animation: 'slide_from_right',
+                }}
+              />
+              <Stack.Screen
+                name="Paywall"
+                component={PaywallScreen}
+                options={{ animation: 'slide_from_bottom', presentation: 'modal' }}
+              />
+              <Stack.Screen
+                name="Trip"
+                component={TripScreen}
+                options={{ animation: 'slide_from_right' }}
+              />
+              <Stack.Screen
+                name="CreateTrip"
+                component={CreateTripScreen}
+                options={{ animation: 'slide_from_right' }}
+              />
+              <Stack.Screen
+                name="EditProfile"
+                component={EditProfileScreen}
+                options={{
+                  headerShown: true,
+                  title: 'Edit profile',
+                  animation: 'slide_from_right',
+                }}
+              />
+              <Stack.Screen
+                name="TripVotes"
+                component={TripVotesScreen}
+                options={{
+                  headerShown: true,
+                  title: 'Who joins the trip',
+                  animation: 'slide_from_right',
+                }}
+              />
+              <Stack.Screen
+                name="Credits"
+                component={CreditsScreen}
+                options={{
+                  headerShown: true,
+                  title: 'Licences & credits',
+                  animation: 'slide_from_right',
+                }}
+              />
+              <Stack.Screen
+                name="EmailSettings"
+                component={EmailSettingsScreen}
+                options={{
+                  headerShown: true,
+                  title: 'Email notifications',
+                  animation: 'slide_from_right',
+                }}
+              />
+              <Stack.Screen
+                name="BlockedUsers"
+                component={BlockedUsersScreen}
+                options={{
+                  headerShown: true,
+                  title: 'Blocked travelers',
+                  animation: 'slide_from_right',
+                }}
+              />
+            </>
+          )}
+        </Stack.Navigator>
+      </SiteFrame>
     </NavigationContainer>
   );
 }

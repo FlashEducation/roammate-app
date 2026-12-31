@@ -11,13 +11,9 @@ import React, {
 } from 'react';
 import { Alert } from 'react-native';
 
-
-import {
-  type AuthLinkResult,
-  consumeInitialAuthLink,
-  handleAuthLink,
-} from '@/lib/authLinks';
+import { type AuthLinkResult, consumeInitialAuthLink, handleAuthLink } from '@/lib/authLinks';
 import { consumeInitialInviteLink, handleInviteLink } from '@/lib/inviteLinks';
+import { consumeInitialOpenLink, handleOpenLink } from '@/lib/openLinks';
 import { supabase } from '@/lib/supabase';
 import * as authService from '@/services/auth';
 import { registerForPush, unregisterPush } from '@/services/notifications';
@@ -209,11 +205,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    // In turn: in a browser both read the same address, and each clears it.
-    void consumeInitialAuthLink().then(settle).finally(consumeInitialInviteLink);
+    // In turn: in a browser they all read the same address, and each clears it.
+    void consumeInitialAuthLink()
+      .then(settle)
+      .finally(consumeInitialInviteLink)
+      .finally(consumeInitialOpenLink);
     const subscription = Linking.addEventListener('url', ({ url }) => {
       // An invite link is not an auth link; route it and stop there.
-      if (handleInviteLink(url)) return;
+      if (handleInviteLink(url) || handleOpenLink(url)) return;
       void handleAuthLink(url).then(settle);
     });
 

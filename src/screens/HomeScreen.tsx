@@ -31,6 +31,7 @@ import { Logo } from '@/components/ui/Logo';
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import { useDeck } from '@/hooks/useDeck';
+import { useDesktop } from '@/lib/useDesktop';
 import type { RootStackParamList } from '@/navigation/types';
 import { EVENTS, track } from '@/services/analytics';
 import { isDailyLikeLimit } from '@/services/billing';
@@ -76,6 +77,7 @@ interface MatchState {
 
 export function HomeScreen() {
   const navigation = useNavigation<Navigation>();
+  const desktop = useDesktop();
   const { userId, profile } = useAuth();
 
   /*
@@ -268,8 +270,14 @@ export function HomeScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-ink-100" edges={['top']}>
-      <View className="flex-row items-center justify-between px-5 pb-3 pt-1">
-        <Logo size="md" />
+      <View
+        className={`flex-row items-center justify-between px-5 pb-3 ${desktop ? 'pt-8' : 'pt-1'}`}
+      >
+        {desktop ? (
+          <Text className="text-3xl font-extrabold text-ink-900">Discover</Text>
+        ) : (
+          <Logo size="md" />
+        )}
         <View className="flex-row items-center">
           {!(viewerIsGroup && filter === 'GROUP') ? (
             <Pressable
@@ -310,7 +318,9 @@ export function HomeScreen() {
       </View>
 
       {/* Group trips vs travel buddies — or, for a trip, its own trip vs people */}
-      <View className="mx-5 mb-3 flex-row rounded-full bg-white p-1">
+      <View
+        className={`mx-5 mb-3 flex-row rounded-full bg-white p-1 ${desktop ? 'w-[440px]' : ''}`}
+      >
         {(viewerIsGroup ? ORGANIZER_TABS : FILTERS).map((option) => {
           const active = filter === option.value;
           return (
@@ -362,11 +372,17 @@ export function HomeScreen() {
           <EmptyState
             icon={filter === 'GROUP' ? 'people-outline' : 'person-outline'}
             title={
-              filter === 'GROUP' ? 'No group trips left right now' : 'No travel buddies left'
+              filter === 'GROUP'
+                ? 'No more group trips right now'
+                : 'No more travel buddies right now'
             }
-            description="You've seen everyone for now. Check back soon — new trips are added every day."
-            actionLabel="Refresh"
-            onAction={refresh}
+            description={
+              activeFilters > 0
+                ? 'Nothing new fits your filters. Loosen them to see more, or post a trip and let travelers come to you.'
+                : "You've seen everyone for now. Post a trip of your own and new travelers will see it here."
+            }
+            actionLabel="Post a trip"
+            onAction={() => navigation.navigate('CreateTrip')}
           />
         ) : (
           <SwipeDeck

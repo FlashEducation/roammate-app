@@ -296,7 +296,7 @@ export function TripScreen() {
           <Ionicons name="chevron-back" size={26} color={colors.ink} />
         </Pressable>
 
-        <Avatar uri={trip?.avatar_url ?? null} name={params.title} size={42} />
+        <Avatar uri={trip?.avatar_url ?? null} name={trip?.title ?? params.title} size={42} />
 
         <Pressable
           accessibilityRole="button"
@@ -305,7 +305,7 @@ export function TripScreen() {
           className="ml-3 flex-1"
         >
           <Text className="text-base font-bold text-ink-900" numberOfLines={1}>
-            {params.title}
+            {trip?.title ?? params.title}
           </Text>
           <Text className="text-xs text-brand-600">
             {pluralize(members.length, 'traveler')} ·{' '}
@@ -398,7 +398,7 @@ export function TripScreen() {
 
       {/* The organizer's invitation desk: personal invites and links. */}
       {!loadingTrip && isOrganizer ? (
-        <TripInviteManager tripId={params.groupId} tripTitle={params.title} />
+        <TripInviteManager tripId={params.groupId} tripTitle={trip?.title ?? params.title} />
       ) : null}
 
       {!loadingTrip && isOrganizer && trip && !trip.is_legacy ? (
@@ -515,7 +515,7 @@ export function TripScreen() {
                 <View className="mt-16 items-center px-10">
                   <Ionicons name="people-outline" size={40} color={colors.mutedLight} />
                   <Text className="mt-3 text-center text-sm text-ink-500">
-                    This is the group thread for {params.title}. Everyone who joined sees it —
+                    This is the group thread for {trip?.title ?? params.title}. Everyone who joined sees it —
                     sort out dates, budget and who books what.
                   </Text>
                 </View>

@@ -9,6 +9,7 @@ import {
   Image,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   useWindowDimensions,
@@ -21,6 +22,7 @@ import { DevSignIn } from '@/components/auth/DevSignIn';
 import { EmailAuthSheet, type EmailAuthMode } from '@/components/auth/EmailAuthSheet';
 import { LogoMark } from '@/components/ui/Logo';
 import { PRIVACY_POLICY_URL, TERMS_URL } from '@/constants/config';
+import { useDesktop } from '@/lib/useDesktop';
 import { AuthCanceledError, signInWithApple, signInWithGoogle } from '@/services/auth';
 
 type Provider = 'google' | 'apple';
@@ -205,6 +207,7 @@ function ProviderButton({
 
 export function LoginScreen() {
   const { width, height } = useWindowDimensions();
+  const desktop = useDesktop();
   const plane = planeOnArch(width);
   const [fontsLoaded] = useFonts({ Kalam_700Bold });
   const [pending, setPending] = useState<Provider | null>(null);
@@ -289,6 +292,88 @@ export function LoginScreen() {
   const heroTopY = height - heroBottom - heroHeight;
   const pageAtTop = mixHex(PAGE_TOP, PAGE_MID, heroTopY / height);
   const pageAtBottom = mixHex(PAGE_TOP, PAGE_MID, (height - heroBottom) / height);
+
+  if (desktop) {
+    // The website's sign-in page: what RoamMate is on one side, the way in on the other.
+    return (
+      <View className="flex-1 overflow-hidden" style={{ backgroundColor: PAGE_TOP }}>
+        <Image
+          source={HERO}
+          style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]}
+          resizeMode="cover"
+        />
+        <LinearGradient
+          colors={[withAlpha(PAGE_TOP, 0.88), withAlpha(PAGE_MID, 0.45)]}
+          style={StyleSheet.absoluteFill}
+        />
+        <ScrollView contentContainerStyle={styles.wide}>
+          <View className="flex-1 pr-12">
+            <Text className="text-[52px] font-extrabold leading-[56px] text-white">
+              Swipe solo.{'\n'}Join <Text style={styles.accent}>group trips.</Text>
+            </Text>
+            <Text className="mt-5 max-w-[440px] text-[19px] leading-[28px] text-white/90">
+              Meet travel groups and like-minded travelers, plan it in one chat, and split the
+              costs.
+            </Text>
+          </View>
+
+          <View className="w-[400px] rounded-3xl bg-white p-8">
+            <Text className="mb-6 text-2xl font-extrabold text-ink-900">Create your account</Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Continue with Google"
+              disabled={pending !== null}
+              onPress={() => void handle('google')}
+              className="h-[52px] flex-row items-center justify-center rounded-2xl border border-ink-300 bg-white"
+            >
+              <GoogleG size={20} />
+              <Text className="ml-3 text-[16px] font-semibold text-ink-900">
+                Continue with Google
+              </Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Sign up with email"
+              disabled={pending !== null}
+              onPress={() => setEmailMode('signup')}
+              className="mt-3 h-[52px] flex-row items-center justify-center rounded-2xl bg-brand-400"
+            >
+              <Ionicons name="mail-outline" size={20} color="#0B1220" />
+              <Text className="ml-3 text-[16px] font-semibold text-ink-900">
+                Sign up with email
+              </Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Log in"
+              onPress={() => setEmailMode('login')}
+              className="mt-3 h-11 items-center justify-center"
+            >
+              <Text className="text-[15px] text-ink-700">
+                Already have an account? <Text className="font-bold underline">Log in</Text>
+              </Text>
+            </Pressable>
+            <Text className="mt-3 text-center text-[13px] leading-[19px] text-ink-500">
+              By continuing you agree to our{' '}
+              <Text className="underline" onPress={() => openLink(TERMS_URL)}>
+                Terms of Service
+              </Text>{' '}
+              and{' '}
+              <Text className="underline" onPress={() => openLink(PRIVACY_POLICY_URL)}>
+                Privacy Policy
+              </Text>
+              . RoamMate is 18+.
+            </Text>
+          </View>
+        </ScrollView>
+        <EmailAuthSheet
+          mode={emailMode ?? 'signup'}
+          visible={emailMode !== null}
+          onClose={() => setEmailMode(null)}
+        />
+      </View>
+    );
+  }
 
   return (
     <View className="flex-1" style={{ backgroundColor: PAGE_TOP }}>
@@ -514,6 +599,15 @@ export function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
+  wide: {
+    flexGrow: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    maxWidth: 1140,
+    alignSelf: 'center',
+    padding: 24,
+  },
   hero: {
     position: 'absolute',
     left: 0,

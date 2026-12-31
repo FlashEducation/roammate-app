@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
 import { EVENTS, track } from '@/services/analytics';
+import { markThreadSeen } from '@/services/emails';
 import {
   fetchMessages,
   MESSAGE_PAGE_SIZE,
@@ -31,6 +32,20 @@ export function useChat(thread: Thread, senderId: string | null) {
   const [hasMore, setHasMore] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const channelRef = useRef<RealtimeChannel | null>(null);
+
+  const threadId = thread.kind === 'match' ? thread.matchId : thread.groupId;
+  const newest = messages[messages.length - 1]?.id;
+  // Whenever something new is on screen, and again on coming back to it: a
+  // message that lands in a hidden tab has not been seen.
+  useEffect(() => {
+    if (!newest) return undefined;
+    const seen = () => {
+      if (AppState.currentState === 'active') markThreadSeen(threadId);
+    };
+    seen();
+    const returning = AppState.addEventListener('change', seen);
+    return () => returning.remove();
+  }, [threadId, newest]);
 
   const appendUnique = useCallback((incoming: MessageRow) => {
     setMessages((prev) =>

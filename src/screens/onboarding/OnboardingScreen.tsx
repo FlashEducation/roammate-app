@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/Button';
 import { colors } from '@/constants/theme';
 import { MAX_AGE, MIN_AGE } from '@/constants/travel';
 import { useAuth } from '@/context/AuthContext';
+import { countSiteSignup } from '@/lib/siteCount';
 import { StepBasics } from '@/screens/onboarding/steps/StepBasics';
 import { StepPreferences } from '@/screens/onboarding/steps/StepPreferences';
 import { StepProfileType } from '@/screens/onboarding/steps/StepProfileType';
@@ -202,6 +203,7 @@ export function OnboardingScreen() {
         },
         userId,
       );
+      countSiteSignup();
       // Flipping is_onboarded is what moves the navigator to the main tabs.
       setProfile(saved);
     } catch (error) {

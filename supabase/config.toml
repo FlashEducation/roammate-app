@@ -37,6 +37,20 @@ enable_signup = true
 enable_signup = true
 enable_confirmations = false
 
+# The live project's copies are pasted into its dashboard, because this file is
+# never pushed to it (see below). Keep the two the same.
+[auth.email.template.confirmation]
+subject = "Confirm your email for RoamMate"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset your RoamMate password"
+content_path = "./supabase/templates/recovery.html"
+
+[auth.email.template.email_change]
+subject = "Confirm your new email for RoamMate"
+content_path = "./supabase/templates/email_change.html"
+
 # ===========================================================================
 #  DO NOT RUN `supabase config push` AGAINST A HOSTED PROJECT.
 #
@@ -92,4 +106,8 @@ verify_jwt = false
 
 # Called by a database trigger with a dedicated secret, not by a user.
 [functions.send-invite-email]
+verify_jwt = false
+
+# Called by mail apps, which are nobody's session; the token is the credential.
+[functions.email-unsubscribe]
 verify_jwt = false

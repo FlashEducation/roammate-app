@@ -19,9 +19,7 @@
 // header) is also accepted for manual operations.
 //
 // Provider: Resend (https://resend.com). RESEND_API_KEY is a function
-// secret. INVITE_EMAIL_FROM overrides the sender; it defaults to the
-// roamsquad.app invites address, which only delivers once that domain
-// is verified in Resend with its DNS records added.
+// secret. How it looks and who it comes from are in _shared/email.ts.
 //
 //   supabase functions deploy send-invite-email
 //   (config.toml sets verify_jwt = false for this function, like
@@ -29,23 +27,13 @@
 //
 // deno-lint-ignore-file no-explicit-any
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
-
-const RESEND_URL = 'https://api.resend.com/emails';
-const DEFAULT_FROM = 'RoamMate <invites@roamsquad.app>';
+import { label, openLink, quoted, send } from '../_shared/email.ts';
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: { 'Content-Type': 'application/json' },
   });
-}
-
-function esc(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
 }
 
 function formatDates(start: string | null, end: string | null): string | null {
@@ -115,15 +103,31 @@ Deno.serve(async (req: Request) => {
     .eq('id', invite.invited_by)
     .single();
 
-  const { data: userData, error: userError } =
-    await admin.auth.admin.getUserById(invite.invitee_id);
+  // The sample travelers belong to nobody, and some people want no email.
+  const { data: invitee } = await admin
+    .from('profiles')
+    .select('is_sample')
+    .eq('id', invite.invitee_id)
+    .single();
+  if (invitee?.is_sample) return json({ sent: false, reason: 'sample account' });
+  const { data: preferences, error: preferencesError } = await admin
+    .from('email_preferences')
+    .upsert({ profile_id: invite.invitee_id }, { onConflict: 'profile_id' })
+    .select('activity, token')
+    .single();
+  if (preferencesError || !preferences) return json({ error: 'No preferences' }, 500);
+  if (!preferences.activity) return json({ sent: false, reason: 'unsubscribed' });
+
+  const { data: userData, error: userError } = await admin.auth.admin.getUserById(
+    invite.invitee_id,
+  );
   const to = userData?.user?.email ?? '';
   if (userError || !to) return json({ sent: false, reason: 'invitee has no email' });
 
   if (!resendKey) return json({ error: 'Email provider is not configured' }, 500);
 
-  const tripTitle = trip.title ?? 'a group trip';
-  const inviterName = inviter?.full_name ?? 'A traveler';
+  const tripTitle = label(trip.title ?? 'a group trip');
+  const inviterName = label(inviter?.full_name ?? 'A traveler');
   const destinations = Array.isArray(trip.destinations) ? trip.destinations : [];
   const dates = formatDates(trip.start_date, trip.end_date);
   const travelers =
@@ -145,52 +149,29 @@ Deno.serve(async (req: Request) => {
       ? invite.message.trim()
       : null;
 
-  const subject = `${inviterName} invited you to join ${tripTitle} on RoamMate`;
-  const text = [
-    `${inviterName} invited you to join ${tripTitle} on RoamMate.`,
-    '',
-    ...detailLines,
-    ...(personalMessage ? ['', `"${personalMessage}"`] : []),
-    '',
-    vettingNote,
-    'Open RoamMate to see the trip and its members, and accept or decline:',
-    'roammate://trips',
-    '',
-    'New to RoamMate? Get the app from https://roamsquad.app',
-    'This invitation expires in 14 days.',
-  ].join('\n');
-
-  const html = `<!doctype html>
-<html><body style="margin:0;padding:24px;background:#0B1D2A;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
-  <div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;padding:28px;">
-    <p style="margin:0 0 4px;font-size:13px;letter-spacing:1px;color:#0891B2;font-weight:700;">ROAMMATE</p>
-    <h1 style="margin:0 0 12px;font-size:22px;color:#0B1D2A;">You are invited to a trip</h1>
-    <p style="margin:0 0 12px;font-size:16px;color:#334155;">${esc(inviterName)} invited you to join <strong>${esc(tripTitle)}</strong>.</p>
-    ${detailLines.length ? `<p style="margin:0 0 12px;font-size:15px;color:#475569;">${detailLines.map(esc).join(' &middot; ')}</p>` : ''}
-    ${personalMessage ? `<p style="margin:0 0 12px;font-size:15px;color:#475569;font-style:italic;">&ldquo;${esc(personalMessage)}&rdquo;</p>` : ''}
-    <p style="margin:0 0 20px;font-size:15px;color:#475569;">${esc(vettingNote)} Open RoamMate to see the trip and its members, and accept or decline.</p>
-    <a href="roammate://trips" style="display:inline-block;background:#22D3EE;color:#0B1D2A;font-weight:700;font-size:16px;text-decoration:none;padding:12px 22px;border-radius:10px;">View invitation</a>
-    <p style="margin:20px 0 0;font-size:13px;color:#94A3B8;">New to RoamMate? Get the app from roamsquad.app. This invitation expires in 14 days.</p>
-  </div>
-</body></html>`;
-
-  const res = await fetch(RESEND_URL, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${resendKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: Deno.env.get('INVITE_EMAIL_FROM') ?? DEFAULT_FROM,
-      to,
-      subject,
-      html,
-      text,
-    }),
-  });
-
-  if (!res.ok) {
-    return json({ sent: false, reason: `provider returned ${res.status}` }, 502);
+  try {
+    await send(
+      {
+        to,
+        subject: `${inviterName} invited you to join ${tripTitle}`,
+        preview: detailLines.join(' · '),
+        sections: [
+          {
+            heading: `${inviterName} invited you to join ${tripTitle}`,
+            text: `${detailLines.length ? `${detailLines.join(' · ')}. ` : ''}${vettingNote}`,
+            quote: personalMessage ? quoted(personalMessage, 300) : undefined,
+            button: 'See the invitation',
+            href: openLink('trips'),
+          },
+        ],
+        why: 'The invitation is open for 14 days. You’re getting this because you have a RoamMate account.',
+        token: preferences.token,
+      },
+      `invite-${invite.id}`,
+    );
+  } catch (cause) {
+    const reason = cause instanceof Error ? cause.message : 'not sent';
+    return json({ sent: false, reason }, 502);
   }
 
   return json({ sent: true });

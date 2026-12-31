@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Open RoamMate - RoamMate</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: #0b1220; color: #fff; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; }
+  main { width: 100%; max-width: 420px; }
+  h1 { font-size: 28px; line-height: 1.2; margin-bottom: 12px; }
+  p { color: #c5d0dc; }
+  a { color: #22d3ee; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .button { display: block; width: 100%; margin-top: 16px; padding: 15px 20px; border: 1px solid #5b6b7d; border-radius: 999px; background: none; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+  .button.main { background: #22d3ee; border-color: #22d3ee; color: #0b1220; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main id="choose" hidden>
+  <h1>Open RoamMate</h1>
+  <p>Continue in your browser, or in the iPhone app if you have it.</p>
+  <a class="button main" id="web" href="../app/">Continue in browser</a>
+  <a class="button" id="native" href="roammate://">Open the iPhone app</a>
+</main>
+<noscript><main><h1>Open RoamMate</h1><a class="button main" href="../app/">Continue</a></main></noscript>
+<script>
+  // Emails link here with where to go after the #: chat/<id>, trip/<id>, votes, trips...
+  var where = /^#((chat|trip)\/[0-9a-f-]{36}|votes|trips|messages|emails)$/i.test(location.hash) ? location.hash.slice(1) : 'messages';
+  var web = '../app/#open/' + where;
+  if (/iPhone|iPod/.test(navigator.userAgent)) {
+    document.getElementById('web').href = web;
+    document.getElementById('native').href = 'roammate://open/' + where;
+    document.getElementById('choose').hidden = false;
+  } else {
+    location.replace(web);
+  }
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 // Supabase Edge Function: send-notifications
 //
-// Drains public.notification_queue and delivers through Expo's push service.
+// Drains public.notification_queue: through Expo's push service to phones,
+// and by email to everybody (emails.ts).
 //
 // Delivery is deliberately not attempted inside the transaction that caused
 // it. A message insert must not be able to fail or hang because a push
@@ -21,6 +22,7 @@
 //
 // deno-lint-ignore-file no-explicit-any
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+import { sendDueEmails } from './emails.ts';
 
 const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 const BATCH = 100;
@@ -69,6 +71,15 @@ Deno.serve(async (req: Request) => {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 
+  // Side by side, so trouble with one never holds up the other.
+  const [push, email] = await Promise.all([
+    pushPending(admin),
+    sendDueEmails(admin).catch((cause) => ({ emails: String(cause) })),
+  ]);
+  return json({ ...push, ...email }, 'error' in push ? 500 : 200);
+});
+
+async function pushPending(admin: any): Promise<Record<string, unknown>> {
   const { data: pending, error } = await admin
     .from('notification_queue')
     .select('id, recipient_id, title, body, data, created_at')
@@ -76,8 +87,8 @@ Deno.serve(async (req: Request) => {
     .order('created_at', { ascending: true })
     .limit(BATCH);
 
-  if (error) return json({ error: error.message }, 500);
-  if (!pending?.length) return json({ sent: 0 });
+  if (error) return { error: error.message };
+  if (!pending?.length) return { sent: 0 };
 
   // One lookup for every recipient in the batch rather than per notification.
   const recipients = [...new Set(pending.map((row: QueueRow) => row.recipient_id))];
@@ -88,7 +99,7 @@ Deno.serve(async (req: Request) => {
 
   // Without this every recipient would look like somebody with no device, and
   // the whole batch would be marked done unsent.
-  if (tokensError) return json({ error: tokensError.message }, 500);
+  if (tokensError) return { error: tokensError.message };
 
   const tokensFor = new Map<string, string[]>();
   for (const row of tokens ?? []) {
@@ -197,13 +208,16 @@ Deno.serve(async (req: Request) => {
     await admin.from('notification_queue').update({ sent_at: now }).in('id', done);
   }
   for (const [reason, ids] of failed) {
-    await admin.from('notification_queue').update({ sent_at: now, error: reason }).in('id', ids);
+    await admin
+      .from('notification_queue')
+      .update({ sent_at: now, error: reason })
+      .in('id', ids);
   }
   if (stale.length > 0) {
     await admin.from('push_tokens').delete().in('token', stale);
   }
 
-  return json({
+  return {
     queued: pending.length,
     pushed: messages.length,
     delivered,
@@ -211,5 +225,5 @@ Deno.serve(async (req: Request) => {
     failed: [...failed.values()].flat().length,
     skipped_no_device: undeliverable.length,
     pruned_tokens: stale.length,
-  });
-});
+  };
+}

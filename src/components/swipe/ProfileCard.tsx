@@ -7,6 +7,7 @@ import { AvatarStack } from '@/components/ui/Avatar';
 import { Pill } from '@/components/ui/Pill';
 import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { colors } from '@/constants/theme';
+import { useDesktop } from '@/lib/useDesktop';
 import type { ProfileRow } from '@/types/database';
 import { formatTripDates, pluralize } from '@/utils/format';
 
@@ -48,6 +49,7 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
     [profile.avatar_url, profile.photos],
   );
   const [index, setIndex] = useState(0);
+  const desktop = useDesktop();
   const photo = gallery[Math.min(index, Math.max(gallery.length - 1, 0))] ?? null;
   const isGroup = profile.profile_type === 'GROUP';
   const title = isGroup
@@ -72,7 +74,11 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
   const rosterIsEmpty = profile.member_avatars.length === 0;
 
   return (
-    <View className="flex-1 overflow-hidden rounded-card bg-white shadow-lg shadow-ink-900/20">
+    <View
+      className={`flex-1 overflow-hidden rounded-card bg-white shadow-lg shadow-ink-900/20 ${
+        desktop ? 'flex-row' : ''
+      }`}
+    >
       <View className="relative flex-[1.35]">
         {photo ? (
           <Image
@@ -160,8 +166,11 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
         {children}
       </View>
 
-      <View className="flex-1 px-5 pb-4 pt-4">
-        <Text className="text-2xl font-extrabold text-ink-900" numberOfLines={1}>
+      <View className={desktop ? 'flex-1 justify-center px-9 py-8' : 'flex-1 px-5 pb-4 pt-4'}>
+        <Text
+          className={`font-extrabold text-ink-900 ${desktop ? 'mb-2 text-4xl' : 'text-2xl'}`}
+          numberOfLines={desktop ? 3 : 1}
+        >
           {title}
         </Text>
 
@@ -213,7 +222,7 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
         ) : null}
 
         {profile.bio ? (
-          <Text className="mt-3 text-sm leading-5 text-ink-500" numberOfLines={2}>
+          <Text className="mt-3 text-sm leading-5 text-ink-500" numberOfLines={desktop ? 6 : 2}>
             {profile.bio}
           </Text>
         ) : null}

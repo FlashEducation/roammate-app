@@ -248,6 +248,11 @@ export function ProfileScreen() {
             onPress={() => navigation.navigate('EditProfile')}
           />
           <Row
+            icon="notifications-outline"
+            label="Email notifications"
+            onPress={() => navigation.navigate('EmailSettings')}
+          />
+          <Row
             icon="hand-left-outline"
             label="Blocked travelers"
             onPress={() => navigation.navigate('BlockedUsers')}

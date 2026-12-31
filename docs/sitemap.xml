@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://roamsquad.app/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://roamsquad.app/privacy.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://roamsquad.app/terms.html</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
+  <url><loc>https://roamsquad.app/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://roamsquad.app/find-a-travel-buddy/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://roamsquad.app/group-trips-for-solo-travelers/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://roamsquad.app/organize-a-group-trip/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://roamsquad.app/split-trip-costs/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://roamsquad.app/travel-buddy-safety/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://roamsquad.app/privacy.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://roamsquad.app/terms.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import React from 'react';
 
 import { colors } from '@/constants/theme';
+import { useDesktop } from '@/lib/useDesktop';
 import type { MainTabParamList } from '@/navigation/types';
 import { HomeScreen } from '@/screens/HomeScreen';
 import { MessagesScreen } from '@/screens/MessagesScreen';
@@ -22,6 +23,9 @@ const ICONS: Record<
 };
 
 export function MainTabNavigator() {
+  // A computer has the website's header instead.
+  const desktop = useDesktop();
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -29,12 +33,14 @@ export function MainTabNavigator() {
         tabBarActiveTintColor: colors.brand,
         tabBarInactiveTintColor: colors.mutedLight,
         tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
-        tabBarStyle: {
-          borderTopColor: colors.border,
-          height: 84,
-          paddingTop: 8,
-          paddingBottom: 26,
-        },
+        tabBarStyle: desktop
+          ? { display: 'none' }
+          : {
+              borderTopColor: colors.border,
+              height: 84,
+              paddingTop: 8,
+              paddingBottom: 26,
+            },
         tabBarIcon: ({ focused, color, size }) => {
           const icon = ICONS[route.name];
           return (
