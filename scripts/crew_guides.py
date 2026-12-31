@@ -82,7 +82,7 @@ CREW = [
  'beach', '''
 <p class="lead">Every group has one who wants a spa, one who wants to dance and one who’s already asleep. A good girls trip gives each of them a few hours, and nobody a schedule.</p>
 <h2>When money’s tight</h2>
-<ul><li><strong>The swap weekend.</strong> Stay at whoever lives in the nicest place. Everyone brings one meal.</li><li><strong>A cabin with a fire.</strong> Split four or six ways, cook in, walk, talk until two.</li><li><strong>Off-season beach town.</strong> Jumpers, chips, empty sand, half the price.</li></ul>
+<ul><li><strong>The swap weekend.</strong> Stay at whoever lives in the nicest place. Everyone brings one meal.</li><li><strong>A cabin with a fire.</strong> Split four or six ways, cook in, walk, talk until two.</li><li><strong>Off-season beach town.</strong> Sweaters, fries, empty sand, half the price.</li></ul>
 <h2>When you need a rest</h2>
 <ul><li><strong>Hot springs or a spa town.</strong> One day of water and doing nothing. Book treatments early, because groups fill the list.</li><li><strong>A house with a pool.</strong> Nobody has to leave. In the US, look around Palm Springs or Texas Hill Country.</li><li><strong>A yoga or cooking weekend.</strong> Somebody else has the plan, and you just turn up.</li></ul>
 <h2>When you want to go out</h2>
@@ -92,7 +92,7 @@ CREW = [
 <h2>Choose one this week</h2>
 <ol><li>Ask everyone for their top budget, privately.</li><li>Pick three ideas that fit the lowest one, and vote.</li><li>Use the <a href="../find-a-date-that-works-for-everyone/">date finder</a> to settle the weekend.</li><li>Book the place the same day.</li></ol>
 <h2>Keep the peace</h2>
-<ul><li>Decide who’s in which room before you arrive. The <a href="../room-split-calculator/">room split calculator</a> sets a fair price for each.</li><li>One thing together a day. The rest is optional, including the 7 a.m. yoga.</li><li>Not everyone drinks. Put drinks on their own bill.</li><li>Agree what can be posted, and what stays in the house.</li><li>Going out? Leave together, or say clearly who’s staying and with whom.</li></ul>''',
+<ul><li>Decide who’s in which room before you arrive. The <a href="../room-split-calculator/">room split calculator</a> sets a fair price for each.</li><li>One thing together a day. The rest is optional, including the 7 a.m. yoga. If it’s before a wedding, <a href="../bachelorette-trip-planning/">plan it around the bride</a>.</li><li>Not everyone drinks. Put drinks on their own bill.</li><li>Agree what can be posted, and what stays in the house.</li><li>Going out? Leave together, or say clearly who’s staying and with whom.</li></ul>''',
  [('Where should we go for a girls trip?', 'Choose the mood first: rest, going out or an adventure. A rented house suits mixed budgets, a music or food city suits a short weekend, and a class or walk suits friends who don’t all know each other.'),
   ('How do you plan a girls trip on a budget?', 'Share a house, cook most meals, travel outside school holidays and pay for one good thing together. Ask everyone’s top budget privately and plan to the lowest.')],
  ('Half the group chat gone quiet? Find women who mean it.', 'Find travelers free')),
@@ -109,7 +109,7 @@ CREW = [
 <h2>Something to talk about</h2>
 <ul><li><strong>An away game.</strong> Tickets first, then rooms you can walk back to.</li><li><strong>A food route.</strong> Texas barbecue, Kansas City, or four towns and one dish.</li><li><strong>A race.</strong> Watch one, or enter a 10K together and regret it.</li><li><strong>A track or karting day.</strong> Settles arguments that began in 2009.</li><li><strong>The big one.</strong> A road trip in a country none of you has driven in. Say a year ahead, and let people save.</li></ul>
 <h2>How to make it happen</h2>
-<ol><li>Pick two ideas and three weekends yourself. Don’t ask an open question.</li><li>Send the <a href="../find-a-date-that-works-for-everyone/">date finder</a>, and say you’re booking on Sunday.</li><li>Ask for a deposit. It’s amazing how free people become once they’ve paid.</li><li>Put one name beside each job: car, food, tickets.</li></ol>
+<ol><li>Pick two ideas and three weekends yourself. Don’t ask an open question.</li><li>Send the <a href="../find-a-date-that-works-for-everyone/">date finder</a>, and say you’re booking on Sunday.</li><li>Ask for a deposit. It’s amazing how free people become once they’ve paid.</li><li>Put one name beside each job: car, food, tickets. The <a href="../group-trip-role-quiz/">role quiz</a> will tell you who should never hold the tickets.</li></ol>
 <h2>Leave room for the point of it</h2>
 <p>Some of these friends haven’t had a proper talk in a year. It tends to happen on a walk, in a car or washing up, and not in a loud bar. Leave a slow morning. Don’t make a thing of it.</p>
 <h2>Money and drink</h2>

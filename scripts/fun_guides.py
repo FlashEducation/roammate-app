@@ -141,9 +141,9 @@ FUN = [
  'lake', '''
 <p class="lead">The best group trip isn’t the most exciting place. It’s the one where nobody has to agree all day long. These are chosen for that.</p>''' + IDEA_TOOL + '''
 <h2>How to choose without forty messages</h2>
-<ol><li>Ask for budgets and dates first, with these <a href="../group-trip-survey-questions/">survey questions</a>.</li><li>Pick three ideas that fit the lowest budget.</li><li>Everyone gets one vote and one veto. No reasons needed for the veto.</li><li>Book the place to stay the same day. A trip with a deposit happens.</li></ol>
+<ol><li>Ask for budgets and dates first, with these <a href="../group-trip-survey-questions/">survey questions</a>.</li><li>Pick three ideas that fit the lowest budget.</li><li>Everyone gets one vote and one veto. No reasons needed for the veto. There are more by occasion: <a href="../girls-trip-ideas/">girls trips</a>, <a href="../guys-trip-ideas/">guys trips</a> and <a href="../birthday-trip-ideas/">birthdays</a>.</li><li>Book the place to stay the same day. A trip with a deposit happens.</li></ol>
 <h2>What works for bigger groups</h2>
-<p>From about eight people, stay in one place and let people come and go. Moving a big group from town to town is a job, and it’ll be yours. Choose somewhere with things to do in different directions, and cook more than you book.</p>
+<p>From about eight people, stay in one place and let people come and go. That goes double for <a href="../vacation-with-another-family/">a vacation with another family</a>. Moving a big group from town to town is a job, and it’ll be yours. Choose somewhere with things to do in different directions, and cook more than you book.</p>
 <h2>What works when budgets differ</h2>
 <p>Keep the shared part cheap, such as a house and groceries, and make the expensive bits optional. The <a href="../group-trip-budget-template/">budget calculator</a> shows what each person really pays.</p>''',
  [('What is a good trip for a group of friends?', 'A shared house with one easy activity a day suits most groups, because people can join in or not. Add a cook’s night and a free afternoon.'),
@@ -192,7 +192,7 @@ FUN = [
  'mountains', '''
 <p class="lead">Your friends say they love hiking. They mean the lunch. Here’s how to find someone who means the hill.</p>
 <h2>Where to look</h2>
-<ul><li><strong>Hiking clubs.</strong> Go on two or three group walks, and notice who you end up walking next to. That’s your person.</li><li><strong>Local meetup groups.</strong> Good for trying out company with no commitment.</li><li><strong>Volunteer trail days.</strong> People who’ll dig a drainage ditch on a Saturday tend to be reliable.</li><li><strong>Climbing gyms and outdoor shops.</strong> Look at the noticeboard, and ask the staff.</li><li><strong>Travel buddy apps,</strong> when the trail is far from home. Post the route and dates, not “anyone like hiking?”</li></ul>
+<ul><li><strong>Hiking clubs.</strong> Go on two or three group walks, and notice who you end up walking next to. That’s your person.</li><li><strong>Local meetup groups.</strong> Good for trying out company with no commitment.</li><li><strong>Volunteer trail days.</strong> People who’ll dig a drainage ditch on a Saturday tend to be reliable.</li><li><strong>Climbing gyms and outdoor shops.</strong> Look at the noticeboard, and ask the staff.</li><li><strong>Travel buddy apps,</strong> when the trail is far from home. Post the route and dates, not “anyone like hiking?” Far away is where a partner helps most: see <a href="../travel-buddy-for-iceland/">Iceland</a> and <a href="../travel-buddy-for-new-zealand/">New Zealand</a>.</li></ul>
 <h2>Five questions that tell you everything</h2>
 <ol><li>What was your last long day out: distance, climb and time?</li><li>Do you like to stop a lot or keep moving?</li><li>What makes you turn back?</li><li>What’s in your bag for a bad day?</li><li>Summit or lunch spot?</li></ol>
 <p>The third matters most. You want someone who’s turned back before and isn’t embarrassed about it.</p>
