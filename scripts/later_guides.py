@@ -1157,4 +1157,34 @@ LATER = [
   ('How do I find a travel buddy for India?', 'Post your dates, your route and your pace. Have a video call, book separate rooms at first, and meet at your hotel in Delhi or in another public place in daylight.'),
   ('How long do you need for the Golden Triangle?', 'Delhi, Agra and Jaipur take five to seven days without rushing. Two weeks gives you time for more of Rajasthan.')],
  ('Two of you, one driver, eight dishes.', 'Find a buddy for India'))),
+
+ dict(day='2027-01-27', group='Company for one kind of trip',
+  next=['festival-buddy', 'travel-buddy-safety', 'road-trip-buddy', 'make-friends-while-traveling'],
+  mention={
+   'festival-buddy': 'One night and not a whole weekend? See <a href="../find-a-concert-buddy/">how to find a concert buddy</a>.',
+   'no-one-to-travel-with': 'Only need company for one night? Here’s <a href="../find-a-concert-buddy/">how to find someone to go to a concert with</a>.',
+   'make-friends-while-traveling': 'A gig is an easy first plan. See <a href="../find-a-concert-buddy/">finding a concert buddy</a>.',
+   'solo-travel-tips': 'Got tickets and nobody to go with? Try <a href="../find-a-concert-buddy/">finding a concert buddy</a>.'},
+  guide=('find-a-concert-buddy', 'Find a Concert Buddy: Someone to Go to a Concert With', 'Find someone to go to a concert with',
+ 'Got two tickets, or just one? Where to ask, what to say, and how to meet safely.',
+ 'How to find a concert buddy when nobody you know is free: where to ask, a post to copy, passing on a spare ticket safely, and what to do if you go alone.',
+ 'festival', '''
+<p class="lead">You bought two tickets because surely someone would come. It’s now three weeks away, and your best offer is “who are they again?” Around you in that room will be hundreds of people who know every word. You need one of them, slightly earlier.</p>
+<h2>Write your post</h2>''' + post('Chicago, for the Saturday show', 'June 12', 'one night', 'the support act, singing badly, food afterwards', 'standing at the very front, or getting very drunk') + '''
+<h2>Where to ask</h2>
+<ul><li><strong>The artist’s fan groups.</strong> Look for a thread for your date, or start one: “Going alone on the 12th, who else?” You’ll be surprised.</li><li><strong>Your own wider circle.</strong> Post one line where coworkers, cousins and old classmates will see it. Someone you haven’t spoken to since school knows every B-side.</li><li><strong>The venue’s event page.</strong> The comments are full of people selling tickets, and also of people going on their own.</li><li><strong>Local meetup groups for live music.</strong> Good if you go often, because you’ll see the same people again.</li><li><strong>A travel buddy app,</strong> if the show’s in another city. Post the date and what you’d share: the drive, the room or just the evening.</li></ul>
+<h2>Say these four things</h2>
+<ol><li>The artist, the date and the city.</li><li>Whether you’ve got a spare ticket, or they need their own.</li><li>Seated or standing, and where you like to be.</li><li>What happens after: straight home, or food and an argument about the set list.</li></ol>
+<h2>If you’ve got a spare ticket</h2>
+<ul><li><strong>Say the price, and make it what you paid.</strong> A free ticket brings strange messages. A fair one brings fans.</li><li><strong>Pass it on through the ticket company.</strong> On Ticketmaster, <a href="https://help.ticketmaster.com/hc/en-us/articles/9612097694481" rel="noopener">you send it from your account</a> to theirs. The organizer can switch that off, so check before you promise it to anyone.</li><li><strong>Get paid before you send it.</strong> In most cases you can’t take a ticket back once they’ve accepted it.</li><li><strong>Or keep both on your phone,</strong> and walk in together. Then neither of you is trusting a stranger with a ticket.</li></ul>
+<h2>If someone’s selling to you</h2>
+<p>A “fan” with a spare seat and a sad story is the oldest trick there is. Ask for a transfer inside the official app, not a screenshot. Pay in a way that lets you dispute it. If they hurry you, let the ticket go. There’s nearly always official resale, and prices often drop on the day.</p>
+<h2>Meeting up</h2>
+<ul><li>Talk first. Ten minutes on a call is enough for one evening.</li><li>Meet somewhere busy near the venue, an hour before the doors. If it’s awkward, you’ve still got a concert.</li><li>Agree where you’ll find each other if you split up. “By the bar” is not a place.</li><li>Have your own way home, and charge your phone. Tell a friend who you’re with.</li><li>If you’re traveling for it, book your own room. The <a href="../travel-buddy-safety/">safety checklist</a> covers the rest.</li></ul>
+<h2>Or go alone. Really.</h2>
+<p>It’s dark, it’s loud, and everybody’s looking the other way. You can stand exactly where you like and leave when you like. Get there for the support act, because that’s when people chat. “Have you seen them before?” is all you need, and in that room it always works.</p>''',
+ [('Is it weird to go to a concert alone?', 'No. Plenty of people do it, and once the lights go down nobody can tell. If you’d like to talk to someone, arrive early and chat while you wait.'),
+  ('How do I find someone to go to a concert with?', 'Ask in the artist’s fan groups with your exact date, post one line to your wider circle, and use a travel buddy app if the show’s in another city. Say whether you have a spare ticket and what you’re like at a gig.'),
+  ('How do I give my spare ticket to somebody else safely?', 'Use the transfer in the ticket company’s own app, after you’ve been paid. Or keep both tickets on your phone and go in together. Never send screenshots.')],
+ ('Same band, same night, no company?', 'Find a concert buddy free'))),
 ]
