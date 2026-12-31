@@ -1,3 +1,4 @@
+from say import ASK_TOOL
 """Guides built around something to use and pass on. Same shape as more_guides.py."""
 
 QUIZ = '''
@@ -177,8 +178,7 @@ SHAREABLE = [
  'mountains', '''
 <p class="lead">You’ve got the days off and the tabs open. Everyone else has a wedding, a baby or no money. It isn’t about you. Getting several adults free, solvent and keen in the same week is just hard. Here’s how to go anyway.</p>
 <h2>First, ask in a way people can answer</h2>
-<p>“We should go somewhere” gets a heart and nothing else. Try this:</p>
-<ul><li>“I’m going to Porto, 9 to 13 May, about 80 a day. I’m booking on Sunday. Want in?”</li></ul>
+<p>“We should go somewhere” gets a heart and nothing else. Fill this in and send it:</p>''' + ASK_TOOL + '''
 <p>It has a place, dates, a price and a deadline. Some people will say no. Good, now you know, and you’re still going.</p>
 <h2>Five ways to go anyway</h2>
 <ol><li><strong>Go alone, somewhere easy.</strong> Three or four nights in a walkable city. Book something for the first evening, because that’s when it feels strangest. These <a href="../solo-travel-tips/">solo travel tips</a> are written for shy people too.</li><li><strong>Go alone to something with people in it.</strong> A course, a retreat, a guided walk. You travel solo and eat with others. Students, here’s <a href="../solo-spring-break/">spring break on your own</a>.</li><li><strong>Join a small tour.</strong> More expensive, and someone else has done the planning. Some are <a href="../solo-travel-groups-for-women/">for women only</a>, and some suit <a href="../group-trips-in-your-30s-and-40s/">people in their 30s and 40s</a>.</li><li><strong>Join another traveler’s trip.</strong> Plenty of people have a plan and an empty seat. See <a href="../group-trips-for-solo-travelers/">group trips for solo travelers</a>.</li><li><strong>Find one person.</strong> You don’t need a group. One travel buddy with the same dates is enough. Going with <a href="../travel-with-strangers/">someone you’ve just met</a> is more normal than it sounds.</li></ol>

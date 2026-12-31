@@ -61,3 +61,42 @@ $('again').onclick=()=>{now=C.flatMap(g=>mix(g.filter(q=>!now.includes(q))).slic
 $('tool').onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText('For our call:\\n'+now.map((q,i)=>(i+1)+'. '+q).join('\\n'));$('said').textContent='Copied. Send them round before the call.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy them from the menu.'}};show();
 }
 </script>'''.replace('CALL_DATA', json.dumps(list(CALL.values()), ensure_ascii=False))
+
+LINES = {
+ 'In a hostel': ['Did you do anything today that’s worth copying?', 'I’m going to find dinner in twenty minutes. Want to come?', 'How long have you been here? Is there anything I shouldn’t miss?', 'I’ve cooked far too much pasta. Would you like some?', 'Is this chair free? I’m planning tomorrow and I have no idea.'],
+ 'On a walking tour': ['Is this your first day too?', 'Where are you eating after this?', 'Did you catch what the guide said about that building?', 'Shall we split a taxi back?', 'I’m going to the market next, if you’d like to come.'],
+ 'On a train or bus': ['Do you know if this is the right side for the view?', 'Are you getting off at the same stop?', 'Have you been there before? Where would you stay?', 'Would you like some of these? I bought too many.', 'Is this the one for the old town, do you know?'],
+ 'At a café or bar': ['What did you order? It looks better than mine.', 'Do you live here? I’m looking for somewhere good for dinner.', 'Is this seat taken?', 'I’m here on my own for a few days. What would you do tomorrow?', 'Which of these should I try first?'],
+ 'On a hike': ['Have you come from the top? How is it?', 'Mind if I walk with you for a bit?', 'Would you like me to take one of you with the view?', 'Which way are you going down?', 'I’m stopping for a snack at the next good rock. Join me?'],
+ 'In a class or on a boat trip': ['Have you done this before? I’m going to be terrible.', 'What made you pick this one?', 'Do you want to be partners for this bit?', 'A few of us are getting a drink after. Come along?', 'Shall we swap photos? I got a good one of you.'],
+}
+LINES_TOOL = '''
+<form class="tool" id="tool" aria-label="Things to say to start a conversation">
+ <label for="place">Where are you?</label><select id="place"></select>
+ <blockquote id="out" role="status"></blockquote>
+ <p class="acts"><button type="submit" class="btn dark">Another one</button></p>
+</form>
+<script>
+{
+const L=LINES_DATA,$=i=>document.getElementById(i),at={};
+Object.keys(L).forEach(k=>$('place').append(new Option(k)));
+const show=()=>{const k=$('place').value;at[k]=at[k]||0;$('out').textContent='“'+L[k][at[k]%L[k].length]+'”'};
+$('place').onchange=show;$('tool').onsubmit=e=>{e.preventDefault();at[$('place').value]++;show()};show();
+}
+</script>'''.replace('LINES_DATA', json.dumps(LINES, ensure_ascii=False))
+
+ASK_TOOL = '''
+<form class="tool" id="tool" aria-label="Message to ask friends on a trip">
+ <div class="pair"><div><label for="place">Where</label><input id="place" maxlength="60" value="Porto"></div><div><label for="when">When</label><input id="when" maxlength="60" value="May 9 to 13"></div>
+ <div><label for="cost">Rough cost each</label><input id="cost" maxlength="40" value="$80 a day plus flights"></div><div><label for="by">You’re booking on</label><input id="by" maxlength="40" value="Sunday"></div></div>
+ <blockquote id="out" role="status"></blockquote>
+ <p class="acts"><button type="submit" class="btn dark">Copy the message</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),v=(i,d)=>$(i).value.replace(/\\s+/g,' ').trim()||d;
+const text=()=>'I’m going to '+v('place','the coast')+', '+v('when','this spring')+'. About '+v('cost','a sensible amount')+'. I’m booking on '+v('by','Sunday')+' either way. Want in? A no is fine too, and if you know someone who’d like it, pass this on.';
+const show=()=>{$('out').textContent=text();$('said').textContent=''};
+$('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(text());$('said').textContent='Copied. Send it to people one at a time. They answer more often than a group does.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy it from the menu.'}};show();
+}
+</script>'''
