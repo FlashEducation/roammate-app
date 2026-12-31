@@ -119,6 +119,9 @@ MORE = [
 <p class="lead">A group itinerary needs less than you think: where you are, one thing you’re doing, where you sleep, and whose job it is to book it. Fill it in below. It’s saved in this browser, so you can come back to it. If you share a link, the plan travels inside the link, and we don’t keep a copy.</p>''' + ITINERARY + '''
 <h2>Plan one thing a day</h2>
 <p>With two people you can fit in three sights before lunch. With six, someone is always in the shower. Pick one thing the group does together each day, give it a time, and leave the rest open. People fill the gaps themselves, and nobody resents the schedule.</p>
+<h2>An example: three days, six friends</h2>
+<ul><li><strong>Friday.</strong> Everyone arrives at different times, so plan nothing before dinner. Together: a relaxed dinner near the house at 8. Owner: whoever lands first.</li><li><strong>Saturday.</strong> Together: the one big thing, booked for 11 and not 9. Afternoon free. Dinner reserved for six. Owner: the person who suggested the big thing.</li><li><strong>Sunday.</strong> Together: brunch at 10, bags already packed. Then settle the money before the first person leaves. Owner: the one with the last flight.</li></ul>
+<p>That’s one fixed thing a day and three owners. It looks thin on paper and feels full when you’re there. Longer trip? Repeat Saturday, and leave every third day empty.</p>
 <h2>Give every booking an owner</h2>
 <p>“We should book that” means nobody will. Put a name beside each booking and a date it has to be done by. The same person pays, and it goes straight into the <a href="../split-trip-costs/">shared costs</a>.</p>
 <h2>Leave these out of the first draft</h2>
