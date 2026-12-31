@@ -853,4 +853,69 @@ LATER = [
   ('Do two people get a group discount on Amtrak?', 'No. Share Fares start with three people. With two, look at the student, senior or child discounts, or find one more friend.'),
   ('What if there are more than eight of us?', 'One Share Fares booking takes up to eight, so nine to 14 people can make two bookings. With 15 or more, ask Amtrak for a group price.')],
  ('Three seats booked, five to fill?', 'Find people to come free'))),
+
+ dict(day='2027-01-22', group='Where to go',
+  next=['find-an-eclipse-buddy', 'travel-buddy-for-morocco', 'travel-buddy-safety', 'find-a-dive-buddy'],
+  mention={
+   'travel-buddy-for-morocco': 'Drawn to pyramids as well as dunes? See <a href="../travel-buddy-for-egypt/">a travel buddy for Egypt</a>.',
+   'find-a-dive-buddy': 'Thinking of the Red Sea? Read <a href="../travel-buddy-for-egypt/">finding a buddy for Egypt</a> first.',
+   'travel-buddy-for-greece': 'Going on to Cairo? Here’s <a href="../travel-buddy-for-egypt/">a travel buddy for Egypt</a>.'},
+  guide=('travel-buddy-for-egypt', 'Find a Travel Buddy for Egypt: Cairo, Luxor and the Nile', 'Find a travel buddy for Egypt',
+ 'An eight-day route, sharing a guide and driver, 2027 dates and a post to copy.',
+ 'Find a travel buddy for Egypt: an eight-day route from Cairo to Luxor and Aswan, sharing a guide and driver, visa costs, 2027 dates, and a post to copy.',
+ 'dunes', '''
+<p class="lead">Somebody at the pyramids will offer you a camel, a scarf and his cousin’s perfume shop, all before nine in the morning. It’s funny when there are two of you. Alone, it’s a long day.</p>
+<h2>Write your post</h2>''' + post('Egypt', 'November', 'eight days', 'Cairo, the night train or a flight south, Luxor, a felucca at sunset', 'a big coach group or a resort all week') + '''
+<h2>Eight days that are easy to share</h2>
+<ol><li><strong>Cairo, three nights.</strong> The pyramids at Giza one day, the museums and the old city the next. Meet here.</li><li><strong>Luxor, three nights.</strong> Karnak, then the Valley of the Kings early, before the heat. Rent bikes on the west bank if it’s cool enough.</li><li><strong>Aswan, two nights.</strong> Slower and prettier. Boats, islands, and the trip to Abu Simbel if you can face the early start.</li></ol>
+<p>You can also join up only for the south, and let one of you go on to the Red Sea.</p>
+<h2>What company saves you</h2>
+<ul><li><strong>A guide and a driver.</strong> You usually pay for the car and the day, not for each person. Two people halve it.</li><li><strong>A boat.</strong> A felucca costs the same with one passenger or five.</li><li><strong>Your patience.</strong> One of you can say “no, thank you” while the other looks at the temple.</li></ul>
+<p>There’s a serious side. The British government’s <a href="https://www.gov.uk/foreign-travel-advice/egypt/safety-and-security" rel="noopener">Egypt advice</a> says women should be careful when traveling alone, above all at night and in taxis, and to avoid taking a taxi alone if you can. If you must, share the driver’s details and your live location with a friend.</p>
+<h2>When to go in 2027</h2>
+<ul><li><strong>October to April</strong> is the comfortable time for temples. Summer in Luxor and Aswan is fiercely hot.</li><li><strong>Ramadan</strong> is expected from about February 8 to March 9. Some places open for fewer hours, and it’s polite not to eat, drink or smoke in the street in daylight. Evenings are lovely.</li><li><strong>August 2</strong> is the total solar eclipse, and Luxor gets more than six minutes of darkness. Rooms will be scarce and the heat is serious. Here’s <a href="../find-an-eclipse-buddy/">how to find an eclipse buddy</a>.</li></ul>
+<h2>Getting in</h2>
+<p>Most visitors need a visa. For British travelers it’s <a href="https://www.gov.uk/foreign-travel-advice/egypt/entry-requirements" rel="noopener">$30 in cash on arrival</a> for up to 30 days, or you can apply online first. You buy it at the bank kiosk before passport control, so you don’t need the agents who offer to help. Other passports have other rules, so each of you should check your own.</p>
+<h2>Before you go, together</h2>
+<ul><li><strong>Look at the map of warnings.</strong> Cairo, Luxor, Aswan and the main Red Sea resorts are where most people go. The UK advises against travel to some other areas, such as North Sinai and parts of the Western Desert, and going there can cancel your insurance.</li><li><strong>Leave the drone at home.</strong> Bringing one without permission can mean prison.</li><li><strong>Ask before you photograph people.</strong> Don’t photograph children, police or anything military.</li><li><strong>Dress for the place.</strong> Shoulders and knees covered, for both of you, away from the beach resorts.</li><li><strong>Diving?</strong> Boat standards vary a lot. Choose a company for its safety, not its price, and ask for a safety talk before you sail.</li></ul>
+<h2>What to agree on</h2>
+<ul><li>How many temples in a day. Two is plenty.</li><li>Haggling. One of you will love it and one will want to pay and leave.</li><li>Tips. They’re part of daily life, so keep a shared envelope of small notes.</li><li>Your own rooms at the start, if you haven’t met before.</li></ul>
+<p>Have a video call first, and go through the <a href="../travel-buddy-safety/">safety checklist</a> together.</p>''',
+ [('Is Egypt good for solo travelers?', 'Yes, if you plan it. Many people visit Cairo, Luxor and Aswan without trouble, but sellers can be tiring, and women are advised not to take taxis alone. A buddy or a local guide makes it easier.'),
+  ('How many days do you need in Egypt?', 'Eight days is enough for Cairo, Luxor and Aswan. Add three or four for the Red Sea.'),
+  ('Do I need a visa for Egypt?', 'Most visitors do. Many can buy one on arrival for $30 or apply online before they fly. Check the rule for your own passport.')],
+ ('One guide, one car, one empty seat.', 'Find a buddy for Egypt'))),
+
+ dict(day='2027-01-23', group='Where to go',
+  next=['travel-buddy-for-costa-rica', 'travel-buddy-for-peru', 'travel-buddy-safety', 'girls-trip-ideas'],
+  mention={
+   'travel-buddy-for-costa-rica': 'Rather have cities and tacos? See <a href="../travel-buddy-for-mexico/">a travel buddy for Mexico</a>.',
+   'solo-spring-break': 'Thinking of Cancún? Read <a href="../travel-buddy-for-mexico/">finding a travel buddy for Mexico</a> before you book.',
+   'find-a-backpacking-buddy': 'Starting in Mexico City? Here’s <a href="../travel-buddy-for-mexico/">a travel buddy for Mexico</a>.'},
+  guide=('travel-buddy-for-mexico', 'Find a Travel Buddy for Mexico: City, Oaxaca or Yucatán', 'Find a travel buddy for Mexico',
+ 'Two easy routes, Day of the Dead dates, sensible safety, and a post to copy.',
+ 'Find a travel buddy for Mexico: Mexico City and Oaxaca, or the Yucatán by bus, Day of the Dead dates for 2027, how to get around safely, and a post to copy.',
+ 'city', '''
+<p class="lead">A taco stand is the best place in the world to eat alone. But mole for one is a waste, the driver to the ruins costs the same for four, and somebody has to hold the table while you get the salsa.</p>
+<h2>Write your post</h2>''' + post('Mexico', 'November', 'nine days', 'Mexico City, Oaxaca, markets, one cooking class, a lot of tacos', 'an all-inclusive or bars until four every night') + '''
+<h2>Two routes that are easy to share</h2>
+<p><strong>City and south, nine days.</strong> Mexico City for four nights: museums, Coyoacán, the pyramids at Teotihuacan. Then fly or take a first-class bus to Oaxaca for five: food, markets, villages that weave and carve, and Monte Albán above the town.</p>
+<p><strong>The Yucatán, eight days.</strong> Mérida, Valladolid, Chichén Itzá first thing in the morning, swimming in cenotes, then a few nights by the sea. Distances are short, and there are good buses and a train.</p>
+<p>Don’t try to do both in a week. Mexico is about eight times the size of the United Kingdom.</p>
+<h2>What company saves you</h2>
+<ul><li><strong>Day trips.</strong> A driver for the ruins or the mezcal villages is priced by the car.</li><li><strong>Dinner.</strong> Two people can order four things.</li><li><strong>Getting home at night.</strong> One ride, two people, and someone who notices if you’re not back.</li></ul>
+<h2>Getting around safely</h2>
+<p>Millions of people have a wonderful time in Mexico, and some parts of the country are dangerous. Both are true. Read your government’s advice for the exact states on your route. The British government’s <a href="https://www.gov.uk/foreign-travel-advice/mexico/regional-risks" rel="noopener">list of regions</a> names the ones to avoid. From <a href="https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security" rel="noopener">the same advice</a>:</p>
+<ul><li>Travel by day. Choose first-class buses that use the toll roads.</li><li>Don’t hail taxis in the street. Take one from an official rank, or ask your hotel to call one. At the airport, use the prepaid desk.</li><li>Use cash machines inside shops or malls, in daylight.</li><li>Don’t leave a drink on the table. Some have been spiked, and some alcohol has contained methanol.</li><li>Be careful after dark in the centers of Cancún, Tulum and Playa del Carmen. Stay on the busy streets.</li></ul>
+<h2>When to go in 2027</h2>
+<ul><li><strong>November to April</strong> is drier, and the busiest by the sea.</li><li><strong>Day of the Dead</strong> is November 1 and 2, a Monday and Tuesday in 2027. Oaxaca is one of the most loved places to see it, so book months ahead. You’ll be a guest at something that matters to families: ask before you take photos in a cemetery.</li><li><strong>June to October</strong> is wetter and cheaper. It’s hurricane season on both coasts.</li></ul>
+<h2>Getting in</h2>
+<p>Americans, Canadians and most Europeans don’t need a visa for a vacation. <a href="https://www.gov.uk/foreign-travel-advice/mexico/entry-requirements" rel="noopener">The officer decides how many days you get</a>, so look at the stamp before you walk away, and don’t assume you both got the same. Flying through the US? You may each need an ESTA or a visa for that as well.</p>
+<h2>What to agree on</h2>
+<ul><li>Street food from day one, or not until day three.</li><li>Ruins at eight in the morning. It’s cooler, and it’s quiet.</li><li>How late, how often, and how you’ll both get back.</li><li>Cash. Keep a shared purse for buses, tips and snacks, and use the <a href="../split-trip-costs/">cost splitter</a> for the rest.</li></ul>
+<p>Never met? Have a video call, book your own rooms for the first nights, and read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
+ [('Is Mexico safe to visit with someone you met online?', 'Treat them as two questions. Check your government’s advice for each state you’ll visit, and check the person with a video call, a public first meeting and your own room.'),
+  ('When is Day of the Dead in 2027?', 'November 1 and 2, a Monday and a Tuesday. Many places have events in the days before as well. Book Oaxaca and Mexico City months ahead.'),
+  ('How many days do you need in Mexico?', 'Eight or nine for one area, such as Mexico City and Oaxaca, or the Yucatán. Give yourself two weeks or more to join them up.')],
+ ('Two people can order four things.', 'Find a buddy for Mexico'))),
 ]
