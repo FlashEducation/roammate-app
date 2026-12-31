@@ -601,4 +601,62 @@ LATER = [
   ('Can I travel to other countries on a student visa?', 'Often, but it depends on your visa and passport. Ask your program office before you book, above all if you’re still waiting for a residence permit.'),
   ('How do I find people to travel with while studying abroad?', 'Suggest one place and one date to two or three people from your program. Local students, clubs and a travel buddy app for people 18 and over are the next places to ask.')],
  ('One place, one weekend, two spare beds.', 'Post your weekend free'))),
+
+ dict(day='2027-01-15', group='Where to go',
+  next=['travel-buddy-for-italy', 'travel-buddy-for-portugal', 'travel-buddy-for-morocco', 'find-a-camino-buddy'],
+  mention={
+   'travel-buddy-for-portugal': 'Carrying on over the border? See <a href="../travel-buddy-for-spain/">finding a buddy for Spain</a>.',
+   'travel-buddy-for-morocco': 'Taking the ferry from Spain? Here’s <a href="../travel-buddy-for-spain/">a travel buddy for Spain</a> first.',
+   'travel-buddy-for-europe': 'Just Spain? We have <a href="../travel-buddy-for-spain/">a guide for that</a>.'},
+  guide=('travel-buddy-for-spain', 'Find a Travel Buddy for Spain: A Route, Trains and Late Nights', 'Find a travel buddy for Spain',
+ 'Dinner at ten? Agree on that first. Then a train route and a post to copy.',
+ 'How to find a travel buddy for Spain: a ten-day route by train, the Alhambra ticket catch, late dinners, group fares, staying safe, and a post to copy.',
+ 'train', '''
+<p class="lead">In Spain the kitchen opens when other countries are brushing their teeth. If one of you is starving at six and the other wakes up at ten at night, you’ll want to know before you book.</p>
+<h2>Write your post</h2>''' + post('Spain', 'May', 'ten days', 'Madrid, Seville and Granada by train, long lunches, one flamenco show', 'a car or a different city every night') + '''
+<h2>Ten days by train</h2>
+<ol><li><strong>Madrid, three nights.</strong> Lots of flights, so it’s easy to meet here. Museums by day, small plates by night.</li><li><strong>Seville, three nights.</strong> Orange trees, tiles and flamenco. Fiercely hot in July and August.</li><li><strong>Granada, two nights,</strong> for the Alhambra.</li><li><strong>Barcelona, or a beach near Málaga, two nights.</strong> Vote on it.</li></ol>
+<p>Fast trains link the big cities, and booking early usually costs less. If you end up as four or more, look at group fares. In December 2026 the <a href="https://www.renfe.com/es/en" rel="noopener">national railway</a> was offering 8% off for groups of 4 to 9.</p>
+<h2>The Alhambra catch</h2>
+<p>Tickets carry the visitor’s name and a time for the palaces, and people are asked for ID at the door. So you can’t buy two and find someone later. Agree on the day, then book both at once on the <a href="https://tickets.alhambra-patronato.es/en/" rel="noopener">official ticket site</a>, as early as you can.</p>
+<h2>What to agree on</h2>
+<ul><li><strong>When you eat.</strong> Lunch around two is the big meal, and often the best value. Dinner starts at nine or later. A snack at seven saves friendships.</li><li><strong>How late is late.</strong> Going home separately is fine if you’ve planned it.</li><li><strong>One big museum a day,</strong> or none.</li><li><strong>Your own rooms</strong> for the first nights if you’ve only met online.</li></ul>
+<h2>Staying safe together</h2>
+<p>The British government’s <a href="https://www.gov.uk/foreign-travel-advice/spain/safety-and-security" rel="noopener">Spain advice</a> says to watch your drinks, not to split up from your friends on a night out, and to be careful of thieves who pretend to be police. It also says drinking in the street is illegal in some areas. Before you go, read our <a href="../travel-buddy-safety/">safety checklist</a>.</p>
+<h2>When to go</h2>
+<p>April to June, and September to October, are kinder for walking around cities. In August, many people who live in the big cities leave for the coast, and some small restaurants close. On August 2, 2027, part of the south goes dark in the middle of the morning for <a href="../find-an-eclipse-buddy/">a total eclipse</a>, and rooms there will be scarce.</p>''',
+ [('Is Spain good for solo travelers?', 'Yes. Trains are easy, bars are comfortable places to eat alone, and hostels are sociable. Late dinners take some getting used to.'),
+  ('How many days do you need in Spain?', 'Ten days fits Madrid, Seville and Granada, with a couple of nights in Barcelona or by the sea. With a week, choose either the south or Barcelona and its coast.'),
+  ('How do I find someone to travel to Spain with?', 'Post your dates, your cities and what time you like to eat. Then have a video call, agree on a budget, and book the named tickets together.')],
+ ('Late dinner in Seville is better with company.', 'Find a buddy for Spain'))),
+
+ dict(day='2027-01-16', group='Company for one kind of trip',
+  next=['womens-world-cup-2027-travel-buddy', 'travel-buddy-for-new-zealand', 'festival-buddy', 'find-a-travel-buddy'],
+  mention={
+   'travel-buddy-for-new-zealand': 'Coming for the rugby in October 2027? See <a href="../rugby-world-cup-2027-travel-buddy/">finding a Rugby World Cup buddy</a>.',
+   'guys-trip-ideas': 'Or go big: <a href="../rugby-world-cup-2027-travel-buddy/">the Rugby World Cup in Australia, October 2027</a>.',
+   'festival-buddy': 'Rather watch rugby? Here’s <a href="../rugby-world-cup-2027-travel-buddy/">finding company for the 2027 Rugby World Cup</a>.'},
+  guide=('rugby-world-cup-2027-travel-buddy', 'Rugby World Cup 2027 in Australia: Find a Travel Buddy', 'Find a buddy for the 2027 Rugby World Cup',
+ 'Dates, seven host cities, how far apart they are, and a post to copy.',
+ 'Going to the 2027 Rugby World Cup in Australia? Find a travel buddy or a group, see the dates and host cities, plan the distances, and copy a post.',
+ 'beach', '''
+<p class="lead">It’s six weeks long, on the other side of the world for most of us, and your mates have all said “definitely” in a way that means no. Here’s how to go anyway, with someone who’ll actually buy the ticket.</p>
+<h2>Write your post</h2>
+<p>Put your team first. It saves everybody time.</p>''' + post('Australia for the Rugby World Cup', 'October', 'two weeks', 'two pool games, Sydney, a few days at the beach', 'flying across the country for every game') + '''
+<h2>The basics</h2>
+<ul><li><strong>Dates:</strong> October 1 to November 13, 2027.</li><li><strong>Teams:</strong> 24, for the first time.</li><li><strong>Host cities:</strong> <a href="https://www.rugbyworldcup.com/2027/en/host-cities" rel="noopener">seven of them</a>. Adelaide, Brisbane, Melbourne, Newcastle, Perth, Sydney and Townsville.</li><li><strong>Tickets:</strong> on sale now at the <a href="https://www.rugbyworldcup.com/2027/en/tickets" rel="noopener">official site</a>, which said in December 2026 that every match was available.</li></ul>
+<h2>Look at the map before the fixtures</h2>
+<ul><li><strong>Sydney and Newcastle</strong> are a train ride apart. Easiest pair to share.</li><li><strong>Melbourne and Adelaide</strong> are a flight, or a slow and lovely drive along the coast.</li><li><strong>Brisbane and Townsville</strong> are in the same state and still a flight apart. Townsville is hot by then, and close to the reef.</li><li><strong>Perth</strong> is nearly as far from Sydney as Los Angeles is from New York. Go for a week or not at all.</li></ul>
+<p>Pick one side of the country. Two games you enjoyed are better than five airports.</p>
+<h2>A cheaper way to do it</h2>
+<ul><li>Go for the pool games. There are more of them, and everyone still has hope.</li><li>Share a small apartment with a kitchen, with a bedroom each.</li><li>Stay near a train line and not next to the stadium.</li><li>Split a campervan between games if you’ve both got a license and some patience.</li></ul>
+<h2>Sort out early</h2>
+<ul><li><strong>Permission to enter.</strong> Nearly every visitor needs a visa or an electronic authority. Many passports can use Australia’s own <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601" rel="noopener">ETA app</a>, which charges AUD 20. Use the official one.</li><li><strong>Your own ticket.</strong> Each buy yours, so a fallout doesn’t cost you a game.</li><li><strong>Insurance</strong> that covers a trip this long and this far.</li></ul>
+<h2>Where to find people</h2>
+<ul><li><strong>Your own club.</strong> Somebody’s already planning it, usually a prop.</li><li><strong>Supporters’ groups</strong> for your national team.</li><li><strong>A travel buddy app.</strong> Say your team, cities and dates.</li></ul>
+<p>Agree on the budget, the beers and what happens if your team goes home early. Then read the <a href="../travel-buddy-safety/">safety checklist</a> before you share a room.</p>''',
+ [('When and where is the 2027 Rugby World Cup?', 'The men’s tournament runs from October 1 to November 13, 2027, in seven Australian cities: Adelaide, Brisbane, Melbourne, Newcastle, Perth, Sydney and Townsville.'),
+  ('Can I go to the Rugby World Cup on my own?', 'Yes. Crowds are friendly, and supporters’ groups are easy to join. A travel buddy mostly helps with the cost of rooms, cars and long distances.'),
+  ('How long should I stay for the Rugby World Cup?', 'Two weeks is enough for two or three games on one side of the country, with time to get over the flight and see something other than a stadium.')],
+ ('Your mates said maybe. Someone else said yes.', 'Find a rugby buddy free'))),
 ]

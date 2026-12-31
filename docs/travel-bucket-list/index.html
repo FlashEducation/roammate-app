@@ -33,8 +33,9 @@
  <label for="new">Add something to your list</label>
  <div class="add"><input id="new" maxlength="90" autocomplete="off" placeholder="Sleep on a night train"><button type="submit" class="btn dark">Add</button></div>
  <ul class="checks" id="mine"></ul>
+ <div id="theirs" hidden><h3>The list you were sent</h3><p>Add the ones you’d do too. “Both!” means it’s on your list already, so that’s your next trip.</p><ul class="checks" id="sent"></ul></div>
  <p id="said" role="status"></p>
- <p class="acts"><button type="button" class="btn plain" id="copy">Copy my list</button><button type="button" class="btn plain" onclick="window.print()">Print</button></p>
+ <p class="acts"><button type="button" class="btn dark" id="link">Send it to a friend</button><button type="button" class="btn plain" id="copy">Copy my list</button><button type="button" class="btn plain" onclick="window.print()">Print</button></p>
 </form>
 <script>
 addEventListener('DOMContentLoaded',()=>{
@@ -47,6 +48,11 @@ function count(){const n=list.filter(x=>x.d).length;$('said').textContent=list.l
 const add=t=>{t=t.trim();if(!t||list.some(x=>x.t.toLowerCase()===t.toLowerCase())||list.length>=200)return;list.push({t:t.slice(0,90),d:false});save();show()};
 $('tool').onsubmit=e=>{e.preventDefault();add($('new').value);$('new').value='';$('new').focus()};
 $('copy').onclick=async()=>{const t='My travel bucket list:\n'+list.map(x=>(x.d?'✓ ':'• ')+x.t).join('\n');try{await navigator.clipboard.writeText(t);$('said').textContent='Copied.'}catch{$('said').textContent='Your browser blocked copying. Use Print instead.'}};
+$('link').onclick=async()=>{if(!list.length)return;let t='';new TextEncoder().encode(JSON.stringify(list.filter(x=>!x.d).slice(0,40).map(x=>x.t))).forEach(x=>t+=String.fromCharCode(x));const u=location.origin+location.pathname+'#l='+btoa(t).replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'');
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'My travel bucket list',text:'This is what I still want to do. Which ones would you come for?',url:u});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(u);$('said').textContent='Link copied. Your friend can add anything on it to their own list.'}catch{const a=el('textarea',{value:u,rows:3,readOnly:true,ariaLabel:'Copy this link'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+const got=/^#l=([A-Za-z0-9_-]{4,9000})$/.exec(location.hash);if(got)try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(got[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))).filter(x=>typeof x==='string'&&x.trim()).slice(0,40).map(x=>x.trim().slice(0,90));if(v.length){$('theirs').hidden=false;$('sent').append(...v.map(t=>{const l=el('li',{className:'row'}),same=()=>list.some(x=>x.t.toLowerCase()===t.toLowerCase()),b=el('button',{type:'button',className:'plus',textContent:same()?'Both!':'Add to mine',disabled:same()});b.setAttribute('aria-label','Add '+t+' to my list');b.onclick=()=>{add(t);b.textContent='Added';b.disabled=true};l.append(el('span',{textContent:t}),b);return l}))}}catch{}
+addEventListener('hashchange',()=>location.reload());
 document.querySelectorAll('.ideas li').forEach(l=>{const t=l.textContent,b=el('button',{type:'button',className:'plus',textContent:'Add'});b.setAttribute('aria-label','Add '+t);b.onclick=()=>{add(t);b.textContent='Added';b.disabled=true};l.append(' ',b)});show();
 });
 </script>
