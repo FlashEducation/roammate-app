@@ -100,3 +100,23 @@ const show=()=>{$('out').textContent=text();$('said').textContent=''};
 $('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(text());$('said').textContent='Copied. Send it to people one at a time. They answer more often than a group does.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy it from the menu.'}};show();
 }
 </script>'''
+
+TOUR = ['How many people are booked so far, and how many does it need to run?', 'What ages are booked on this date?', 'How many people are coming on their own?', 'Do I get my own room, and what does it add to the price?', 'If I share, who with, and how do you choose?', 'Is the guide a woman, and with us the whole time?', 'How far do we walk each day, and how many stairs?', 'Is there an easier choice on the harder days?', 'What isn’t included in the price?', 'How many evenings are free?', 'What happens if I feel unsafe or want to leave early?', 'What do I get back if I cancel, and until when?', 'Could I speak to someone who’s done this trip?']
+
+def tour(*ticked):
+    """An email to a tour company. ticked: which of the TOUR questions start out chosen."""
+    items = ''.join(f'<li><label><input type="checkbox"{" checked" if i in ticked else ""}><span>{q}</span></label></li>' for i, q in enumerate(TOUR))
+    return '''
+<form class="tool" id="tool" aria-label="Email to a tour company">
+ <div class="pair"><div><label for="trip">Which trip?</label><input id="trip" maxlength="80" placeholder="Morocco, 8 days"></div><div><label for="date">Starting when?</label><input id="date" maxlength="40" placeholder="October 3"></div></div>
+ <ul class="checks pick" style="margin-top:14px">''' + items + '''</ul>
+ <p class="acts"><button type="submit" class="btn dark">Copy the email</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),v=i=>$(i).value.replace(/\\s+/g,' ').trim();
+$('tool').onsubmit=async e=>{e.preventDefault();const q=[...$('tool').querySelectorAll('input:checked')].map(b=>b.nextElementSibling.textContent);if(!q.length){$('said').textContent='Tick at least one question.';return}
+ const t='Hello,\\n\\nI’m thinking of booking '+(v('trip')?'your trip “'+v('trip')+'”':'one of your trips')+(v('date')?', starting '+v('date'):'')+', and I’d be coming on my own. Before I decide, could you tell me:\\n\\n'+q.map((x,i)=>(i+1)+'. '+x).join('\\n')+'\\n\\nThank you!';
+ try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Send it to two or three companies and compare the answers.'}catch{const a=Object.assign(document.createElement('textarea'),{value:t,rows:8,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+}
+</script>'''

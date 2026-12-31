@@ -1,3 +1,4 @@
+from say import tour
 """A fourth set of guides: things to play and pass on, and more kinds of trip. Same shape as more_guides.py."""
 
 COUNTDOWN = '''
@@ -230,7 +231,7 @@ FUN = [
 <h2>Three ways to go</h2>
 <ul><li><strong>A small-group tour.</strong> Everything’s arranged and there’s company at dinner. Ask how many people, what ages have booked and how far you’ll walk each day. <a href="https://www.roadscholar.org/collections/solo-travel" rel="noopener">Road Scholar</a> has hundreds of trips it says solo travelers love, and some have no extra charge for singles. <a href="https://www.solosholidays.com/us/" rel="noopener">Solos</a> is only for people 50 and over traveling alone, with a private room included.</li><li><strong>One base, day trips.</strong> A week or two in one pleasant town with good trains. You unpack once, and the café knows you by Wednesday.</li><li><strong>With one other person.</strong> Same pace, same budget, separate rooms. The company without the coach.</li></ul>
 <h2>Ask about pace, not age</h2>
-<p>There are 70-year-olds who’ll walk you off a mountain and 45-year-olds with bad knees. “Gentle” means nothing in a brochure. Ask: how many kilometers, how many stairs, how many hotel changes, and is there a slower option that day?</p>
+<p>There are 70-year-olds who’ll walk you off a mountain and 45-year-olds with bad knees. “Gentle” means nothing in a brochure. Ask for numbers, and send the same questions to two or three companies:</p>''' + tour(1, 2, 3, 6, 7, 11) + '''
 <h2>What to sort out early</h2>
 <ul><li><strong>Insurance.</strong> Prices rise with age and health conditions, and some policies have an upper age. Get quotes before you pay a deposit, and declare everything.</li><li><strong>Medicine.</strong> Carry it in its packaging, in your hand luggage, with a copy of the prescription. Check it’s allowed where you’re going.</li><li><strong>The single supplement.</strong> It can add a lot. Here’s <a href="../single-supplement/">how to avoid it</a>.</li><li><strong>Your phone.</strong> Learn maps, translation and video calls at home, where it doesn’t matter if it goes wrong.</li></ul>
 <h2>A good first trip</h2>

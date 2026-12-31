@@ -1,4 +1,4 @@
-from say import CALL_TOOL, LINES_TOOL
+from say import CALL_TOOL, LINES_TOOL, tour
 """More guide pages for build-pages.py: planning tools, kinds of traveler, and destinations.
 
 Each entry: slug, browser title, heading, card text, description, photo, body, questions.
@@ -150,10 +150,12 @@ MORE = [
 <h2>Know what you’re trying to avoid</h2>
 <p>When people ask for a group “in their 30s and 40s” they rarely mean the birthday. They mean: a proper bed, dinner you can hear each other at, and no pub crawl. Search for those things directly, because a group’s style tells you more than its average age.</p>
 <h2>Three ways to go</h2>
-<ul><li><strong>Small-group tours.</strong> Many companies run departures for an age range. Ask what ages are booked on your date, whether the single supplement is optional, and how many people it takes to run.</li><li><strong>Trips built around one thing.</strong> A walking route, a dive course, a cooking week. You arrive with something to talk about, and ages mix easily.</li><li><strong>Traveler-led trips.</strong> Three to six people who like the same plan and share the cost. You get your own room and your own say.</li></ul>
+<ul><li><strong>Small-group tours.</strong> Many companies run departures for an age range. There’s an email with what to ask further down.</li><li><strong>Trips built around one thing.</strong> A walking route, a dive course, a cooking week. You arrive with something to talk about, and ages mix easily.</li><li><strong>Traveler-led trips.</strong> Three to six people who like the same plan and share the cost. You get your own room and your own say.</li></ul>
 <h2>Companies that do this</h2>
 <ul><li><strong><a href="https://www.flashpack.com/" rel="noopener">Flash Pack</a>:</strong> built for solo travelers in their 30s and 40s.</li><li><strong><a href="https://www.weroad.com/" rel="noopener">WeRoad</a>:</strong> says 95% of its travelers come alone, with an average age of 27 to 41. Trips are grouped as 18 to 25, 25 to 35 or mixed ages, so check which one you’re booking.</li><li><strong><a href="https://www.backroads.com/" rel="noopener">Backroads</a>:</strong> walking and cycling trips, for people who like a full day outside. Ask about its 30s and 40s departures.</li><li><strong>Probably not <a href="https://www.contiki.com/" rel="noopener">Contiki</a>.</strong> It’s fun, and it’s for 18 to 35.</li></ul>
 <p>Details are from the companies’ own sites and travel press, December 2026. We don’t earn anything from these links, and we haven’t traveled with these companies.</p>
+<h2>What to ask before you pay</h2>
+<p>Tick your questions, copy the email, and send it to two or three companies.</p>''' + tour(0, 1, 2, 3, 9) + '''
 <h2>Say these things before you book</h2>
 <ul><li>Your real budget, including that you want your own room.</li><li>How many days of leave you have. Ten days with travel is eight.</li><li>Whether you need to be reachable for work or family.</li><li>What time you’d like to be asleep.</li></ul>
 <h2>Start with a long weekend</h2>
@@ -166,7 +168,7 @@ MORE = [
 
 ('solo-travel-groups-for-women', 'Solo Travel Groups for Women: How to Choose One You Trust', 'Solo travel groups for women',
  'Tours, communities and small groups, and what to ask each before you say yes.',
- 'How to find a solo travel group for women, what to ask a tour or an organizer, and how to keep your own exit whichever you choose.',
+ 'Solo travel groups for women: companies with women-only trips, an email to copy with what to ask before booking, and how to keep your own way out.',
  'waterfall', '''
 <p class="lead">Wanting company and wanting to feel safe are the same search for a lot of women. A group can give you both, as long as you check who’s in it and keep your own way out.</p>
 <h2>What kinds of group there are</h2>
@@ -175,7 +177,7 @@ MORE = [
 <ul><li><strong><a href="https://wildwomenexpeditions.com/" rel="noopener">Wild Women Expeditions</a>:</strong> small-group outdoor trips, such as hiking, paddling and safaris. It says it has run them for over 35 years.</li><li><strong><a href="https://www.solosholidays.com/us/holiday-types/women-only-tours/" rel="noopener">Solos</a>:</strong> for travelers 50 and over who all come alone. It says you always get your own room, with no single supplement.</li><li><strong><a href="https://www.adventurewomen.com/" rel="noopener">AdventureWomen</a>:</strong> women-only trips since 1982, from Africa to the polar regions.</li><li><strong><a href="https://www.intrepidtravel.com/" rel="noopener">Intrepid</a>:</strong> look for its Women’s Expeditions, a women-only strand of a much bigger company.</li></ul>
 <p>Details are from the companies’ own sites and travel press, December 2026. We don’t earn anything from these links, and we haven’t traveled with these companies.</p>
 <h2>What to ask a tour company</h2>
-<ul><li>Is the guide a woman, and will she be there the whole time?</li><li>Who would I share a room with, and can I pay for my own?</li><li>What happens if I feel unsafe or want to leave?</li><li>Can I talk to someone who’s been on this trip?</li></ul>
+<p>Tick what matters to you, and copy an email to send them. A good company answers all of it without fuss.</p>''' + tour(3, 4, 5, 10, 12) + '''
 <h2>What to ask another traveler</h2>
 <p>Have a video call before you agree to anything. Ask about her last trip, what she’d do if plans changed, and how she feels about splitting up for an afternoon. Someone who’s annoyed by careful questions has answered them.</p>
 <h2>Keep your own exit</h2>
