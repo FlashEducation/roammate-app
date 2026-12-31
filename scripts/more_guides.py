@@ -7,24 +7,29 @@ ITINERARY = '''
 <form class="tool" id="tool" aria-label="Group trip itinerary builder">
  <div class="pair"><div><label for="start">First day</label><input type="date" id="start"></div><div><label for="days">How many days</label><input type="number" id="days" min="1" max="30" value="5" inputmode="numeric"></div></div>
  <div id="rows"></div>
- <p class="acts"><button type="button" class="btn dark" id="csv">Download for Google Sheets or Excel</button><button type="button" class="btn plain" id="print">Print</button></p>
+ <p class="acts"><button type="button" class="btn dark" id="csv">Download for Google Sheets or Excel</button><button type="button" class="btn plain" id="copy">Copy for the group chat</button><button type="button" class="btn plain" id="print">Print</button><button type="button" class="del" id="clear">Start again</button></p>
  <p id="said" role="status"></p>
 </form>
 <script>
 {
-const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),KEY='rm-itinerary';
 const cols=[['place','Where'],['plan','The one thing we’re doing'],['stay','Where we sleep'],['who','Who’s booking it']];
-const data=[{place:'Lisbon',plan:'Arrive, easy dinner near the hotel',stay:'',who:''}];
-const d=new Date();d.setDate(d.getDate()+60);$('start').value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const first=()=>({place:'Lisbon',plan:'Arrive, easy dinner near the hotel',stay:'',who:''});let data=[first()];
+const d=new Date();d.setDate(d.getDate()+60);const soon=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');$('start').value=soon;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.data)){$('start').value=/^[0-9-]{10}$/.test(v.start)?v.start:'';$('days').value=+v.days||5;data=v.data.slice(0,30).map(r=>Object.fromEntries(cols.map(([k])=>[k,String(r&&r[k]||'')])))}}catch{}
+const save=()=>{$('said').textContent='';try{localStorage.setItem(KEY,JSON.stringify({start:$('start').value,days:count(),data}))}catch{}};
 const count=()=>Math.min(30,Math.max(1,Math.floor(+$('days').value)||1));
 const name=i=>{const [y,m,x]=$('start').value.split('-').map(Number);return y?new Date(y,m-1,x+i).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'Day '+(i+1)};
 function rows(){$('rows').replaceChildren(...Array.from({length:count()},(_,i)=>{data[i]=data[i]||{place:'',plan:'',stay:'',who:''};
  const r=el('fieldset',{className:'day'});r.append(el('legend',{textContent:name(i)}));
- cols.forEach(([k,t])=>{const n=el('input',{value:data[i][k],placeholder:t,ariaLabel:t+', '+name(i)});n.oninput=()=>data[i][k]=n.value;r.append(n)});return r}))}
+ cols.forEach(([k,t])=>{const n=el('input',{value:data[i][k],placeholder:t,ariaLabel:t+', '+name(i)});n.oninput=()=>{data[i][k]=n.value;save()};r.append(n)});return r}))}
 const cell=s=>{s=String(s);if(/^[=+\\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
 $('csv').onclick=()=>{const lines=[['Day',...cols.map(c=>c[1])],...Array.from({length:count()},(_,i)=>[name(i),...cols.map(([k])=>data[i][k])])].map(r=>r.map(cell).join(','));
  const a=el('a',{href:URL.createObjectURL(new Blob(['\\ufeff'+lines.join('\\r\\n')],{type:'text/csv'})),download:'group-trip-itinerary.csv'});document.body.append(a);a.click();a.remove();$('said').textContent='Downloaded. In Google Sheets, choose File, then Import.'};
-$('print').onclick=()=>window.print();$('start').onchange=$('days').oninput=rows;$('tool').onsubmit=e=>e.preventDefault();rows();
+const text=()=>Array.from({length:count()},(_,i)=>{const r=data[i];return name(i)+': '+([r.place,r.plan,r.stay&&'sleep: '+r.stay,r.who&&'booking: '+r.who].filter(Boolean).join(' · ')||'nothing planned yet')}).join('\\n')+'\\nMade at https://roamsquad.app/group-trip-itinerary-template/';
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:text(),rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+let sure=0;$('clear').onclick=()=>{if(!sure){sure=1;$('clear').textContent='Clear every day?';setTimeout(()=>{sure=0;$('clear').textContent='Start again'},4000);return}sure=0;$('clear').textContent='Start again';data=[first()];$('start').value=soon;$('days').value=5;try{localStorage.removeItem(KEY)}catch{}rows()};
+$('print').onclick=()=>window.print();$('start').onchange=$('days').oninput=()=>{rows();save()};$('tool').onsubmit=e=>e.preventDefault();rows();
 }
 </script>'''
 
@@ -72,7 +77,7 @@ MORE = [
  'Fill in your days here, then download it for Google Sheets or Excel.',
  'A free group trip itinerary template. Fill in your days online, then download it for Google Sheets or Excel, or print it. No sign-up needed.',
  'canal', '''
-<p class="lead">A group itinerary needs less than you think: where you are, one thing you’re doing, where you sleep, and whose job it is to book it. Fill it in below. It stays on your device.</p>''' + ITINERARY + '''
+<p class="lead">A group itinerary needs less than you think: where you are, one thing you’re doing, where you sleep, and whose job it is to book it. Fill it in below. It’s saved in this browser, so you can come back to it, and it isn’t sent anywhere.</p>''' + ITINERARY + '''
 <h2>Plan one thing a day</h2>
 <p>With two people you can fit in three sights before lunch. With six, someone is always in the shower. Pick one thing the group does together each day, give it a time, and leave the rest open. People fill the gaps themselves, and nobody resents the schedule.</p>
 <h2>Give every booking an owner</h2>

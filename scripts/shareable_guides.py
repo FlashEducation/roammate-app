@@ -87,14 +87,21 @@ $('copy').onclick=copy;$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDef
 </script>'''
 
 NAMES = {
-    'Funny': ['We Should Do This More Often', 'Someone Has the Tickets, Right?', 'Lost but Making Good Time', 'The Group Chat Finally Happened', 'Who Booked This?', 'Ten Minutes Away (We’re Not)', 'Sorry, I Was in the Shower', 'Budget Airline Survivors', 'Carry-On Only', 'Snacks Before Sights'],
+    'Funny': ['We Should Do This More Often', 'Someone Has the Tickets, Right?', 'Lost but Making Good Time', 'The Group Chat Finally Happened', 'Who Booked This?', 'Ten Minutes Away (We’re Not)', 'Sorry, I Was in the Shower', 'Budget Airline Survivors', 'Carry-On Only', 'Snacks Before Sights', 'Adults, Allegedly', 'No Refunds', 'Group Decision Pending', 'It Was Cheaper in March'],
     'Beach': ['Vitamin Sea Committee', 'Sand in Everything', 'High Tide, Low Effort', 'SPF 50 and Friends', 'The Salty Ones', 'Out of Office, In the Water', 'Shell Company', 'Tan Lines and Deadlines'],
     'Road trip': ['Are We There Yet?', 'Shotgun Was Taken', 'One More Gas Station', 'The Aux Cord Dispute', 'Wrong Turn Club', 'Windows Down', 'Miles and Miles of Snacks', 'Recalculating'],
     'Hiking and camping': ['It’s Just Over This Ridge', 'Blister Sisters and Misters', 'Peak Performance', 'Tents Situation', 'Trail Mixed Emotions', 'False Summit Society', 'Happy Campers, Mostly', 'Switchback Street Boys'],
     'Ski': ['Apres Before Ski', 'Powder Hungry', 'Pizza, French Fries', 'Last Run, We Promise', 'Chairlift Confessions', 'Slope Dopes', 'Snow Plans', 'Black Diamond, Blue Knees'],
     'Girls’ trip': ['Main Characters Only', 'No Boys, One Itinerary', 'Getting Ready for Two Hours', 'The Outfit Meeting', 'Brunch Then Decisions', 'What Happens in the Chat', 'Matching Hats Optional', 'She Has the Passports'],
+    'Guys’ trip': ['One Bag, Three Shirts', 'Nobody Booked Dinner', 'Grill Seekers', 'The Bad Knees Tour', 'Dads on the Loose', 'We Don’t Need a Map', 'Back by Sunday, Probably', 'Fishing for Compliments'],
+    'Family': ['Are You All Packed?', 'Three Generations, One Bath', 'Mom Has the Snacks', 'Dad’s Shortcut', 'Cousins at Large', 'The Loud Table', 'Who’s Got Grandma?', 'Related, Unfortunately'],
+    'Birthday': ['Older, Not Wiser', 'Cake by the Ocean View', 'Aging on Location', 'Thirty, Flirty, Tired', 'Forty and Fully Booked', 'Candles and Carry-Ons', 'Another Lap of the Sun', 'We Came for the Cake'],
+    'Bachelorette': ['Last Fling, Good Shoes', 'Bride and Seek', 'The Veil Dwellers', 'She Said Yes, We Said Go', 'Maids of Dishonor', 'Something Borrowed: Money', 'Till Brunch Do Us Part', 'Vows and Views'],
+    'Cruise': ['Ship Happens', 'Buffet Before Bed', 'Deck of Friends', 'Which Way Is Our Cabin?', 'Knot Working', 'Seas the Buffet', 'Overboard, Under Budget', 'Port and Starboard Only'],
+    'City break': ['20,000 Steps Later', 'One More Museum', 'Lost Near the Station', 'Coffee, Walk, Repeat', 'It’s a Short Walk', 'Tiny Hotel, Big Plans', 'The Wrong Metro', 'Window Seat Society'],
     'With your destination': ['{place} or Bust', 'Meet Me in {place}', '{place} Has No Idea', 'Ready for {place}, Packed Nothing', 'Out of Office, In {place}', 'The {place} Situation'],
 }
+NAME_COUNT = sum(map(len, NAMES.values()))
 NAME_LISTS = ''.join(f'<h3>{k}</h3><ul class="names" data-kind="{k}">' + ''.join(f'<li>{n.replace("{place}", "Lisbon")}</li>' for n in v) + '</ul>' for k, v in NAMES.items())
 NAMER = '''
 <form class="tool" id="tool" aria-label="Group trip name generator">
@@ -150,9 +157,9 @@ SHAREABLE = [
   ('How do I work out gas cost per person?', 'Divide the distance by your MPG, multiply by the price of a gallon, then divide by the number of people paying.')],
  ('Got a spare seat? Fill it and everyone pays less.', 'Post your road trip free')),
 
-('group-trip-names', 'Group Trip Names: Funny Ideas for Your Travel Group Chat', 'Group trip names',
+('group-trip-names', f'{NAME_COUNT} Funny Group Trip Names for Your Travel Group Chat', 'Group trip names',
  'Funny names for the group chat, by kind of trip, with a generator.',
- 'Funny group trip names for your travel group chat: beach, road trip, hiking, ski and girls’ trip ideas, plus a generator that uses your destination.',
+ 'Funny group trip names for your travel group chat: beach, road trip, cruise, family, birthday, girls’ and guys’ trips, plus a generator that uses your destination.',
  'sunset', '''
 <p class="lead">A trip isn’t real until the group chat has a name. Type in where you’re going and keep pressing until somebody laughs.</p>''' + NAMER + '''
 <h2>Every name, by kind of trip</h2>''' + NAME_LISTS + '''
