@@ -230,6 +230,26 @@ $('tool').oninput=e=>{if(e.target.id!=='unit')show()};$('tool').onsubmit=async e
 }
 </script>'''
 
+TERM = '''
+<form class="tool" id="tool" aria-label="How many weekend trips can I afford this semester">
+ <div class="pair"><div><label for="pot">Trip money, whole semester</label><input type="number" id="pot" min="0" step="any" value="1500" inputmode="decimal"></div><div><label for="free">Free weekends</label><input type="number" id="free" min="0" max="30" value="9" inputmode="numeric"></div>
+ <div><label for="ride">Getting there and back</label><input type="number" id="ride" min="0" step="any" value="90" inputmode="decimal"></div><div><label for="n">Nights away</label><input type="number" id="n" min="1" max="10" value="2" inputmode="numeric"></div>
+ <div><label for="room">Room, per night</label><input type="number" id="room" min="0" step="any" value="100" inputmode="decimal"></div><div><label for="who">People sharing it</label><input type="number" id="who" min="1" max="12" value="2" inputmode="numeric"></div>
+ <div><label for="day">Food and fun, per day</label><input type="number" id="day" min="0" step="any" value="45" inputmode="decimal"></div></div>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),v=i=>Math.max(0,+$(i).value||0),f=x=>Math.round(x).toLocaleString('en-US'),many=(n,w)=>n+' '+w+(n===1?'':'s');
+const show=()=>{const n=Math.max(1,Math.floor(v('n'))),who=Math.max(1,Math.floor(v('who'))),free=Math.floor(v('free')),one=v('ride')+n*v('room')/who+(n+1)*v('day');if(!one){$('out').replaceChildren(el('p',{textContent:'Put in what a trip costs.'}));return}
+ const can=Math.floor(v('pot')/one+1e-9),go=Math.min(can,free),left=v('pot')-go*one,out=[el('strong',{textContent:go?'You can afford '+many(go,'trip')+' like that':free?'That’s more than your trip money':'You’ve no free weekends'}),el('p',{textContent:'Each one costs you about '+f(one)+(go?', and you’d have '+f(left)+' left over.':free?'. Try one night, somewhere closer, or a shared room.':'.')})];
+ if(go&&free>go)out.push(el('p',{textContent:'You have '+many(free,'free weekend')+', so stay in town for the other '+(free-go)+'. You came to live there, after all.'}));if(can>free&&free)out.push(el('p',{textContent:'You’ll run out of weekends before money. Add a night, or eat better.'}));
+ if(who===1&&v('room')){const two=v('ride')+n*v('room')/2+(n+1)*v('day');out.push(el('p',{textContent:'Share the room with one person and it’s about '+f(two)+' each'+(Math.min(free,Math.floor(v('pot')/two+1e-9))>go?', which makes it '+many(Math.min(free,Math.floor(v('pot')/two+1e-9)),'trip')+'.':'.')}))}
+ $('out').replaceChildren(...out)};
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
 LATER = [
  dict(day='2027-01-03', group='Company for one kind of trip',
   next=['travel-buddy-for-morocco', 'festival-buddy', 'road-trip-buddy', 'find-a-travel-buddy'],
@@ -552,4 +572,33 @@ LATER = [
   ('How long does it take to hike 5 miles?', 'On fairly flat ground, about two to two and a half hours for most people, with short breaks. Each 1,000 feet of climbing adds around half an hour.'),
   ('What is a turn-around time in hiking?', 'The time you’ll head back even if you haven’t reached the top. Take the time it gets dark, leave an hour spare, and subtract how long the way back takes.')],
  ('Got the route, but nobody to walk it with?', 'Find a hiking buddy free'))),
+
+ dict(day='2027-01-14', group='Trips for your kind of group',
+  next=['travel-buddy-for-europe', 'find-a-date-that-works-for-everyone', 'hostel-etiquette', 'solo-spring-break'],
+  mention={
+   'travel-buddy-for-europe': 'Studying there this semester? See <a href="../study-abroad-weekend-trips/">weekend trips while you study abroad</a>.',
+   'solo-spring-break': 'Already abroad for the semester? Work out <a href="../study-abroad-weekend-trips/">how many weekend trips you can afford</a>.',
+   'hostel-etiquette': 'Away for the semester? Here’s how to plan <a href="../study-abroad-weekend-trips/">weekend trips while you study abroad</a>.'},
+  guide=('study-abroad-weekend-trips', 'Study Abroad Weekend Trips: Plan, Budget and Find Company', 'Weekend trips while you study abroad',
+ 'How many you can afford, who to go with, and the classes you’ll still make.',
+ 'Plan weekend trips while you study abroad: work out how many you can afford this semester, find people to go with, and check visas, passports and class dates.',
+ 'canal', '''
+<p class="lead">In week one everybody’s going everywhere. By week six half the group is broke and the other half is asleep. Work out your number now, and spend it on the trips you’ll remember.</p>''' + TERM + '''
+<p>The amounts are examples in any currency. Put in your own.</p>
+<h2>Choose the weekends first</h2>
+<ol><li><strong>Get the exam and deadline dates</strong> and cross those weekends out.</li><li><strong>Keep the first two weekends at home.</strong> That’s when people make friends.</li><li><strong>Save the far places for long weekends,</strong> and the near ones for normal ones.</li><li><strong>Book the last bus back with a spare one after it,</strong> especially if there’s class on Monday.</li></ol>
+<h2>Find two or three people, not twelve</h2>
+<p>A trip with twelve people is a trip to one restaurant that can seat twelve. Three or four can share a room, agree on dinner and still get on a train together.</p>
+<ul><li><strong>Ask the quiet ones in your program.</strong> They want to go too, and nobody’s asked them.</li><li><strong>Ask local students.</strong> They know the town where their own family goes on holiday.</li><li><strong>Offer one date and one place.</strong> “Ghent on the 14th, back Sunday, about 150 each. In?” gets an answer. If you need choices, use the <a href="../find-a-date-that-works-for-everyone/">date finder</a>.</li><li><strong>Nobody free?</strong> Go for one night by yourself. <a href="../first-solo-trip/">Here’s how to start</a>.</li></ul>
+<h2>Check before you cross a border</h2>
+<ul><li><strong>Your visa or residence permit.</strong> Ask your program office whether you can leave and come back in, and whether it covers other countries. If your permit hasn’t arrived yet, ask before you book anything.</li><li><strong>Your passport.</strong> Take the real one, even inside Europe. You’ll need it at hotels and airports.</li><li><strong>Your insurance.</strong> Ask if it works outside the country you’re studying in, and if it covers things like skiing.</li><li><strong>Your program’s rules.</strong> Some want you to tell them when you’re away overnight.</li></ul>
+<p>Our <a href="../travel-buddy-for-europe/">Europe guide</a> has easy train routes and the 90-day rule.</p>
+<h2>Make it cost less</h2>
+<ul><li>Travel on Saturday morning, not Friday night, when everyone else is going.</li><li>Look up what your student card gets you. In a lot of cities, museums are cheaper or free for students.</li><li>Compare the whole price. A cheap flight with a bag fee and a bus from a far airport may lose to the train.</li><li>One person pays and everybody settles on Sunday night, with the <a href="../split-trip-costs/">cost splitter</a>. Not in June.</li></ul>
+<h2>Stay a person people want to travel with</h2>
+<p>Agree on money and bedtime before you go, and don’t leave anyone to walk home alone. If you’re meeting someone from outside your program, read the <a href="../travel-buddy-safety/">safety checklist</a>, and tell a friend where you’ll be.</p>''',
+ [('How many trips should I take while studying abroad?', 'Enough to use the money you set aside, and no more than about every other weekend. That leaves time for classes and for getting to know the place you came to live in.'),
+  ('Can I travel to other countries on a student visa?', 'Often, but it depends on your visa and passport. Ask your program office before you book, above all if you’re still waiting for a residence permit.'),
+  ('How do I find people to travel with while studying abroad?', 'Suggest one place and one date to two or three people from your program. Local students, clubs and a travel buddy app for people 18 and over are the next places to ask.')],
+ ('One place, one weekend, two spare beds.', 'Post your weekend free'))),
 ]
