@@ -66,11 +66,22 @@ def checks(title, items):
     return f'<h3>{title}</h3><ul class="checks">' + ''.join(f'<li><label><input type="checkbox"> {i}</label></li>' for i in items) + '</ul>'
 
 
+SHARED = ['First aid kit', 'Plug adapter with several sockets', 'Laundry soap or sheets', 'Portable speaker, if everyone wants one', 'Playing cards', 'Sunscreen, large', 'Corkscrew and a sharp folding knife (checked bag only)', 'Phone mount and charger for the rental car']
 PACKING = '<form class="tool" id="tool" aria-label="Group trip packing list" data-keep onsubmit="return false">' + \
-    checks('One for the whole group', ['First aid kit', 'Plug adapter with several sockets', 'Laundry soap or sheets', 'Portable speaker, if everyone wants one', 'Playing cards', 'Sunscreen, large', 'Corkscrew and a sharp folding knife (checked bag only)', 'Phone mount and charger for the rental car']) + \
+    '<h3>One for the whole group</h3><p>Write who’s bringing each one.</p><div id="shared">' + ''.join(f'<div class="bring"><label for="b{i}">{t}</label><input id="b{i}" maxlength="24" autocomplete="off" placeholder="Name"></div>' for i, t in enumerate(SHARED)) + '</div><p class="acts"><button type="button" class="btn dark" id="copy">Copy who’s bringing what</button></p><p id="said" role="status"></p>' + \
     checks('One each', ['Passport or ID, and a copy kept somewhere else', 'Bank card and a second one kept apart', 'Insurance details', 'Your own medicine, in its original packaging', 'Phone, cable and power bank', 'Refillable water bottle', 'Shoes you have already walked in', 'Rain jacket', 'Earplugs and an eye mask', 'Small day bag', 'Swimwear', 'A warm layer, even for hot places']) + \
     checks('On your phone before you leave', ['Everyone’s number and an emergency contact for each person', 'Offline map of the area', 'Address of the first night, in the local language', 'Tickets and bookings saved offline', 'Who is on which flight']) + \
-    '<p class="acts"><button type="button" class="btn dark" onclick="window.print()">Print the list</button></p></form>'
+    '<p class="acts"><button type="button" class="btn dark" onclick="window.print()">Print the list</button></p></form>' + '''
+<script>
+{
+const $=i=>document.getElementById(i),KEY='rm-bring',rows=[...document.querySelectorAll('.bring')].map(r=>[r.querySelector('label').textContent,r.querySelector('input')]);
+try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))rows.forEach((r,i)=>r[1].value=String(v[i]||''))}catch{}
+$('shared').oninput=()=>{$('said').textContent='';try{localStorage.setItem(KEY,JSON.stringify(rows.map(r=>r[1].value)))}catch{}};
+$('copy').onclick=async()=>{const has=rows.filter(r=>r[1].value.trim()),free=rows.filter(r=>!r[1].value.trim());
+ const t=['Who’s bringing what:',...has.map(r=>'• '+r[0]+': '+r[1].value.trim()),...(free.length?['','Still needed. Reply to claim one:',...free.map(r=>'• '+r[0])]:[]),'','List from https://roamsquad.app/group-trip-packing-list/'].join('\\n');
+ try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=Object.assign(document.createElement('textarea'),{value:t,rows:8,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
+}
+</script>'''
 
 MORE = [
 ('group-trip-itinerary-template', 'Free Group Trip Itinerary Template (Google Sheets, Excel)', 'Group trip itinerary template',
@@ -112,11 +123,11 @@ MORE = [
  'What the group needs one of, what everyone needs, and what to save offline.',
  'A printable group trip packing list, split into what the whole group shares, what each person brings, and what to save on your phone before you go.',
  'lake', '''
-<p class="lead">Six people don’t need six first aid kits. Most of the weight in a group’s bags is the same thing packed over and over. Tick things off here, or print it.</p>''' + PACKING + '''
+<p class="lead">Six people don’t need six first aid kits. Most of the weight in a group’s bags is the same thing packed over and over. Put names beside the shared things, send it to the chat, then tick off your own.</p>''' + PACKING + '''
 <h2>Put a name beside each shared thing</h2>
-<p>Paste the shared list into your group chat and have people claim items. Anything unclaimed two days before you leave gets bought or skipped.</p>
+<p>The button above copies the shared list with names, and asks for volunteers for the rest. Anything unclaimed two days before you leave gets bought or skipped.</p>
 <h2>Pack for the car, not for the house</h2>
-<p>If you’re sharing a car, bags are usually the limit and not seats. Five people with five big suitcases don’t fit in a five-seat car. Agree on one soft bag and one day bag each, and check the boot size when you book.</p>
+<p>If you’re sharing a car, bags are usually the limit and not seats. Five people with five big suitcases don’t fit in a five-seat car. Agree on one soft bag and one day bag each, and check the trunk size when you book.</p>
 <h2>Plan to do laundry</h2>
 <p>For anything over a week, pack for five or six days and wash once. Book one place with a washing machine around the middle of the trip.</p>
 <h2>Check the rules for your destination</h2>
@@ -134,6 +145,9 @@ MORE = [
 <p>When people ask for a group “in their 30s and 40s” they rarely mean the birthday. They mean: a proper bed, dinner you can hear each other at, and no pub crawl. Search for those things directly, because a group’s style tells you more than its average age.</p>
 <h2>Three ways to go</h2>
 <ul><li><strong>Small-group tours.</strong> Many companies run departures for an age range. Ask what ages are booked on your date, whether the single supplement is optional, and how many people it takes to run.</li><li><strong>Trips built around one thing.</strong> A walking route, a dive course, a cooking week. You arrive with something to talk about, and ages mix easily.</li><li><strong>Traveler-led trips.</strong> Three to six people who like the same plan and share the cost. You get your own room and your own say.</li></ul>
+<h2>Companies that do this</h2>
+<ul><li><strong><a href="https://www.flashpack.com/" rel="noopener">Flash Pack</a>:</strong> built for solo travelers in their 30s and 40s.</li><li><strong><a href="https://www.weroad.com/" rel="noopener">WeRoad</a>:</strong> says 95% of its travelers come alone, with an average age of 27 to 41. Trips are grouped as 18 to 25, 25 to 35 or mixed ages, so check which one you’re booking.</li><li><strong><a href="https://www.backroads.com/" rel="noopener">Backroads</a>:</strong> walking and cycling trips, for people who like a full day outside. Ask about its 30s and 40s departures.</li><li><strong>Probably not <a href="https://www.contiki.com/" rel="noopener">Contiki</a>.</strong> It’s fun, and it’s for 18 to 35.</li></ul>
+<p>Details are from the companies’ own sites and travel press, December 2026. We don’t earn anything from these links, and we haven’t traveled with these companies.</p>
 <h2>Say these things before you book</h2>
 <ul><li>Your real budget, including that you want your own room.</li><li>How many days of leave you have. Ten days with travel is eight.</li><li>Whether you need to be reachable for work or family.</li><li>What time you’d like to be asleep.</li></ul>
 <h2>Start with a long weekend</h2>
@@ -151,6 +165,9 @@ MORE = [
 <p class="lead">Wanting company and wanting to feel safe are the same search for a lot of women. A group can give you both, as long as you check who’s in it and keep your own way out.</p>
 <h2>What kinds of group there are</h2>
 <ul><li><strong>Women-only tours.</strong> Run by companies, with a guide and fixed dates. You pay for the planning and for someone being responsible.</li><li><strong>Women’s travel communities.</strong> Useful for honest advice about a place and for meeting up once you’re there. Good ones check who joins.</li><li><strong>Small groups you put together.</strong> Two or three women with the same dates. The cheapest and most flexible, and you do the checking yourself.</li></ul>
+<h2>Companies with women-only trips</h2>
+<ul><li><strong><a href="https://wildwomenexpeditions.com/" rel="noopener">Wild Women Expeditions</a>:</strong> small-group outdoor trips, such as hiking, paddling and safaris. It says it has run them for over 35 years.</li><li><strong><a href="https://www.solosholidays.com/us/holiday-types/women-only-tours/" rel="noopener">Solos</a>:</strong> for travelers 50 and over who all come alone. It says you always get your own room, with no single supplement.</li><li><strong><a href="https://www.adventurewomen.com/" rel="noopener">AdventureWomen</a>:</strong> women-only trips since 1982, from Africa to the polar regions.</li><li><strong><a href="https://www.intrepidtravel.com/" rel="noopener">Intrepid</a>:</strong> look for its Women’s Expeditions, a women-only strand of a much bigger company.</li></ul>
+<p>Details are from the companies’ own sites and travel press, December 2026. We don’t earn anything from these links, and we haven’t traveled with these companies.</p>
 <h2>What to ask a tour company</h2>
 <ul><li>Is the guide a woman, and will she be there the whole time?</li><li>Who would I share a room with, and can I pay for my own?</li><li>What happens if I feel unsafe or want to leave?</li><li>Can I talk to someone who’s been on this trip?</li></ul>
 <h2>What to ask another traveler</h2>

@@ -99,6 +99,6 @@ document.querySelectorAll('form[data-keep]').forEach((form) => {
     ticks.forEach((t) => (t.checked = false));
     save();
   };
-  form.querySelector('.acts').append(again);
+  [...form.querySelectorAll('.acts')].pop().append(again);
   form.addEventListener('change', save);
 });
