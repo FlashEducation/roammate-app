@@ -230,6 +230,28 @@ $('tool').oninput=e=>{if(e.target.id!=='unit')show()};$('tool').onsubmit=async e
 }
 </script>'''
 
+PARKS = '''
+<form class="tool" id="tool" aria-label="National park pass calculator for visitors to the US">
+ <div class="pair"><div><label for="v">Visitors from abroad, 16 or over</label><input type="number" id="v" min="0" max="15" value="4" inputmode="numeric"></div><div><label for="u">People who live in the US</label><input type="number" id="u" min="0" max="14" value="0" inputmode="numeric"></div>
+ <div><label for="b">How many of the 11 big parks</label><input type="number" id="b" min="0" max="11" value="3" inputmode="numeric"></div><div><label for="o">Other parks with a fee</label><input type="number" id="o" min="0" max="60" value="1" inputmode="numeric"></div>
+ <div><label for="f">Usual fee per car, $</label><input type="number" id="f" min="0" step="any" value="35" inputmode="decimal"></div></div>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="submit" class="btn dark">Copy for the group chat</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),num=(i,m)=>Math.min(m,Math.max(0,Math.floor(+$(i).value||0))),usd=x=>'$'+(Math.round(x*100)/100).toLocaleString('en-US',{minimumFractionDigits:Math.round(x*100)%100?2:0,maximumFractionDigits:2});
+let lines=[];
+const show=()=>{const v=num('v',15),u=num('u',14),b=num('b',11),o=num('o',60),f=Math.max(0,+$('f').value||0),n=v+u,gate=b*(f+100*v)+o*f;$('said').textContent='';
+ if(!n||!(b+o))lines=[!n?'Put in how many of you are going.':'Put in at least one park.'];
+ else if(n>15)lines=['That’s more than one car. The pass covers up to 15 people in one private vehicle, so work out each car separately.'];
+ else if(!v)lines=['You all live in the US, so you don’t pay the $100 fee.','Paying at each gate comes to '+usd(gate)+'. A US resident’s annual pass is $80.'];
+ else{const pass=250<gate,each=(pass?250:gate)/n;lines=[pass?'Share one $250 pass. You save '+usd(gate-250)+'.':gate===250?'It costs the same either way.':'Pay at the gate this time. It’s '+usd(250-gate)+' cheaper than the pass.',(n>1?usd(each)+' each':usd(each)+' for you')+(pass?', instead of '+usd(gate/n)+'.':'.'),'Without a pass: '+usd(gate)+' in total. With one: $250.'];if(!pass&&b){const more=Math.floor((250-gate)/(f+100*v))+1;lines.push('With '+(more===1?'one more big park':more+' more big parks')+', the pass would be cheaper.')}}
+ $('out').replaceChildren(el('strong',{textContent:lines[0]}),...lines.slice(1).map(t=>el('p',{textContent:t})))};
+$('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();const t='US national parks, '+(num('v',15)+num('u',14))+' of us:\\n'+lines.map(x=>'• '+x).join('\\n');try{await navigator.clipboard.writeText(t);$('said').textContent='Copied.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};show();
+}
+</script>'''
+
 TERM = '''
 <form class="tool" id="tool" aria-label="How many weekend trips can I afford this semester">
  <div class="pair"><div><label for="pot">Trip money, whole semester</label><input type="number" id="pot" min="0" step="any" value="1500" inputmode="decimal"></div><div><label for="free">Free weekends</label><input type="number" id="free" min="0" max="30" value="9" inputmode="numeric"></div>
@@ -281,7 +303,7 @@ LATER = [
   ('Can I go to see the eclipse alone?', 'Yes. You’ll be among crowds of people who came for the same thing. A buddy mainly helps with the price of a room and a car.')],
  ('August 2, 2027. Someone else needs half a room.', 'Find an eclipse buddy free'))),
 
- dict(day='2027-01-02', group='Company for one kind of trip',
+ dict(day='2027-01-05', group='Company for one kind of trip',
   next=['find-a-hiking-buddy', 'find-a-backpacking-buddy', 'travel-with-strangers', 'solo-travel-packing-list'],
   mention={
    'find-a-hiking-buddy': 'Walking to Santiago in 2027? See <a href="../find-a-camino-buddy/">how to find a Camino buddy</a>.',
@@ -342,7 +364,7 @@ LATER = [
   ('How far ahead should I book the Inca Trail?', 'Several months for the dry season, from May to September. Permits for 2027 went on sale in December 2026, and the trail closes in February.')],
  ('Same week, same operator, same mountain.', 'Find a buddy for Peru'))),
 
- dict(day='2027-01-05', group='Free tools for planning together',
+ dict(day='2027-01-17', group='Free tools for planning together',
   next=['group-trip-packing-list', 'split-trip-costs', 'group-trip-itinerary-template', 'vacation-with-another-family'],
   mention={
    'group-trip-packing-list': 'Cooking at the house? The <a href="../group-trip-meal-planner/">group trip meal planner</a> shares out the dinners and the washing up.',
@@ -659,4 +681,32 @@ LATER = [
   ('Can I go to the Rugby World Cup on my own?', 'Yes. Crowds are friendly, and supporters’ groups are easy to join. A travel buddy mostly helps with the cost of rooms, cars and long distances.'),
   ('How long should I stay for the Rugby World Cup?', 'Two weeks is enough for two or three games on one side of the country, with time to get over the flight and see something other than a stadium.')],
  ('Your mates said maybe. Someone else said yes.', 'Find a rugby buddy free'))),
+
+ dict(day='2027-01-02', group='Free tools for planning together',
+  next=['road-trip-buddy', 'road-trip-gas-split-calculator', 'find-a-hiking-buddy', 'group-trip-budget-template'],
+  mention={
+   'road-trip-gas-split-calculator': 'Visiting US national parks from abroad? See if <a href="../share-a-us-national-park-pass/">sharing one pass</a> is cheaper.',
+   'find-a-hiking-buddy': 'Coming to the US to hike? One <a href="../share-a-us-national-park-pass/">national park pass</a> can cover everyone in the car.',
+   'group-trip-budget-template': 'US national parks on the list? Work out <a href="../share-a-us-national-park-pass/">whether to share a pass</a>.'},
+  guide=('share-a-us-national-park-pass', 'Can You Share a US National Park Pass? 2027 Visitor Fees', 'Can you share a US national park pass?',
+ 'Visitors pay $100 each at 11 parks. One $250 pass can cover the whole car.',
+ 'Visiting US national parks from abroad in 2027? See when one $250 pass covers everyone in the car, which 11 parks charge $100 each, and what you’d each pay.',
+ 'mountains', '''
+<p class="lead">Yes, if you’re in the same car. That matters now, because visitors from abroad pay an extra $100 each at eleven of the most famous parks. Four friends at the Grand Canyon could pay $435 at the gate, or $62.50 each for a pass that lasts a year.</p>''' + PARKS + '''
+<h2>The rules, in short</h2>
+<p>These come from the <a href="https://www.nps.gov/planyourvisit/passes.htm" rel="noopener">National Park Service</a>, checked on December 30, 2026.</p>
+<ul><li>People who don’t live in the US and are 16 or over pay <strong>$100 each</strong>, on top of the normal entrance fee, at 11 parks.</li><li>The <strong>Non-Resident Annual Pass costs $250</strong>. It covers the entrance fee and the $100 fee for the pass holder and the passengers in one private vehicle, up to 15 people.</li><li>Where a park charges per person and not per car, it covers the holder and three more people aged 16 or over.</li><li>Children of 15 and under don’t pay.</li></ul>
+<h2>The 11 parks</h2>
+<p>Acadia, Bryce Canyon, Everglades, Glacier, Grand Canyon, Grand Teton, Rocky Mountain, Sequoia and Kings Canyon, Yellowstone, Yosemite, and Zion. At other parks you pay only the normal fee, if there is one.</p>
+<h2>What catches people out</h2>
+<ul><li><strong>Tours are different.</strong> The Park Service says <a href="https://www.nps.gov/aboutus/commercial-tours-and-nonresident-fees.htm" rel="noopener">the pass can’t be used</a> to avoid the $100 on a commercial tour by road. Ask what’s included before you book one.</li><li><strong>It’s one car.</strong> Two cars need two passes.</li><li><strong>The holder has to be there.</strong> You can’t lend it to a friend for the day, so give it to the person who’s staying for the whole trip.</li><li><strong>It isn’t a reservation.</strong> Some parks also make you book a time to drive in during busy months. Check each park’s own page.</li><li><strong>Free days aren’t free for you.</strong> They’re only for US citizens and permanent residents.</li></ul>
+<h2>If one of you lives in the US</h2>
+<p>A resident’s annual pass is $80. The rules don’t spell out what happens when a resident with that pass drives visitors in, so ask the park before you count on it. The numbers above assume you’d buy the $250 one.</p>
+<h2>How to split it with people you’ve just met</h2>
+<p>Buy it together on the first day, and write down who paid with the <a href="../split-trip-costs/">cost splitter</a>. Whoever’s name is on it keeps it, so it’s fair if they put in a little more, especially if they’ll use it again this year.</p>
+<p>And if there are only two of you, two more people make every park cheaper, and the car and the gas too. Here’s <a href="../road-trip-buddy/">how to find a road trip buddy</a>, with what to check before you share a drive.</p>''',
+ [('Does one national park pass cover everyone in the car?', 'Yes, in one private vehicle. The $250 Non-Resident Annual Pass covers the entrance fee and the $100 visitor fee for the holder and the passengers, up to 15 people. Commercial tours are different.'),
+  ('Which US national parks charge foreign visitors $100?', 'Acadia, Bryce Canyon, Everglades, Glacier, Grand Canyon, Grand Teton, Rocky Mountain, Sequoia and Kings Canyon, Yellowstone, Yosemite, and Zion.'),
+  ('Is the $250 pass worth it for two people?', 'For one of the 11 parks, usually not: two people pay about $235 at the gate. From the second big park on, the pass is much cheaper.')],
+ ('Fill the car, and split the pass.', 'Find a road trip buddy free'))),
 ]
