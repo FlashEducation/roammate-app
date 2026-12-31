@@ -101,6 +101,9 @@ COMPANY = [
 <h2>Before you get in the water</h2>
 <ul><li>Agree on the plan, depth, time and turning point.</li><li>Go through your signals, even the obvious ones.</li><li>Check each other’s equipment the way you were trained to.</li><li>Agree what you’ll do if you’re separated.</li><li>Anyone can end the dive at any time, for any reason, with no discussion.</li></ul>
 <p>Start with an easy, shallow dive with a guide. Stay within your training, follow your center’s advice, and see a doctor about anything medical. This page isn’t dive training.</p>
+<h2>Plan the last day before you book flights</h2>
+<p>You can’t dive in the morning and fly home at lunch. <a href="https://dan.org/health-medicine/health-resource/health-safety-guidelines/guidelines-for-flying-after-diving/" rel="noopener">Divers Alert Network’s guidelines</a> suggest waiting at least 12 hours after a single no-stop dive, and at least 18 hours after several dives or several days of diving. Dives with decompression stops need longer. Waiting a full 24 hours is an easy rule for a group to agree on, and no wait removes the risk completely.</p>
+<ul><li>Compare flight times before you agree on the last boat. One buddy may have to stop a day earlier.</li><li>Keep the final day for the town, the beach and drying your gear.</li><li>Ask your center about driving over high mountains too, since going up by road can matter as well.</li></ul>
 <h2>Sharing the trip as well</h2>
 <p>Dive trips are easy to split: rooms, car, boat days. Meet above water first, and take the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a> for the hours when you’re dry.</p>''',
  [('Can I go on a dive trip alone?', 'Yes. Dive centers and liveaboards pair solo divers all the time. Contact them first with your certification, number of dives and most recent dive, so they can match you well.'),

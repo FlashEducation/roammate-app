@@ -278,7 +278,7 @@ CREW = [
 <h2>Plan a day apart</h2>
 <p>Put it in the plan from the start, around the middle. Your own children need you to themselves, and you need a day of not being polite.</p>
 <h2>If your child is going without you</h2>
-<p>Give the other parents a signed letter of permission, a copy of the insurance and any medical details, and your numbers. For travel abroad, border officers may ask for the letter, so check what the destination and your own government advise.</p>''',
+<p>Give the other parents a signed letter of permission, a copy of the insurance and any medical details, and your numbers. For travel abroad, border officers may ask for the letter. The US government suggests <a href="https://www.usa.gov/travel-documents-children" rel="noopener">a letter in English, and notarized</a>, saying that you know your child is traveling with that adult and that you give permission. Some countries have stricter rules, so ask the embassy of the place you’re visiting, and the airline, a few weeks ahead.</p>''',
  [('How do you split costs when two families vacation together?', 'Families of a similar size usually halve the house and shared groceries, and pay their own way at restaurants. If sizes differ, split by bedroom or count each child as half a person.'),
   ('How do you vacation with another family without falling out?', 'Agree on budget, bedtimes and house rules before you book, get a bathroom for each family, and plan at least one day apart.')],
  ('A trip without the children for once? Find people to go with.', 'Find travelers free')),
