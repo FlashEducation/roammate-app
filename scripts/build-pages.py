@@ -9,6 +9,7 @@ from crew_guides import CREW
 from fun_guides import FUN
 from more_guides import MORE
 from planning_guides import PLANNING
+from post import ALSO, STARTERS, post
 from play_guides import PLAY
 from shareable_guides import SHAREABLE
 
@@ -98,25 +99,7 @@ PAGES = [
 <ul><li><strong>Where and when.</strong> A region and a two-week window are enough.</li><li><strong>Your daily budget,</strong> including where you’d sleep.</li><li><strong>Your pace.</strong> Up at six for the trail, or a slow breakfast and one museum?</li><li><strong>What you won’t compromise on,</strong> such as your own room or no overnight buses.</li></ul>
 <h2>Write your post</h2>
 <p>Fill this in and copy the result. It says the things people need to know before they can say yes.</p>
-<form class="tool" id="tool" aria-label="Travel buddy post writer">
- <div class="pair"><div><label for="where">Where</label><input id="where" value="northern Spain" maxlength="60" autocomplete="off"></div><div><label for="when">When</label><input id="when" value="mid-May" maxlength="40" autocomplete="off"></div>
- <div><label for="long">How long</label><input id="long" value="8 days" maxlength="30" autocomplete="off"></div><div><label for="need">Looking for</label><select id="need"><option>one person</option><option selected>one or two people</option><option>a small group</option></select></div>
- <div><label for="money">Budget</label><select id="money"><option value="Keeping it cheap">Cheap</option><option value="Mid-range budget" selected>Mid-range</option><option value="Happy to spend on comfort">Comfortable</option></select></div><div><label for="sleep">Sleeping</label><select id="sleep"><option>own rooms</option><option>hostel dorms</option><option>separate beds in a shared room</option><option>camping</option></select></div></div>
- <p style="margin-top:14px"><label for="like">What you’ll do</label><input id="like" value="trains, small towns, a few day hikes" maxlength="100" autocomplete="off"></p>
- <p><label for="not">What you won’t</label><input id="not" value="nightclubs or 5 a.m. starts" maxlength="80" autocomplete="off"></p>
- <blockquote id="out" role="status"></blockquote>
- <p class="acts"><button type="button" class="btn dark" id="copy">Copy my post</button><span id="said" role="status"></span></p>
-</form>
-<script>
-{
-const $=i=>document.getElementById(i),v=i=>$(i).value.trim().replace(/[.]+$/,'');
-const text=()=>{const plan=[v('long'),v('where')&&'in '+v('where'),v('when')&&(/^\\d/.test(v('when'))?'from ':'in ')+v('when')].filter(Boolean).join(' ');
- return `Hi! I’m planning ${plan||'a trip'}${v('like')?': '+v('like'):''}. ${v('money')}, ${v('sleep')}.${v('not')?` Not planning on ${v('not')}.`:''} Looking for ${v('need')} who’d enjoy the same. Want to have a quick call and see if we’d get along?`};
-const show=()=>{$('out').textContent=text();$('said').textContent=''};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('said').textContent='Copied.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy it from the menu.'}};
-$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
-}
-</script>
+''' + post('northern Spain', 'mid-May', '8 days', 'trains, small towns, a few day hikes', 'nightclubs or 5 a.m. starts') + '''
 <h2>Where to look</h2>
 <ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> <a href="../find-a-hiking-buddy/">Hiking</a>, <a href="../find-a-dive-buddy/">diving</a>, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived. It’s especially easy in <a href="../travel-buddy-for-bali/">Bali</a> and <a href="../travel-buddy-for-costa-rica/">Costa Rica</a>.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> We’ve <a href="../travel-buddy-apps/">compared eleven of them</a>. On <a href="../">RoamMate</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
 <h2>Seven questions to ask before you book</h2>
@@ -243,6 +226,11 @@ GROUPS = [
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 # Tools other websites may show on their own pages, and how tall each needs to be.
 EMBED = {'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 860, 'group-trip-budget-template': 980, 'road-trip-gas-split-calculator': 960, 'room-split-calculator': 1090, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900}
+for n, p in enumerate(PAGES):
+    if p[0] in STARTERS:
+        first, second, rest = p[6].split('<h2>', 2)
+        section = 'Write your post</h2>\n<p>Change anything, then copy it to wherever you’re asking: a group chat, a forum or <a href="../">RoamMate</a>.' + ALSO.get(p[0], '') + '</p>' + post(*STARTERS[p[0]]) + '\n'
+        PAGES[n] = p[:6] + ('<h2>'.join([first, second, section, rest]),) + p[7:]
 BY_SLUG = {p[0]: p for p in PAGES}
 
 # When each guide was first published and last really changed, kept in dates.json.
