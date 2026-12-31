@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/Button';
 import { colors } from '@/constants/theme';
 import { MAX_AGE, MIN_AGE } from '@/constants/travel';
 import { useAuth } from '@/context/AuthContext';
-import { countSiteSignup } from '@/lib/siteCount';
+import { countSiteSignup, landingDestinations } from '@/lib/siteCount';
 import { StepBasics } from '@/screens/onboarding/steps/StepBasics';
 import { StepPreferences } from '@/screens/onboarding/steps/StepPreferences';
 import { StepProfileType } from '@/screens/onboarding/steps/StepProfileType';
@@ -44,7 +44,7 @@ function emptyDraft(fullName: string | null, avatarUrl: string | null): Onboardi
     tripEndDate: '',
     travelStyles: [],
     budgetRange: null,
-    destinations: [],
+    destinations: landingDestinations(),
   };
 }
 
