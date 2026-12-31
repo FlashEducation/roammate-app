@@ -2,6 +2,8 @@
 """Writes the website's guide pages and sitemap into docs/. Run after editing a guide."""
 import html, json, pathlib, re
 
+from more_guides import MORE
+
 DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
 SITE = 'https://roamsquad.app/'
 DATE = '2026-12-30'
@@ -149,6 +151,30 @@ ACTIONS = {
     'travel-buddy-safety': ('On RoamMate, nobody can message you until you’ve both said yes.', 'Create a free profile'),
 }
 
+PAGES += [g[:8] for g in MORE]
+ACTIONS.update({g[0]: g[8] for g in MORE})
+
+# How the list of all guides is grouped, and which guides point to one another.
+GROUPS = [
+    ('Find people to travel with', ['find-a-travel-buddy', 'group-trips-for-solo-travelers', 'travel-with-strangers', 'make-friends-while-traveling', 'group-trips-in-your-30s-and-40s', 'solo-travel-groups-for-women', 'travel-buddy-safety']),
+    ('Free tools for planning together', ['group-trip-itinerary-template', 'group-trip-budget-template', 'split-trip-costs', 'group-trip-packing-list', 'organize-a-group-trip']),
+    ('Where to go', ['travel-buddy-for-japan', 'travel-buddy-for-thailand', 'travel-buddy-for-portugal']),
+]
+FEATURED = ['find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template', 'split-trip-costs']
+BY_SLUG = {p[0]: p for p in PAGES}
+assert sorted(BY_SLUG) == sorted(x for _, g in GROUPS for x in g), 'every guide belongs to one group'
+
+def card(slug, up):
+    p = BY_SLUG[slug]
+    return f'<a class="g" href="{up}{slug}/"><img src="{up}img/{p[5]}.jpg" alt="" loading="lazy" width="400" height="260"><b>{p[2]}</b><span>{p[3]}</span></a>'
+
+def related(slug):
+    group = next(g for _, g in GROUPS if slug in g)
+    i = group.index(slug)
+    near = group[i + 1:] + group[:i]
+    rest = [x for x in FEATURED if x not in group]
+    return ((near[:3] if rest else near[:4]) + rest)[:4]
+
 def button(text):
     return f'<a class="btn" data-go data-soon href="../app/">{text}</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a>'
 
@@ -166,7 +192,7 @@ def page(p):
     prompt = f'<aside class="ask"><p><strong>{ask}</strong></p>{button(go)}</aside>'
     cut = body.index('<h2>', body.index('<h2>', body.index('</form>') if '</form>' in body else 0) + 4)
     body = body[:cut] + prompt + body[cut:]
-    others = ''.join(f'<a class="g" href="../{o[0]}/"><img src="../img/{o[5]}.jpg" alt="" loading="lazy" width="400" height="260"><b>{o[2]}</b><span>{o[3]}</span></a>' for o in PAGES if o[0] != slug)
+    others = ''.join(card(o, '../') for o in related(slug))
     qs = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -194,7 +220,7 @@ def page(p):
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header><nav aria-label="Main"><a class="logo" href="../">{MARK}RoamMate</a><a class="wide" href="../#guides">Travel guides</a><a class="btn" data-go data-soon href="../app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a></nav></header>
+<header><nav aria-label="Main"><a class="logo" href="../">{MARK}RoamMate</a><a class="wide" href="../guides/">Travel guides</a><a class="btn" data-go data-soon href="../app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a></nav></header>
 <main>
 <div class="top" style="background-image:linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82)),url(../img/{photo}.jpg)"><h1>{h1}</h1></div>
 <article>{body}
@@ -202,7 +228,7 @@ def page(p):
 <div class="share" data-share><span>Share this</span><button type="button" data-native hidden>Share</button><a data-to="https://wa.me/?text=%t%20%u">WhatsApp</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=%u">Facebook</a><a data-to="https://x.com/intent/tweet?text=%t&amp;url=%u">X</a><a data-to="mailto:?subject=%t&amp;body=%u">Email</a><button type="button" data-copy>Copy link</button><span role="status"></span></div></article>
 <section class="cta"><div><h2>Find your people, then go</h2><p>RoamMate is a free app for meeting travel buddies and joining group trips. For travelers 18 and over.</p>
 <p class="acts">{button(go)}<span data-soon>Works in your browser. iPhone app coming soon.</span><a class="btn line" data-go data-live hidden href="../app/">Use it in your browser</a></p></div></section>
-<section class="more"><h2>More travel guides</h2><div class="gs">{others}</div></section>
+<section class="more"><h2>More travel guides</h2><div class="gs">{others}</div><p class="all"><a href="../guides/">See all travel guides</a></p></section>
 </main>
 <div class="stick">{button(go)}</div>
 <footer><span>© 2026 Flash Education LLC</span><a href="../">Home</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
@@ -216,13 +242,30 @@ for p in PAGES:
     d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(page(p))
 
-cards = ''.join(f'<a class="g" href="{p[0]}/"><img src="img/{p[5]}.jpg" alt="" loading="lazy" width="400" height="260"><b>{p[2]}</b><span>{p[3]}</span></a>' for p in PAGES)
+# The page listing every guide, made from a guide page's own frame.
+def hub():
+    title, desc = 'Travel Guides for Solo Travelers and Groups', 'Free guides and planning tools for solo travelers and group trips: find a travel buddy, build an itinerary, set a budget, split costs and travel safely.'
+    e = html.escape
+    lists = ''.join(f'<section class="more"><h2>{h}</h2><div class="gs">{"".join(card(x, "../") for x in g)}</div></section>' for h, g in GROUPS)
+    s = page(PAGES[0])
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': SITE + 'guides/', 'hasPart': [{'@type': 'Article', 'headline': p[2], 'url': f'{SITE}{p[0]}/'} for p in PAGES]}, ensure_ascii=False)
+    s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: f'<script type="application/ld+json">{ld}</script>', s, flags=re.S)
+    s = s.replace(f'<title>{e(PAGES[0][1])}', f'<title>{e(title)}').replace(e(PAGES[0][1]), e(title)).replace(e(PAGES[0][4]), e(desc))
+    s = s.replace(f'{SITE}{PAGES[0][0]}/', SITE + 'guides/').replace(f'img/share/{PAGES[0][0]}.jpg', 'img/share/home.jpg').replace('content="article"', 'content="website"')
+    s = re.sub(r'<h1>.*?</h1>', f'<h1>{title}</h1>', s)
+    a, b, c = s.index('<article>'), s.index('<section class="cta">'), s.index('<section class="more">')
+    return s[:a] + lists + s[b:c] + s[s.index('</main>'):]
+
+(DOCS / 'guides').mkdir(exist_ok=True)
+(DOCS / 'guides' / 'index.html').write_text(hub())
+
+cards = ''.join(card(x, '') for x in FEATURED)
 home = DOCS / 'index.html'
 s = home.read_text()
 s, n = re.subn(r'(<!--guides-->).*?(<!--/guides-->)', lambda m: m[1] + cards + m[2], s, flags=re.S)
 assert n == 1, 'home page has no guides marker'
 home.write_text(s)
 
-urls = [('', DATE)] + [(p[0] + '/', DATE) for p in PAGES] + [('privacy.html', DATE), ('terms.html', '2026-12-13')]
+urls = [('', DATE), ('guides/', DATE)] + [(p[0] + '/', DATE) for p in PAGES] + [('privacy.html', DATE), ('terms.html', '2026-12-13')]
 (DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
 print(len(PAGES), 'guides written')

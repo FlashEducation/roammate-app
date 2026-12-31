@@ -1,0 +1,259 @@
+"""More guide pages for build-pages.py: planning tools, kinds of traveler, and destinations.
+
+Each entry: slug, browser title, heading, card text, description, photo, body, questions.
+"""
+
+ITINERARY = '''
+<form class="tool" id="tool" aria-label="Group trip itinerary builder">
+ <div class="pair"><div><label for="start">First day</label><input type="date" id="start"></div><div><label for="days">How many days</label><input type="number" id="days" min="1" max="30" value="5" inputmode="numeric"></div></div>
+ <div id="rows"></div>
+ <p class="acts"><button type="button" class="btn dark" id="csv">Download for Google Sheets or Excel</button><button type="button" class="btn plain" id="print">Print</button></p>
+ <p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);
+const cols=[['place','Where'],['plan','The one thing we’re doing'],['stay','Where we sleep'],['who','Who’s booking it']];
+const data=[{place:'Lisbon',plan:'Arrive, easy dinner near the hotel',stay:'',who:''}];
+const d=new Date();d.setDate(d.getDate()+60);$('start').value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const count=()=>Math.min(30,Math.max(1,Math.floor(+$('days').value)||1));
+const name=i=>{const [y,m,x]=$('start').value.split('-').map(Number);return y?new Date(y,m-1,x+i).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'Day '+(i+1)};
+function rows(){$('rows').replaceChildren(...Array.from({length:count()},(_,i)=>{data[i]=data[i]||{place:'',plan:'',stay:'',who:''};
+ const r=el('fieldset',{className:'day'});r.append(el('legend',{textContent:name(i)}));
+ cols.forEach(([k,t])=>{const n=el('input',{value:data[i][k],placeholder:t,ariaLabel:t+', '+name(i)});n.oninput=()=>data[i][k]=n.value;r.append(n)});return r}))}
+const cell=s=>{s=String(s);if(/^[=+\\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+$('csv').onclick=()=>{const lines=[['Day',...cols.map(c=>c[1])],...Array.from({length:count()},(_,i)=>[name(i),...cols.map(([k])=>data[i][k])])].map(r=>r.map(cell).join(','));
+ const a=el('a',{href:URL.createObjectURL(new Blob(['\\ufeff'+lines.join('\\r\\n')],{type:'text/csv'})),download:'group-trip-itinerary.csv'});document.body.append(a);a.click();a.remove();$('said').textContent='Downloaded. In Google Sheets, choose File, then Import.'};
+$('print').onclick=()=>window.print();$('start').onchange=$('days').oninput=rows;$('tool').onsubmit=e=>e.preventDefault();rows();
+}
+</script>'''
+
+BUDGET = '''
+<form class="tool" id="tool" aria-label="Group trip budget calculator">
+ <div class="pair"><div><label for="people">People</label><input type="number" id="people" min="1" max="50" value="4" inputmode="numeric"></div><div><label for="nights">Nights</label><input type="number" id="nights" min="1" max="90" value="6" inputmode="numeric"></div></div>
+ <h3>Shared by the group</h3><div class="pair" id="shared"></div>
+ <h3>Each person pays</h3><div class="pair" id="own"></div>
+ <div id="out" role="status"></div>
+ <p class="acts"><button type="button" class="btn dark" id="csv">Download for Google Sheets or Excel</button></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);
+const shared=[['Places to stay, per night',180,'n'],['Car or van, whole trip',320,''],['Fuel, tolls and parking',90,''],['Groceries and shared extras',120,'']];
+const own=[['Flights or trains',250,''],['Food and drinks, per day',45,'d'],['Tickets and activities',110,''],['Insurance',35,'']];
+const val=i=>Math.max(0,+$(i).value||0),whole=(i,m)=>Math.min(m,Math.max(1,Math.floor(+$(i).value)||1));
+const put=(box,list,p)=>list.forEach(([t,v],i)=>{const d=el('div');d.append(el('label',{htmlFor:p+i,textContent:t}),el('input',{id:p+i,type:'number',min:0,step:'any',value:v,inputMode:'decimal'}));$(box).append(d)});
+put('shared',shared,'s');put('own',own,'o');
+function sum(){const p=whole('people',50),n=whole('nights',90),times=k=>k==='n'?n:k==='d'?n+1:1;
+ const lines=[...shared.map(([t,,k],i)=>[t,val('s'+i)*times(k),val('s'+i)*times(k)/p]),...own.map(([t,,k],i)=>[t,val('o'+i)*times(k)*p,val('o'+i)*times(k)])];
+ const each=lines.reduce((a,l)=>a+l[2],0),cushion=each*.1;return{p,n,lines,each,cushion}}
+const f=x=>Math.round(x).toLocaleString('en-US');
+function show(){const r=sum();$('out').replaceChildren(el('strong',{textContent:`About ${f(r.each)} each`}),el('p',{textContent:`Plan for ${f(r.each+r.cushion)} with a 10% cushion. The whole group: ${f(r.each*r.p)}.`}))}
+$('csv').onclick=()=>{const r=sum(),q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+ const t=[['Cost','Whole group','Each person'],...r.lines.map(l=>[l[0],l[1].toFixed(2),l[2].toFixed(2)]),['Total',(r.each*r.p).toFixed(2),r.each.toFixed(2)],['With a 10% cushion',((r.each+r.cushion)*r.p).toFixed(2),(r.each+r.cushion).toFixed(2)]].map(l=>l.map(q).join(','));
+ const a=el('a',{href:URL.createObjectURL(new Blob(['\\ufeff'+t.join('\\r\\n')],{type:'text/csv'})),download:'group-trip-budget.csv'});document.body.append(a);a.click();a.remove()};
+$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
+
+def checks(title, items):
+    return f'<h3>{title}</h3><ul class="checks">' + ''.join(f'<li><label><input type="checkbox"> {i}</label></li>' for i in items) + '</ul>'
+
+
+PACKING = '<form class="tool" id="tool" aria-label="Group trip packing list" onsubmit="return false">' + \
+    checks('One for the whole group', ['First aid kit', 'Plug adapter with several sockets', 'Laundry soap or sheets', 'Portable speaker, if everyone wants one', 'Playing cards', 'Sunscreen, large', 'Corkscrew and a sharp folding knife (checked bag only)', 'Phone mount and charger for the rental car']) + \
+    checks('One each', ['Passport or ID, and a copy kept somewhere else', 'Bank card and a second one kept apart', 'Insurance details', 'Your own medicine, in its original packaging', 'Phone, cable and power bank', 'Refillable water bottle', 'Shoes you have already walked in', 'Rain jacket', 'Earplugs and an eye mask', 'Small day bag', 'Swimwear', 'A warm layer, even for hot places']) + \
+    checks('On your phone before you leave', ['Everyone’s number and an emergency contact for each person', 'Offline map of the area', 'Address of the first night, in the local language', 'Tickets and bookings saved offline', 'Who is on which flight']) + \
+    '<p class="acts"><button type="button" class="btn dark" onclick="window.print()">Print the list</button></p></form>'
+
+MORE = [
+('group-trip-itinerary-template', 'Free Group Trip Itinerary Template (Google Sheets, Excel)', 'Group trip itinerary template',
+ 'Fill in your days here, then download it for Google Sheets or Excel.',
+ 'A free group trip itinerary template. Fill in your days online, then download it for Google Sheets or Excel, or print it. No sign-up needed.',
+ 'canal', '''
+<p class="lead">A group itinerary needs less than you think: where you are, one thing you’re doing, where you sleep, and whose job it is to book it. Fill it in below. It stays on your device.</p>''' + ITINERARY + '''
+<h2>Plan one thing a day</h2>
+<p>With two people you can fit in three sights before lunch. With six, someone is always in the shower. Pick one thing the group does together each day, give it a time, and leave the rest open. People fill the gaps themselves, and nobody resents the schedule.</p>
+<h2>Give every booking an owner</h2>
+<p>“We should book that” means nobody will. Put a name beside each booking and a date it has to be done by. The same person pays, and it goes straight into the <a href="../split-trip-costs/">shared costs</a>.</p>
+<h2>Leave these out of the first draft</h2>
+<ul><li><strong>Restaurants for every meal.</strong> Book one good dinner. Large tables are the thing that sells out.</li><li><strong>Back-to-back travel days.</strong> A group takes about twice as long as one person to leave a hotel.</li><li><strong>Anything only one person wants.</strong> Mark it as optional and let them go with whoever’s keen.</li></ul>
+<h2>Send it before people book flights</h2>
+<p>Share the draft while it’s still easy to change, and ask one question: “What would make you not come?” You’ll hear about the 5 a.m. bus now and not at 5 a.m.</p>''',
+ [('How do I open the template in Google Sheets?', 'Download it, open a new Google Sheet, then choose File, Import and Upload. It opens as a normal sheet you can share with your group.'),
+  ('How detailed should a group itinerary be?', 'One shared activity a day, plus transport and where you’re sleeping. More than that tends to fall apart by day two.')],
+ ('Itinerary ready, but short on people? Post the trip and choose who joins.', 'Post your trip free')),
+
+('group-trip-budget-template', 'Group Trip Budget Template and Calculator (Free)', 'Group trip budget template',
+ 'See what a trip costs each person, then download it as a spreadsheet.',
+ 'A free group trip budget template and calculator. Enter shared and personal costs, see the price per person, and download it for Google Sheets or Excel.',
+ 'mountains', '''
+<p class="lead">Money ends more group trips than bad weather does, usually because nobody said a number out loud. Change the figures below to get one. The amounts are only examples, in any currency you like.</p>''' + BUDGET + '''
+<h2>Agree on the daily number first</h2>
+<p>Ask everyone privately what they’re comfortable spending per day, not counting flights. Plan to the lowest answer. The people with more can always order dessert, but the person with less can’t undo a hotel you already booked.</p>
+<h2>Split what’s shared, and nothing else</h2>
+<ul><li><strong>Shared:</strong> rooms, the car, fuel, tolls, groceries.</li><li><strong>Personal:</strong> flights, drinks, souvenirs, the spa.</li><li><strong>Decide out loud:</strong> restaurant bills. Either split evenly every time or never. Switching halfway is where it gets awkward.</li></ul>
+<p>If the rooms aren’t equal, the prices shouldn’t be either. Let whoever wants the balcony pay for it.</p>
+<h2>Know what happens if someone drops out</h2>
+<p>Four people sharing a house is a different price from three. Before anyone pays, agree on a date after which you still owe your share of the rooms and the car, unless someone takes your place. Then book what can be canceled for free wherever you can.</p>
+<h2>Keep track while you travel</h2>
+<p>Write costs down the day they happen. Our <a href="../split-trip-costs/">trip cost splitter</a> works out who pays whom at the end.</p>''',
+ [('How much should I budget for a group trip?', 'Add your share of rooms, car and groceries to your own flights, food and tickets, then add about 10% for surprises. The calculator on this page does it for you.'),
+  ('Is it cheaper to travel in a group?', 'Often, because rooms, cars and fuel are divided. Flights, food and tickets cost the same per person however many of you go.')],
+ ('An empty seat costs everyone more. Fill it with someone who wants the same trip.', 'Post your trip free')),
+
+('group-trip-packing-list', 'Group Trip Packing List: What to Share and What to Bring', 'Group trip packing list',
+ 'What the group needs one of, what everyone needs, and what to save offline.',
+ 'A printable group trip packing list, split into what the whole group shares, what each person brings, and what to save on your phone before you go.',
+ 'lake', '''
+<p class="lead">Six people don’t need six first aid kits. Most of the weight in a group’s bags is the same thing packed over and over. Tick things off here, or print it.</p>''' + PACKING + '''
+<h2>Put a name beside each shared thing</h2>
+<p>Paste the shared list into your group chat and have people claim items. Anything unclaimed two days before you leave gets bought or skipped.</p>
+<h2>Pack for the car, not for the house</h2>
+<p>If you’re sharing a car, bags are usually the limit and not seats. Five people with five big suitcases don’t fit in a five-seat car. Agree on one soft bag and one day bag each, and check the boot size when you book.</p>
+<h2>Plan to do laundry</h2>
+<p>For anything over a week, pack for five or six days and wash once. Book one place with a washing machine around the middle of the trip.</p>
+<h2>Check the rules for your destination</h2>
+<p>Medicine that’s ordinary at home can be restricted elsewhere, and airlines differ on bag sizes and power banks. Check your airline and the destination’s official site before you pack.</p>''',
+ [('What do people forget most on group trips?', 'Usually the boring things: a plug adapter, earplugs for shared rooms, a second bank card, and saving the first address offline.'),
+  ('How do you decide who brings what?', 'List everything the group needs only one of, post it in the group chat and let people claim items by name.')],
+ ('Bags packed, seats empty? Find people going the same way.', 'Find travelers free')),
+
+('group-trips-in-your-30s-and-40s', 'Group Trips in Your 30s and 40s: How to Find Your People', 'Group trips in your 30s and 40s',
+ 'Friends busy with kids, work and mortgages? How to find a group that fits.',
+ 'Want a group trip in your 30s or 40s without the party hostel? How to choose a tour or a small group, what to ask, and how to start your own.',
+ 'santorini', '''
+<p class="lead">At 24, someone was always free. Now getting four friends into the same week takes a spreadsheet and a miracle. Going with people you haven’t met yet isn’t a backup plan. For a lot of people it’s the only way the trip happens.</p>
+<h2>Know what you’re trying to avoid</h2>
+<p>When people ask for a group “in their 30s and 40s” they rarely mean the birthday. They mean: a proper bed, dinner you can hear each other at, and no pub crawl. Search for those things directly, because a group’s style tells you more than its average age.</p>
+<h2>Three ways to go</h2>
+<ul><li><strong>Small-group tours.</strong> Many companies run departures for an age range. Ask what ages are booked on your date, whether the single supplement is optional, and how many people it takes to run.</li><li><strong>Trips built around one thing.</strong> A walking route, a dive course, a cooking week. You arrive with something to talk about, and ages mix easily.</li><li><strong>Traveler-led trips.</strong> Three to six people who like the same plan and share the cost. You get your own room and your own say.</li></ul>
+<h2>Say these things before you book</h2>
+<ul><li>Your real budget, including that you want your own room.</li><li>How many days of leave you have. Ten days with travel is eight.</li><li>Whether you need to be reachable for work or family.</li><li>What time you’d like to be asleep.</li></ul>
+<h2>Start with a long weekend</h2>
+<p>You don’t have to spend your whole year’s leave on people you’ve just met. Do three nights somewhere easy to reach. If it works, you’ve found your group for the big one.</p>
+<h2>Or be the one who sets the date</h2>
+<p>Pick the week you can get off, a place and a budget, and invite people into that. Our guide to <a href="../organize-a-group-trip/">organizing a group trip</a> goes step by step.</p>''',
+ [('Am I too old for a group trip?', 'No. Look at the style of the trip and not just the age range: the rooms, the pace and what happens in the evenings.'),
+  ('Are there group trips for people in their 30s who are single?', 'Yes. Some tour companies run departures for solo travelers in an age range, and traveler-led trips are often made up of people who came alone. Not everyone will be single, so ask if it matters to you.')],
+ ('Set your dates, your budget and your pace, and find people who want the same.', 'Find your group free')),
+
+('solo-travel-groups-for-women', 'Solo Travel Groups for Women: How to Choose One You Trust', 'Solo travel groups for women',
+ 'Tours, communities and small groups, and what to ask each before you say yes.',
+ 'How to find a solo travel group for women, what to ask a tour or an organizer, and how to keep your own exit whichever you choose.',
+ 'waterfall', '''
+<p class="lead">Wanting company and wanting to feel safe are the same search for a lot of women. A group can give you both, as long as you check who’s in it and keep your own way out.</p>
+<h2>What kinds of group there are</h2>
+<ul><li><strong>Women-only tours.</strong> Run by companies, with a guide and fixed dates. You pay for the planning and for someone being responsible.</li><li><strong>Women’s travel communities.</strong> Useful for honest advice about a place and for meeting up once you’re there. Good ones check who joins.</li><li><strong>Small groups you put together.</strong> Two or three women with the same dates. The cheapest and most flexible, and you do the checking yourself.</li></ul>
+<h2>What to ask a tour company</h2>
+<ul><li>Is the guide a woman, and will she be there the whole time?</li><li>Who would I share a room with, and can I pay for my own?</li><li>What happens if I feel unsafe or want to leave?</li><li>Can I talk to someone who’s been on this trip?</li></ul>
+<h2>What to ask another traveler</h2>
+<p>Have a video call before you agree to anything. Ask about her last trip, what she’d do if plans changed, and how she feels about splitting up for an afternoon. Someone who’s annoyed by careful questions has answered them.</p>
+<h2>Keep your own exit</h2>
+<ul><li>Hold your own passport, bank card and return ticket.</li><li>Book your own room for the first nights.</li><li>Tell someone at home where you are, and agree when you’ll check in.</li><li>Read your government’s advice for women in that country, and save the local emergency number.</li></ul>
+<p>The full list is in our <a href="../travel-buddy-safety/">travel buddy safety checklist</a>.</p>
+<h2>How RoamMate works here</h2>
+<p>Nobody can message you until you’ve both said yes, and you can block or report from any card or chat. An organizer can also turn on approvals, so nobody joins unless everyone aboard agrees. RoamMate isn’t women-only and doesn’t run background checks, so please ask the questions above every time.</p>''',
+ [('Are women-only group trips safer?', 'They can feel more comfortable, but women-only doesn’t mean checked. Ask how the group is run, who has verified the people in it, and what happens if you want to leave.'),
+  ('Can I join a women’s group trip on my own?', 'Yes. Most women on these trips book alone. Ask about room sharing and the single supplement before you pay.')],
+ ('Nobody can message you until you’ve both said yes.', 'Create a free profile')),
+
+('travel-with-strangers', 'Traveling With Strangers: How It Works and What to Expect', 'Traveling with strangers',
+ 'What the first day is really like, and how to give a new group a good start.',
+ 'Thinking about traveling with strangers? What to expect on the first day, how to pick the right people, and simple rules that keep a new group happy.',
+ 'mountains', '''
+<p class="lead">For the first two hours it’s a bit awkward. Then somebody gets lost or orders the wrong thing, and it isn’t. Traveling with people you’ve just met is mostly a matter of choosing well and surviving that first dinner.</p>
+<h2>Why people do it</h2>
+<ul><li>Friends can’t get the same weeks off.</li><li>Rooms, cars and boats are cheaper shared.</li><li>You meet each other as you are now, not as you were at school.</li></ul>
+<h2>Pick the trip before the people</h2>
+<p>Liking the same music won’t help when one of you wants to walk 20 km a day. Match on dates, budget and pace first. Then have one group call. You’re only checking two things: can everyone talk, and does anyone talk over everyone?</p>
+<h2>Four rules worth agreeing on early</h2>
+<ol><li><strong>Leaving time means leaving.</strong> Wait ten minutes, then go. They’ll catch up.</li><li><strong>Anyone can skip anything</strong> without explaining.</li><li><strong>Costs get written down the same day.</strong></li><li><strong>Say the small thing early.</strong> “Could we have quiet after eleven?” is easy on day one and hard on day six.</li></ol>
+<h2>The first day</h2>
+<p>Meet somewhere public and easy to find. Do something with a built-in topic, such as a market or a walk, and eat early. Don’t plan anything important for the first morning. Everyone will be tired and too polite to say so.</p>
+<h2>When it isn’t working</h2>
+<p>Sometimes you just don’t click. Take a day apart, meet for dinner, and see. If something feels wrong and not merely annoying, leave. That’s easy if you kept your own room, money and ticket, which is why the <a href="../travel-buddy-safety/">safety checklist</a> starts there.</p>''',
+ [('Is it weird to travel with strangers?', 'No. It’s how most organized tours work, and lots of travelers team up on the road. The first day can be awkward, so plan something simple to do together.'),
+  ('Is it safe to travel with strangers?', 'It carries real risk. Have a video call first, meet in public, book your own room at the start, keep your own money and documents, and tell someone at home your plans.')],
+ ('See who’s going where you want to go. You only talk if you both say yes.', 'Meet travelers free')),
+
+('make-friends-while-traveling', 'How to Make Friends While Traveling Solo', 'How to make friends while traveling',
+ 'Where to meet people, what to say first, and how to keep it going.',
+ 'How to make friends while traveling alone: the places that make it easy, simple first lines, and how to turn a chat into a day out together.',
+ 'sunset', '''
+<p class="lead">You don’t need to be outgoing. You need to be in the same place, with the same people, more than once. Set that up, and most of the work is done.</p>
+<h2>Choose places where talking is normal</h2>
+<ul><li><strong>Hostels with a shared kitchen or a nightly dinner.</strong> Many have private rooms, so you can have company and sleep too. Look for “social” in the reviews.</li><li><strong>Anything that takes several days.</strong> A dive course, a language class, a multi-day walk. You see the same faces, and that does more than any opening line.</li><li><strong>Free walking tours on your first morning.</strong> Everyone is new, and there’s an obvious next question: “Where are you eating?”</li><li><strong>Regular local meetups,</strong> such as running clubs, climbing gyms and language exchanges.</li></ul>
+<h2>What to say first</h2>
+<p>Ask for a small opinion, not a life story:</p>
+<ul><li>“Did you do anything today that’s worth copying?”</li><li>“I’m going to find dinner in twenty minutes. Want to come?”</li><li>“Have you worked out how the buses work here?”</li></ul>
+<p>The second one works best. It’s specific, it’s soon, and it’s easy to say no to.</p>
+<h2>Turn a chat into a plan</h2>
+<p>“We should hang out” disappears. “I’m taking the 9:40 to the falls tomorrow, there’s room for you” doesn’t. Swap numbers while you’re still talking.</p>
+<h2>Stay a little longer</h2>
+<p>Two nights in each town means starting over every other day. Stay four or five in one place, and you’ll be the person who knows where the good coffee is.</p>
+<h2>Or meet someone before you go</h2>
+<p>You can arrive with a plan already made. Look for people heading there in the same weeks, talk first, and meet for one day before you commit to more. Here’s <a href="../find-a-travel-buddy/">how to find a travel buddy</a>.</p>''',
+ [('How do introverts make friends while traveling?', 'Choose something with a shared task and the same people each day, such as a course or a multi-day walk. You won’t have to start from nothing every evening.'),
+  ('Is solo travel lonely?', 'It can be, especially in the evenings and the first few days. Staying longer in fewer places and planning one social thing each day helps a lot.')],
+ ('Meet people heading to the same place, before you get there.', 'Find people going free')),
+
+('travel-buddy-for-japan', 'Find a Travel Buddy for Japan: Plan, Route and Etiquette', 'Find a travel buddy for Japan',
+ 'Agree on pace and budget, plan the trains, and leave room to split up.',
+ 'Looking for a travel buddy for Japan? What to agree on first, a simple first route, train and luggage tips, and how to share a trip there well.',
+ 'lake', '''
+<p class="lead">Japan is one of the easiest countries to travel alone and one of the best to share: more dishes on the table, someone to read the platform signs with, and a friend for the karaoke room.</p>
+<h2>Four things to agree on first</h2>
+<ul><li><strong>Pace.</strong> Days here run on walking. Say honestly whether you mean 10,000 steps or 30,000.</li><li><strong>Food.</strong> Is it convenience-store breakfasts and one special dinner, or a reservation every night?</li><li><strong>Rooms.</strong> Budget hotel rooms are often very small. Two people with two suitcases may be happier in two singles.</li><li><strong>Interests.</strong> Temples, food, anime, hiking or trains. You only need one or two in common if you’re happy to split up.</li></ul>
+<h2>A simple first route</h2>
+<p>With ten to fourteen days, many first-timers go Tokyo, then Kyoto, then Osaka, with one quieter stop between, such as Hakone or Kanazawa. It’s easy to join for part of it. A buddy can meet you in Kyoto and leave from Osaka.</p>
+<h2>Travel light, or plan for the big bag</h2>
+<p>On some bullet train lines, a suitcase over 160 cm in total (length, width and height added together) needs a seat with reserved luggage space. Check <a href="https://global.jr-central.co.jp/en/info/oversized-baggage" rel="noopener">JR Central’s rules</a> before you book. Many travelers send big bags ahead by delivery service and carry a day bag.</p>
+<h2>When to go together</h2>
+<p>Cherry blossom season in spring and the autumn leaves are the famous times, so rooms go early and cost more. The holiday week from late April into early May is also very busy with local travelers. If your dates can move, early summer and early December are calmer.</p>
+<h2>Plan to split up</h2>
+<p>It’s a very good country to be apart in for a day. Choose a meeting point and a time, share your locations, and compare notes over ramen. Check entry rules and travel advice on the <a href="https://www.japan.travel/en/plan/" rel="noopener">official Japan travel site</a>.</p>''',
+ [('Is Japan good for solo travelers?', 'Yes. Public transport is excellent and eating alone is completely normal. A buddy mostly adds shared dishes, shared rooms and company in the evenings.'),
+  ('How do I find someone to travel to Japan with?', 'Fix your dates, a rough route and a daily budget, then look for people with the same weeks. Try a video call, and start with a few days together before you commit to the whole trip.')],
+ ('Going to Japan? Post your dates and see who wants to come.', 'Find a buddy for Japan')),
+
+('travel-buddy-for-thailand', 'Find a Travel Buddy for Thailand: Islands, Seasons, Safety', 'Find a travel buddy for Thailand',
+ 'Pick the right coast for your month, then find someone with the same plan.',
+ 'Looking for a travel buddy for Thailand? Which coast suits your dates, what to agree on, a two-week route, the arrival card, and staying safe.',
+ 'sunset', '''
+<p class="lead">Thailand is where a lot of people travel alone for the first time, and few stay alone for long. The trick is finding someone who wants the same Thailand: temples and night markets, quiet islands, or the full moon.</p>
+<h2>Match your month to a coast</h2>
+<p>The two sides of the south get their heaviest rain at different times. As a rough guide:</p>
+<ul><li><strong>Andaman side</strong> (Phuket, Krabi, Koh Lanta): usually driest from about November to April.</li><li><strong>Gulf side</strong> (Koh Samui, Koh Phangan, Koh Tao): often wettest from about October to December.</li></ul>
+<p>Weather varies from year to year, and some boats and hotels close in the wet months. Settle this with your buddy before anyone books an island.</p>
+<h2>A two-week route that’s easy to share</h2>
+<p>Bangkok for three nights, Chiang Mai for four, then one or two islands for a week. People often join for just the north or just the islands, so say which half you’re looking for company on.</p>
+<h2>What to agree on</h2>
+<ul><li>Hostel, guesthouse or resort.</li><li>Party nights: how many, if any.</li><li>Scooters. If one of you won’t ride, plan without them. Check your license and whether your insurance covers it.</li><li>Animals. Decide together what you’re comfortable visiting.</li></ul>
+<h2>Before you fly</h2>
+<p>Everyone who isn’t a Thai national has to register online with the Thailand Digital Arrival Card within three days before arriving. Use the official site, <a href="https://tdac.immigration.go.th" rel="noopener">tdac.immigration.go.th</a>, and check entry rules for your passport at the same time.</p>
+<h2>Meet well</h2>
+<p>Have a video call first, meet somewhere busy, and book your own first nights. Watch your drinks, and keep your own passport. Our <a href="../travel-buddy-safety/">safety checklist</a> has the rest.</p>''',
+ [('Is Thailand good for a first solo trip?', 'It’s one of the most popular choices: well-worn routes, lots of places to stay at every budget and plenty of other travelers. Take the usual care with money, drinks and scooters.'),
+  ('How long do I need in Thailand?', 'Two weeks is comfortable for Bangkok, the north and one or two islands. With one week, choose either the north or the islands.')],
+ ('Say which weeks and which coast, and find someone on the same plan.', 'Find a buddy for Thailand')),
+
+('travel-buddy-for-portugal', 'Find a Travel Buddy for Portugal: Lisbon to the Algarve', 'Find a travel buddy for Portugal',
+ 'An easy eight-day route, train or car, and what to settle before you go.',
+ 'Looking for a travel buddy for Portugal? An easy eight-day route from Lisbon to the Algarve, train or rental car, and what to agree on first.',
+ 'waterfall', '''
+<p class="lead">Portugal is small enough to share easily: a few days in a city, a drive along the coast, long lunches. It’s a good first trip with someone new, because you’re never far from a train back.</p>
+<h2>An eight-day route</h2>
+<ul><li><strong>Days 1 to 3, Lisbon.</strong> Hills, viewpoints and a day trip to Sintra. Separate rooms are easy here, so it’s a good place to meet.</li><li><strong>Days 4 and 5, the Alentejo coast.</strong> Quiet beaches and cliff walks. You’ll want a car.</li><li><strong>Days 6 to 8, the Algarve.</strong> Lagos for beaches and boats, or Tavira for something slower.</li></ul>
+<p>If you’d rather have cities and wine, go north: Lisbon, Coimbra, Porto and the Douro valley, all by train.</p>
+<h2>Train or car?</h2>
+<p>Direct trains from Lisbon to Faro take about three hours on the faster service and three and a half on the Intercity, according to <a href="https://www.seat61.com/trains-and-routes/lisbon-to-faro-by-train.htm" rel="noopener">Seat 61</a>, which also explains the cheaper advance fares. Two people are fine by train. With three or more, or if you want the small beaches, a shared car starts to make sense. Many motorways have electronic tolls, so ask the rental company how they’re charged.</p>
+<h2>When to go</h2>
+<p>July and August are hot, busy and at their most expensive on the south coast. Late spring and early autumn are easier for walking and for finding rooms together. The Atlantic is cold all year. Bring that up before someone plans five beach days.</p>
+<h2>What to settle first</h2>
+<ul><li>Who drives, and that every driver is on the rental contract.</li><li>Surfing, hiking or lying down.</li><li>Late dinners. If one of you eats at six, say so.</li><li>How you’re splitting the car if someone joins halfway. The <a href="../split-trip-costs/">cost splitter</a> helps.</li></ul>''',
+ [('Is Portugal good for solo travelers?', 'Yes. Lisbon, Porto and Lagos have plenty of places to stay with shared spaces, distances are short, and trains and buses link the main towns.'),
+  ('Do you need a car in Portugal?', 'Not for Lisbon, Porto and the towns between them. For the Alentejo coast and small Algarve beaches, a car helps a lot, and it’s cheaper shared.')],
+ ('Heading for Portugal? Post your dates and fill the car.', 'Find a buddy for Portugal')),
+]
