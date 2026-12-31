@@ -3,6 +3,7 @@
 import html, json, pathlib, re
 
 from more_guides import MORE
+from planning_guides import PLANNING
 from shareable_guides import SHAREABLE
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
@@ -152,14 +153,15 @@ ACTIONS = {
     'travel-buddy-safety': ('On RoamMate, nobody can message you until you’ve both said yes.', 'Create a free profile'),
 }
 
-PAGES += [g[:8] for g in MORE + SHAREABLE]
-ACTIONS.update({g[0]: g[8] for g in MORE + SHAREABLE})
+PAGES += [g[:8] for g in MORE + SHAREABLE + PLANNING]
+ACTIONS.update({g[0]: g[8] for g in MORE + SHAREABLE + PLANNING})
 
 # How the list of all guides is grouped, and which guides point to one another.
 GROUPS = [
-    ('Find people to travel with', ['find-a-travel-buddy', 'no-one-to-travel-with', 'travel-compatibility-quiz', 'group-trips-for-solo-travelers', 'travel-with-strangers', 'make-friends-while-traveling', 'group-trips-in-your-30s-and-40s', 'solo-travel-groups-for-women', 'travel-buddy-safety']),
-    ('Free tools for planning together', ['group-trip-itinerary-template', 'group-trip-budget-template', 'split-trip-costs', 'road-trip-gas-split-calculator', 'group-trip-packing-list', 'group-trip-names', 'organize-a-group-trip']),
-    ('Where to go', ['travel-buddy-for-japan', 'travel-buddy-for-thailand', 'travel-buddy-for-portugal']),
+    ('Find people to travel with', ['find-a-travel-buddy', 'no-one-to-travel-with', 'travel-buddy-apps', 'travel-compatibility-quiz', 'group-trips-for-solo-travelers', 'travel-with-strangers', 'travel-buddy-safety', 'group-trips-in-your-30s-and-40s', 'solo-travel-groups-for-women']),
+    ('Free tools for planning together', ['group-trip-itinerary-template', 'group-trip-budget-template', 'split-trip-costs', 'room-split-calculator', 'road-trip-gas-split-calculator', 'trip-planning-checklist', 'group-trip-packing-list', 'group-trip-survey-questions', 'group-trip-names']),
+    ('Going solo, going together', ['first-solo-trip', 'make-friends-while-traveling', 'organize-a-group-trip', 'how-to-travel-with-friends', 'friend-canceled-trip']),
+    ('Where to go', ['travel-buddy-for-japan', 'travel-buddy-for-thailand', 'travel-buddy-for-vietnam', 'travel-buddy-for-bali', 'travel-buddy-for-portugal', 'travel-buddy-for-iceland']),
 ]
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 BY_SLUG = {p[0]: p for p in PAGES}

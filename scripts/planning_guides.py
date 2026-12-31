@@ -1,0 +1,276 @@
+"""A third set of guides: planning tools, common situations and more destinations. Same shape as more_guides.py."""
+
+STEPS = [
+    (120, 'Agree on dates, a place and a daily budget'), (110, 'Check passports: many countries want six months left on them'), (105, 'Check entry rules and visas on official sites'),
+    (90, 'Book flights or trains'), (85, 'Book the first and last nights'), (75, 'Book travel insurance'), (60, 'Ask a doctor or travel clinic about vaccines and medicine'),
+    (45, 'Book the rest of the rooms and the car'), (30, 'Book the one or two things that sell out'), (21, 'Collect everyone’s emergency contact'), (14, 'Share the plan with someone at home'),
+    (10, 'Tell your bank, and check your phone plan abroad'), (7, 'Divide up the shared packing list'), (3, 'Check the weather and pack'), (2, 'Save tickets and maps offline'), (1, 'Check in online and charge everything'), (0, 'Go'),
+]
+CHECKLIST = '''
+<form class="tool" id="tool" aria-label="Trip planning checklist">
+ <label for="go">When do you leave?</label><input type="date" id="go">
+ <ul class="checks" id="list" style="margin-top:18px">''' + ''.join(f'<li><label><input type="checkbox" data-d="{d}"><span>{t}</span></label></li>' for d, t in STEPS) + '''</ul>
+ <p class="acts"><button type="button" class="btn dark" id="ics">Add the dates to my calendar</button><button type="button" class="btn plain" onclick="window.print()">Print</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),boxes=[...document.querySelectorAll('#list input')],el=(t,p={})=>Object.assign(document.createElement(t),p);
+boxes.forEach(b=>{b.dataset.t=b.nextElementSibling.textContent});
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const at=n=>{const [y,m,d]=$('go').value.split('-').map(Number);return y>1900?new Date(y,m-1,d-n):null};
+const start=new Date();start.setDate(start.getDate()+120);$('go').value=iso(start);
+function show(){const now=new Date();now.setHours(0,0,0,0);boxes.forEach(b=>{const d=at(+b.dataset.d),s=b.nextElementSibling;s.replaceChildren(b.dataset.t);if(d)s.append(el('small',{textContent:d<now?'Do this now':d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}))})}
+$('ics').onclick=()=>{if(!at(0)){$('said').textContent='Choose the day you leave first.';return}
+ const now=new Date();now.setHours(0,0,0,0);const day=d=>iso(d).split('-').join(''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const ev=boxes.filter(b=>!b.checked).map(b=>{let d=at(+b.dataset.d);if(d<now)d=now;const e=new Date(d);e.setDate(e.getDate()+1);return['BEGIN:VEVENT','UID:'+b.dataset.d+'-'+day(at(0))+'@roamsquad.app','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+day(d),'DTEND;VALUE=DATE:'+day(e),'SUMMARY:Trip: '+b.dataset.t.replace(/([,;])/g,'\\\\$1'),'END:VEVENT'].join('\\r\\n')});
+ const a=el('a',{href:URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RoamMate//Trip checklist//EN',...ev,'END:VCALENDAR',''].join('\\r\\n')],{type:'text/calendar'})),download:'trip-checklist.ics'});document.body.append(a);a.click();a.remove();$('said').textContent='Downloaded. Open the file to add the dates to your calendar.'};
+$('go').onchange=show;$('tool').onsubmit=e=>e.preventDefault();show();
+}
+</script>'''
+
+ROOMS = '''
+<form class="tool" id="tool" aria-label="Room split calculator">
+ <div class="pair"><div><label for="total">Total price of the stay</label><input id="total" type="number" min="0" step="any" value="1200" inputmode="decimal"></div><div><label for="way">How to split</label><select id="way"><option value="person">By person and bed</option><option value="room">By room</option></select></div></div>
+ <div id="rows"></div>
+ <p class="acts"><button type="button" class="btn dark" id="more">Add a room</button></p>
+ <div id="out" role="status"></div>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);
+const KIND=[['Best room',1.25],['Normal room',1],['Small room',.8],['Sofa bed or bunk',.6]];
+const rooms=[{n:'Balcony room',p:2,k:0},{n:'Back bedroom',p:2,k:1},{n:'Living room',p:1,k:3}];
+function rows(){$('rows').replaceChildren(...rooms.map((r,i)=>{const d=el('div',{className:'cost'});
+ const n=el('input',{value:r.n,ariaLabel:'Room name'});n.oninput=()=>{r.n=n.value;show()};
+ const k=el('select',{ariaLabel:'Kind of room, '+r.n});KIND.forEach(([t],j)=>k.append(el('option',{textContent:t,value:j,selected:j===r.k})));k.onchange=()=>{r.k=+k.value;show()};
+ const p=el('input',{type:'number',min:1,max:12,value:r.p,inputMode:'numeric',ariaLabel:'People in '+r.n});p.oninput=()=>{r.p=Math.min(12,Math.max(1,Math.floor(+p.value)||1));show()};
+ const x=el('button',{type:'button',className:'del',textContent:'Remove'});x.onclick=()=>{rooms.splice(i,1);rows()};d.append(n,k,p,x);return d}));show()}
+function show(){const t=Math.max(0,+$('total').value||0),person=$('way').value==='person',w=r=>KIND[r.k][1]*(person?r.p:1),all=rooms.reduce((a,r)=>a+w(r),0),out=$('out');
+ if(!rooms.length){out.textContent='Add a room to start.';return}
+ out.replaceChildren(...rooms.map(r=>{const c=t*w(r)/all,q=el('p');q.append(el('strong',{textContent:(r.n||'Room')+': '}),(c/r.p).toFixed(2)+(r.p>1?' each ('+c.toFixed(2)+' for the room)':''));return q}))}
+$('total').oninput=$('way').onchange=show;$('more').onclick=()=>{rooms.push({n:'Room '+(rooms.length+1),p:2,k:1});rows()};$('tool').onsubmit=e=>e.preventDefault();rows();
+}
+</script>'''
+
+ASKS = {
+    'Dates and money': ['Which of these dates can you definitely do?', 'What could you spend per day, not counting flights?', 'What’s the most you’d pay for flights or trains?', 'By what date can you pay a deposit?'],
+    'Where and how': ['City, beach, mountains or a bit of each?', 'How long would you spend traveling to get there?', 'Would you drive on this trip?', 'Own room, shared room or anything with a bed?'],
+    'What you’re like': ['Early start or slow morning?', 'How many nights out would you want?', 'What’s the one thing you’d be sad to miss?', 'What do you not want to do?'],
+    'Good to know': ['Any food you can’t or won’t eat?', 'Anything about health or access we should plan around? Only share what you’re comfortable with.', 'Is your passport valid for six months after the trip?', 'What would make you not come?'],
+}
+SURVEY = '<form class="tool" id="tool" aria-label="Group trip survey questions">' + ''.join(
+    f'<h3>{h}</h3><ul class="checks pick">' + ''.join(f'<li><label><input type="checkbox"{" checked" if i == 0 or q.startswith("What would make you not") or q.startswith("What could you") else ""}><span>{q}</span></label></li>' for i, q in enumerate(qs)) + '</ul>' for h, qs in ASKS.items()) + '''
+ <p class="acts"><button type="submit" class="btn dark">Copy the ticked questions</button><a class="btn plain" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const f=document.getElementById('tool'),said=document.getElementById('said'),wa=document.getElementById('wa');
+const text=()=>'Quick questions before we book:\\n'+[...f.querySelectorAll('input:checked')].map((b,i)=>(i+1)+'. '+b.nextElementSibling.textContent).join('\\n');
+const link=()=>{wa.href='https://wa.me/?text='+encodeURIComponent(text())};
+f.onchange=link;f.onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(text());said.textContent='Copied. Paste them in your group chat.'}catch{said.textContent='Your browser blocked copying. Use the WhatsApp button, or select the questions.'}};link();
+}
+</script>'''
+
+PLANNING = [
+('travel-buddy-apps', 'Travel Buddy Apps Compared: Which One Fits Your Trip?', 'Travel buddy apps compared',
+ 'Eight places to find company, what each is for, and how to choose. We make one of them.',
+ 'An honest comparison of travel buddy apps and sites, including GAFFL, JoinMyTrip, Tourlina, NomadHer, Fairytrail and RoamMate: who each is for and how it works.',
+ 'sunset', '''
+<p class="lead">We make RoamMate, so we’re not neutral. We’ve put what each service says about itself, linked to it, and told you when another one is the better choice. Checked on their own websites in December 2026.</p>
+<h2>The short version</h2>
+<ul><li><strong>You want a women-only space:</strong> NomadHer.</li><li><strong>You want someone else to run the trip:</strong> WeRoad or JoinMyTrip.</li><li><strong>You want company in your own city:</strong> Meetup.</li><li><strong>You want a buddy or a small group where both sides choose:</strong> RoamMate or Tourlina.</li><li><strong>You want the biggest crowd today:</strong> not us. RoamMate is new, and the older ones have more people.</li></ul>
+<h2>Apps for finding a person</h2>
+<h3><a href="https://www.gogaffl.com/" rel="noopener">GAFFL</a></h3><p>Search a destination, look through trips, locals and nearby travelers, then connect and chat. It says it has had over 90,000 trips. Good for joining plans that already exist.</p>
+<h3><a href="https://tourlina.com/" rel="noopener">Tourlina</a></h3><p>Enter a country and dates, then swipe. It began as a women-only app and says it has been open to men since 2024. It says its team checks every new user. Free to find a companion, with a paid upgrade.</p>
+<h3><a href="https://nomadher.com/" rel="noopener">NomadHer</a></h3><p>Women only, with a camera check before anyone can send a message. It has travel buddy posts, meetups and paid experiences led by local women.</p>
+<h3><a href="https://www.fairytrail.app/" rel="noopener">Fairytrail</a></h3><p>A friend-making app for solo travelers and nomads, with a buddy finder and a meetup map. Free to start.</p>
+<h3><a href="../">RoamMate</a> (ours)</h3><p>Swipe on solo travelers and on open group trips. A trip has to like you back before you’re in, and nobody can message you until you’ve both said yes. Each trip has a group chat and shared costs. It’s free in the browser, with an optional paid plan. The weak spot: it’s new, so you may not find your destination yet, and there are no background checks.</p>
+<h2>Services for joining a group</h2>
+<h3><a href="https://www.joinmytrip.com/" rel="noopener">JoinMyTrip</a></h3><p>Small group trips led by “TripLeaders”, priced per trip. More choice than one tour company, and more structure than finding a stranger yourself.</p>
+<h3><a href="https://www.weroad.com" rel="noopener">WeRoad</a></h3><p>Group tours by age range with a group leader, for people who mostly come alone. You pay a tour price and somebody else handles the details.</p>
+<h3><a href="https://www.meetup.com/" rel="noopener">Meetup</a></h3><p>Not a travel app, but local hiking and travel groups are a great way to meet people before you go anywhere with them. Membership is free.</p>
+<h2>How to choose</h2>
+<ol><li><strong>Search your real destination and month first,</strong> before you fill in a long profile. An app with nobody going to your place is no use to you, however nice it is. That includes ours.</li><li><strong>Check who can message you,</strong> and how you block someone.</li><li><strong>Read what “verified” means.</strong> A checked photo isn’t a background check.</li><li><strong>Look at what’s free.</strong> You should be able to see whether anyone suits you before you pay.</li></ol>
+<p>Use two at once. Then, whichever finds your person, go through the <a href="../travel-buddy-safety/">safety checklist</a> and take the <a href="../travel-compatibility-quiz/">compatibility quiz</a> together.</p>''',
+ [('What is the best app to find a travel buddy?', 'It depends on the trip. NomadHer is women-only, WeRoad and JoinMyTrip run group trips, Meetup is for local groups, and RoamMate and Tourlina match you with people when both sides agree. Search your destination on two of them before you decide.'),
+  ('Are travel buddy apps free?', 'Many let you look around and match for free and charge for extras. Group trips and tours charge per trip. Check the price inside the app before you sign up for anything paid.')],
+ ('See whether anyone’s going your way. If not, post your trip and be the first.', 'Try RoamMate free')),
+
+('trip-planning-checklist', 'Trip Planning Checklist: What to Do and When', 'Trip planning checklist',
+ 'Enter the day you leave and get a date for every job. Add it to your calendar.',
+ 'A free trip planning checklist with dates. Enter the day you leave, see what to do and when, tick it off, print it or add it to your calendar.',
+ 'canal', '''
+<p class="lead">Put in the day you leave. Every job gets a date, and anything you should have done already says so. Add the lot to your calendar and stop thinking about it.</p>''' + CHECKLIST + '''
+<h2>The three that catch people out</h2>
+<ul><li><strong>Passports.</strong> Some countries want six months left after you arrive, and renewing can take weeks. Check everyone’s now, not only yours.</li><li><strong>Entry rules.</strong> A visa, an online form or neither, depending on your passport. Use the government’s own site. Lookalike sites charge for free forms.</li><li><strong>Insurance.</strong> Buy it soon after you book, so you’re covered if you have to cancel. Check that it covers what you’ll actually do, scooters included.</li></ul>
+<h2>Planning with a group</h2>
+<p>Give each job one name, not “us”. Ask the awkward questions early with these <a href="../group-trip-survey-questions/">group trip survey questions</a>, agree on a number with the <a href="../group-trip-budget-template/">budget calculator</a>, and put the days in the <a href="../group-trip-itinerary-template/">itinerary template</a>.</p>
+<h2>Leaving in two weeks?</h2>
+<p>Do these five today: passport and entry rules, transport, the first night, insurance, and anything that sells out. Everything else can be worked out on the way.</p>''',
+ [('How far in advance should I plan a trip?', 'Three to four months is comfortable for a trip abroad, mostly because of passports, visas and flight prices. A weekend away needs a week or two.'),
+  ('What should I book first?', 'Check passports and entry rules, then book transport, then your first night. Those three fix the shape of the trip.')],
+ ('Jobs sorted. Is anyone coming with you?', 'Find travelers free')),
+
+('room-split-calculator', 'Room Split Calculator: Divide a Vacation Rental Fairly', 'Room split calculator',
+ 'Best room, small room, sofa bed. See what each person should pay.',
+ 'Split the cost of a vacation rental or hotel fairly. Add your rooms, who’s in each and how good they are, and see what each person should pay.',
+ 'lake', '''
+<p class="lead">Two people get the balcony, one gets the sofa next to the fridge, and somebody suggests splitting it evenly. Put the rooms in here instead.</p>''' + ROOMS + '''
+<h2>By person or by room?</h2>
+<ul><li><strong>By person and bed</strong> suits a house you all share. Everyone pays for the kitchen, pool and living room, and pays a bit more or less for where they sleep.</li><li><strong>By room</strong> suits a hotel. A person alone in a double pays for the whole room, as they would at the front desk.</li></ul>
+<h2>How the sum works</h2>
+<p>A normal room counts as 1. The best room counts as 1.25, a small one 0.8 and a sofa bed 0.6. We multiply by the number of people if you split by person, then share out the total in those proportions. The weights are our suggestion, so talk about it if they don’t fit your house.</p>
+<h2>A couple in one room, a friend alone in another</h2>
+<p>This is the one that causes arguments. If you split by room, the friend pays double what each half of the couple does. If you split by person, the couple pays more for one bed. For a shared house, by person is usually kinder. For hotel rooms, by room is usually fairer. Pick before you see the prices.</p>
+<h2>Settle it before you arrive</h2>
+<p>Choose rooms and prices when you book, not in the hallway with your bags. If two people want the best room, let them bid for it. The extra comes off everyone else’s share. For the rest of the trip, use the <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
+ [('Should couples pay more for a shared vacation rental?', 'Each person using the house usually pays a share, so a couple pays two shares and may pay a little less each for sharing a bed. Agree on it before you book.'),
+  ('How do you split a vacation rental with different rooms?', 'Rate each room, for example 1.25 for the best and 0.6 for a sofa bed, multiply by the people in it, and divide the total in those proportions. The calculator on this page does that.')],
+ ('One more person makes every room cheaper.', 'Post your trip free')),
+
+('group-trip-survey-questions', 'Group Trip Survey: 16 Questions to Ask Before You Book', 'Group trip survey questions',
+ 'Tick the questions you need and paste them into the group chat.',
+ 'Sixteen group trip survey questions about dates, budget, rooms and pace. Tick the ones you need, then copy them or send them to your group on WhatsApp.',
+ 'mountains', '''
+<p class="lead">Ten minutes of questions now saves a week of “I’m easy, whatever everyone wants”. Nobody is easy. Tick the ones you need and send them.</p>''' + SURVEY + '''
+<h2>Ask for money answers in private</h2>
+<p>Nobody wants to be first to say the hotel is too much. Ask for budgets one to one, then plan to the lowest number without saying whose it was.</p>
+<h2>Give choices, not blank space</h2>
+<p>“Where shall we go?” gets silence. “Porto, Seville or neither?” gets an answer. Offer two or three options, and let people say none of them.</p>
+<h2>Set a day for answers</h2>
+<p>Say when you’ll decide, and then decide. “I’m booking on Sunday with whoever’s replied” works far better than a fourth reminder.</p>
+<h2>What to do with the answers</h2>
+<ol><li>Cross out dates that don’t work for everyone who has to be there.</li><li>Take the lowest budget.</li><li>Plan one thing from everybody’s “sad to miss” list.</li><li>Put it in the <a href="../group-trip-itinerary-template/">itinerary template</a> and send that round.</li></ol>
+<p>Want the fun version? Send the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a> too.</p>''',
+ [('What questions should I ask before a group trip?', 'Start with dates, daily budget, room type and pace. Then ask what each person would be sad to miss and what would make them not come.'),
+  ('How do I get people to answer?', 'Keep it to five or six questions, offer choices, and set a day when you’ll book with whoever has replied.')],
+ ('Half the group dropped out? Fill the seats with people who mean it.', 'Post your trip free')),
+
+('how-to-travel-with-friends', 'How to Travel With Friends and Stay Friends', 'How to travel with friends',
+ 'Money, mornings and time apart: the small rules that save a friendship.',
+ 'How to travel with friends and stay friends: agree on money and mornings, plan time apart, handle the annoying moments, and know when to say no.',
+ 'santorini', '''
+<p class="lead">You know your friends at dinner. You don’t know them at 6 a.m. in an airport with no coffee. Most trips that go wrong go wrong over small things nobody said out loud.</p>
+<h2>Before you book</h2>
+<ul><li><strong>Say your number.</strong> Not “I don’t want to spend loads”, but 70 a day.</li><li><strong>Say your worst habit.</strong> “I’m slow in the morning” is charming in advance and infuriating on the day.</li><li><strong>Decide who decides.</strong> One person per day chooses. The others don’t complain, because tomorrow it’s them.</li><li><strong>Keep it small.</strong> Four is easy. Eight needs an organizer and a restaurant that takes bookings.</li></ul>
+<h2>Put time apart in the plan</h2>
+<p>Agree on one free afternoon every two or three days, before anyone needs it. When it’s in the plan, nobody is storming off. They’re going to look at a church.</p>
+<h2>Handle money the same day</h2>
+<p>Write every shared cost down when it happens, and settle at the end. Our <a href="../split-trip-costs/">trip cost splitter</a> does the sum. Don’t let one friend quietly pay for everything. They’re counting.</p>
+<h2>When someone’s getting on your nerves</h2>
+<ol><li>Eat something. Really.</li><li>Take two hours alone.</li><li>Say the small, specific thing: “Can we agree on a time to leave?” Leave their personality out of it.</li></ol>
+<h2>When it’s kinder to say no</h2>
+<p>If one of you wants clubs and hostels and the other wants spas and silence, you can be great friends who don’t travel together. Do a long weekend, or meet for part of the trip. The <a href="../travel-compatibility-quiz/">compatibility quiz</a> is a painless way to find out.</p>''',
+ [('Why do friends fall out on trips?', 'Usually money, pace and too much time together, and usually because nobody said what they wanted first. Agree on a daily budget and plan time apart.'),
+  ('How many people is best for a trip with friends?', 'Three to five is easiest. You fit in one car, one table and one apartment, and it’s still possible to agree on dinner.')],
+ ('Right trip, wrong friends? Meet people who want the same one.', 'Find travelers free')),
+
+('friend-canceled-trip', 'Friend Canceled the Trip Last Minute? What to Do Now', 'Your friend canceled the trip',
+ 'What to check first, who owes what, and how to still go.',
+ 'Friend canceled a trip last minute? What to check in the first hour, how to deal with the money, and whether to go alone or find someone else.',
+ 'waterfall', '''
+<p class="lead">First: that’s rotten, and you’re allowed to be annoyed. Second: don’t cancel anything tonight. You have more choices than it feels like.</p>
+<h2>In the first hour</h2>
+<ol><li><strong>Find out what’s booked, and in whose name.</strong> Rooms, flights, car, tickets.</li><li><strong>Look up each cancellation deadline.</strong> Some rooms can still be canceled free until a day or two before.</li><li><strong>Don’t let them cancel a shared booking</strong> before you’ve checked it won’t cancel yours too.</li></ol>
+<h2>Change it, don’t scrap it</h2>
+<ul><li>Ask the hotel to switch two beds to one, or to move you to a smaller room.</li><li>Ask the airline about a name change or credit. Many tickets can’t be transferred, but asking is free.</li><li>If your friend is the main driver on the car, call the rental company before you arrive.</li><li>Read the insurance policy. It may cover your friend for illness and not cover you for their change of mind.</li></ul>
+<h2>Who pays for what?</h2>
+<p>A fair starting point: whoever drops out still covers their share of anything that can’t be refunded or refilled. If you find someone to take the place, that share comes off. Send them the numbers, not a paragraph:</p>
+<ul><li>“The room’s 240 and can’t be refunded, so your half is 120. If I find someone to take it, you won’t owe me anything.”</li></ul>
+<h2>Go alone</h2>
+<p>It’s often a better trip than you expect. Keep the plan, drop the bits that only they wanted, and book something with other people for the first evening. Here’s a gentle guide to a <a href="../first-solo-trip/">first solo trip</a>.</p>
+<h2>Or fill the seat</h2>
+<p>Post the exact trip: dates, place, what’s paid, what it costs to join. It’s easier to find someone for a real plan leaving soon than for a vague idea. Don’t skip the checks because you’re in a hurry. Have the video call, offer separate rooms, and use the <a href="../travel-buddy-safety/">safety checklist</a>.</p>
+<h2>Next time</h2>
+<p>Agree on a drop-out date before anyone pays, and book rooms you can cancel. It’s the least fun sentence in the group chat, and the most useful.</p>''',
+ [('Should my friend pay if they cancel a trip?', 'It’s reasonable for them to cover their share of anything that can’t be refunded or refilled. If someone takes their place, that share should come off.'),
+  ('Should I still go if my friend cancels?', 'If you feel safe and can afford the change in cost, often yes. Rework the rooms, drop what you don’t fancy alone, and plan company for the first evening.')],
+ ('You’ve got a plan and an empty seat. Someone’s looking for exactly that.', 'Fill the seat free')),
+
+('first-solo-trip', 'Your First Solo Trip: Where to Go and How to Start', 'Your first solo trip',
+ 'Pick somewhere easy, plan the first evening, and let the rest happen.',
+ 'Planning your first solo trip? How to pick an easy destination, what to book ahead, how to handle evenings alone, and simple safety habits.',
+ 'canal', '''
+<p class="lead">Nobody feels ready. You get ready at about lunchtime on day two, when you realize you’ve been fine for a whole day. The trick is making that first day easy.</p>
+<h2>Pick somewhere easy, not impressive</h2>
+<p>Save the big adventure for trip three. For the first one, look for:</p>
+<ul><li>A direct journey that arrives in daylight.</li><li>A center you can walk around.</li><li>A language you can manage, or a place used to visitors.</li><li>Three to five nights. Long enough to get over the wobble, short enough not to mind if you hate it.</li></ul>
+<p>It can be a city two hours from home. That counts.</p>
+<h2>Book four things and leave the rest</h2>
+<ol><li>Transport there and back.</li><li>Every night, in one place, in a busy area with recent reviews.</li><li>How you get from the station or airport to the door.</li><li>One thing with other people on the first evening: a food tour, a class, a hostel dinner.</li></ol>
+<h2>Eating alone</h2>
+<p>It’s only strange the first time. Sit at the bar or by the window, bring something to read, and have your big meal at lunch, when half the room is on their own. Nobody is looking. They’re on their phones.</p>
+<h2>Small habits that keep you safe</h2>
+<ul><li>Send someone at home your address and a daily hello.</li><li>Keep a second bank card and a little cash apart from your wallet.</li><li>Don’t announce that you’re alone. “I’m meeting a friend” is a fine answer.</li><li>If a place feels wrong, pay and go. You owe nobody a reason.</li></ul>
+<p>Read your government’s advice for the place before you book.</p>
+<h2>The wobble</h2>
+<p>Most people have an hour, usually early evening, when they wonder why they came. Eat, walk somewhere busy, call someone. It passes. If it doesn’t, you can go home early, and that isn’t failing either.</p>
+<h2>Solo doesn’t have to mean alone all day</h2>
+<p>Plenty of people travel solo and share the good bits. Here’s <a href="../make-friends-while-traveling/">how to make friends while traveling</a>.</p>''',
+ [('Where should I go for my first solo trip?', 'Somewhere easy to reach, walkable and used to visitors, for three to five nights. A city a couple of hours from home is a perfectly good first one.'),
+  ('Is it normal to be nervous before a solo trip?', 'Yes. Most people are, especially the night before and on the first evening. Planning that evening in advance helps the most.')],
+ ('Go solo, and still know someone when you land.', 'Meet travelers free')),
+
+('travel-buddy-for-vietnam', 'Find a Travel Buddy for Vietnam: North, South or Both', 'Find a travel buddy for Vietnam',
+ 'Match your month to a region, pick a direction, and share the ride.',
+ 'Looking for a travel buddy for Vietnam? Which region suits your month, a two-week route that’s easy to join, motorbike rules, and what to agree on.',
+ 'mountains', '''
+<p class="lead">Vietnam is long and thin, so almost everyone is on the same road, going up it or down it. That makes it one of the easiest places to find someone, as long as you’re going the same way.</p>
+<h2>Match your month to a region</h2>
+<p>There isn’t one season for the whole country. Vietnam’s tourism board says <a href="https://vietnam.travel/things-to-do/weather-and-climate-vietnam/" rel="noopener">March to May has the best weather countrywide</a>. For other months, it suggests roughly:</p>
+<ul><li><strong>Hanoi:</strong> April to June, or September to December.</li><li><strong>Hoi An:</strong> February to August. Storms can hit the central coast from about September.</li><li><strong>Ho Chi Minh City:</strong> December to April.</li></ul>
+<h2>Two weeks that are easy to join</h2>
+<ol><li>Hanoi and Ha Long Bay, four nights.</li><li>Hue and Hoi An, five nights.</li><li>Ho Chi Minh City and the Mekong Delta, four nights.</li></ol>
+<p>The night train or a short flight links them. Say clearly which way you’re going and where someone could hop on. People often join for just the middle.</p>
+<h2>Talk about motorbikes first</h2>
+<p>This is the question that splits groups here. The British government’s <a href="https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security" rel="noopener">travel advice</a> says not to hire one if you’re not an experienced rider, and that driving without third-party insurance is illegal. The license you need depends on where yours is from, so check before you pay for a bike. If one of you doesn’t want to ride, a driver or a day tour covers the same roads.</p>
+<h2>What else to agree on</h2>
+<ul><li>Night trains and sleeper buses: yes, or never again?</li><li>Hostels, homestays or hotels.</li><li>Ha Long Bay: day trip or a night on a boat. Cabins are usually priced for two, so this is where a buddy saves you money.</li><li>How long you’ll stop to have clothes made in Hoi An.</li></ul>
+<h2>Before you go</h2>
+<p>Whether you need a visa depends on your passport. Use your own government’s advice, and the official e-visa site it links to, because lookalikes charge more. Then go through the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
+ [('How long do you need in Vietnam?', 'Two weeks covers the north, center and south at a fair pace. With one week, choose one region and stay there.'),
+  ('Is Vietnam good for solo travelers?', 'Yes. The route is well worn, there are places to stay at every budget, and it’s easy to meet people going the same way. Traffic is the main thing to be careful about.')],
+ ('Heading north or south? Post your dates and find someone going the same way.', 'Find a buddy for Vietnam')),
+
+('travel-buddy-for-bali', 'Find a Travel Buddy for Bali: Areas, Seasons and Costs', 'Find a travel buddy for Bali',
+ 'Choose the right area together, share a villa, and know the entry rules.',
+ 'Looking for a travel buddy for Bali? Which area suits you both, when to go, visa and tourist levy basics, and what to agree on before sharing a villa.',
+ 'sunset', '''
+<p class="lead">Two people can both say “let’s do Bali” and mean completely different islands: surf and bars, or rice fields and yoga. Sort that out first and you’re most of the way there.</p>
+<h2>Pick your Bali</h2>
+<ul><li><strong>Canggu and Seminyak:</strong> surf, cafes, nights out, traffic.</li><li><strong>Ubud:</strong> rice fields, classes, waterfalls, early nights.</li><li><strong>Uluwatu:</strong> cliffs, beaches and stronger waves.</li><li><strong>Amed and the north:</strong> diving, quiet and not much else.</li><li><strong>Nusa Penida, Lembongan and the Gilis:</strong> a boat ride away, good for a few days.</li></ul>
+<p>Two areas in a week is plenty. Distances look short on the map, and the roads aren’t.</p>
+<h2>When to go</h2>
+<p>As a rule, it’s drier from about April to September and wetter from about October to March. July and August are the busiest. Bali also stops for one day a year, for Nyepi, the Balinese New Year, usually in March. The airport closes and everyone stays indoors, visitors too, so check the date before you book flights.</p>
+<h2>Entry rules in short</h2>
+<p>Many visitors need a visa and an online arrival card, and Bali charges foreign tourists a levy of 150,000 rupiah. The British government’s <a href="https://www.gov.uk/foreign-travel-advice/indonesia/entry-requirements" rel="noopener">Indonesia page</a> explains all three and links to the official sites. Rules differ by passport, so check your own government’s page as well.</p>
+<h2>Sharing a villa</h2>
+<p>This is the best reason to have company. A villa with a pool, split four ways, can cost each of you about what a plain hotel room would. Before you book:</p>
+<ul><li>Check it has as many real bedrooms as you need, and bathrooms.</li><li>Work out who gets which room with the <a href="../room-split-calculator/">room split calculator</a>.</li><li>Book your own room for the first nights if you haven’t met before.</li></ul>
+<h2>Scooters</h2>
+<p>Decide together, and don’t learn on a busy road. You need the right license, and many insurance policies won’t pay without it. Drivers for the day are easy to find and cheap to share.</p>''',
+ [('Is Bali good for solo travelers?', 'Yes, it’s one of the easiest places to meet people, especially through classes, surf lessons and shared stays in Canggu and Ubud. Take care on the roads and with your drinks.'),
+  ('How many days do you need in Bali?', 'Seven to ten days is comfortable for two areas and a small island. With less time, stay in one area.')],
+ ('Canggu or Ubud? Say which, and find someone who agrees.', 'Find a buddy for Bali')),
+
+('travel-buddy-for-iceland', 'Find a Travel Buddy for Iceland and Split the Car', 'Find a travel buddy for Iceland',
+ 'The country where an empty seat costs the most. How to fill it and share the drive.',
+ 'Looking for a travel buddy for Iceland? Why sharing a car matters so much there, a one-week plan, winter or summer, and what to agree on first.',
+ 'waterfall', '''
+<p class="lead">Iceland might be the best argument for company there is. The waterfalls are free. The car, the fuel and the rooms are not, and they cost the same whether there’s one of you or four.</p>
+<h2>Start with the car</h2>
+<p>Most of what people come for is along the roads, not in the capital. Try your own numbers in the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>, first with one person and then with three. Then agree on:</p>
+<ul><li>Who’s driving, and that they’re all on the rental contract.</li><li>Which insurance you’re taking. Gravel and wind both damage cars here.</li><li>Bags. Four people and four big suitcases don’t fit in a small car.</li></ul>
+<h2>Summer or winter?</h2>
+<ul><li><strong>June to August:</strong> very long days, open roads, highest prices.</li><li><strong>September to March:</strong> a chance of northern lights, short days in midwinter, and roads that can close with little warning.</li></ul>
+<p>Highland roads, marked with an F, are for four-wheel drives only and open for just part of the summer. In any season, check <a href="https://umferdin.is/en" rel="noopener">Iceland’s official road conditions</a> every morning before you set off, and be willing to stay put.</p>
+<h2>One week, two ways</h2>
+<ul><li><strong>South coast and back.</strong> Reykjavik, the Golden Circle, Vik and the glacier lagoon. Less driving, more stopping. Best for a first trip, and for winter.</li><li><strong>The whole ring road.</strong> Possible in a week in summer, but it’s a lot of car. Ten days is kinder, and only do it with people whose music you like.</li></ul>
+<h2>What to agree on</h2>
+<ul><li>How long you’ll drive in a day.</li><li>Cooking or eating out. Restaurants are expensive, so a kitchen saves a lot.</li><li>One paid thing each, such as a glacier walk or a hot spring.</li><li>Turning back. If either of you isn’t happy with the weather, you turn round. No vote.</li></ul>
+<h2>Meet before you share a car</h2>
+<p>You can’t easily walk away from a car in the middle of nowhere. Have a video call, spend a first night or two in Reykjavik in separate rooms, and go through the <a href="../travel-buddy-safety/">safety checklist</a> before you drive off together.</p>''',
+ [('Is Iceland expensive for solo travelers?', 'Yes, mostly because cars and rooms cost nearly the same for one as for two. Sharing a car and cooking some meals makes the biggest difference.'),
+  ('Do you need a car in Iceland?', 'Not for Reykjavik, where day tours leave daily. For the south coast at your own pace or the ring road, a car is much easier, and cheaper when shared.')],
+ ('Got a car booked for Iceland? Or need a seat in one?', 'Find a buddy for Iceland')),
+]
