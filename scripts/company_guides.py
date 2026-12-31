@@ -1,4 +1,5 @@
 """A sixth set of guides: finding company for one kind of trip, and going alone. Same shape as more_guides.py."""
+from say import DORM_TOOL
 from more_guides import checks
 
 SOLO_PACK = '<form class="tool" id="tool" aria-label="Solo travel packing list" data-keep onsubmit="return false">' + \
@@ -126,7 +127,7 @@ COMPANY = [
 
 ('hostel-etiquette', 'Hostel Etiquette: 15 Dorm Rules Nobody Tells You', 'Hostel etiquette',
  'Alarms, lights, snoring and showers: how to be the one people like.',
- 'Hostel etiquette for first-timers: fifteen dorm rules on lights, alarms, snoring, showers and kitchens, plus how to deal with someone who breaks them.',
+ 'Hostel etiquette for first-timers: fifteen dorm rules on lights, alarms, snoring, showers and kitchens, plus what to say to someone who breaks them.',
  'city', '''
 <p class="lead">There’s one rule: other people are asleep. The other fifteen are just that one, in more detail.</p>
 <h2>In the dorm</h2>
@@ -135,10 +136,11 @@ COMPANY = [
 <ol start="11"><li><strong>Short showers at busy times.</strong> Take everything in with you, wear sandals, and leave it as you’d like to find it.</li><li><strong>Wash up straight after you eat.</strong> Not after your show.</li><li><strong>Label your food,</strong> and don’t touch what isn’t yours. Someone was looking forward to that yogurt.</li></ol>
 <h2>With people</h2>
 <ol start="14"><li><strong>Say hello when you walk in.</strong> It’s the whole trick to making friends there.</li><li><strong>Headphones on means not now.</strong> So does a drawn curtain.</li></ol>
-<h2>If you snore</h2>
-<p>You can’t help it, but you can warn people, take a bottom bunk in a corner, and keep a few spare earplugs to hand out. It turns a villain into a hero.</p>
 <h2>If someone else is the problem</h2>
-<p>Say it once, quietly and kindly: “Sorry, would you mind doing that outside?” Most people are embarrassed and stop. If they don’t, tell reception, and ask to change rooms. If anyone makes you feel unsafe, don’t negotiate. Go straight to the staff.</p>
+<p>Say it once, quietly and kindly: “Sorry, would you mind doing that outside?” Most people are embarrassed and stop. Here’s what to say for the rest.</p>''' + DORM_TOOL + '''
+<p>If anyone makes you feel unsafe, don’t say any of this. Go straight to the staff and ask for another room.</p>
+<h2>If you snore</h2>
+<p>You can’t help it, but you can warn people when you arrive, take a bottom bunk in a corner, and keep a few spare earplugs to hand out. It turns a villain into a hero.</p>
 <h2>Look after your stuff</h2>
 <p>Bring a padlock, use the locker, and sleep with your passport, phone and cards close by. Most people are lovely, and one isn’t.</p>
 <p>First time? Read <a href="../first-solo-trip/">your first solo trip</a> and <a href="../make-friends-while-traveling/">how to make friends while traveling</a>.</p>''',

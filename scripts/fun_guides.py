@@ -6,6 +6,7 @@ COUNTDOWN = '''
  <div id="out" role="status"></div>
  <div class="pair" style="margin-top:22px"><div><label for="where">Where to?</label><input id="where" maxlength="40" autocomplete="off" value="Lisbon"></div><div><label for="when">When do you leave?</label><input type="date" id="when"></div></div>
  <p class="acts"><a class="btn dark" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Send to the group</a><button type="button" class="btn plain" id="copy">Copy the link</button></p><p id="said" role="status"></p>
+ <div id="jobs"><h3>Your dates</h3><ul id="dates"></ul><p class="acts"><button type="button" class="btn plain" id="cal">Add them to my calendar</button></p></div>
 </form>
 <script>
 {
@@ -13,10 +14,17 @@ const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.create
 const d=new Date();d.setDate(d.getDate()+60);$('when').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const read=()=>{const m=/^#(\\d{4}-\\d{2}-\\d{2})~(.{1,200})$/.exec(location.hash);if(!m)return;try{$('where').value=decodeURIComponent(m[2]).slice(0,40);$('when').value=m[1]}catch{}};
 const link=()=>'https://roamsquad.app/trip-countdown/#'+$('when').value+'~'+encodeURIComponent($('where').value.trim()||'Our trip');
-const JOB=[[90,'Plenty of time. Book the thing that sells out.'],[30,'Check passports and entry rules, if nobody has.'],[14,'Time to divide up the packing list.'],[7,'Do your laundry. You know you’ll need it.'],[2,'Save the tickets offline and charge everything.'],[1,'Go to bed. You won’t sleep, but go to bed.']];
+const JOB=[[90,'Check every passport date now, then book the thing that sells out.'],[30,'Agree on the days, and check the entry rules again.'],[14,'Time to divide up the packing list.'],[7,'Do your laundry. You know you’ll need it.'],[2,'Save the tickets offline and charge everything.'],[1,'Go to bed. You won’t sleep, but go to bed.']];
+const TODO=[[180,'Check everyone’s passport dates'],[90,'Book flights and the thing that sells out'],[30,'Agree on the days and check entry rules'],[14,'Divide up the packing list'],[7,'Laundry, and tell your bank if it asks'],[2,'Save tickets offline and charge everything'],[0,'Leave!']];
+let coming=[];
+const plan=(y,m,x,days)=>{coming=TODO.filter(j=>j[0]<=days).map(j=>[new Date(y,m-1,x-j[0]),j[1]]);$('jobs').hidden=!coming.length;$('dates').replaceChildren(...coming.map(c=>{const li=el('li');li.append(el('strong',{textContent:c[0].toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}),': '+c[1]);return li}))};
+$('cal').onclick=()=>{const esc=t=>t.replace(/[\\\\;,]/g,c=>'\\\\'+c),day=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),place=$('where').value.trim()||'Our trip',stamp=new Date().toISOString().replace(/[-:]|\\.\\d+/g,'');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RoamMate//Trip countdown//EN',...coming.flatMap((c,i)=>['BEGIN:VEVENT','UID:'+stamp+'-'+i+'@roamsquad.app','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+day(c[0]),'SUMMARY:'+esc(place+': '+c[1]),'TRANSP:TRANSPARENT','END:VEVENT']),'END:VCALENDAR',''].join('\\r\\n');
+ const a=el('a',{href:URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),download:'trip-dates.ics'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);$('said').textContent='Open the file to add '+(coming.length===1?'the date.':'all '+coming.length+' dates.')};
 function show(){const out=$('out'),[y,m,x]=$('when').value.split('-').map(Number),place=$('where').value.trim()||'Our trip';
- if(!(y>1900)){out.textContent='Choose the day you leave.';return}
+ if(!(y>1900)){out.textContent='Choose the day you leave.';$('jobs').hidden=true;return}
  const now=new Date(),days=Math.round((Date.UTC(y,m-1,x)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+ plan(y,m,x,days);
  const big=days>1?days+' days':days===1?'1 day':days===0?'Today!':'You’ve left',job=days>0?JOB.find(j=>days>=j[0]):null;
  out.replaceChildren(el('span',{textContent:place}),el('strong',{className:'count',textContent:big}),el('p',{textContent:days>0?(days>13?'That’s '+Math.floor(days/7)+' weeks'+(days%7?' and '+days%7+(days%7===1?' day':' days'):'')+'. ':'')+(job?job[1]:''):days===0?'Passport, phone, card. Go.':'Hope it was a good one. Where next?'}));
  $('wa').href='https://wa.me/?text='+encodeURIComponent((days>0?(days===1?'1 day':days+' days')+' until '+place+'! ':place+'! ')+link())}
@@ -157,9 +165,12 @@ FUN = [
 <h2>Keep it where you’ll see it</h2>
 <ul><li><strong>iPhone:</strong> copy your link, open it in Safari, tap Share, then Add to Home Screen.</li><li><strong>Android:</strong> open your link in Chrome, tap the menu, then Add to Home screen.</li><li><strong>Group chat:</strong> pin the message with the link in it.</li></ul>
 <p>The place and date are inside the link itself. We don’t store them.</p>
+<h2>Why passports come first</h2>
+<p>A lot of countries want your passport to be valid for months after you arrive, and some ask for six. The US State Department keeps <a href="https://travel.state.gov/content/travel/en/passports/how-apply/processing-times.html" rel="noopener">current passport waiting times</a>. If anyone in the group needs a new one, find out six months before, not six weeks. It’s the one job that can stop somebody at the airport.</p>
 <h2>What to do while you wait</h2>
 <ul><li>More than three months: use the <a href="../trip-planning-checklist/">trip planning checklist</a> to put a date on every job.</li><li>About a month: agree on the days with the <a href="../group-trip-itinerary-template/">itinerary template</a>.</li><li>Two weeks: divide up the <a href="../group-trip-packing-list/">packing list</a>.</li><li>In the car: have some <a href="../road-trip-questions/">road trip questions</a> ready.</li></ul>''',
  [('How do I share a trip countdown with friends?', 'Enter the place and date, then press Send to the group or Copy the link. Anyone who opens the link sees the same countdown, with no app or account.'),
+  ('Can I add the countdown to my calendar?', 'Yes. Press Add them to my calendar and open the file. It adds the day you leave and the jobs before it, such as checking passports and packing.'),
   ('Does the countdown include today?', 'It counts the days from today until the day you leave, so tomorrow shows as 1 day.')],
  ('Counting down alone? Someone else is going that week too.', 'See who’s going free')),
 

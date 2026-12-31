@@ -1,5 +1,6 @@
 """A seventh set of guides: trips for a particular crew, and finding a date. Same shape as more_guides.py."""
 
+from say import ARRIVE_TOOL
 from vote import vote
 
 BRIDE = '''
@@ -281,11 +282,13 @@ CREW = [
 
 ('solo-travel-tips', 'Solo Travel Tips for Beginners and Introverts', 'Solo travel tips',
  'Twenty small things that make going alone easier, from people-shy to pro.',
- 'Twenty practical solo travel tips for beginners and introverts: easier first days, eating alone, meeting people on your own terms, staying safe and saving money.',
+ 'Twenty solo travel tips for beginners and introverts, plus a card to fill in for your first hour: getting to your room, eating alone, staying safe, saving money.',
  'mountains', '''
 <p class="lead">Most solo travel advice is “just go!”, usually from somebody who’d talk to a lamp post. These are for everyone else.</p>
 <h2>Before you leave</h2>
 <ol><li><strong>Arrive in daylight.</strong> Everything’s easier to find, and it’s friendlier.</li><li><strong>Book the first two nights,</strong> somewhere central. Leave the rest looser if you like.</li><li><strong>Write out your first hour.</strong> Airport, train, door. After that you’ll be fine.</li><li><strong>Pack less.</strong> You’ll carry it on every staircase. Here’s <a href="../solo-travel-packing-list/">a list</a>.</li><li><strong>Give one person your plan,</strong> and agree when you’ll message.</li></ol>
+<h2>Your first hour, on one card</h2>
+<p>Fill in what you know. The gaps are what to look up tonight.</p>''' + ARRIVE_TOOL + '''
 <h2>If you’re an introvert</h2>
 <ol start="6"><li><strong>Choose things with a task.</strong> A cooking class gives you something to do with your hands and a reason to talk.</li><li><strong>Go early.</strong> You can always leave a hostel dinner after forty minutes. Nobody’s counting.</li><li><strong>Get a private room in a sociable place.</strong> People when you want them, a door when you don’t.</li><li><strong>One social thing a day is enough.</strong> Zero is fine too.</li><li><strong>Carry a book or a sketchpad.</strong> It’s a shield, and also what people ask about.</li></ol>
 <h2>Eating alone</h2>

@@ -120,3 +120,49 @@ $('tool').onsubmit=async e=>{e.preventDefault();const q=[...$('tool').querySelec
  try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Send it to two or three companies and compare the answers.'}catch{const a=Object.assign(document.createElement('textarea'),{value:t,rows:8,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
 }
 </script>'''
+
+DORM = [
+ ('They keep turning on the big light', 'Sorry, could you use your phone light? The big one’s right in my eyes.'),
+ ('Their alarm keeps going off', 'Hey, your alarm’s been going for a while. Could you turn it off when you’re up?'),
+ ('They’re on a call in the room', 'Sorry, would you mind taking that outside? A few of us are trying to sleep.'),
+ ('They’re playing sound out loud', 'Have you got headphones? I can hear it from over here.'),
+ ('They’re packing noisily at night', 'Could you finish that in the hallway? The bags are really loud from up here.'),
+ ('They’re snoring', 'Morning! No big deal, but you snored a bit last night. I’ve got spare earplugs for the room, and lying on your side might help.'),
+ ('Their things are on your bed or floor', 'Hi! Is this yours? I’ve moved it onto your bunk so it doesn’t get stepped on.'),
+ ('They came back loud and drunk', 'Glad you had a good night. People are asleep, so could you keep it down?'),
+ ('They’re in your bed', 'Hi, I think that’s my bunk. Shall we check the numbers? Reception can sort it out if they’ve mixed us up.'),
+ ('They ate your food', 'Hey, the food with my name on it’s gone. If it was you, no drama, but could you replace it?'),
+ ('You were the loud one', 'Sorry about last night. I was louder than I thought. Can I get you a coffee?'),
+]
+DORM_TOOL = '''
+<form class="tool" id="tool" aria-label="What to say to a dorm mate">
+ <label for="case">What’s happening?</label><select id="case"></select>
+ <blockquote id="out" role="status"></blockquote><p id="next"></p>
+ <p class="acts"><button type="submit" class="btn dark">Copy it</button></p><p id="said" role="status"></p>
+</form>
+<script>
+{
+const D=DORM_DATA,$=i=>document.getElementById(i);D.forEach((d,i)=>$('case').append(new Option(d[0],i)));
+const show=()=>{const i=+$('case').value;$('out').textContent=D[i][1];$('next').textContent=i===D.length-1?'That’s all it takes.':'If they carry on, tell reception. It’s their job, and they’ve heard it before.';$('said').textContent=''};
+$('case').onchange=show;$('tool').onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText($('out').textContent);$('said').textContent='Copied. Paste it into a translator if you don’t share a language.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy it from the menu.'}};show();
+}
+</script>'''.replace('DORM_DATA', json.dumps(DORM, ensure_ascii=False))
+
+ARRIVE_TOOL = '''
+<form class="tool" id="tool" aria-label="Your first hour, on one card" autocomplete="off">
+ <div class="pair"><div><label for="land">I arrive at</label><input id="land" maxlength="80" placeholder="Lisbon airport, 2:10 p.m."></div><div><label for="ride">I get to my room by</label><input id="ride" maxlength="100" placeholder="Metro, red line to Alameda"></div>
+ <div><label for="plan">If that’s not running</label><input id="plan" maxlength="100" value="official taxi from the rank"></div><div><label for="cost">It should cost about</label><input id="cost" maxlength="40" placeholder="€15"></div>
+ <div><label for="stay">Where I’m sleeping</label><input id="stay" maxlength="100" placeholder="Name and phone number"></div><div><label for="late">Check-in from, and if I’m late</label><input id="late" maxlength="100" placeholder="3 p.m., code sent by email"></div></div>
+ <p style="margin-top:14px"><label for="show">The address, as locals write it</label><input id="show" maxlength="160" placeholder="Copy it from the booking, to show a driver"></p>
+ <p><label for="eat">Then I’m eating at</label><input id="eat" maxlength="100" placeholder="Somewhere five minutes from the door"></p>
+ <blockquote id="out" role="status" style="white-space:pre-line"></blockquote>
+ <p class="acts"><button type="submit" class="btn dark">Copy my card</button></p><p id="said" role="status">Nothing here is saved or sent.</p>
+</form>
+<script>
+{
+const $=i=>document.getElementById(i),v=i=>$(i).value.trim();
+const text=()=>['My first hour',v('land')&&'1. Arrive: '+v('land'),v('ride')&&'2. Get to my room: '+v('ride')+(v('cost')?' (about '+v('cost')+')':''),v('plan')&&'   If not: '+v('plan'),v('stay')&&'3. Sleeping at: '+v('stay'),v('show')&&'   Address: '+v('show'),v('late')&&'   Check-in: '+v('late'),v('eat')&&'4. Eat: '+v('eat'),'5. Message home: “I’m here.”'].filter(Boolean).join('\\n');
+const show=()=>{$('out').textContent=text();$('said').textContent='Nothing here is saved or sent.'};
+$('tool').oninput=show;$('tool').onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(text());$('said').textContent='Copied. Paste it into your notes, then take a screenshot in case you’ve no signal.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy it from the menu.'}};show();
+}
+</script>'''
