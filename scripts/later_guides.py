@@ -7,6 +7,7 @@ import json
 from plates import PLATES
 from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
 from draw import DRAW
+from taxi_split import TAXI
 from bedroom_price import BEDROOM
 from beach_dogs import DOG_TOOL, DOG_TABLE, DOG_COUNT, DOG_NEVER, DOG_ALWAYS
 from beach_fires import FIRE_TOOL, FIRE_TABLE, FIRE_COUNT, FIRE_NO
@@ -1732,5 +1733,35 @@ LATER = [
   ('How do couples split costs on a trip together?', 'In half for the house, the car and groceries. Each couple pays for its own activities. Keep a list and settle up once, at the end.'),
   ('How long should a first vacation with another couple be?', 'Three or four nights. It’s long enough to find out if you travel well together, and short enough to laugh about if you don’t.')],
  ('Your four could be a six.', 'Find travelers free'))),
+ dict(day='2027-02-12', group='For the car and the group chat',
+  next=['airport-meetup-planner', 'road-trip-gas-split-calculator', 'split-trip-costs', 'travel-buddy-safety'],
+  mention={
+   'split-trip-costs': 'Shared a cab and got out at different places? Use the <a href="../split-taxi-fare/">taxi fare splitter</a>.',
+   'road-trip-gas-split-calculator': 'It was a taxi, not your car? Here’s how to <a href="../split-taxi-fare/">split a fare with different stops</a>.',
+   'flying-alone-first-time': 'Sharing a ride into town with someone from your flight? <a href="../split-taxi-fare/">Split the fare by stop</a>.',
+   'solo-travel-tips': 'Share the airport taxi with someone going your way, and <a href="../split-taxi-fare/">split it fairly</a>.'},
+  guide=('split-taxi-fare', 'Split a Taxi or Uber Fare When You Get Out at Different Stops', 'Split a taxi fare with different stops',
+ 'Say who got out where. See what each person owes, and copy it to the chat.',
+ 'Shared a taxi or Uber and got out at different stops? Put in the fare and the distance to each stop, and see what each person owes. Free, with no sign-up.',
+ 'city', '''
+<p class="lead">Ana got out after ten minutes. Chris rode to the far side of town. Splitting it three ways is easy, and Ana will think about it all night. This is the fair way. The names and amounts are only examples, in any currency.</p>''' + TAXI + '''
+<h2>How it works</h2>
+<p>Each stretch of road is shared by whoever’s still in the car. Take a 54 fare with stops at 10, 20 and 30 miles:</p>
+<table><thead><tr><th scope="col">Stretch</th><th scope="col">Costs</th><th scope="col">Who shares it</th></tr></thead><tbody><tr><td>Start to mile 10</td><td>18</td><td>All three, 6 each</td></tr><tr><td>Mile 10 to 20</td><td>18</td><td>Ben and Chris, 9 each</td></tr><tr><td>Mile 20 to 30</td><td>18</td><td>Chris alone</td></tr></tbody></table>
+<p>So Ana pays 6, Ben pays 15, and Chris pays 33. If all the stops are on the way, everyone pays less than they would alone.</p>
+<h2>Does Uber do this for you?</h2>
+<p>No. Uber’s <a href="https://www.uber.com/us/en/ride/how-it-works/split-fare/" rel="noopener">Split Fare</a> divides the ride equally between the people who accept, and charges each of them 25 cents. You also have to do it before the ride ends. If you’re all going to the same place, that’s fine. If you’re not, let one person pay, and send them your share from here.</p>
+<h2>When equal is better</h2>
+<ul><li><strong>You’re all going to the same place.</strong></li><li><strong>The stops are a few minutes apart.</strong> Nobody wants to discuss 80 cents.</li><li><strong>It’s the same people every night.</strong> Take turns paying, and it evens out.</li></ul>
+<h2>The awkward cases</h2>
+<ul><li><strong>A detour.</strong> If one stop took you out of the way, that person pays for the extra miles. Tick the box.</li><li><strong>A flat airport fare.</strong> It works the same. Put in the flat price and the distances.</li><li><strong>A couple.</strong> Two people took two seats, so they count as two.</li><li><strong>Waiting.</strong> If everyone sat in the car while one person ran in for snacks, that person gets the tip.</li><li><strong>Surge pricing.</strong> Everybody shares it. It was nobody’s fault.</li><li><strong>Huge suitcases.</strong> If you only needed the bigger car because of one person’s skis, they should offer. If they don’t, let it go.</li></ul>
+<h2>Sharing with someone you’ve just met</h2>
+<p>A shared airport taxi is a cheap way to start a trip. Keep it simple:</p>
+<ol><li>Agree on the price and the order of stops before you get in.</li><li>Use a licensed taxi or a ride app. Don’t get in a private car someone offers you in the arrivals hall.</li><li>Send the plate number or the live ride to somebody at home.</li><li>Say the name of a nearby corner, not your hotel, if you’d rather they didn’t know.</li><li>Keep your bag with you, and pay your share before you get out.</li></ol>
+<p>The <a href="../travel-buddy-safety/">safety checklist</a> has more. Is your whole group landing at different times? Use the <a href="../airport-meetup-planner/">airport meet-up planner</a> to see who should share a ride.</p>''',
+ [('How do you split a taxi fare fairly with different stops?', 'Share each stretch between the people still in the car. The first person out pays only for a part of the first stretch, and the last person pays for the final stretch alone.'),
+  ('Can Uber split a fare by distance?', 'No. Uber’s Split Fare divides the cost equally between the riders who accept, and charges each of them 25 cents. To split by distance, one person pays and the others send their share.'),
+  ('Who pays the tip in a shared taxi?', 'Everyone. Add it to the fare before you split it, so each person pays a part that matches how far they rode.')],
+ ('Same flight, same side of town?', 'Find someone to share with'))),
  STATS,
 ]
