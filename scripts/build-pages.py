@@ -526,9 +526,9 @@ LOOKUPS = [('ski-trip-with-friends/#friends', 'Does my friend’s ski pass get m
 
 # The page listing every guide, made from a guide page's own frame.
 def hub():
-    title, desc = 'Travel Guides for Solo Travelers and Groups', 'Free guides and planning tools for solo travelers and group trips: find a travel buddy, build an itinerary, set a budget, split costs and travel safely.'
+    title, desc = 'Travel Guides for Solo Travelers and Groups', 'Free guides, tools and templates for solo travelers and group trips: find a travel buddy, plan the days, split the costs. Excel, Google Sheets, Word and PDF.'
     e = html.escape
-    jump = ''.join(f'<a href="#g{i}">{h}</a>' for i, (h, _) in enumerate(GROUPS)) + '<a href="#look">Look it up</a>'
+    jump = ''.join(f'<a href="#g{i}">{h}</a>' for i, (h, _) in enumerate(GROUPS)) + '<a href="#files">Free templates</a>' + '<a href="#look">Look it up</a>'
     now = season('../')
     now = f'<p style="margin:22px 0 0"><strong>Useful right now</strong></p><div class="chips">{now}</div>' if now else ''
     find = f'''<section class="more find"><label for="q">What are you looking for?</label><input type="search" id="q" placeholder="Split costs, Japan, first solo trip" autocomplete="off"><div class="chips">{jump}</div>{now}<p id="none" role="status" hidden></p></section>'''
