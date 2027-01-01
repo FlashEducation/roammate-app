@@ -284,7 +284,7 @@ COMPANY = [
 
 ('solo-spring-break', f'Spring Break 2027 Dates for {TOTAL} Colleges, by Week and State', 'Spring break 2027 dates, and trips to take alone',
  f'See when {TOTAL} colleges are off, who shares your week, and seven trips that work for one.',
- f'Spring break 2027 dates for {TOTAL} colleges, each from the college’s own calendar. See who’s off the same week as you, and pick from seven trips that work for one.',
+ f'Spring break 2027 dates for {TOTAL} colleges, each from the college’s own calendar. See who’s off the same week as you, and which beach hotels let you check in at 18.',
  'beach', '''
 <p class="lead">Most colleges are off in the week of March 8 or March 15, 2027. That’s ''' + f'{OFF[8] + OFF[15]} of the {TOTAL}' + ''' we checked. Going with friends from another college? See if your weeks match. Going alone? There are seven good trips for one below.</p>
 <h2>When is spring break in 2027?</h2>

@@ -730,14 +730,14 @@ LATER = [
   ('What are easy meals for a big group on vacation?', 'Things people finish themselves: tacos, baked potatoes, pizza, burgers, or a big pot of chili or curry with rice. They cope with fussy eaters and late arrivals.')],
  ('There’s a spare chair at dinner. Find someone who’d like it.', 'Post your trip free'))),
 
- dict(day='2027-02-14', group='Free tools for planning together',
+ dict(day='2027-01-08', group='Free tools for planning together',
   next=['solo-spring-break', 'first-solo-trip', 'group-trips-for-solo-travelers', 'hostel-etiquette'],
   mention={
    'solo-spring-break': 'Under 21? See <a href="../what-can-you-book-at-18/">which cruises, hotels and rental cars you can book</a>.',
    'cruise-buddy': 'Are either of you under 21? Check <a href="../what-can-you-book-at-18/">which cruise lines let you sail without someone older</a>.',
    'first-solo-trip': 'Is it your first trip at 18 or 19? Here’s <a href="../what-can-you-book-at-18/">what you can book on your own</a>.',
    'road-trip-buddy': 'If the driver’s under 25, look up <a href="../what-can-you-book-at-18/">the age rules for rental cars</a> first.'},
-  guide=('what-can-you-book-at-18', 'What Can You Book at 18? Hotels, Airbnb, Cruises and Cars', 'What can you book at 18, 19 or 20?',
+  guide=('what-can-you-book-at-18', 'Can You Get a Hotel at 18? Airbnb, Cruise and Car Rules Too', 'What can you book at 18, 19 or 20?',
  'Pick your age. See which cruises, hotels, hostels and cars will take you.',
  'Can an 18-year-old check into a hotel, rent an Airbnb, book a cruise or rent a car? The age rules of 22 companies, with a link to each, and what to do if it’s no.',
  'beach', '''
@@ -1180,7 +1180,7 @@ LATER = [
   ('How long do you need in the USA?', 'Eight to ten days is enough for one region, such as the southwest parks or the northeast cities. Leave a coast-to-coast trip for when you have a month.')],
  ('One car, three empty seats, eleven big parks.', 'Find a buddy for the USA'))),
 
- dict(day='2027-02-01', group='Where to go',
+ dict(day='2027-02-14', group='Where to go',
   next=['travel-buddy-for-japan', 'travel-buddy-for-vietnam', 'solo-travel-tips', 'make-friends-while-traveling'],
   mention={
    'travel-buddy-for-japan': 'Adding Seoul? It’s a short flight. See <a href="../travel-buddy-for-south-korea/">a travel buddy for South Korea</a>.',
@@ -1516,7 +1516,7 @@ LATER = [
   ('Do I need a visa for Egypt?', 'Most visitors do. Many can buy one on arrival for $30 or apply online before they fly. Check the rule for your own passport.')],
  ('One guide, one car, one empty seat.', 'Find a buddy for Egypt'))),
 
- dict(day='2027-01-08', group='Free tools for planning together',
+ dict(day='2027-02-01', group='Free tools for planning together',
   next=['road-trip-gas-split-calculator', 'group-trip-packing-list', 'road-trip-buddy', 'split-trip-costs'],
   mention={
    'road-trip-gas-split-calculator': 'Still choosing the car? See <a href="../rental-car-size-calculator/">what size you need for your people and bags</a>.',
