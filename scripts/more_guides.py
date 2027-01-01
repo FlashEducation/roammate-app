@@ -1,3 +1,4 @@
+from citytax import TABLE as TAX_TABLE
 from shares import table as SHARE
 from meetups import COUNT as JOIN_COUNT, TABLE as JOIN_TABLE
 from say import CALL_TOOL, LINES_TOOL, tour
@@ -142,9 +143,9 @@ MORE = [
   ('How detailed should a group itinerary be?', 'One shared activity a day, plus transport and where you’re sleeping. More than that tends to fall apart by day two.')],
  ('Itinerary ready, but short on people? Post the trip and choose who joins.', 'Post your trip free')),
 
-('group-trip-budget-template', 'Group Trip Budget Template and Calculator (Free)', 'Group trip budget template',
+('group-trip-budget-template', 'Group Trip Budget Template and Calculator, With Taxes', 'Group trip budget template',
  'See what a trip costs each person, then download it as a spreadsheet.',
- 'A free group trip budget template and calculator. Enter shared and personal costs, see the price per person, and download it for Google Sheets or Excel.',
+ 'A free group trip budget template and calculator. See the price per person, download it, and work out the 2027 hotel tax in 22 places.',
  'mountains', '''
 <p class="lead">Money ends more group trips than bad weather does, usually because nobody said a number out loud. Change the figures below to get one. The amounts are only examples, in any currency you like.</p>''' + BUDGET + '''
 <h2>Agree on the daily number first</h2>
@@ -153,8 +154,8 @@ MORE = [
 <ul><li><strong>Shared:</strong> rooms, the car, fuel, tolls, groceries.</li><li><strong>Personal:</strong> flights, drinks, souvenirs, the spa.</li><li><strong>Decide out loud:</strong> restaurant bills. Either split evenly every time or never. Switching halfway is where it gets awkward.</li></ul>
 <p>If the rooms aren’t equal, the prices shouldn’t be either. Let whoever wants the balcony pay for it.</p>
 <h2>The costs people forget</h2>
-<ul><li><strong>Getting to and from the airport,</strong> at both ends. For four people a taxi may beat the train.</li><li><strong>Checked bags and seats.</strong> Often as much as the cheap flight.</li><li><strong>Fees on the rental.</strong> Cleaning, service, a city tax per night, and a deposit that sits on one person’s card.</li><li><strong>The extra driver.</strong> Many car companies charge by the day for a second name.</li><li><strong>Parking and tolls.</strong> A city hotel can charge more for the car than for breakfast.</li><li><strong>The first shop.</strong> Oil, salt, coffee, trash bags. It’s always more than you think.</li><li><strong>Tips, phone data and insurance.</strong> Small each day, not small by the end.</li></ul>
-<h2>When budgets are far apart</h2>
+<ul><li><strong>Getting to and from the airport,</strong> at both ends. For four people a taxi may beat the train.</li><li><strong>Checked bags and seats.</strong> Often as much as the cheap flight.</li><li><strong>Fees on the rental.</strong> Cleaning, service, <a href="#citytax">a city tax</a>, and a deposit that sits on one person’s card.</li><li><strong>The extra driver.</strong> Many car companies charge by the day for a second name.</li><li><strong>Parking and tolls.</strong> A city hotel can charge more for the car than for breakfast.</li><li><strong>The first shop.</strong> Oil, salt, coffee, trash bags. It’s always more than you think.</li><li><strong>Tips, phone data and insurance.</strong> Small each day, not small by the end.</li></ul>
+''' + TAX_TABLE + '''<h2>When budgets are far apart</h2>
 <p>You don’t need the same budget. You need the same shared part. Keep the house and groceries at a price everybody can manage, then make every expensive thing a choice: the boat, the tasting menu, the spa. Say on day one that skipping something is normal. If the gap’s about rooms, <a href="../room-split-calculator/">charge more for the better one</a>.</p>
 <h2>Know what happens if someone drops out</h2>
 <p>Four people sharing a house is a different price from three. Before anyone pays, agree on a date after which you still owe your share of the rooms and the car, unless someone takes your place. Then book what can be canceled for free wherever you can.</p>
