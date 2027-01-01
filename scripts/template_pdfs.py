@@ -1,8 +1,9 @@
 """Makes the one-page PDFs people print, in docs/files/. Run by hand after changing one: python3 scripts/template_pdfs.py
 Needs Google Chrome, which it opens out of sight with an empty profile."""
-import pathlib, re, subprocess, sys, tempfile
+import pathlib, random, re, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from planning_guides import STEPS
+from play_guides import SPOT
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'files'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -36,10 +37,19 @@ def agreement():
     return (f'<h1>Group trip agreement</h1><p class="note">This isn’t a contract. It’s seven sentences that save you from having the same argument in a hotel lobby.</p><p style="margin-top:12pt">Trip {gap("3.4in")} &nbsp; Dates {gap("2.4in")}</p><ol>' + ''.join(f'<li><strong>{a}</strong> {b}</li>' for a, b in rules)
             + '</ol><h2>Tick any you want to add</h2><div class="one">' + ''.join(f'<div>{box}{x}</div>' for x in extra) + '</div><h2>Everyone who’s in</h2><table><tr><th>Name</th><th style="width:30%">Date</th></tr>' + '<tr style="height:24pt"><td></td><td></td></tr>' * 7 + '</table>')
 
-ALL = [('group-trip-itinerary-template', 'Printable group trip itinerary', itinerary, 'group-trip-itinerary-template'), ('group-trip-packing-list', 'Printable group trip packing list', packing, 'group-trip-packing-list'),
+def bingo():
+    pick, cards, seen = random.Random(2027), [], set()
+    while len(cards) < 12:
+        c = pick.sample(SPOT, 16)
+        if frozenset(c) not in seen: seen.add(frozenset(c)); cards.append(c)
+    grid = lambda c: '<table style="table-layout:fixed;height:3.55in">' + ''.join('<tr>' + ''.join(f'<td style="text-align:center;font-weight:bold;font-size:13pt;height:.88in;border:1.5pt solid #151b2b">{x}</td>' for x in c[r:r + 4]) + '</tr>' for r in range(0, 16, 4)) + '</table>'
+    one = lambda i: f'<h1 style="font-size:17pt">Road trip bingo <span class="note" style="font-weight:normal">Card {i + 1}. Cross it off when you see it. Four in a row wins. roamsquad.app</span></h1>{grid(cards[i])}'
+    return ''.join(f'<div style="height:9.3in{";break-after:page" if i < 10 else ""}"><div style="height:4.65in">{one(i)}</div>{one(i + 1)}</div>' for i in range(0, 12, 2))
+
+ALL = [('road-trip-bingo', 'Road trip bingo: 12 cards to print', bingo, 'road-trip-games'), ('group-trip-itinerary-template', 'Printable group trip itinerary', itinerary, 'group-trip-itinerary-template'), ('group-trip-packing-list', 'Printable group trip packing list', packing, 'group-trip-packing-list'),
        ('trip-planning-checklist', 'Printable trip planning checklist', checklist, 'trip-planning-checklist'), ('group-trip-agreement-template', 'Printable group trip agreement', agreement, 'group-trip-agreement')]
 if __name__ == '__main__':
-    for name, title, body, page in ALL:
+    for name, title, body, page in [a for a in ALL if len(sys.argv) < 2 or a[0] in sys.argv]:
         with tempfile.TemporaryDirectory() as d:
             h = pathlib.Path(d) / 'p.html'
             h.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{title} | Roamsquad</title><style>{CSS}</style><body>{body()}<footer>Free from <a href="https://roamsquad.app/{page}/">roamsquad.app/{page}</a></footer></body></html>', encoding='utf-8')

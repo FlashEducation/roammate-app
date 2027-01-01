@@ -17,7 +17,7 @@ CAP_LISTS = ''.join(f'<h3>{k}</h3><ul class="deck" data-kind="{k}">' + ''.join(f
 CAP_N = sum(map(len, CAPTIONS.values()))
 CAP_TOOL = deck(CAPTIONS, 'Travel caption picker', 'Copy it').replace("const t=now+' '+document.querySelector('link[rel=canonical]').href;if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({text:t}).catch(()=>{});return}", 'const t=now;').replace('Copied. Paste it in the chat.', 'Copied. Paste it under your photo.')
 
-SPOT = ['A cow', 'A red car', 'Someone singing', 'A bridge', 'A dog in a car', 'A tractor', 'A yellow sign', 'A windmill or turbine', 'A caravan', 'A river', 'A closed gas station', 'A car with bikes on it', 'A church', 'A horse', 'A motorbike', 'A flag', 'A funny place name', 'Roadworks', 'A police car', 'A train', 'A lake', 'Someone asleep', 'A tunnel', 'A bird of prey', 'A truck with a face', 'A field of flowers', 'A castle or ruin', 'A plane', 'A green van', 'A sign in another language']
+SPOT = ['A cow', 'A red car', 'Someone singing', 'A bridge', 'A dog in a car', 'A tractor', 'A yellow sign', 'A windmill or turbine', 'A camper or RV', 'A river', 'A closed gas station', 'A car with bikes on it', 'A church', 'A horse', 'A motorbike', 'A flag', 'A funny place name', 'Road work', 'A police car', 'A train', 'A lake', 'Someone asleep', 'A tunnel', 'A bird of prey', 'A truck with a face', 'A field of flowers', 'A water tower', 'A plane', 'A green van', 'A sign in another language', 'A barn', 'A school bus', 'A farm stand', 'A cloud that looks like something', 'Someone who waves back', 'A plate from far away']
 BINGO = '''
 <form class="tool" id="tool" aria-label="Road trip bingo card">
  <div id="bingo" role="group" aria-label="Bingo squares"></div>
@@ -133,11 +133,12 @@ PLAY = [
   ('Can I use these captions?', 'Yes. They’re ours, and you’re welcome to use them under your own photos.')],
  ('Need more people in the photo?', 'Meet travelers free')),
 
-('road-trip-games', '30 Road Trip Games for Adults, Teens and Kids (Plus Bingo)', 'Road trip games',
+('road-trip-games', '30 Road Trip Games for Adults, Teens and Kids (Printable Bingo)', 'Road trip games',
  'Thirty games that need nothing but a car, plus a bingo card to tap or print.',
- '30 road trip games for adults, couples, teens and kids that need no equipment, plus a free road trip bingo card to play on your phone or print.',
+ '30 road trip games for adults, couples, teens and kids that need no equipment, plus 12 free road trip bingo cards to print or play on your phone.',
  'canal', '''
 <p class="lead">You’ve got four hours, no signal and one bag of chips. These need nothing but the people in the car. The bingo card works offline once it’s open, and each new card is different.</p>''' + BINGO + '''
+<p><strong>Printing for the whole car?</strong> <a href="../files/road-trip-bingo.pdf">Get 12 different bingo cards in one PDF</a>, two to a page. No email needed. Put one in a plastic sleeve with a dry-erase pen and you can use it all week.</p>
 <h2>For everyone</h2>
 <ul><li><strong>Twenty questions.</strong> Think of something. Everyone else gets twenty yes-or-no questions.</li><li><strong>The alphabet race.</strong> Find every letter in order on signs. First to Z wins. Q ruins friendships.</li><li><strong>Two truths and a lie.</strong> Three facts about you, one invented. It’s the best one if you’ve just met.</li><li><strong>The story so far.</strong> Each person adds one sentence. The last person before the next stop has to end it.</li><li><strong>Who am I?</strong> Think of someone everybody in the car knows, famous or not. The others ask yes-or-no questions.</li><li><strong>The packing game.</strong> “I packed a hat.” The next person repeats it and adds something. Forget one and you’re out.</li><li><strong>Name that hum.</strong> Hum a song without the words. It’s much harder than it sounds in your head.</li></ul>
 <h2>For adults</h2>
@@ -152,7 +153,7 @@ PLAY = [
 <p>The driver plays only games that are talking, never looking down or reading, and can say “not now” whenever they need to. Someone else handles the phone and the map.</p>''',
  [('What are good road trip games for adults?', 'Guess the year with songs, the perfect heist and defend it all work well, because they get people talking and need no equipment.'),
   ('What can teens do in the car without a phone?', 'Swap songs and mark them out of ten, play who’s most likely to, or take turns with fortunately, unfortunately. They all work without looking at a screen, so nobody gets carsick.'),
-  ('Is the road trip bingo card printable?', 'Yes, and it’s free. Press print for a paper card, and ask for a new card before each one so that everybody’s is different.'),
+  ('Is the road trip bingo card printable?', 'Yes, and it’s free. Download 12 different cards in one PDF, two to a page, with no email or sign-up. Or press print for a single card.'),
   ('How do you play road trip bingo?', 'Give everyone a card, tap or cross off each thing when you see it, and the first person with four in a row wins. The driver doesn’t play.')],
  ('More players make better games. Fill the back seat.', 'Post your road trip free')),
 
