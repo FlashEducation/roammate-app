@@ -478,7 +478,10 @@ def page(p):
     if slug in EMBED:
         code = e(f'<iframe src="{url}?embed" title="{h1}" width="100%" height="{EMBED[slug]}" style="border:0" loading="lazy"></iframe>')
         body += f'<details class="embed-code"><summary>Put this on your own website</summary><p>It’s free to use. Copy this into your page:</p><textarea readonly rows="5" aria-label="Code to copy" onfocus="this.select()">{code}</textarea></details>'
-    prompt = f'<aside class="ask"><p><strong>{ask}</strong></p>{button(go)}</aside>'
+    # Most people land here from a search and have never heard of us, so the box says what Roamsquad is.
+    both = '' if 'both said yes' in ask or 'both say yes' in ask else ' You only talk once you’ve both said yes.'
+    what = f'Roamsquad matches travelers with each other and with group trips. It’s free, works in your browser, and is for 18 and over.{both}'
+    prompt = f'<aside class="ask"><p><strong>{ask}</strong><small>{what}</small></p>{button(go)}</aside>'
     cut = ask_at(body)
     body = body[:cut] + prompt + body[cut:]
     others = ''.join(card(o, '../') for o in NEXT[slug])

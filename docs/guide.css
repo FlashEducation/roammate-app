@@ -12,7 +12,7 @@ nav a:not(.btn){color:#fff;text-decoration:none}.logo{display:flex;align-items:c
 h1{font-size:clamp(38px,6vw,64px);line-height:1.05;font-weight:800;letter-spacing:-.025em;max-width:720px;width:100%;margin:0 auto;text-wrap:balance}
 article{max-width:760px;margin:auto;padding:40px 20px 64px}
 .lead{font-size:21px;line-height:1.55}h2{font-size:29px;line-height:1.2;font-weight:800;letter-spacing:-.015em;margin:46px 0 12px;text-wrap:balance}h3{font-size:20px}
-.ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;background:var(--navy);color:#fff;border-radius:24px;padding:24px;margin:40px 0}.ask p{flex:1 1 280px;font-size:20px;line-height:1.35}
+.ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;background:var(--navy);color:#fff;border-radius:24px;padding:24px;margin:40px 0}.ask p{flex:1 1 280px;font-size:20px;line-height:1.35}.ask small{display:block;margin-top:8px;font-size:15px;line-height:1.45;color:#D5DEE8}
 .stick{display:none}.stick.away{visibility:hidden}
 article p+p{margin-top:16px}ul,ol{padding-left:24px;margin:14px 0}li{margin:9px 0}
 blockquote{background:var(--mist);border-radius:20px;padding:20px 24px;margin:18px 0}
