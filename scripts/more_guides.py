@@ -229,7 +229,7 @@ MORE = [
 <p>Nobody can message you until you’ve both said yes, and you can block or report from any card or chat. An organizer can also turn on approvals, so nobody joins unless everyone aboard agrees. Roamsquad isn’t women-only and doesn’t run background checks, so please ask the questions above every time.</p>''',
  [('Are women-only group trips safer?', 'They can feel more comfortable, but women-only doesn’t mean checked. Ask how the group is run, who has verified the people in it, and what happens if you want to leave.'),
   ('Can I join a women’s group trip on my own?', 'Yes. Most women on these trips book alone. Ask about room sharing and the single supplement before you pay.')],
- ('Nobody can message you until you’ve both said yes.', 'Create a free profile')),
+ ('On Roamsquad, nobody can message you until you’ve both said yes.', 'Create a free profile')),
 
 ('travel-with-strangers', 'Traveling With Strangers: What to Expect and What to Ask', 'Traveling with strangers',
  'What the first day is like, and questions for your first call together.',
