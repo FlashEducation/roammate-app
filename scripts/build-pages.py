@@ -483,7 +483,9 @@ assert n == 1, 'home page has no guides marker'
 now = season('')
 s, n = re.subn(r'(<!--season-->).*?(<!--/season-->)', lambda m: m[1] + (f'<h3 style="margin-top:28px">Useful right now</h3><div class="tools">{now}</div>' if now else '') + m[2], s, flags=re.S)
 assert n == 1, 'home page has no season marker'
-home.write_text(re.sub(r'© \d{4}', f'© {TODAY[:4]}', s))
+# The year in the home page's footer is changed by hand: a personal address shares its line,
+# and publish-site.sh stops any change that contains one.
+home.write_text(s)
 
 urls = [('', LATEST), ('guides/', LATEST)] + [(p[0] + '/', seen[p[0]]['changed']) for p in PAGES] + [('about/', DATE), ('privacy.html', DATE), ('terms.html', '2026-12-13')]
 def entry(u, day):

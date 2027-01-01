@@ -20,8 +20,8 @@
   "published": "2026-12-30"
  },
  "find-a-backpacking-buddy": {
-  "changed": "2026-12-31",
-  "mark": "4f3fb03d7dc24d62",
+  "changed": "2027-01-01",
+  "mark": "6bd73c0fd540e0b4",
   "published": "2026-12-30"
  },
  "find-a-date-that-works-for-everyone": {
@@ -35,8 +35,8 @@
   "published": "2026-12-30"
  },
  "find-a-hiking-buddy": {
-  "changed": "2026-12-31",
-  "mark": "599a4adaf17b7a5d",
+  "changed": "2027-01-01",
+  "mark": "75cb17efeb0de8e6",
   "published": "2026-12-30"
  },
  "find-a-travel-buddy": {
@@ -75,8 +75,8 @@
   "published": "2026-12-30"
  },
  "group-trip-ideas": {
-  "changed": "2026-12-31",
-  "mark": "81bc989d0063ee5d",
+  "changed": "2027-01-01",
+  "mark": "5323c606e4825063",
   "published": "2026-12-30"
  },
  "group-trip-itinerary-template": {
@@ -118,6 +118,11 @@
   "changed": "2026-12-30",
   "mark": "bfcdae9feaffa603",
   "published": "2026-12-30"
+ },
+ "hiking-permit-lottery-dates": {
+  "changed": "2027-01-01",
+  "mark": "e2e9bfcaac9bcebb",
+  "published": "2027-01-01"
  },
  "hostel-etiquette": {
   "changed": "2026-12-30",
@@ -215,8 +220,8 @@
   "published": "2026-12-30"
  },
  "travel-bucket-list": {
-  "changed": "2026-12-30",
-  "mark": "eec955f8225cc405",
+  "changed": "2027-01-01",
+  "mark": "a2c3387487dbd1c6",
   "published": "2026-12-30"
  },
  "travel-buddy-apps": {
