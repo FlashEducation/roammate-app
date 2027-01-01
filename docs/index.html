@@ -115,16 +115,9 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:44px max(5vw,2
 [hidden]{display:none!important}
 @media(max-width:860px){.split,.org .in,.join .in,.steps,.feat{grid-template-columns:minmax(0,1fr)}nav a:not(.logo):not(.keep){display:none}.steps{gap:34px}.gs{grid-template-columns:minmax(0,1fr)}.g,.g:nth-child(-n+2){grid-column:auto}.g img,.g:nth-child(-n+2) img{height:200px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-/* Design B: the choice first, the demo underneath. */
-.pick{display:none}.one{display:flex;flex-wrap:wrap;gap:12px}[data-design=b] .split{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:64px}
-[data-design=b] .split h1{max-width:12em;text-wrap:balance}[data-design=b] .hero p.big{margin-inline:auto}[data-design=b] .one{display:none}
-[data-design=b] .pick{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}[data-design=b] nav a:not(.logo):not(.keep){display:none}
+.one{display:flex;flex-wrap:wrap;gap:12px}
 .stick{display:none}.stick.away{visibility:hidden}@media(max-width:860px){.stick{display:block;position:sticky;bottom:0;z-index:9;background:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(11,18,32,.14)}.stick .btn{width:100%}}
 </style>
-<script>
-// Half of visitors see each home page design, and keep the one they saw.
-try{const k='rm-design';let d=new URLSearchParams(location.search).get('design');if(d!=='a'&&d!=='b'){d=localStorage.getItem(k);if(d!=='a'&&d!=='b'){d=Math.random()<.5?'a':'b';localStorage.setItem(k,d)}}document.documentElement.dataset.design=d}catch{}
-</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -146,11 +139,9 @@ try{const k='rm-design';let d=new URLSearchParams(location.search).get('design')
   <div class="split">
    <div>
     <h1 id="h1">Swipe solo.<br>Join <em>group trips.</em></h1>
-    <p class="big">Roamsquad is the app for finding a travel buddy or a group trip to join. Match with people heading where you are, plan it in one chat, and split the costs.</p>
-    <p class="pick"><a class="btn" data-go href="app/">Find a trip to join</a><a class="btn" data-go href="app/">Fill the spots on mine</a></p>
+    <p class="big">Swipe through group trips people are already planning. Like one, and if the group likes you back, you’re in. Then plan it in one chat and split the costs.</p>
     <div class="one"><a class="btn" data-go data-store="Download for iPhone" href="app/">Sign up free</a> <a class="btn line" href="#how">See how it works</a></div>
     <p class="hint" data-soon>Free in your browser, no download. iPhone app coming soon.</p>
-    <script>if(document.documentElement.dataset.design==='b')document.getElementById('h1').innerHTML='Don’t skip the trip because <em>nobody can come.</em>'</script>
    </div>
    <div>
     <div class="phone" role="group" aria-label="Interactive demo of the Roamsquad app">

@@ -12,7 +12,6 @@ if (LIVE) {
     }
     Object.assign(e, { href: STORE, textContent: e.dataset.store });
   });
-  document.querySelectorAll('.pick a').forEach((e) => (e.href = STORE));
 }
 
 // On phones, the bar at the bottom steps aside while another sign-up button is in view.
@@ -27,12 +26,13 @@ if (LIVE) {
 }
 
 // Adds one to today's count of visits, or of people who pressed a button to
-// start. Sends the page and the home page design, and nothing about the person.
+// start. Sends the page, and nothing about the person.
 {
   const API = 'https://byangzcqvhoqmscsfflt.supabase.co/rest/v1/rpc/count_site_event';
   const KEY = 'sb_publishable_sCwlCtwl8dBDcaOgMhbQJw_khIEoANA';
   const page = location.pathname.split('/').filter((p) => p && p !== 'index.html')[0] || 'home';
-  const design = page === 'home' ? document.documentElement.dataset.design || 'a' : 'a';
+  // Design b of the home page was dropped, so every visit counts as a.
+  const design = 'a';
   const once = (event) => {
     try {
       if (sessionStorage.getItem('rm-' + event)) return;
