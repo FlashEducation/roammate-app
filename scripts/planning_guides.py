@@ -156,8 +156,8 @@ $('far').onchange=$('kind').onchange=show;$('tool').onsubmit=e=>e.preventDefault
 
 PLANNING = [
 ('travel-buddy-apps', 'Best Travel Buddy Apps in 2027, Compared Honestly', 'Travel buddy apps compared',
- 'Eighteen places to find company, what each is for, and how to choose. We make one of them.',
- 'Eighteen travel buddy apps and sites compared by one of them: GAFFL, Workaway, Nomadtable, Tourlina, NomadHer, Roamsquad and more. Two questions to find yours.',
+ 'Nineteen places to find company, what each is for, and how to choose. We make one of them.',
+ 'Nineteen travel buddy apps and sites compared by one of them: GAFFL, Workaway, Tourlina, NomadHer, Roamsquad and more. Plus what happened to TravBuddy.',
  'sunset', '''
 <p class="lead">We make Roamsquad, so we’re not neutral. We’ve put what each service says about itself, linked to it, and told you when another one is the better choice. Checked on their own websites in December 2026 and on January 1, 2027.</p>
 <h2>Which one is for you?</h2>''' + APPS_TOOL + '''
@@ -178,11 +178,15 @@ PLANNING = [
 <h3><a href="https://tripbff.com/" rel="noopener">TripBFF</a></h3><p>For solo travelers looking for friends. You add your interests and a wishlist of places, and it suggests people. There are groups, trip plans and nearby travelers too. Free, with paid subscriptions, and rated 18+.</p>
 <h3><a href="https://goingsolo.app/" rel="noopener">Going Solo</a></h3><p>Location groups, a feed and shared trip plans, with buddy matching as a paid extra. It added identity checks in 2026. Rated 18+.</p>
 <h3><a href="http://wesolo.com/" rel="noopener">We Solo</a></h3><p>Conversations by destination, plus trips you can invite people to. Its verified badge comes with paid membership, so a missing badge may only mean someone hasn’t paid. Rated 13+, so check ages.</p>
+<h3><a href="https://backpackr.org/" rel="noopener">Backpackr</a></h3><p>An old name with new iPhone and Android apps. Its site offers a trips section for meeting people to travel with.</p>
 <h3><a href="../">Roamsquad</a> (ours)</h3><p>Swipe on solo travelers and on open group trips. A trip has to like you back before you’re in, and nobody can message you until you’ve both said yes. Each trip has a group chat and shared costs. It’s free in the browser, with an optional paid plan. The weak spot: it’s new, so you may not find your destination yet, and there are no background checks.</p>
 <h2>Services for joining a group</h2>
 <h3><a href="https://www.joinmytrip.com/" rel="noopener">JoinMyTrip</a></h3><p>Small group trips led by “TripLeaders”, priced per trip. More choice than one tour company, and more structure than finding a stranger yourself.</p>
 <h3><a href="https://www.weroad.com" rel="noopener">WeRoad</a></h3><p>Group tours by age range with a group leader, for people who mostly come alone. You pay a tour price and somebody else handles the details.</p>
 <h3><a href="https://www.meetup.com/" rel="noopener">Meetup</a></h3><p>Not a travel app, but local hiking and travel groups are a great way to meet people before you go anywhere with them. Membership is free.</p>
+<h2>Old names that have gone, or changed</h2>
+<p>Lots of lists online still send you to these. We tried each one on January 1, 2027.</p>
+<ul><li><strong>TravBuddy.</strong> Closed. It <a href="https://en.wikipedia.org/wiki/TravBuddy.com" rel="noopener">shut down on April 23, 2018</a>, and its address no longer opens.</li><li><strong>WAYN.</strong> Closed. <a href="https://en.wikipedia.org/wiki/WAYN_(website)" rel="noopener">Lastminute.com bought it in 2016</a>, and the old address now takes you there.</li><li><strong>Travel Buddies.</strong> The site at that name is now a travel blog with tour reviews. It doesn’t match people.</li><li><strong>Travello.</strong> Its address now opens a shop for tours and activities.</li><li><strong>Tripr and Globetrooper.</strong> Neither address opened for us.</li><li><strong>Wandermates.</strong> Its address is for sale.</li><li><strong>Travel Meet Date.</strong> Don’t visit it. The address now leads to a gambling site.</li></ul>
 <h2>How to choose</h2>
 <ol><li><strong>Search your real destination and month first,</strong> before you fill in a long profile. An app with nobody going to your place is no use to you, however nice it is. That includes ours.</li><li><strong>Check who can message you,</strong> and how you block someone.</li><li><strong>Read what “verified” means.</strong> A checked photo isn’t a background check.</li><li><strong>Look at what’s free.</strong> You should be able to see whether anyone suits you before you pay.</li></ol>
 <p>Use two at once. Then, whichever finds your person, go through the <a href="../travel-buddy-safety/">safety checklist</a> and take the <a href="../travel-compatibility-quiz/">compatibility quiz</a> together.</p>''',
