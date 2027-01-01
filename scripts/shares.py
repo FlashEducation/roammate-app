@@ -74,3 +74,25 @@ def table(slug):
         f'<tr><th scope="row"><a href="{u}" rel="noopener">{a}</a><br><span style="font-weight:400">{b}</span></th>' + ''.join(f'<td>{sign}{n(x)}</td>' for x in p) + '</tr>' for a, b, u, p in rows) + '''</tbody></table>
 <p>From each company’s own page on January 1, 2027. These are real examples, not the cheapest in the country, and busy weeks cost more.</p>
 '''
+
+# One thing worth sharing in each place, for the main guide. The prices come from the lists above, so there is one place to change them.
+PICKS = [('bali', 'Bali', 'Car and driver', 'a car and driver for about 10 hours'), ('costa-rica', 'Costa Rica', 'Private van', 'a private van from San José airport to La Fortuna'),
+    ('europe', 'Europe', 'Taxi from Paris CDG', 'a taxi from Paris CDG to the Right Bank'), ('greece', 'Greece', 'Boat you drive, no license', 'a little boat you drive yourselves for a day'),
+    ('iceland', 'Iceland', 'Small campervan', 'a small campervan for a day'), ('japan', 'Japan', 'Small rental car', 'a small rental car for a day, outside Tokyo'),
+    ('morocco', 'Morocco', 'Private desert trip', 'a private three-day desert trip from Marrakech'), ('new-zealand', 'New Zealand', 'Campervan for four', 'a campervan for a day, November to February'),
+    ('portugal', 'Portugal', 'Tuk-tuk in Lisbon', 'a 90-minute tuk-tuk tour of Lisbon'), ('thailand', 'Thailand', 'Your own longtail boat', 'your own longtail boat around four islands'),
+    ('vietnam', 'Vietnam', 'Whole sleeper cabin', 'a whole night-train cabin, Hanoi to Hue')]
+assert {x[0] for x in PICKS} == set(SHARES), 'every place needs its pick'
+def saved():
+    rows = ''
+    for slug, place, label, words in PICKS:
+        sign, money, _, lines = SHARES[slug]
+        alone, two, _ = next(x[3] for x in lines if x[0] == label)
+        unit = f' {money}' if not sign else ''
+        cost = lambda x: f'NZ{sign}{n(x)}' if slug == 'new-zealand' else f'{sign}{n(x)}{unit.replace(" Icelandic", "")}'
+        rows += f'<tr><th scope="row"><a href="../travel-buddy-for-{slug}/">{place}</a><br><span style="font-weight:400">{words}</span></th><td>{cost(alone)}</td><td>{cost(two)}</td></tr>'
+    return f'''<h2 id="saved">What a travel buddy saves you</h2>
+<p>Seats and tickets cost the same however many you are. Cars, boats and cabins don’t. Here’s one thing worth sharing in each of {len(PICKS)} places. Each guide has more prices, what to agree on first and when to go.</p>
+<table><thead><tr><th scope="col">Where, and what to share</th><th scope="col">Alone</th><th scope="col">Two, each</th></tr></thead><tbody>{rows}</tbody></table>
+<p>Real examples from companies’ own pages on January 1, 2027, linked in each guide. Many are “from” prices, fuel and insurance can be extra, and busy weeks cost more.</p>
+'''

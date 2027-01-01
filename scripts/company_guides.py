@@ -162,7 +162,7 @@ COMPANY = [
 <h2>Where to look</h2>
 <ul><li>Friends of friends, with the exact line above.</li><li>Clubs that travel anyway: climbing, hiking, photography, surfing.</li><li>Hostel noticeboards and ride-share groups, for one leg at a time.</li><li><a href="../travel-buddy-apps/">Travel buddy apps</a>, where you can see who’s going the same way.</li></ul>
 <h2>Seven things to ask</h2>
-<ol><li>How long have you had your license? Any trouble with it?</li><li>How many hours a day do you like to drive?</li><li>Are you all right driving at night, in rain, in mountains?</li><li>Music, podcasts or quiet?</li><li>Smoking, vaping or eating in the car?</li><li>Do you mind stopping for photos, or do you want to get there?</li><li>What do we do if one of us wants out halfway?</li></ol>
+<ol><li>How long have you had your license? Any trouble with it?</li><li>How many hours a day do you like to drive?</li><li>Are you all right driving at night, in rain, in mountains?</li><li>Music, podcasts, <a href="../road-trip-games/">games</a> or quiet?</li><li>Smoking, vaping or eating in the car?</li><li>Do you mind stopping for photos, or do you want to get there?</li><li>What do we do if one of us wants out halfway?</li></ol>
 <h2>Sort out the car</h2>
 <ul><li><strong>Insurance.</strong> Every driver must be covered, whether it’s your policy or the rental contract. Check, don’t assume.</li><li><strong>Damage and tickets.</strong> Agree that whoever’s driving pays their own fines, and how you’ll split an excess.</li><li><strong>Fuel.</strong> Use the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>, and decide whether the car’s owner pays less.</li></ul>
 ''' + DRIVERS + '''<h2>Visiting US national parks from abroad?</h2>

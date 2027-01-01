@@ -267,7 +267,7 @@ PLANNING = [
 <h2>What to say when it’s awkward</h2>
 <p>Choose what’s happening, and copy a message you can send. Money and lateness can go in a text. For anything that might hurt, say it out loud and use this to plan your words.</p>''' + SAY_TOOL + '''
 <h2>Before you book</h2>
-<ul><li><strong>Say your number.</strong> Not “I don’t want to spend loads”, but 70 a day.</li><li><strong>Say your worst habit.</strong> “I’m slow in the morning” is charming in advance and infuriating on the day.</li><li><strong>Decide who decides.</strong> One person per day chooses. The others don’t complain, because tomorrow it’s them.</li><li><strong>Keep it small.</strong> Four is easy. Eight needs an organizer and a restaurant that takes bookings.</li></ul>
+<ul><li><strong>Say your number.</strong> Not “I don’t want to spend loads”, but 70 a day.</li><li><strong>Say your worst habit.</strong> “I’m slow in the morning” is charming in advance and infuriating on the day.</li><li><strong>Decide who decides.</strong> One person per day chooses. The others don’t complain, because tomorrow it’s them.</li><li><strong>Keep it small.</strong> Four is easy. Eight needs <a href="../group-trip-role-quiz/">an organizer</a> and a restaurant that takes bookings.</li></ul>
 <h2>Put time apart in the plan</h2>
 <p>Agree on one free afternoon every two or three days, before anyone needs it. When it’s in the plan, nobody is storming off. They’re going to look at a church.</p>
 <h2>Handle money the same day</h2>
@@ -331,7 +331,7 @@ PLANNING = [
 <h2>Book four things and leave the rest</h2>
 <ol><li>Transport there and back.</li><li>Every night, in one place, in a busy area with recent reviews.</li><li>How you get from the station or airport to the door.</li><li>One thing with other people on the first evening: a food tour, a class, <a href="../hostel-etiquette/">a hostel dinner</a>.</li></ol>
 <h2>Eating alone</h2>
-<p>It’s only strange the first time. Sit at the bar or by the window, bring something to read, and have your big meal at lunch, when half the room is on their own. Nobody is looking. They’re on their phones.</p>
+<p>It’s only strange the first time. Sit at the bar or by the window, bring something to read, and have your big meal at lunch, when half the room is on their own. Nobody is looking. They’re on their phones. Shy? These <a href="../solo-travel-tips/">solo travel tips</a> are for you.</p>
 <h2>Small habits that keep you safe</h2>
 <ul><li>Send someone at home your address and a daily hello.</li><li>Keep a second bank card and a little cash apart from your wallet.</li><li>Don’t announce that you’re alone. “I’m meeting a friend” is a fine answer.</li><li>If a place feels wrong, pay and go. You owe nobody a reason.</li></ul>
 <p>Read your government’s advice for the place before you book.</p>
