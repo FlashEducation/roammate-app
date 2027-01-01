@@ -21,6 +21,7 @@ D = [
  ('Florida', 'Gulf Islands National Seashore', '', '', 'no', 'no', 'Leashed dogs can use the trails.', 'https://www.nps.gov/guis/planyourvisit/pets.htm'),
  ('Florida', 'Miami Beach', '', '', 'part', 'part', 'Only at the marked dog beach, at set hours.', 'https://www.miamibeachfl.gov/city-hall/parks-and-recreation/parks-facilities-directory/north-beach-bark-beach/'),
  ('Florida', 'Okaloosa Island and the county beach parks', '', '', 'no', 'no', '', 'https://www.myokaloosa.com/ps/park-ranger'),
+ ('Florida', 'Panama City Beach', '', '', 'part', 'part', 'Only at Dog Beach, west of the city pier, by beach accesses 56 and 57. On a leash.', 'https://www.pcbfl.gov/179/Dogs'),
  ('Florida', 'Pensacola Beach', '', '', 'part', 'part', 'Only in the beach dog parks.', 'https://myescambia.com/pensacola-beach/beach-laws'),
  ('Florida', 'South Walton and 30A', '', '', 'no', 'no', 'Only people who live or own a home in the county can get a dog permit.', 'https://www.mywaltonfl.gov/1487/Code-Compliance-FAQ'),
  ('Georgia', 'Jekyll Island', '', '', 'yes', 'yes', 'On a leash. Not on the stretch near the southern end, where birds and turtles nest.', 'https://www.jekyllisland.com/visiting/safety-tips/'),

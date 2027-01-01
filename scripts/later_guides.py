@@ -7,6 +7,7 @@ import json
 from plates import PLATES
 from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
 from draw import DRAW
+from beach_rules import TOWN_TOOL, TOWN_RULES, TOWN_COUNT
 from taxi_split import TAXI
 from bedroom_price import BEDROOM
 from beach_dogs import DOG_TOOL, DOG_TABLE, DOG_COUNT, DOG_NEVER, DOG_ALWAYS
@@ -1764,5 +1765,30 @@ LATER = [
   ('Can Uber split a fare by distance?', 'No. Uber’s Split Fare divides the cost equally between the riders who accept, and charges each of them 25 cents. To split by distance, one person pays and the others send their share.'),
   ('Who pays the tip in a shared taxi?', 'Everyone. Add it to the fare before you split it, so each person pays a part that matches how far they rode.')],
  ('Same flight, same side of town?', 'Find someone to share with'))),
+ dict(day='2027-02-13', group='For the car and the group chat',
+  next=['beach-canopy-rules', 'can-you-drink-on-the-beach', 'beach-bonfire-rules', 'dogs-on-the-beach'],
+  mention={
+   'beach-canopy-rules': 'Want every rule for one town? See <a href="../beach-rules-by-town/">beach rules by town</a>.',
+   'can-you-drink-on-the-beach': 'Canopy, fire and dogs too? See <a href="../beach-rules-by-town/">all the rules for your beach</a>.',
+   'beach-bonfire-rules': 'Look up your town’s other rules in <a href="../beach-rules-by-town/">beach rules by town</a>.',
+   'dogs-on-the-beach': 'Going for the week? Here are <a href="../beach-rules-by-town/">all the rules, town by town</a>.',
+   'solo-spring-break': 'Read <a href="../beach-rules-by-town/">your beach’s rules</a> before you pack the cooler.'},
+  guide=('beach-rules-by-town', 'Beach Rules by Town: Canopies, Alcohol, Fires and Dogs', 'Beach rules by town',
+ f'Pick your beach. See if you can bring the canopy, the cooler, the firewood and the dog.',
+ f'Myrtle Beach, Gulf Shores, Ocean City and {TOWN_COUNT - 3} more: can you bring a canopy, drink, light a fire or take the dog? Every answer links to the official rule.',
+ 'sunset', f'''
+<p class="lead">Eight people, two cars, one canopy, a cooler, a bundle of firewood and a dog. At some beaches all of it’s fine. At others you’d be fined for most of it. Pick yours, and send the answer to whoever’s packing.</p>''' + TOWN_TOOL + f'''
+<h2>The rules at all {TOWN_COUNT} beaches</h2>
+<p>These come from each town’s, county’s or park’s own rules, or its official visitor site, on January 1, 2027. Press the name of a rule to read the original. Most were written for summer 2026, and towns often change them in spring, so look again before you go. Where we couldn’t find a rule, we say so.</p>''' + TOWN_RULES + '''
+<h2>Spring break can be different</h2>
+<p>Some towns add rules for those weeks only. Panama City Beach bans alcohol on the sand for all of March. Gulf Shores bans it for about two months. Port Aransas stops it at 6 p.m. Going then? Check <a href="../solo-spring-break/">which colleges are off in your week</a>, too.</p>
+<h2>Fine nearly everywhere, and not fine nearly everywhere</h2>
+<ul><li><strong>An umbrella on one pole</strong> is the safe choice for shade.</li><li><strong>Glass</strong> is the quickest way to annoy everybody. Bring cans.</li><li><strong>Anything left overnight</strong> is likely to be thrown away.</li><li><strong>Holes.</strong> Fill them in before you leave. People and turtles fall into them.</li><li><strong>The dunes.</strong> Use the path.</li></ul>
+<h2>Is your beach missing?</h2>
+<p>The single pages cover more places: <a href="../beach-canopy-rules/">canopies</a>, <a href="../can-you-drink-on-the-beach/">alcohol</a>, <a href="../beach-bonfire-rules/">bonfires</a> and <a href="../dogs-on-the-beach/">dogs</a>. If it isn’t there either, search for the town’s name with “beach ordinance”, and open the result that ends in .gov.</p>''',
+ [('What are the rules at Myrtle Beach?', 'In summer, umbrellas only, up to 7½ feet across. No alcohol and no fires at any time of year. From May 1 to Labor Day, dogs can come before 10 a.m. and after 5 p.m., on a leash.'),
+  ('What can’t you bring to the beach in Gulf Shores?', 'No dogs, fires or grills. Canopies can be up to 7 by 7 feet, and bigger ones only go in a marked area at Gulf Place. Alcohol is banned for spring break, and the city sets the dates each winter.'),
+  ('Which of these beaches allow both alcohol and dogs?', 'Assateague Island, on the Maryland side, and Cape Hatteras for beer and wine. Port Aransas and East Beach in Galveston do too, apart from spring break evenings in Port Aransas. Keep the dog on a leash at all of them. Some other towns have a dog beach, so look yours up.')],
+ ('Eight people is easier than two.', 'Find travelers free'))),
  STATS,
 ]

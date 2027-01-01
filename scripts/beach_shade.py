@@ -40,6 +40,7 @@ B = [
  ('New Jersey', 'Sea Isle City', ANY, ANY, 'No limit, but the beach patrol asks you not to bring a huge one. Never overnight.', 'https://www.seaislecitynj.us/departments/BeachPatrol/BeachPatrolFAQs'),
  ('New Jersey', 'Seaside Heights', 12, 12, 'No walls. Behind the lifeguard stands, and 15 feet from the next one.', 'https://www.nj.gov/dep/cmp/access/docs/finalmpaps/seaside-heights-borugh.pdf'),
  ('New York', 'Fire Island National Seashore', 6, 6, 'A small sun tent that fits in 6 by 6 feet, in daylight.', 'https://www.nps.gov/fiis/learn/management/lawsandpolicies.htm'),
+ ('North Carolina', 'Cape Hatteras National Seashore', ANY, ANY, 'Never overnight, and never in front of a lifeguard tower.', 'https://www.nps.gov/caha/learn/management/lawsandpolicies.htm'),
  ('North Carolina', 'Duck', 12, 12, '9 feet high at most, 10 feet from the next one. Not before 6:30 a.m., and not left alone after 6:30 p.m.', 'https://ducknc.gov/beach-tents/'),
  ('North Carolina', 'Emerald Isle', ANY, ANY, 'By day. Don’t leave it alone after 7 p.m.', 'https://www.emeraldisle-nc.org/FAQ.aspx?QID=92'),
  ('North Carolina', 'Holden Beach', ANY, ANY, 'Take it home at night. Anything left is thrown away.', 'https://hbtownhall.com/renters-information'),

@@ -27,6 +27,7 @@ D = [
  ('Florida', 'South Walton and 30A', 'yes', 'In cans or plastic. Not in the state parks.', 'https://www.visitsouthwalton.com/blog/planning-your-sunset-beach-picnic/'),
  ('Hawaii', 'State park beaches', 'no', '', 'https://dlnr.hawaii.gov/dsp/park-rules/'),
  ('Illinois', 'Chicago’s lake beaches', 'no', '', 'https://www.chicagoparkdistrict.com/facilities/beaches'),
+ ('Maryland', 'Assateague Island, Maryland side', 'yes', 'Not at the visitor centers, boardwalks, nature trails or paved parking lots. On the Virginia side, all alcohol is banned.', 'https://www.nps.gov/asis/learn/management/superintendent-s-compendium.htm'),
  ('Maryland', 'Ocean City', 'no', 'Nor anywhere else in public.', 'https://oceancitymd.gov/oc/city-hall/ocean-city-ordinances/'),
  ('New Jersey', 'Lavallette', 'no', '', 'https://www.lavallette.org/forms/BeachFlyer.pdf'),
  ('New Jersey', 'Ocean City', 'no', '', 'https://www.ocnj.us/OCBPBeachGuide'),
