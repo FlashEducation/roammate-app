@@ -6,6 +6,7 @@ import json
 
 from crew_guides import BRIDE
 from post import post
+from solo_stats import STATS
 
 MEALS = '''
 <form class="tool" id="tool" aria-label="Group trip meal planner">
@@ -1258,4 +1259,5 @@ LATER = [
   ('Does the best man pay for the bachelor party?', 'No. The best man organizes it, and the cost is shared by everyone who comes. Collect deposits first, so he isn’t lending money to the whole group.'),
   ('How far in advance should you plan a bachelor party?', 'Four to six months for a weekend away, so people can get the time off and pay in parts. A local night needs about a month.')],
  ('Next trip, no wedding required.', 'Find travelers free'))),
+ STATS,
 ]

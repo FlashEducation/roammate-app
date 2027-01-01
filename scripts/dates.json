@@ -45,8 +45,8 @@
   "published": "2026-12-30"
  },
  "first-solo-trip": {
-  "changed": "2026-12-30",
-  "mark": "f8ae870411958820",
+  "changed": "2026-12-31",
+  "mark": "b06672222a6c84a8",
   "published": "2026-12-30"
  },
  "flying-alone-first-time": {
@@ -125,8 +125,8 @@
   "published": "2026-12-30"
  },
  "how-to-travel-with-friends": {
-  "changed": "2026-12-30",
-  "mark": "88ecac8e30eb0521",
+  "changed": "2026-12-31",
+  "mark": "55306342896b972a",
   "published": "2026-12-30"
  },
  "make-friends-while-traveling": {
@@ -170,8 +170,8 @@
   "published": "2026-12-30"
  },
  "single-supplement": {
-  "changed": "2026-12-30",
-  "mark": "bf254f4a92eec2a4",
+  "changed": "2026-12-31",
+  "mark": "33895496d0ad9a77",
   "published": "2026-12-30"
  },
  "ski-trip-with-friends": {
@@ -199,9 +199,14 @@
   "mark": "e4daa073b0f8bed9",
   "published": "2026-12-30"
  },
+ "solo-travel-statistics": {
+  "changed": "2026-12-31",
+  "mark": "0afd87dbf5e5fe4f",
+  "published": "2026-12-31"
+ },
  "solo-travel-tips": {
-  "changed": "2026-12-30",
-  "mark": "3b055e48a3fde778",
+  "changed": "2026-12-31",
+  "mark": "40ac363eb8f4c4a9",
   "published": "2026-12-30"
  },
  "split-trip-costs": {
