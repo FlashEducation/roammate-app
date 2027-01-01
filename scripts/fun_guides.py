@@ -160,22 +160,22 @@ $('unit').onchange=()=>{$('extra').value=$('unit').value==='p'?30:540;show()};$(
 
 # Each row was read on the company's own page on December 31, 2026.
 ROOMS = [
- ('Contiki', 'https://www.contiki.com/en-us/travel-styles/solo-travel', 'Yes, with travelers of the same sex. Usually up to 6 in a room', 'Extra, on many trips'),
+ ('Contiki', 'https://www.contiki.com/en-us/travel-styles/solo-travel', 'Yes, with travelers of the same sex. Usually up to 6 in a room', 'Extra, on many trips. For travelers of 18 to 35'),
  ('EF Go Ahead', 'https://www.goaheadtours.com/travel-styles/solo-travel-tours', 'No need on its solo tours', '<strong>Included on its solo tours.</strong> Extra on the others'),
- ('EF Ultimate Break', 'https://www.efultimatebreak.com/trip-collections/solo-travel-trips', 'Yes, same gender. Often 2 to 6 in a room', 'Extra. Checkout shows the price'),
+ ('EF Ultimate Break', 'https://www.efultimatebreak.com/trip-collections/solo-travel-trips', 'Yes, same gender. Often 2 to 6 in a room', 'Extra. Checkout shows the price. For travelers of 18 to 35'),
  ('Exodus', 'https://www.exodustravels.com/insights/solo-travel-room-sharing', 'Yes, same gender. <strong>No match? You get your own room free</strong>', 'Extra, in most places'),
  ('Explore Worldwide', 'https://www.exploreworldwide.com/experiences/holidays-for-solo-travellers', 'Yes, same sex', 'Extra, on most tours, though not always every night'),
- ('Flash Pack', 'https://www.flashpack.com/us/solo-travel/', 'Yes, they match you', 'Not stated on that page'),
+ ('Flash Pack', 'https://www.flashpack.com/us/solo-travel/', 'Yes, they match you', 'Not stated on that page. Separate trips for 30 to 49 and 50 to 65'),
  ('G Adventures', 'https://www.gadventures.com/faqs/', 'Yes, same sex', 'Extra, called “My Own Room”. A few tours have a fee you can’t avoid'),
- ('Intrepid', 'https://www.intrepidtravel.com/us/solo-travel', 'Yes, by the gender on your passport', 'Extra, on most trips'),
+ ('Intrepid', 'https://www.intrepidtravel.com/us/solo-travel', 'Yes, by the gender on your passport. Some nights are shared by everyone', 'Extra, on most trips'),
  ('Just You', 'https://www.justyou.com/', 'No need', '<strong>No single supplement,</strong> it says'),
  ('Overseas Adventure Travel', 'https://www.oattravel.com/ways-to-save/leader-in-solo-travel', 'Yes, same gender. <strong>No match? You get your own room free</strong>', '<strong>Free for 92% of its solo places</strong>, it says. For travelers over 50'),
  ('Road Scholar', 'https://www.roadscholar.org/special-offers/singles-at-no-extra-cost/', 'Not stated on that page', '<strong>Free on certain dates</strong>, which it lists'),
  ('Solos', 'https://www.solosholidays.com/us/', 'No need', '<strong>Always included.</strong> For travelers over 50'),
  ('Tauck', 'https://www.tauck.com/guest-travel/solo', 'Not stated on that page', '<strong>Free in Category 1 cabins on European river cruises.</strong> Savings on some other trips'),
- ('Topdeck', 'https://www.topdeck.travel/solo-travel', 'Yes, rooms for several people', 'Slightly more, it says'),
+ ('Topdeck', 'https://www.topdeck.travel/solo-travel', 'Yes, rooms for several people', 'Slightly more, it says. For travelers of 18 to 35'),
  ('Trafalgar', 'https://www.trafalgar.com/en-us/ways-to-go/solo-travel', 'If you ask, same gender. Not on trips in Asia, Africa or the Eastern Mediterranean', 'Extra, with discounts on some dates'),
- ('WeRoad', 'https://www.weroad.com/', 'Yes, same gender unless you’re fine with mixed. Usually 2 to 4 in a room', 'Extra, on some trips'),
+ ('WeRoad', 'https://www.weroad.com/', 'Yes, same gender unless you’re fine with mixed. Usually 2 to 4 in a room', 'Extra, on some trips. For travelers of 18 to 53'),
 ]
 ROOM_TABLE = '<table><thead><tr><th scope="col">Company</th><th scope="col">Will they put you with someone?</th><th scope="col">Your own room</th></tr></thead><tbody>' + ''.join(f'<tr><th scope="row"><a href="{u}" rel="noopener">{n}</a></th><td>{a}</td><td>{b}</td></tr>' for n, u, a, b in ROOMS) + '</tbody></table>'
 
@@ -307,7 +307,7 @@ FUN = [
 <p>The third matters most. You want someone who’s turned back before and isn’t embarrassed about it.</p>
 <h2>2027 permit lotteries to enter together</h2>
 <p>The most famous trails in the US hand out permits by lottery, and one application covers a small group. So find your people before the lottery, not after it.</p>
-<ul><li><strong>Angels Landing, Zion.</strong> For hikes from March 1 to May 31, <a href="https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm" rel="noopener">apply from January 1 to 20</a>. It’s $6 for up to six people. There’s another draw every day for the next day.</li><li><strong>Mount Whitney, California.</strong> <a href="https://www.fs.usda.gov/r05/inyo/wilderness/mount-whitney" rel="noopener">Apply from February 1 to March 1</a>.</li><li><strong>Half Dome, Yosemite.</strong> <a href="https://www.nps.gov/yose/planyourvisit/hdpermits.htm" rel="noopener">Apply from March 1 to 31</a>, for up to six people. Your name can only be on one application, as the permit holder or as the alternate.</li><li><strong>Camping in the Grand Canyon.</strong> <a href="https://www.nps.gov/grca/planyourvisit/backcountry-permit.htm" rel="noopener">There’s a draw each month</a>. For a trip that starts in June, apply from January 16 to February 1.</li></ul>
+<ul><li><strong>Angels Landing, Zion.</strong> For hikes from March 1 to May 31, <a href="https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm" rel="noopener">apply from January 1 to 20</a>. It’s $6 to apply for up to six people, which you don’t get back, and $3 each if you win. There’s another draw every day for the next day.</li><li><strong>Mount Whitney, California.</strong> <a href="https://www.fs.usda.gov/r05/inyo/wilderness/mount-whitney" rel="noopener">Apply from February 1 to March 1</a>.</li><li><strong>Half Dome, Yosemite.</strong> <a href="https://www.nps.gov/yose/planyourvisit/hdpermits.htm" rel="noopener">Apply from March 1 to 31</a>, for up to six people. Your name can only be on one application, as the permit holder or as the alternate.</li><li><strong>Camping in the Grand Canyon.</strong> <a href="https://www.nps.gov/grca/planyourvisit/backcountry-permit.htm" rel="noopener">There’s a draw each month</a>. For a trip that starts in June, apply from January 16 to February 1.</li></ul>
 <p>Two things to agree on first: which dates everyone can really do, and what happens if one of you wins and the other doesn’t. Permits usually can’t be passed to somebody else, and the named person has to be there.</p>
 <h2>Do a boring hike first</h2>
 <p>Pick a busy, signed trail in daylight that you could do alone. Drive there separately. You’ll know within two hours whether your pace matches and whether the quiet is comfortable.</p>
