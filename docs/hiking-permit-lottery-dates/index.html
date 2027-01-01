@@ -48,7 +48,7 @@ const L=[
 ['Half Dome, Yosemite','https://www.nps.gov/yose/planyourvisit/hdpermits.htm',m=>m>5&&m<11?[on(3,1),on(3,31)]:0,'Up to 6 people. The cables come down in the middle of October.','There’s a daily draw, two days ahead.'],
 ['Camping in the Enchantments, Washington','https://www.recreation.gov/permits/233273',m=>m>4&&m<11?[on(2,15),on(3,1)]:0,'For nights from May 15 to October 31. Day hikes don’t need the draw.','Dates nobody claimed open on April 1, and there’s a daily draw.']];
 const now=new Date,today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());let rows=[],month=6;
-for(let m=4;m<13;m++)$('m').append(el('option',{value:m,textContent:M[m-1]+' 2027',selected:m===6}));
+for(let m=3;m<13;m++)$('m').append(el('option',{value:m,textContent:M[m-1]+' 2027',selected:m===6}));
 const show=()=>{month=+$('m').value;$('said').textContent='';
  rows=L.map(([n,u,f,k,x])=>({n,u,w:f(month),k:k.call?k(month):k,x})).filter(r=>r.w).map(r=>({...r,shut:today>r.w[1],open:today>=r.w[0]&&today<=r.w[1],when:md(r.w[0])+' to '+md(r.w[1])})).sort((a,b)=>a.shut-b.shut||b.open-a.open||(a.open?a.w[1]-b.w[1]:a.w[0]-b.w[0]||a.w[1]-b.w[1]));
  const next=rows.find(r=>!r.shut);
