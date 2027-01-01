@@ -7,6 +7,7 @@ import json
 from plates import PLATES
 from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
 from draw import DRAW
+from hotel_or_house import HOUSE_OR_HOTEL
 from where_quiz import WHERE_QUIZ, PLACE_COUNT
 from arrivals import ARRIVALS
 from schengen import SCHENGEN, COUNTRIES
@@ -833,7 +834,7 @@ LATER = [
   ('When does my 90 days reset?', 'There’s no reset date. Each day you spent there stops counting once it’s more than 180 days back. If you used all 90 in one go, you can return 91 days after you left.')],
  ('Three months in Europe, and nobody to split a room with?', 'Find a travel buddy free'))),
 
- dict(day='2027-01-17', group='Free tools for planning together',
+ dict(day='2027-02-06', group='Free tools for planning together',
   next=['room-split-calculator', 'split-costs-couples-and-singles', 'split-trip-costs', 'group-trip-meal-planner'],
   mention={
    'room-split-calculator': 'If people come and go, use the calculator that <a href="../split-rental-by-nights/">splits a rental by nights stayed</a>.',
@@ -1216,6 +1217,34 @@ LATER = [
   ('Do my friends need to sign up?', 'No. You send a link, they add their answers and send it on. The answers are inside the link, and we don’t keep a copy.'),
   ('Can two people use it?', 'Yes, it works well for couples. You each answer, and it finds the place that suits you both.')],
  ('Got the place, and a seat to fill?', 'Find a travel buddy free'))),
+
+ dict(day='2027-01-17', group='Free tools for planning together',
+  next=['room-split-calculator', 'group-trip-budget-template', 'split-trip-costs', 'group-trip-meal-planner'],
+  mention={
+   'room-split-calculator': 'Still choosing? Compare <a href="../airbnb-or-hotel-for-a-group/">one house with a few hotel rooms</a> first.',
+   'group-trip-budget-template': 'House or hotel? <a href="../airbnb-or-hotel-for-a-group/">See which is cheaper for your group</a>.',
+   'organize-a-group-trip': 'One house or four hotel rooms? <a href="../airbnb-or-hotel-for-a-group/">Work out which is cheaper</a>.',
+   'vacation-with-another-family': 'Not sure about sharing one house? <a href="../airbnb-or-hotel-for-a-group/">Compare it with hotel rooms</a>.'},
+  guide=('airbnb-or-hotel-for-a-group', 'Airbnb or Hotel for a Group? See Which Is Cheaper', 'Airbnb or hotel for a group?',
+ 'One house or several rooms? See what each of you pays, and when the house wins.',
+ 'Is an Airbnb cheaper than a hotel for a group? Put in both prices and see what each person pays, what cooking saves, and how many nights it takes for a house to win.',
+ 'lake', '''
+<p class="lead">A house looks expensive until you divide it by eight. Then it looks like a bargain until you reach the cleaning fee. Put both prices in and see what each of you would really pay.</p>''' + HOUSE_OR_HOTEL + '''
+<p>The numbers in there are only examples. Use real prices for your dates, and either include the tax in both or leave it out of both.</p>
+<h2>Why the number of nights matters so much</h2>
+<p>A hotel charges by the night. A house charges by the night, and then once more for cleaning. Spread $250 over seven nights and nobody notices. Spread it over one and you’ve paid for another room. So short trips favor hotels, and long ones with a full house favor the rental.</p>
+<h2>What’s changed about the fees</h2>
+<ul><li><strong>US prices have to include the fees now.</strong> Since May 2025, a federal rule says hotels and rentals <a href="https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions" rel="noopener">must show a total with every fee you can’t avoid</a>, such as a resort fee or a cleaning fee. They can still leave the tax out until later.</li><li><strong>Most Airbnb homes no longer add a guest service fee.</strong> In 2026 Airbnb moved almost all home hosts to <a href="https://www.airbnb.com/help/article/1857" rel="noopener">one fee that the host pays</a>, usually 15.5%. The host may have raised the price to cover it. Older articles still tell you to add about 14% on top.</li><li><strong>Elsewhere, look at the last screen.</strong> Rules differ by country, and the only price that matters is the one just before you pay.</li></ul>
+<h2>When a house is better</h2>
+<ul><li>You’re staying three nights or more, and every bed will be used.</li><li>You want somewhere to sit together after dinner that isn’t one person’s bed.</li><li>There are children who need to sleep while the adults talk.</li><li>Somebody will cook. Be honest about this one.</li></ul>
+<h2>When hotel rooms are better</h2>
+<ul><li>It’s one or two nights.</li><li>People arrive on different days, or someone might cancel. You can often cancel one room. You can’t cancel a fifth of a house.</li><li>Not everybody knows each other. A door that locks is worth a lot.</li><li>You’ll be out from breakfast until midnight anyway.</li></ul>
+<h2>Or do both</h2>
+<p>Rent a house that fits most of you, and book a hotel room nearby for the light sleeper, the couple, or whoever decides in the last week. Before you pick the house, see <a href="../room-split-calculator/">what each bedroom should cost</a>, because the one with the bath isn’t worth the same as the bunk beds.</p>''',
+ [('Is an Airbnb cheaper than a hotel for a group?', 'Often, for three nights or more with every bed in use. For one or two nights, the cleaning fee usually makes hotel rooms cheaper. Put your own prices into the calculator on this page, because it depends on the place and the week.'),
+  ('Does Airbnb still charge guests a service fee?', 'Mostly not as a separate line. During 2026 Airbnb moved almost all home hosts to a single fee that the host pays, usually 15.5%. Hosts may have put their prices up to cover it. Compare the total on the last screen.'),
+  ('How many hotel rooms does a group of six need?', 'Three if you sleep two to a room, which is how we count it here. Two can work if each has two double beds and everybody’s happy to share one.')],
+ ('One bed short of a good price? Fill it.', 'Post your trip free'))),
 
  dict(day='2027-01-21', group='Free tools for planning together',
   next=['road-trip-games', 'road-trip-questions', 'road-trip-gas-split-calculator', 'road-trip-buddy'],
