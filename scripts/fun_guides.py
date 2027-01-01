@@ -311,9 +311,9 @@ FUN = [
   ('Can a single supplement be waived?', 'Often. Look for dates advertised without one, ask to be matched with a roommate, or ask the company directly when a departure isn’t full.')],
  ('Share the twin room and skip the extra. Find someone with the same dates.', 'Find a travel buddy free')),
 
-('solo-travel-over-50', f'Solo Travel Over 50 and 60: Groups, and {PERK_COUNT} Discounts by Age', 'Solo travel over 50',
+('solo-travel-over-50', f'Solo Travel Over 50: Find a Companion, and {PERK_COUNT} Discounts', 'Solo travel over 50',
  f'Groups that fit your pace, and {PERK_COUNT} discounts that start at 55 to 80.',
- f'Solo travel over 50, 60 and beyond: groups that fit your pace, how to avoid the single supplement, and {PERK_COUNT} senior travel discounts on trains, parks and hotels.',
+ f'Solo travel over 50, 60 and beyond: where to find a travel companion, groups that fit your pace, and {PERK_COUNT} senior travel discounts on trains, parks and hotels.',
  'waterfall', '''
 <p class="lead">Maybe your partner doesn’t like flying, or isn’t here any more. Maybe your friends keep saying “next year”. You have the time, and quite possibly the best years for it. You don’t have to do it alone, and you don’t have to do it on a coach.</p>
 <h2>Three ways to go</h2>
@@ -328,10 +328,13 @@ FUN = [
 <ul><li><strong>A direct flight or train.</strong> It’s the best money you’ll spend.</li><li><strong>Help at the airport.</strong> Airlines arrange it free for people who find long walks or standing hard. Ask when you book, and again two days before.</li><li><strong>A bag sent ahead,</strong> on walking and train holidays.</li><li><strong>A hotel with a front desk at night.</strong> Somebody always knows you’re there.</li><li><strong>One night near the airport</strong> before an early start.</li></ul>
 <h2>A good first trip</h2>
 <p>Four nights, one city, a direct journey, a hotel near the center with a lift. Book a small guided walk for the first morning. If you enjoy it, the next one can be bigger. If you don’t, you’ve lost a long weekend.</p>
-<h2>Finding company</h2>
-<p>Walking groups, choirs, language classes and volunteering are full of people who’d travel if somebody asked. Ask. If you look online, take your time: anyone who hurries you, wants money or won’t have a video call isn’t your travel companion. The <a href="../travel-buddy-safety/">safety checklist</a> covers the rest.</p>''',
+<h2 id="company">Where to find a travel companion over 50</h2>
+<p>Walking groups, choirs, language classes and volunteering are full of people who’d travel if somebody asked. So ask. These clubs are made for it:</p>
+<ul class="dates"><li><strong><a href="https://www.stitch.net/" rel="noopener">Stitch</a>:</strong> an online community for anyone over 50, for friends, dating and travel companions. Limited membership is free.</li><li><strong><a href="https://friendshipforce.org/journeys/" rel="noopener">Friendship Force</a>:</strong> trips where you stay in members’ homes, run by local clubs. It says it has more than 250.</li><li><strong><a href="https://wanderingindividualsnetwork.com/faq" rel="noopener">Wandering Individuals Network</a>:</strong> solo RV travelers who go in groups all year round. $125 a year.</li><li><strong><a href="https://sistersonthefly.com/" rel="noopener">Sisters on the Fly</a>:</strong> women’s camping, fishing and road trips, with local events all over the US.</li><li><strong><a href="https://www.affordabletravelclub.net/" rel="noopener">Affordable Travel Club</a>:</strong> for people over 40. You stay with members for $15 a night on your own, and host in return. $65 a year in the US, Canada and Mexico.</li><li><strong><a href="https://www.evergreenclub.com/" rel="noopener">Evergreen Club</a>:</strong> stay with members across the US and Canada, breakfast included, for $15 a day on your own. $120 a year, and you host sometimes too.</li><li><strong>In the UK:</strong> <a href="https://www.oddfellows.co.uk/" rel="noopener">the Oddfellows</a> have local branches and group holidays.</li></ul>
+<p>Prices are from their own sites on January 1, 2027. We don’t earn anything from these links. There are also <a href="../no-one-to-travel-with/#clubs">25 local clubs that take trips together</a>, and <a href="../cruise-buddy/">cruise companies that find you a cabinmate</a>.</p>
+<p>Online, take your time. Anyone who hurries you, wants money or won’t have a video call isn’t your travel companion. The <a href="../travel-buddy-safety/">safety checklist</a> covers the rest.</p>''',
  [('Is it safe to travel alone over 60?', 'Many people do it happily. Choose a well-connected place, stay central, keep someone at home informed, and sort out insurance and medicine before you book.'),
-  ('How do I find a travel companion my age?', 'Start with clubs and classes you already enjoy, then small-group tours, then travel buddy apps where you can say your pace and budget. Meet or have a video call before planning anything big.')],
+  ('How do I find a travel companion over 50 or 60?', 'Start with clubs you already enjoy, then ones made for travel, such as Friendship Force, or Stitch, which is for anyone over 50. Small-group tours and travel buddy apps come next. On an app, say your pace and budget. Meet or have a video call before planning anything big.')],
  ('Say your pace and your budget, and find someone who travels the same way.', 'Find a travel companion')),
 
 ('find-a-hiking-buddy', f'How to Find a Hiking Buddy, and {CLUB_COUNT} Clubs to Walk With', 'How to find a hiking buddy',
