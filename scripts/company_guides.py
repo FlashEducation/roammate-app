@@ -75,8 +75,8 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 
 COMPANY = [
 ('festival-buddy', f'Find a Festival Buddy, and {len(FESTIVALS)} Festival Dates for 2027', 'Find a festival buddy',
- 'Got a ticket and nobody to go with? Dates for 47 festivals, and where to find people.',
- f'No one to go to a festival with? See where to find a festival buddy, 2027 dates for {len(FESTIVALS)} festivals, and how to share a tent and the drive.',
+ 'Got a ticket and nobody to go with? Dates for 54 festivals, and where to find people.',
+ f'No one to go to a festival with? See where to find a festival buddy, 2027 dates for {len(FESTIVALS)} festivals from Mardi Gras to Coachella, and how to share a tent.',
  'festival', '''
 <p class="lead">Your friends like the band. They don’t like the band enough to sleep in a field. Thousands of other people have the same problem and the same ticket.</p>
 <h2>Where to find someone with the same ticket</h2>
@@ -84,6 +84,10 @@ COMPANY = [
 <h2>2027 festival dates</h2>''' + FESTIVAL_LIST + '''
 <p>Dates are from the festivals’ own sites on January 1, 2027. If you can’t camp, or we don’t say, plan on a room.</p>
 <ul><li><strong>Taking 2027 off:</strong> <a href="https://www.bonnaroo.com/" rel="noopener">Bonnaroo</a> and <a href="https://www.bostoncalling.com/" rel="noopener">Boston Calling</a>, which both say so on their sites. <a href="https://www.envisionfestival.com/" rel="noopener">Envision</a> in Costa Rica doesn’t expect to run either.</li><li><strong>No dates yet on January 1:</strong> Lollapalooza in Chicago, and Exit in Serbia, which says July. Be careful with sites that already list dates for those.</li></ul>
+<h2>Mardi Gras 2027 without a group</h2>
+<p>It’s early in 2027: Fat Tuesday is <strong>February 9</strong>. In New Orleans there are <a href="https://www.neworleans.com/events/holidays-seasonal/mardi-gras/the-ultimate-mardi-gras-guide/" rel="noopener">parades every night from February 3</a>. You don’t need a ticket to stand in the street, so the cost is the room, and that’s the part to share.</p>
+<ul><li><strong>Pick your days first.</strong> Saturday to Tuesday is the loudest, and the dearest. The weekend before, January 30 and 31, has parades too. One is for dogs: the <a href="https://www.mardigrasneworleans.com/parades/" rel="noopener">Krewe of Barkus</a>, on the Sunday in the French Quarter.</li><li><strong>Share the room with two beds, not one.</strong> Agree who pays if somebody drops out, and check the hotel’s minimum stay.</li><li><strong>Leave the car.</strong> Streets close for the parades. Stay where you can walk to one and back.</li><li><strong>Choose a corner.</strong> “On the parade route” is miles long. Name a street corner and a time, in case your phones stop working.</li><li><strong>Know how the night ends.</strong> Who walks back with whom, and at what time.</li></ul>
+<p>Want it smaller or cheaper? <a href="https://mobilecarnivalmuseum.com/parade-schedule/" rel="noopener">Mobile</a> starts on January 22, and <a href="https://www.visitgalveston.com/events/annual-events/mardi-gras/" rel="noopener">Galveston</a> on January 29. Both end on the same Tuesday.</p>
 <p>Look for company as soon as you’ve got a ticket. Rooms and rides fill up long before the music starts.</p>
 <h2>What to agree on</h2>
 <ol><li><strong>Which acts you won’t miss.</strong> You don’t need the same list, just one or two in common.</li><li><strong>Front, middle or near the bar.</strong> This matters more than taste in music.</li><li><strong>What time you’ll sleep.</strong></li><li><strong>Drink and drugs.</strong> Say plainly what you do and don’t want around you.</li><li><strong>What happens when you lose each other.</strong> You will.</li></ol>
@@ -94,6 +98,8 @@ COMPANY = [
 <h2>Buying a ticket from someone</h2>
 <p>Use the festival’s official resale if there is one. If a new “buddy” offers a cheap ticket and wants a bank transfer first, walk away.</p>''',
  [('Is it weird to go to a festival alone?', 'Not at all. Lots of people do, and it’s easy to talk to strangers when you’re all there for the same thing. Camping near other solo visitors or volunteering helps.'),
+  ('When is Mardi Gras 2027?', 'Tuesday, February 9, 2027. New Orleans has parades every night from February 3, Mobile’s begin on January 22 and Galveston’s on January 29.'),
+  ('Can you go to Mardi Gras alone?', 'Yes. The parades are in the street and free to watch, and everyone talks to everyone. Sort out your room early, stay within a walk of a parade, and tell someone your plan for getting back.'),
   ('How do I find people to go to a concert with?', 'Try the artist’s fan groups and the venue or tour’s own pages, and post your exact date. Meet somewhere public first and keep your own ticket and way home.')],
  ('Going to a festival this year? Post it and find your camp.', 'Find a festival buddy free')),
 
@@ -168,7 +174,7 @@ COMPANY = [
 <ul><li>“Denver to Moab and back, 8 to 14 May. My car, two of us, cheap motels and one splurge. Looking for someone who can drive.”</li></ul>
 <p>Say whose car it is, whether you need another driver, and what you expect each person to pay.</p>
 <h2>Routes people say yes to</h2>
-<ul><li><strong>Three days:</strong> a loop from one city, with one national park in it. Easy to join and easy to forgive.</li><li><strong>A week:</strong> the Utah parks, the California coast, or the Blue Ridge Parkway in fall.</li><li><strong>Two weeks:</strong> Denver to Seattle through Yellowstone, or New Orleans to Chicago by way of a lot of music.</li><li><strong>One way:</strong> you’re moving house or bringing back a car. Someone else needs to get there too, and you both save.</li></ul>
+<ul><li><strong>Three days:</strong> a loop from one city, with one national park in it. Easy to join and easy to forgive. If it’s for a famous hike, <a href="../hiking-permit-lottery-dates/">check the permit dates</a> before you fix yours.</li><li><strong>A week:</strong> the Utah parks, the California coast, or the Blue Ridge Parkway in fall.</li><li><strong>Two weeks:</strong> Denver to Seattle through Yellowstone, or New Orleans to Chicago by way of a lot of music.</li><li><strong>One way:</strong> you’re moving house or bringing back a car. Someone else needs to get there too, and you both save.</li></ul>
 <p>Keep it under about 300 miles a day, less in the mountains. Past that you’re not on a trip together, you’re on a shift.</p>
 <h2>Where to look</h2>
 <ul><li>Friends of friends, with the exact line above.</li><li>Clubs that travel anyway: climbing, hiking, photography, surfing.</li><li>Hostel noticeboards and ride-share groups, for one leg at a time.</li><li><a href="../travel-buddy-apps/">Travel buddy apps</a>, where you can see who’s going the same way.</li></ul>

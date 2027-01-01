@@ -2,7 +2,13 @@
 
 # name, region, place, dates, page, camping, note
 FESTIVALS = [
+    ('Mobile Mardi Gras', 'US', 'Mobile, Alabama', 'January 22 to February 9', 'https://mobilecarnivalmuseum.com/parade-schedule/', False, 'Since 1703, and good with kids'),
+    ('Venice Carnival', 'EU', 'Venice, Italy', 'January 23 to February 9', 'https://carnevale.venezia.it/en/', False, 'Masks. The water parade is January 24'),
+    ('Mardi Gras Galveston', 'US', 'Galveston, Texas', 'January 29 to February 9', 'https://www.visitgalveston.com/events/annual-events/mardi-gras/', False, 'On the beach'),
+    ('New Orleans Mardi Gras', 'US', 'New Orleans, Louisiana', 'February 3 to 9', 'https://www.neworleans.com/events/holidays-seasonal/mardi-gras/the-ultimate-mardi-gras-guide/', False, 'Parades every night that week. The street parades are free'),
+    ('Rio Carnival', 'BR', 'Rio de Janeiro, Brazil', 'February 7 to 9', 'https://liesa.org.br/', False, 'The main samba parades. The champions’ parade is February 13'),
     ('South by Southwest', 'US', 'Austin, Texas', 'March 15 to 21', 'https://www.sxsw.com/', False, ''),
+    ('National Cherry Blossom Festival', 'US', 'Washington, DC', 'March 20 to April 11', 'https://nationalcherryblossomfestival.org/', False, 'The festival’s 100-year party. The parade is April 10'),
     ('Ultra', 'US', 'Miami, Florida', 'March 26 to 28', 'https://ultramusicfestival.com/', False, ''),
     ('Country Thunder Arizona', 'US', 'Florence, Arizona', 'April 8 to 11', 'https://www.countrythunder.com/az', True, 'Country'),
     ('Coachella', 'US', 'Indio, California', 'April 9 to 11, and 16 to 18', 'https://www.coachella.com/', True, ''),
@@ -48,16 +54,17 @@ FESTIVALS = [
     ('End of the Road', 'UK', 'Dorset and Wiltshire, England', 'September 2 to 5', 'https://endoftheroadfestival.com/faqs/', True, ''),
     ('Oktoberfest', 'EU', 'Munich, Germany', 'September 18 to October 3', 'https://www.oktoberfest.de/en', False, 'Beer, and beds that sell out'),
     ('Austin City Limits', 'US', 'Austin, Texas', 'October 1 to 3, and 8 to 10', 'https://www.aclfestival.com/', False, ''),
+    ('Albuquerque Balloon Fiesta', 'US', 'Albuquerque, New Mexico', 'October 2 to 10', 'https://www.balloonfiesta.com/plan-your-visit/faqs/', False, 'Hot air balloons, very early in the morning'),
     ('Rolling Loud California', 'US', 'San Bernardino, California', 'December 10 to 12', 'https://cali.rollingloud.com/', False, 'Hip-hop'),
 ]
-REGIONS = [('US', 'United States'), ('CA', 'Canada'), ('UK', 'United Kingdom'), ('EU', 'Rest of Europe'), ('JP', 'Japan')]
+REGIONS = [('US', 'United States'), ('CA', 'Canada'), ('UK', 'United Kingdom'), ('EU', 'Rest of Europe'), ('JP', 'Japan'), ('BR', 'Brazil')]
 
 def row(f):
     name, region, place, dates, url, camping, note = f
     extra = '. '.join(x for x in ('You can camp' if camping else '', note) if x)
     return f'<tr data-r="{region}"{" data-c" if camping else ""}><td>{dates}</td><th scope="row"><a href="{url}" rel="noopener">{name}</a><br><span style="font-weight:400">{place}</span></th><td>{extra}</td></tr>'
 
-LIST = '''<form class="tool" id="pick" aria-label="Festival filter"><div class="pair"><div><label for="place">Where</label><select id="place"><option value="">Anywhere</option>''' + ''.join(f'<option value="{k}">{v}</option>' for k, v in REGIONS) + '''</select></div><div><label for="month">When</label><select id="month"><option value="">Any month</option>''' + ''.join(f'<option>{m}</option>' for m in ('March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'December')) + '''</select></div></div><label class="tick"><input type="checkbox" id="camp"> Only ones where you can camp</label><p id="count" role="status" style="margin:8px 0 0"></p></form>
+LIST = '''<form class="tool" id="pick" aria-label="Festival filter"><div class="pair"><div><label for="place">Where</label><select id="place"><option value="">Anywhere</option>''' + ''.join(f'<option value="{k}">{v}</option>' for k, v in REGIONS) + '''</select></div><div><label for="month">When</label><select id="month"><option value="">Any month</option>''' + ''.join(f'<option>{m}</option>' for m in ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'December')) + '''</select></div></div><label class="tick"><input type="checkbox" id="camp"> Only ones where you can camp</label><p id="count" role="status" style="margin:8px 0 0"></p></form>
 <table id="fests"><thead><tr><th scope="col">2027 dates</th><th scope="col">Festival</th><th scope="col">Good to know</th></tr></thead><tbody>''' + ''.join(map(row, FESTIVALS)) + '''</tbody></table>
 <script>
 {
