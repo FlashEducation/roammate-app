@@ -5,6 +5,7 @@ group: heading in GROUPS. next: its four cards. mention: a line added to the end
 import json
 
 from crew_guides import BRIDE
+from park_dates import TABLE as PARK_ENTRY, TOOL as PARK_TOOL
 from post import post
 from solo_stats import STATS
 
@@ -514,7 +515,43 @@ LATER = [
   ('Is 2027 a Holy Year on the Camino?', 'Yes. July 25, the feast of St. James, is a Sunday in 2027. More people than usual are expected, so book beds early for Easter and July.')],
  ('Starting the same week? Find out before you fly.', 'Find a Camino buddy free'))),
 
- dict(day='2027-01-04', group='Where to go',
+ dict(day='2027-01-04', group='Free tools for planning together',
+  next=['hiking-permit-lottery-dates', 'road-trip-buddy', 'find-a-hiking-buddy', 'share-a-us-national-park-pass'],
+  mention={
+   'road-trip-buddy': 'Parks on the route? See <a href="../national-park-reservation-dates/">which day each park campground opens for booking</a>.',
+   'find-a-hiking-buddy': 'Sleeping in the park? Check <a href="../national-park-reservation-dates/">when its campsites go on sale</a>.',
+   'hiking-permit-lottery-dates': 'You’ll need somewhere to sleep too. Here’s <a href="../national-park-reservation-dates/">when park campsites open for 2027</a>.',
+   'group-trip-ideas': 'Camping in a national park this summer? Here are the <a href="../national-park-reservation-dates/">2027 booking days</a>.'},
+  guide=('national-park-reservation-dates', 'National Park Reservations 2027: Entry Rules and Camping Dates', '2027 national park reservation dates',
+ 'Pick your first night. See the day each campground opens, and ask who’s in.',
+ 'Which national parks need a reservation in 2027, and the exact day campsites open at Yosemite, Yellowstone, Acadia, Zion and more. Pick a date, set a reminder.',
+ 'mountains', '''
+<p class="lead">A summer campsite in Yosemite can be gone in minutes, on a morning in winter when nobody’s thinking about tents. Tell it your first night. It tells you which morning to set the alarm for.</p>''' + PARK_TOOL + '''
+<p>The rules come from each park’s own page and Recreation.gov, read on January 1, 2027. Most campgrounds on Recreation.gov open at 10 a.m. Eastern. Seasons and sites change, so open the link a few days before your date.</p>
+<h2>Which national parks need a reservation to get in?</h2>
+<p>Fewer than you’d think. Several haven’t said yet.</p>''' + PARK_ENTRY + '''
+<p>“Not announced” means we found nothing on the park’s own pages on January 1, 2027. Look again in late February, and once more the week before you drive.</p>
+<h2>Yosemite camping: the four mornings that matter</h2>
+<p>Upper Pines, Lower Pines and North Pines open at 7 a.m. Pacific on the 15th, about five months ahead. This is <a href="https://www.nps.gov/yose/planyourvisit/camping.htm" rel="noopener">the park’s own table</a>:</p>
+<table><thead><tr><th scope="col">First night</th><th scope="col">Book on</th></tr></thead><tbody><tr><td>May 15 to June 14</td><td>January 15</td></tr><tr><td>June 15 to July 14</td><td>February 15</td></tr><tr><td>July 15 to August 14</td><td>March 15</td></tr><tr><td>August 15 to September 14</td><td>April 15</td></tr></tbody></table>
+<p>Missed it? Camp 4 opens seven days ahead. Half of Tuolumne Meadows opens two months ahead, on the 15th, and the other half two weeks ahead.</p>
+<h2>What’s new at Yellowstone</h2>
+<p>For summer 2027, Canyon, Madison, Grant, Bridge Bay and Fishing Bridge RV Park have moved to Recreation.gov. The <a href="https://www.yellowstonenationalparklodges.com/stay/plan/reservations/" rel="noopener">lodge company that runs them</a> says new dates open on the 5th of each month. The <a href="https://www.nps.gov/yell/planyourvisit/campgrounds.htm" rel="noopener">park’s page</a> says exactly six months before your stay. Be there for the earlier one.</p>
+<h2>Want a bed instead?</h2>
+<ul><li><strong>Yellowstone lodges:</strong> <a href="https://www.yellowstonenationalparklodges.com/stay/plan/reservations/" rel="noopener">13 months ahead</a>, on the 5th of each month.</li><li><strong>Grand Canyon South Rim:</strong> <a href="https://www.grandcanyonlodges.com/lodging/reservation-policies/" rel="noopener">13 months ahead</a>.</li><li><strong>Many Glacier Hotel and Lake McDonald Lodge:</strong> <a href="https://www.glaciernationalparklodges.com/plan-your-trip/faqs/" rel="noopener">13 months ahead</a>.</li><li><strong>Yosemite:</strong> <a href="https://www.nps.gov/yose/planyourvisit/lodging.htm" rel="noopener">366 days ahead</a>.</li></ul>
+<p>So summer 2027 has been on sale for months. Look anyway. Plans fall through, and rooms come back.</p>
+<h2>How to do it with friends</h2>
+<ul><li><strong>Get a yes before the morning.</strong> You won’t have time to ask who’s coming while the sites are going.</li><li><strong>Two people, two screens.</strong> Agree who tries for which campground, so you don’t both book the same nights.</li><li><strong>Pick three sites each.</strong> Write the numbers down the night before.</li><li><strong>Check how many people and cars one site takes.</strong> It’s on the campground’s page. Six friends in three cars may need two sites.</li><li><strong>Check whose name goes on it.</strong> See whether the person who booked has to be there, before you pick the friend who always cancels.</li></ul>
+<p>Hiking something famous while you’re there? Some trails need a permit as well. Here are the <a href="../hiking-permit-lottery-dates/">2027 permit lottery dates</a>. Visiting from abroad? See <a href="../share-a-us-national-park-pass/">whether to share a pass</a>.</p>
+<h2>The free days in 2027</h2>
+<p>US residents don’t pay to get in on <a href="https://www.doi.gov/pressreleases/interior-department-announces-2027-fee-free-days-national-parks-us-residents" rel="noopener">February 15, June 14, August 25, October 27 and November 11</a>. You still pay for camping, and for any entry time you have to book.</p>''',
+ [('Do you need a reservation for Glacier National Park in 2027?', 'Not to drive in. The park says no vehicle reservations are needed anywhere in summer 2027. The Logan Pass shuttle needs a $1 ticket for each person, on sale from June 7.'),
+  ('Do you need a reservation for Yosemite in 2027?', 'The park hadn’t announced one when we looked on January 1, 2027, and it didn’t use one in 2026. You do need to book a campsite or a room.'),
+  ('When can I book Yosemite camping for July 2027?', 'For a first night up to July 14, on February 15. From July 15, on March 15. Both open at 7 a.m. Pacific on Recreation.gov.'),
+  ('How far ahead can you book national park campsites?', 'Often six months to the day. Yosemite Valley opens five months ahead on the 15th, and Acadia opens a whole month at a time on the 1st.')],
+ ('Site booked. Two sleeping bags short.', 'Find a hiking buddy free'))),
+
+ dict(day='2027-01-12', group='Where to go',
   next=['find-a-hiking-buddy', 'find-a-backpacking-buddy', 'travel-buddy-for-costa-rica', 'travel-buddy-safety'],
   mention={
    'find-a-hiking-buddy': 'Dreaming of Machu Picchu? Permits are going now. Here’s <a href="../travel-buddy-for-peru/">finding an Inca Trail buddy</a>.',
@@ -728,7 +765,7 @@ LATER = [
   ('Should someone who stays one night pay the cleaning fee?', 'Usually yes, an equal part, because the place needs the same cleaning. Many groups let a one-night guest off. Decide before the trip.')],
  ('Someone left early? There’s a bed going spare.', 'Post your trip free'))),
 
- dict(day='2027-01-12', group='For the car and the group chat',
+ dict(day='2027-01-29', group='For the car and the group chat',
   next=['travel-bucket-list', 'group-trip-ideas', 'trip-countdown', 'no-one-to-travel-with'],
   mention={
    'travel-bucket-list': 'Can’t choose? Let the <a href="../random-trip-picker/">random trip picker</a> do it.',

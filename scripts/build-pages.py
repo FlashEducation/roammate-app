@@ -9,7 +9,9 @@ from country_guides import COUNTRY
 from crew_guides import CREW
 from fun_guides import FUN
 from group_sizes import ROWS as GROUP_SIZES, TABLE as GROUP_SIZE_TABLE
+from districts_data import ROWS as DISTRICTS
 from later_guides import LATER
+from spring_break import COLLEGES
 from more_guides import MORE
 from payback import TABLE as PAYBACK_TABLE
 from planning_guides import PLANNING
@@ -348,7 +350,7 @@ LATEST = max(v['changed'] for v in seen.values())
 assert sorted(BY_SLUG) == sorted(x for _, g in GROUPS for x in g), 'every guide belongs to one group'
 
 # Links people need at this time of year: guide, short name, last day worth showing. Shown once the guide is out.
-SEASON = [('vacation-day-planner', 'Plan your 2027 days off', '2027-02-28'), ('hiking-permit-lottery-dates', 'Hiking permit draws', '2027-04-20'), ('solo-spring-break', 'Spring break dates', '2027-03-28'), ('ski-trip-with-friends', 'Quiet ski weeks', '2027-03-31'), ('festival-buddy', 'Festival dates', '2027-08-31'), ('share-a-us-national-park-pass', 'Share a park pass', '2027-09-30'), ('find-an-eclipse-buddy', 'The August eclipse', '2027-08-01')]
+SEASON = [('vacation-day-planner', 'Plan your 2027 days off', '2027-02-28'), ('hiking-permit-lottery-dates', 'Hiking permit draws', '2027-04-20'), ('solo-spring-break', 'Spring break dates', '2027-03-28'), ('national-park-reservation-dates', 'Park booking days', '2027-06-15'), ('ski-trip-with-friends', 'Quiet ski weeks', '2027-03-31'), ('festival-buddy', 'Festival dates', '2027-08-31'), ('share-a-us-national-park-pass', 'Share a park pass', '2027-09-30'), ('find-an-eclipse-buddy', 'The August eclipse', '2027-08-01')]
 def season(up):
     return ''.join(f'<a href="{up}{slug}/">{name}</a>' for slug, name, last in SEASON if slug in BY_SLUG and TODAY <= last)
 
@@ -382,6 +384,19 @@ def ask_at(body):
     if words(cut) <= 400 or words(after) < 100: return cut
     return after if words(after) <= 450 else second(0)
 
+# Lists people can download. Google's dataset search reads these.
+DATASETS = {
+    'solo-spring-break': (f'Spring break 2027 dates for {len(COLLEGES)} US colleges', f'The week and dates of spring break 2027 at {len(COLLEGES)} US colleges and universities, each with a link to the college’s own academic calendar.', 'data/spring-break-2027-colleges.csv'),
+    'vacation-with-another-family': (f'Spring break 2027 dates for {len(DISTRICTS)} school districts', f'First and last weekday of spring break or March break 2027 for {len(DISTRICTS)} school districts and provinces in the US and Canada, each with a link to the official calendar.', 'data/spring-break-2027-school-districts.csv'),
+}
+def sheet(file, head, rows):
+    import csv
+    (DOCS / 'data').mkdir(exist_ok=True)
+    with open(DOCS / file, 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f); w.writerow(head); w.writerows([html.unescape(str(c)) for c in r] for r in rows)
+sheet(DATASETS['solo-spring-break'][2], ['College', 'Week of', 'Dates (March unless it says otherwise)', 'Official calendar'], [(n, f'2027-03-{w:02}', d, u) for n, w, d, u in sorted(COLLEGES)])
+sheet(DATASETS['vacation-with-another-family'][2], ['School district or province', 'City', 'State or province', 'First weekday off', 'Last weekday off', 'Also off', 'Official calendar'], DISTRICTS)
+
 def page(p):
     slug, title, h1, _, desc, photo, body, faq = p
     url = f'{SITE}{slug}/'
@@ -393,6 +408,9 @@ def page(p):
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]}
     if 'id="tool"' in body:
         data['@graph'].append({'@type': 'WebApplication', 'name': h1, 'description': desc, 'url': url, 'applicationCategory': 'TravelApplication', 'operatingSystem': 'Any', 'browserRequirements': 'Requires JavaScript', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}})
+    if slug in DATASETS:
+        name, about_it, file = DATASETS[slug]
+        data['@graph'].append({'@type': 'Dataset', 'name': name, 'description': about_it, 'url': url, 'isAccessibleForFree': True, 'temporalCoverage': '2027-02-15/2027-04-30', 'dateModified': seen[slug]['changed'], 'creator': {'@type': 'Organization', 'name': 'Roamsquad', 'url': SITE}, 'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': SITE + file}]})
     ld = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     ask, go = ACTIONS[slug]
     if slug in EMBED:

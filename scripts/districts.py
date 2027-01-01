@@ -56,7 +56,7 @@ $('schoolbox').oninput=show;$('schoolbox').onsubmit=e=>e.preventDefault();show()
 {listed(NAMES)}
 <h3>March break in Canada</h3>
 {listed(CANADA)}
-<p>These are first and last weekdays, from each district’s or province’s own calendar on January 1, 2027. Good Friday is counted if it touches the break. Snow days can eat into a break, and some schools keep their own calendar, so ask yours before you pay. College students in the group? Here are <a href="../solo-spring-break/">their dates</a>.</p>
+<p>These are first and last weekdays, from each district’s or province’s own calendar on January 1, 2027. Good Friday is counted if it touches the break. Snow days can eat into a break, and some schools keep their own calendar, so ask yours before you pay. College students in the group? Here are <a href="../solo-spring-break/">their dates</a>. You can also <a href="../data/spring-break-2027-school-districts.csv" download>download this list as a spreadsheet</a>.</p>
 '''
 if __name__ == '__main__':
     print(COUNT, len(US), {str(k): v for k, v in WEEKLY.items()}, EASTER)
