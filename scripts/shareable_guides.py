@@ -84,7 +84,7 @@ function show(){$('said').textContent='';const k=$('unit').value==='km',p=Math.m
  if($('part').checked&&p>1&&d){const o=each?ridden(d,p).map((m,i)=>(i?v('rate')*m:0)+other/p):legs(d,p,fuel,other,free);said='Who owes what for the drive:\\n'+o.map((x,i)=>'• '+(who[i].n||'Person '+(i+1))+': '+f(x)).join('\\n')+'\\n'+sum;out.replaceChildren(...o.map((x,i)=>{const q=el('p');q.append(el('strong',{textContent:(who[i].n||'Person '+(i+1))+': '}),f(x));return q}),el('p',{textContent:sum}));return}
  const head=free?`Each passenger pays ${f(rider)}, the driver pays ${f(driver)}`:`Each person pays ${f(rider)}`;said='The drive: '+head+'.\\n'+sum;out.replaceChildren(el('strong',{textContent:head}),el('p',{textContent:sum}))}
 $('unit').onchange=()=>{const k=$('unit').value==='km';$('dist').value=k?560:350;$('eff').value=k?7.5:28;$('price').value=k?1.7:3.5;for(const i of ['wear','rate'])$(i).value=+(v(i)*(k?1/1.609:1.609)).toFixed(2);label();show()};
-$('copy').onclick=copy;$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();const q=new URLSearchParams(location.search);if(q.get('unit')==='km'){$('unit').value='km';$('unit').onchange()}for(const i of ['rate','each'])if(+q.get(i)>0){$('how').value=i;$('rate').value=+q.get(i)}label();show();
+$('copy').onclick=copy;$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();const q=new URLSearchParams(location.search);if(q.get('unit')==='km'){$('unit').value='km';$('unit').onchange()}for(const i of ['rate','each'])if(+q.get(i)>0){$('how').value=i;$('rate').value=+q.get(i);$('tolls').value=0}if(+q.get('wear')>0){$('wear').value=+q.get('wear');$('tolls').value=0}label();show();
 }
 </script>'''
 
@@ -148,7 +148,7 @@ SHAREABLE = [
 
 ('road-trip-gas-split-calculator', 'Gas Split Calculator for Road Trips and Carpools', 'Road trip gas split calculator',
  'Distance, fuel and people in. What each person owes out.',
- 'Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays, and what 16 hiking and walking clubs suggest.',
+ 'Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays, and what 24 hiking and walking clubs suggest.',
  'canal', '''
 <p class="lead">Put in the drive and the car, and get what each person owes. It works in miles or kilometers. The prices are only examples, so use what your pump says.</p>''' + GAS + '''
 <h2>How to split gas fairly</h2>
@@ -156,7 +156,7 @@ SHAREABLE = [
 <h2>How much for wear on the car?</h2>
 <p>Outdoor clubs have been working this out for years, because they carpool every weekend. The <a href="https://www.wasatchmountainclub.org/carpool-rates-and-guidelines" rel="noopener">Wasatch Mountain Club</a> in Utah suggests 15 to 20 cents a mile on the highway, plus the fuel, split by everyone in the car. On rougher roads it suggests more. To use that, put 0.15 in the wear box.</p>
 <p>The driver’s own share of it isn’t money anyone hands over. It’s what the drive costs them. Whatever you choose, say it before you leave, not at the last gas stop.</p>
-<h2>What 16 outdoor clubs suggest</h2>
+<h2>What 24 outdoor clubs suggest</h2>
 <p>There are two ways to do it. Some clubs set a rate for the car and everyone in it splits the total, the driver too. Others have each passenger pay a small amount per mile, so the driver gets more when the car is full.</p>
 <h3>US and Canada</h3>
 <table><thead><tr><th scope="col">Club</th><th scope="col">What it suggests</th></tr></thead><tbody>
@@ -166,6 +166,17 @@ SHAREABLE = [
 <tr><th scope="row"><a href="https://www.smhclub.org/Hike-Carpooling" rel="noopener">Smoky Mountains Hiking Club</a></th><td>7 cents a mile for the round trip, from riders to the driver</td></tr>
 <tr><th scope="row"><a href="https://alpineclubmontreal.ca/carpooling/?lang=en" rel="noopener">Alpine Club of Canada, Montreal</a></th><td>30 to 35 Canadian cents a km for the car, fuel included, split by everyone in it</td></tr>
 <tr><th scope="row"><a href="https://kamloopshikingclub.ca/khc-info/guidelines-and-expectations/" rel="noopener">Kamloops Hiking Club, Canada</a></th><td>5 Canadian dollars from each passenger for every 30 minutes of driving, on day trips</td></tr>
+<tr><th scope="row"><a href="https://bcmc.ca/driver-compensation-guidelines" rel="noopener">British Columbia Mountaineering Club</a></th><td>About 14 Canadian cents a km from each passenger. With three or more passengers, they share the cost of two</td></tr>
+<tr><th scope="row"><a href="https://outdoorclubofeastyork.wildapricot.org/FAQ" rel="noopener">Outdoor Club of East York, Toronto</a></th><td>The gas plus 10 Canadian cents a km, split by everyone in the car</td></tr>
+<tr><th scope="row"><a href="https://www.albertaadventuremountainclub.ca/Car-Pooling" rel="noopener">Alberta Adventure Mountain Club</a></th><td>The gas split by everyone in the car. Drivers can add 10 Canadian cents a km for running costs</td></tr>
+</tbody></table>
+<h3>Australia and New Zealand</h3>
+<table><thead><tr><th scope="col">Club</th><th scope="col">What it suggests</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.hobartwalkingclub.org.au/about/becoming-a-member/" rel="noopener">Hobart Walking Club</a></th><td>Up to 15 cents a km from each passenger</td></tr>
+<tr><th scope="row"><a href="https://mbw.org.au/mbw_activities/walks/MBW_walks_intro.php" rel="noopener">Melbourne Bushwalkers</a></th><td>20 cents a km from each passenger, for an average car on good roads</td></tr>
+<tr><th scope="row"><a href="https://www.brisbanebushwalkers.org.au/carpooling" rel="noopener">Brisbane Bushwalkers</a></th><td>20 dollars for a 100 km round trip, 25 to 30 for 200 km, 50 to 60 for 400 km</td></tr>
+<tr><th scope="row"><a href="https://vnpa.org.au/explore/bushwalking-and-activities-everything/" rel="noopener">Victorian National Parks Association</a></th><td>40 cents a km for the car, plus tolls, split by everyone in it</td></tr>
+<tr><th scope="row"><a href="https://ttc.org.nz/TripInformation/TripTransport" rel="noopener">Tararua Tramping Club, Wellington</a></th><td>45 New Zealand cents a km for the car</td></tr>
 </tbody></table>
 <h3>UK</h3>
 <table><thead><tr><th scope="col">Club</th><th scope="col">What it suggests</th></tr></thead><tbody>
@@ -184,7 +195,7 @@ SHAREABLE = [
 <p>In the UK, share the cost and no more. <a href="https://liftshare.com/uk/trust-and-safety" rel="noopener">Liftshare</a> says normal car insurance isn’t affected as long as the driver makes no profit and carries no more than eight people. Check your own policy if you’re not sure.</p>
 <h2>Run a club? Put your rate in it</h2>
 <p>Add your rate to the link and the calculator opens with it filled in. Members need no account.</p>
-<ul><li><strong>A rate for the car:</strong> <a href="?rate=0.50">roamsquad.app/road-trip-gas-split-calculator/?rate=0.50</a></li><li><strong>A rate from each passenger:</strong> <a href="?each=0.20">roamsquad.app/road-trip-gas-split-calculator/?each=0.20</a></li><li><strong>In kilometers:</strong> put <a href="?unit=km&amp;rate=0.33">unit=km&amp;</a> before the rate.</li></ul>
+<ul><li><strong>A rate for the car:</strong> <a href="?rate=0.50">roamsquad.app/road-trip-gas-split-calculator/?rate=0.50</a></li><li><strong>A rate from each passenger:</strong> <a href="?each=0.20">roamsquad.app/road-trip-gas-split-calculator/?each=0.20</a></li><li><strong>The gas, plus an amount for wear:</strong> <a href="?wear=0.15">roamsquad.app/road-trip-gas-split-calculator/?wear=0.15</a></li><li><strong>In kilometers:</strong> put <a href="?unit=km&amp;rate=0.33">unit=km&amp;</a> before the rate.</li></ul>
 <p>If your rate changes, or you’d like your club listed, the address is on our <a href="../privacy.html">privacy page</a>.</p>
 <h2>Should you use the IRS mileage rate?</h2>
 <p>The US tax office sets a rate every year for people who use their own car for work. For 2027 it’s <a href="https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027" rel="noopener">76.5 cents a mile</a>. It already includes the fuel, along with insurance, repairs and the car losing value.</p>
