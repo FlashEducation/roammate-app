@@ -1,5 +1,6 @@
 from drivers import DRIVERS
 from nofly import NOFLY
+from fly_ages import COUNT as AIR_COUNT, TABLE as AGE_LIMITS
 from hostels import COUNT as CHAIN_COUNT, TABLE as CHAIN_TABLE
 """A sixth set of guides: finding company for one kind of trip, and going alone. Same shape as more_guides.py."""
 from say import DORM_TOOL
@@ -224,11 +225,11 @@ COMPANY = [
   ('Is one bag enough for solo travel?', 'For most trips, yes. Pack for five days and do laundry. A bag you can lift on your own makes stairs, trains and small rooms much easier.')],
  ('Packed for one. Want company when you get there?', 'Meet travelers free')),
 
-('flying-alone-first-time', 'Flying Alone for the First Time: Step by Step, With Times', 'Flying alone for the first time',
+('flying-alone-first-time', f'Flying Alone for the First Time, and the Age {AIR_COUNT} Airlines Allow', 'Flying alone for the first time',
  'When to leave home, and what happens in order after that.',
- 'Flying alone for the first time? Work out when to leave home, then see what happens at the airport step by step, what ID to bring, and tips for nerves.',
+ f'Flying alone for the first time? Work out when to leave home, see each step at the airport, and check how old you have to be to fly alone on {AIR_COUNT} airlines.',
  'plane', '''
-<p class="lead">An airport is just a series of queues in a fixed order. Nobody can tell it’s your first time, and staff answer the same questions all day. First, when to leave the house. Then, the order.</p>''' + LEAVE + '''
+<p class="lead">An airport is just a series of queues in a fixed order. Nobody can tell it’s your first time, and staff answer the same questions all day. First, when to leave the house. Then, the order. Under 18? <a href="#young">See how old each airline wants you to be</a>.</p>''' + LEAVE + '''
 <h2>The day before</h2>
 <ul><li>Check in on the airline’s app or website, and save your boarding pass offline.</li><li>Check the bag sizes on <strong>your</strong> ticket. Cheap fares often don’t include a big cabin bag, and paying at the gate costs more.</li><li>Put liquids, chargers, medicine and documents where you can reach them.</li><li>Check which terminal, and how long it takes to get there.</li></ul>
 <h2>What to have on you in the US</h2>
@@ -245,8 +246,10 @@ COMPANY = [
 <h2>If you’re nervous</h2>
 <p>Tell the crew when you board. They’re good at this. Bumps feel worse than they are, and pilots expect them. Have something absorbing ready, and breathe out for longer than you breathe in.</p>
 <h2>Arriving on your own</h2>
-<p>Know how you’re getting from the airport to your bed before you leave home. Use the official taxi line, a booked transfer or the train, and ignore people offering rides inside the building. Message someone to say you’ve landed. Then you’ve done it, and next time you won’t think about it at all.</p>''',
- [('How early should I get to the airport for my first flight?', 'Follow your airline’s advice, which is often about two hours before a short flight and three before a long one. Add a little extra the first time so you’re not rushing.'),
+<p>Know how you’re getting from the airport to your bed before you leave home. Use the official taxi line, a booked transfer or the train, and ignore people offering rides inside the building. Message someone to say you’ve landed. Then you’ve done it, and next time you won’t think about it at all.</p>
+''' + AGE_LIMITS + '''''',
+ [('How old do you have to be to fly alone?', 'It depends on the airline. Delta, United and American let you fly without their escort service from 15, JetBlue from 14, and Southwest from 12 inside the US. Most big US airlines take children from 5 with a paid service. Ryanair and easyJet don’t take anyone under 16 alone.'),
+  ('How early should I get to the airport for my first flight?', 'Follow your airline’s advice, which is often about two hours before a short flight and three before a long one. Add a little extra the first time so you’re not rushing.'),
   ('Can I ask for help at the airport?', 'Yes. Ask airline staff at bag drop or the gate anything you like. If you need assistance because of a disability or health condition, arrange it with the airline before you travel.')],
  ('Flying alone doesn’t mean arriving to nobody.', 'Meet travelers free')),
 

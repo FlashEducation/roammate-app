@@ -1,3 +1,4 @@
+from clubs import COUNT as CLUB_COUNT, TABLE as CLUB_TABLE
 from ski_weeks import WEEKS as SKI_WEEKS
 from say import tour
 """A fourth set of guides: things to play and pass on, and more kinds of trip. Same shape as more_guides.py."""
@@ -317,20 +318,20 @@ FUN = [
   ('How do I find a travel companion my age?', 'Start with clubs and classes you already enjoy, then small-group tours, then travel buddy apps where you can say your pace and budget. Meet or have a video call before planning anything big.')],
  ('Say your pace and your budget, and find someone who travels the same way.', 'Find a travel companion')),
 
-('find-a-hiking-buddy', 'How to Find a Hiking Buddy (and Check They’re a Good One)', 'How to find a hiking buddy',
- 'Where to look, what to ask, and a first hike that tests it safely.',
- 'How to find a hiking buddy: where to look, five questions that tell you if your pace matches, a safe first hike, and what to share before a longer trail.',
+('find-a-hiking-buddy', f'How to Find a Hiking Buddy, and {CLUB_COUNT} Clubs to Walk With', 'How to find a hiking buddy',
+ f'{CLUB_COUNT} clubs you can try first, what to ask, and a safe first hike.',
+ f'How to find a hiking buddy: {CLUB_COUNT} hiking clubs you can try before you join, by area, five questions that show if your pace matches, and a safe first hike.',
  'mountains', '''
 <p class="lead">Your friends say they love hiking. They mean the lunch. Here’s how to find someone who means the hill.</p>
 <h2>Where to look</h2>
-<ul><li><strong>Hiking clubs.</strong> Go on two or three group walks, and notice who you end up walking next to. That’s your person.</li><li><strong>Local meetup groups.</strong> Good for trying out company with no commitment.</li><li><strong>Volunteer trail days.</strong> People who’ll dig a drainage ditch on a Saturday tend to be reliable.</li><li><strong>Climbing gyms and outdoor shops.</strong> Look at the noticeboard, and ask the staff.</li><li><strong>Travel buddy apps,</strong> when the trail is far from home. Post the route and dates, not “anyone like hiking?” Far away is where a partner helps most: see <a href="../travel-buddy-for-iceland/">Iceland</a> and <a href="../travel-buddy-for-new-zealand/">New Zealand</a>.</li></ul>
-<h2>Five questions that tell you everything</h2>
+<ul><li><strong>Hiking clubs.</strong> Go on two or three group walks (<a href="#clubs">here’s a list</a>), and notice who you end up walking next to. That’s your person.</li><li><strong>Local meetup groups.</strong> Good for trying out company with no commitment.</li><li><strong>Volunteer trail days.</strong> People who’ll dig a drainage ditch on a Saturday tend to be reliable.</li><li><strong>Climbing gyms and outdoor shops.</strong> Look at the noticeboard, and ask the staff.</li><li><strong>Travel buddy apps,</strong> when the trail is far from home. Post the route and dates, not “anyone like hiking?” Far away is where a partner helps most: see <a href="../travel-buddy-for-iceland/">Iceland</a> and <a href="../travel-buddy-for-new-zealand/">New Zealand</a>.</li></ul>
+''' + CLUB_TABLE + '''<h2>Five questions that tell you everything</h2>
 <ol><li>What was your last long day out: distance, climb and time?</li><li>Do you like to stop a lot or keep moving?</li><li>What makes you turn back?</li><li>What’s in your bag for a bad day?</li><li>Summit or lunch spot?</li></ol>
 <p>The third matters most. You want someone who’s turned back before and isn’t embarrassed about it.</p>
 <h2>2027 permit lotteries to enter together</h2>
 <p>The most famous trails in the US hand out permits by lottery, and one application covers a small group. So find your people before the lottery, not after it.</p>
-<ul><li><strong>Angels Landing, Zion.</strong> For hikes from March 1 to May 31, <a href="https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm" rel="noopener">apply from January 1 to 20</a>. It’s $6 to apply for up to six people, which you don’t get back, and $3 each if you win. There’s another draw every day for the next day.</li><li><strong>Mount Whitney, California.</strong> <a href="https://www.fs.usda.gov/r05/inyo/wilderness/mount-whitney" rel="noopener">Apply from February 1 to March 1</a>.</li><li><strong>Half Dome, Yosemite.</strong> <a href="https://www.nps.gov/yose/planyourvisit/hdpermits.htm" rel="noopener">Apply from March 1 to 31</a>, for up to six people. Your name can only be on one application, as the permit holder or as the alternate.</li><li><strong>Camping in the Grand Canyon.</strong> <a href="https://www.nps.gov/grca/planyourvisit/backcountry-permit.htm" rel="noopener">There’s a draw each month</a>. For a trip that starts in June, apply from January 16 to February 1.</li></ul>
-<p>Two things to agree on first: which dates everyone can really do, and what happens if one of you wins and the other doesn’t. Permits usually can’t be passed to somebody else, and the named person has to be there.</p>
+<ul><li><strong>Angels Landing, Zion.</strong> For hikes from March 1 to May 31, <a href="https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm" rel="noopener">apply from January 1 to 20</a>. It’s $6 to apply for up to six people, which you don’t get back, and $3 each if you win. There’s another draw every day for the next day.</li><li><strong>Mount Whitney, California.</strong> <a href="https://www.fs.usda.gov/r05/inyo/wilderness/mount-whitney" rel="noopener">Apply from February 1 to March 1</a>.</li><li><strong>Half Dome, Yosemite.</strong> <a href="https://www.nps.gov/yose/planyourvisit/hdpermits.htm" rel="noopener">Apply from March 1 to 31</a>, for up to six people. Your name can only be on one application, as the permit holder or as the alternate.</li><li><strong>Camping in the Grand Canyon.</strong> <a href="https://www.nps.gov/grca/planyourvisit/backcountry-permit.htm" rel="noopener">There’s a draw each month</a> for an early turn to book. For a trip that starts in June, apply from January 16 to February 1.</li></ul>
+<p>Two things to agree on first: which dates everyone can really do, and what happens if one of you wins and the other doesn’t. Permits usually can’t be passed to somebody else, and the person named on it, or their named second, has to be there.</p>
 <h2>Do a boring hike first</h2>
 <p>Pick a busy, signed trail in daylight that you could do alone. Drive there separately. You’ll know within two hours whether your pace matches and whether the quiet is comfortable.</p>
 <h2>Before a longer trail</h2>
