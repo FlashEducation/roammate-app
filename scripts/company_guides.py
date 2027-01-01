@@ -99,7 +99,7 @@ COMPANY = [
 
 ('cruise-buddy', 'Find a Cruise Buddy, or a Solo Cabin: 17 Lines Compared', 'How to find a cruise buddy',
  'Share the cabin, or find a line with solo cabins. We compared 17.',
- 'Find someone to share a cruise cabin, or get a cabin for one. 17 cruise lines’ solo cabins and single supplements, plus a cabin share calculator.',
+ 'Seven cruise companies that find you a roommate, and what 17 cruise lines charge one person. Plus a calculator to see whether sharing a cabin is worth it.',
  'boat', '''
 <p class="lead">Cruise fares are usually priced for two in a cabin, so going alone can cost far more per person. A cruise buddy fixes that. You’ll also be sharing a very small room, so choose carefully. First, see whether sharing is worth it. The amounts are only examples. Put in the ones from your sailing.</p>''' + CABIN + '''
 <h2>Where to look</h2>
@@ -110,8 +110,17 @@ COMPANY = [
 <p>A cabin for one is usually the cheapest way to sail alone without sharing. There aren’t many on each ship, and they go first. “Double” means you pay both fares.</p>''' + CABIN_TABLE + '''
 <p>We read these on the lines’ own sites on January 1, 2027. We don’t earn anything from the links. Dates and offers change, so check your sailing. Cunard, P&amp;O, MSC and Oceania aren’t here because we couldn’t open their pages, so ask them directly.</p>
 <h2>Which lines will find you a roommate?</h2>
-<p>Hardly any. None of the pages in that table offers to. These two do:</p>
-<ul><li><strong><a href="https://www.expeditions.com/plan/solo-travelers" rel="noopener">National Geographic-Lindblad</a></strong> matches solo travelers of the same gender on some ships. You pay the two-person rate even if they don’t find you a match.</li><li><strong><a href="https://www.olivia.com/personalized-programming/solos" rel="noopener">Olivia</a>,</strong> which runs trips for lesbians and queer women, has a room share program on certain trips. You can’t book it online, so call.</li></ul>
+<p>The big lines mostly don’t. None of the pages in that table offers to. Small expedition ships often do, and so do agencies that run singles groups on ordinary ships. They all match people of the same gender.</p>
+<table><thead><tr><th scope="col">Company</th><th scope="col">No match?</th><th scope="col">Good to know</th></tr></thead><tbody>
+<tr><td><a href="https://www.quarkexpeditions.com/blog/traveling-solo-to-antarctica-2" rel="noopener">Quark Expeditions</a></td><td>No extra to pay</td><td>Arctic and Antarctica. Ask for “Request-Share”</td></tr>
+<tr><td><a href="https://oceanwide-expeditions.com/blog/cruising-solo-the-benefits-of-single-passenger-polar-travel" rel="noopener">Oceanwide Expeditions</a></td><td>No extra to pay</td><td>Arctic and Antarctica. You book one bed, not a cabin. A cabin to yourself is 1.7 times the price</td></tr>
+<tr><td><a href="https://www.expeditions.com/plan/solo-travelers" rel="noopener">National Geographic-Lindblad</a></td><td>No extra to pay</td><td>On some ships</td></tr>
+<tr><td><a href="https://www.aurora-expeditions.com/solo-travellers/" rel="noopener">Aurora Expeditions</a></td><td>Ask them</td><td>You may share with one person or two. There are also 10 cabins for one on every sailing</td></tr>
+<tr><td><a href="https://www.adventurecanada.com/solo-travelling" rel="noopener">Adventure Canada</a></td><td>Ask them</td><td>In one cabin category on each ship, while there’s room</td></tr>
+<tr><td><a href="https://www.singlescruise.com/?page=experience" rel="noopener">SinglesCruise</a></td><td>Ask them</td><td>An agency with groups on ordinary ships. Free matching, near your age if they can. Nonsmokers only</td></tr>
+<tr><td><a href="https://www.olivia.com/personalized-programming/solos" rel="noopener">Olivia</a></td><td>Ask them</td><td>Trips for lesbians and queer women. On certain trips, and you have to call</td></tr>
+</tbody></table>
+<p>From their own sites on January 1, 2027. We don’t earn anything from these links.</p>
 <p>Everywhere else, you’ll need to find the person yourself. Ask any line two things: “Do you match roommates?” and “What do I pay if you can’t find one?”</p>
 <h2>Ask before you share a cabin</h2>
 <ul><li>Do you snore? Do you mind if I do?</li><li>What time do you go to bed, and get up?</li><li>Twin beds, confirmed in writing by the cruise line?</li><li>Who gets the bed by the bathroom?</li><li>How do you feel about each of us having the cabin alone for an hour a day?</li><li>Do you smoke or vape?</li></ul>
@@ -120,7 +129,7 @@ COMPANY = [
 <h2>Meet first</h2>
 <p>You can’t leave a ship at sea. Have at least one long video call, and if you can, spend a weekend somewhere first with separate rooms. Keep your own documents, cards and onboard account. Never put someone you’ve just met on your card. Then read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
  [('How do I find someone to share a cruise cabin with?', 'Look at the online roll call for your sailing, ask agents who run solo groups about roommate matching, or post your ship and date on a travel buddy app. Always talk by video before booking together.'),
-  ('Do cruise lines match roommates?', 'A few do, on certain ships or trips, usually with someone of the same gender. Ask what you’d pay if no match is found. Some still charge the two-person rate.'),
+  ('Do cruise lines match roommates?', 'The big ones mostly don’t. Small expedition lines such as Quark, Oceanwide and Lindblad do, with someone of the same gender, and say you don’t pay extra if they can’t find anyone. The SinglesCruise agency matches people on ordinary ships.'),
   ('Which cruises have no single supplement in 2027?', 'Holland America, Ambassador and AmaWaterways have some cabins for one with no supplement. Avalon drops it on most of its Europe river cruises. Riviera Travel and Uniworld drop it on some dates. These go early, so check your sailing first.'),
   ('Which cruise line is best for solo travelers?', 'For choice, Norwegian: cabins for one on its whole fleet, in several types. For a small river ship with only solo travelers, look at Riviera Travel’s George Eliot. Compare the total price for your dates, because a sale on a normal cabin can beat a solo one.'),
   ('Can you go on a cruise by yourself?', 'Yes. Norwegian has solo cabins on every ship, and Royal Caribbean, Celebrity, Holland America and Virgin have them on some or all of theirs. Check the total fare, because a normal cabin to yourself can cost the price for two.')],
