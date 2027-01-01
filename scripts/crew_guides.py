@@ -365,6 +365,7 @@ CREW = [
  f'How to find a backpacking buddy for a leg, a trek or a longer trip, and {HOP_COUNT} hop-on buses, groups and travel passes compared by price and age.',
  'dunes', '''
 <p class="lead">You don’t need one person for three months. You need someone for the night bus, someone for the trek and someone for that expensive island. They needn’t be the same someone.</p>
+<p>Mean backpacking with a tent, on a trail? You want the <a href="../find-a-hiking-buddy/">hiking buddy guide</a>, which has clubs and partner boards.</p>
 <h2>Look for a leg, not a life partner</h2>
 <p>“Anyone backpacking Asia this year?” is too big to answer. This isn’t:</p>
 <ul><li>“Luang Prabang to Hanoi, about 3 to 12 February, slow boats and buses, dorms, around 35 a day. Want to share the route?”</li></ul>
