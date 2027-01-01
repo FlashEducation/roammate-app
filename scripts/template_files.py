@@ -8,7 +8,7 @@ SITE = 'roamsquad.app'
 WHEN = (2027, 1, 1, 12, 0, 0)  # so the same content always makes the same file
 
 # Cell looks, in the order they're written to the styles part.
-LOOKS = ['plain', 'title', 'note', 'head', 'input', 'date', 'example', 'sum', 'sumbold', 'money', 'label', 'big', 'inputdate', 'check']
+LOOKS = ['plain', 'title', 'note', 'head', 'input', 'date', 'example', 'sum', 'sumbold', 'money', 'label', 'big', 'inputdate', 'check', 'cents', 'sumcents', 'bold']
 def styles():
     font = lambda size, color='FF151B2B', bold='', ital='': f'<font>{bold}{ital}<sz val="{size}"/><color rgb="{color}"/><name val="Arial"/><family val="2"/></font>'
     fonts = [font(11), font(18, bold='<b/>'), font(10, 'FF5B6478'), font(11, 'FFFFFFFF', '<b/>'), font(11, 'FF0000FF'), font(10, 'FF5B6478', ital='<i/>'), font(11, bold='<b/>'), font(14, bold='<b/>')]
@@ -16,7 +16,7 @@ def styles():
     line = '<left style="thin"><color rgb="FFD5DAE3"/></left><right style="thin"><color rgb="FFD5DAE3"/></right><top style="thin"><color rgb="FFD5DAE3"/></top><bottom style="thin"><color rgb="FFD5DAE3"/></bottom><diagonal/>'
     x = lambda fo, fi=0, bo=0, nf=0, al='vertical="center" wrapText="1"': f'<xf numFmtId="{nf}" fontId="{fo}" fillId="{fi}" borderId="{bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment {al}/></xf>'
     flat = 'vertical="center"'
-    xfs = [x(0), x(1, al=flat), x(2, al=flat), x(3, 2, 1), x(4, 3, 1), x(0, 0, 1, 164), x(5, 0, 1), x(0, 4, 1, 3), x(6, 4, 1, 3), x(4, 3, 1, 3), x(0, 0, 1), x(7, 4, 1, 3), x(4, 3, 1, 164), x(4, 3, 1, al='horizontal="center" vertical="center"')]
+    xfs = [x(0), x(1, al=flat), x(2, al=flat), x(3, 2, 1), x(4, 3, 1), x(0, 0, 1, 164), x(5, 0, 1), x(0, 4, 1, 3), x(6, 4, 1, 3), x(4, 3, 1, 3), x(0, 0, 1), x(7, 4, 1, 3), x(4, 3, 1, 164), x(4, 3, 1, al='horizontal="center" vertical="center"'), x(4, 3, 1, 4), x(0, 4, 1, 4), x(6, 4, 1)]
     return f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="ddd, mmm d"/></numFmts><fonts count="{len(fonts)}">{"".join(fonts)}</fonts><fills count="{len(fills)}">{"".join(fills)}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>{line}</border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="{len(xfs)}">{"".join(xfs)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
 
 def serial(d): return (d - datetime.date(1899, 12, 30)).days
@@ -42,7 +42,7 @@ class Sheet:
                 else: cs += f'<c {at}><v>{v}</v></c>'
             out.append(f'<row r="{r}"{f" ht={chr(34)}{high}{chr(34)} customHeight={chr(34)}1{chr(34)}" if high else ""}>{cs}</row>')
         pane = f'<pane ySplit="{self.freeze}" topLeftCell="A{self.freeze + 1}" activePane="bottomLeft" state="frozen"/>' if self.freeze else ''
-        lists = f'<dataValidations count="{len(self.lists)}">' + ''.join(f'<dataValidation type="list" allowBlank="1" sqref="{ref}"><formula1>"{",".join(o)}"</formula1></dataValidation>' for ref, o in self.lists) + '</dataValidations>' if self.lists else ''
+        lists = f'<dataValidations count="{len(self.lists)}">' + ''.join(f'<dataValidation type="list" allowBlank="1" sqref="{ref}"><formula1>{o if isinstance(o, str) else chr(34) + ",".join(o) + chr(34)}</formula1></dataValidation>' for ref, o in self.lists) + '</dataValidations>' if self.lists else ''
         return f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0"{" tabSelected=" + chr(34) + "1" + chr(34) if first else ""} workbookViewId="0">{pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>{"".join(f"<col min={chr(34)}{i}{chr(34)} max={chr(34)}{i}{chr(34)} width={chr(34)}{w}{chr(34)} customWidth={chr(34)}1{chr(34)}/>" for i, w in enumerate(self.widths, 1))}</cols><sheetData>{"".join(out)}</sheetData>{lists}<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="{"landscape" if self.landscape else "portrait"}" fitToWidth="1" fitToHeight="0"/></worksheet>'
 
 def book(path, title, sheets):
@@ -123,6 +123,70 @@ def budget():
     z = len(paid.rows); paid.add(('label', 'Total'), None, ('sumbold', f'=SUM(C5:C{z})', 0)); paid.add(('note', f'To see who owes whom, use {SITE}/split-trip-costs/'))
     book(OUT / 'group-trip-budget-template.xlsx', 'Group trip budget template', [s, paid])
     return each
+
+def expenses():
+    """Who paid, who was in on it, and who pays whom. The answers saved in the file are worked out here too."""
+    names, n, rows = ['Sam', 'Ana', 'Jo', 'Lee'], 8, 40
+    costs = [('Jun 11', 'Cabin, three nights', 'Sam', 600, {}), ('Jun 11', 'Groceries', 'Ana', 120, {}), ('Jun 12', 'Boat trip. Lee stayed home', 'Jo', 90, {3: 0})]
+    L, last = [col(4 + i) for i in range(n)], 4 + rows
+    s = Sheet('Costs', [12, 32, 14, 13] + [9] * n + [13], freeze=4)
+    top(s, 'Trip expenses', 'Type everyone’s name in the yellow boxes at the top, then one line for each cost. The three costs are examples, so type over them.')
+    s.add(('note', 'Leave the box under a name empty if they were in on it. Put 0 if they weren’t, or 2 for a couple who pay together. The Settle up page does the rest.'), high=20)
+    s.add(*[('head', x) for x in ('Date', 'What for', 'Who paid', 'How much')], *[('input', names[i] if i < len(names) else '') for i in range(n)], ('head', 'For one share'), high=28)
+    paid, share = [0] * n, [0] * n
+    for k in range(rows):
+        d, what, who, amount, part = costs[k] if k < len(costs) else ('', '', '', '', {})
+        parts = [part.get(i, 1) if i < len(names) else 0 for i in range(n)]; one = (amount or 0) / sum(parts)
+        if who: paid[names.index(who)] += amount
+        for i in range(n): share[i] += one * parts[i]
+        q = k + 5; f = f'SUMPRODUCT(($E$4:$L$4<>"")*((E{q}:L{q}="")+E{q}:L{q}))'
+        s.add(('input', d), ('input', what), ('input', who), ('cents', amount), *[('check', part.get(i, '')) for i in range(n)], ('sumcents', f'=IF({f}>0,D{q}/{f},0)', one), high=20)
+    s.lists.append((f'C5:C{last}', '$E$4:$L$4'))
+    u = Sheet('Settle up', [24, 18, 18, 18, 18] + [11] * n, landscape=False)
+    top(u, 'Who pays whom', 'You don’t type anything here. It follows the other two pages.')
+    u.add()
+    u.add(*[('head', x) for x in ('Name', 'Paid', 'Their share', 'Paid back', 'Still owed (minus: owes)')], high=34)
+    bal = [paid[i] - share[i] for i in range(n)]
+    for i in range(n):
+        q = i + 5; me = names[i] if i < len(names) else ''; c = L[i]
+        u.add(('bold', f'=IF(Costs!{c}$4="","",Costs!{c}$4)', me), ('sumcents', f'=IF(A{q}="",0,SUMIF(Costs!$C$5:$C${last},A{q},Costs!$D$5:$D${last}))', paid[i]),
+              ('sumcents', f'=IF(A{q}="",0,SUMPRODUCT(Costs!$M$5:$M${last}*((Costs!{c}$5:{c}${last}="")+Costs!{c}$5:{c}${last})))', share[i]),
+              ('sumcents', f"=IF(A{q}=\"\",0,SUMIF('Paid back'!$A$4:$A$33,A{q},'Paid back'!$C$4:$C$33)-SUMIF('Paid back'!$B$4:$B$33,A{q},'Paid back'!$C$4:$C$33))", 0), ('sumcents', f'=B{q}-C{q}+D{q}', bal[i]))
+    u.add(('label', 'The whole trip'), ('sumcents', f'=SUM(Costs!D5:D{last})', sum(paid)))
+    u.add(('label', 'Does it add up?'), ('bold', f'=IF(AND(ABS(B13-SUM(B5:B12))<0.01,ABS(B13-SUM(C5:C12))<0.01,ABS(SUM(D5:D12))<0.01),"Yes","No. Check every cost has a name from the top row, and someone in on it")', 'Yes'))
+    u.add()
+    u.add(*[('head', x) for x in ('Who pays', 'Gives it to', 'How much')], None, ('note', 'Workings'), *[('note', f'=IF(A{5 + i}="","",A{5 + i})', names[i] if i < len(names) else '') for i in range(n)], high=26)
+    W = [col(5 + i) for i in range(n)]
+    u.add(('note', 'Starting from'), None, None, None, None, *[('note', f'=ROUND(E{5 + i},2)', round(bal[i], 2)) for i in range(n)])
+    now = [round(b, 2) for b in bal]
+    for k in range(n - 1):
+        q = k + 18; o = q - 1; b = f'F{o}:M{o}'
+        lo, hi = now.index(min(now)), now.index(max(now)); m = round(min(now[hi], -now[lo]), 2); go = m > .01
+        u.add(('bold', f'=IF(C{q}>0,INDEX($A$5:$A$12,MATCH(MIN({b}),{b},0)),"")', names[lo] if go else ''), ('bold', f'=IF(C{q}>0,INDEX($A$5:$A$12,MATCH(MAX({b}),{b},0)),"")', names[hi] if go else ''),
+              ('sumcents', f'=IF(MIN(MAX({b}),-MIN({b}))>0.01,ROUND(MIN(MAX({b}),-MIN({b})),2),0)', m if go else 0), None, None,
+              *[('note', f'={W[i]}{o}+IF($C{q}>0,IF($A{q}={W[i]}$16,$C{q},0)-IF($B{q}={W[i]}$16,$C{q},0),0)', 0) for i in range(n)])
+        if go: now[lo] = round(now[lo] + m, 2); now[hi] = round(now[hi] - m, 2)
+        cells, high = u.rows[-1]; u.rows[-1] = (cells[:5] + tuple((c[0], c[1], now[i]) for i, c in enumerate(cells[5:])), high)
+    u.add(); u.add(('note', f'Free template from {SITE}/split-trip-costs/'))
+    b = Sheet('Paid back', [24, 24, 16, 34], freeze=3, landscape=False)
+    top(b, 'Money already paid back', 'When someone settles part of it during the trip, write it here. For example: Ana, Sam, 50.')
+    b.add(*[('head', x) for x in ('Who gave it', 'Who got it', 'How much', 'Note')], high=26)
+    for _ in range(30): b.add(('input', ''), ('input', ''), ('cents', ''), ('input', ''), high=20)
+    b.lists.append(('A4:B33', 'Costs!$E$4:$L$4'))
+    book(OUT / 'trip-expense-spreadsheet.xlsx', 'Trip expense spreadsheet', [s, u, b])
+
+def checklist():
+    from planning_guides import STEPS
+    s = Sheet('Checklist', [18, 62, 20, 12], freeze=5)
+    top(s, 'Trip planning checklist', 'Change the day you leave and every date follows. Give each job one name, not “us”.')
+    leave = datetime.date(2027, 6, 11)
+    s.add(('label', 'We leave on'), ('inputdate', leave)); s.add()
+    s.add(*[('head', x) for x in ('Do it by', 'Job', 'Who', 'Done?')], high=26)
+    for d, job in STEPS: s.add(('date', f'=IF($B$3="","{d} days before",$B$3-{d})', serial(leave) - d), ('input', job), ('input', ''), ('check', ''), high=22)
+    for _ in range(8): s.add(('input', ''), ('input', ''), ('input', ''), ('check', ''), high=22)
+    s.lists.append((f'D6:D{len(s.rows)}', ['Yes', 'Not yet', 'No need']))
+    s.add(('note', f'Free template from {SITE}/trip-planning-checklist/'))
+    book(OUT / 'trip-planning-checklist.xlsx', 'Trip planning checklist', [s])
 
 def packing():
     one = Sheet('Who brings what', [44, 24, 14, 34], freeze=3, landscape=False)
@@ -230,4 +294,4 @@ def word():
     foot(d, f'A plain-language template for friends, and not legal advice. From {SITE}/group-trip-agreement/'); d.save(OUT / 'group-trip-agreement-template.docx')
 
 if __name__ == '__main__':
-    OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); packing(); meals(); word(); print(sorted(p.name for p in OUT.iterdir()))
+    OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); packing(); meals(); expenses(); checklist(); word(); print(sorted(p.name for p in OUT.iterdir()))

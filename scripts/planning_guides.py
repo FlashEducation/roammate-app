@@ -192,9 +192,10 @@ PLANNING = [
 
 ('trip-planning-checklist', 'Trip Planning Checklist With Dates (Free, Printable)', 'Trip planning checklist',
  'Enter the day you leave and get a date for every job. Add it to your calendar.',
- 'A free trip planning checklist with dates. Enter the day you leave, see what to do and when, tick it off, print it or add it to your calendar.',
+ 'A free trip planning checklist with dates. Enter the day you leave, see what to do by when, then print it, add it to your calendar or open it in Excel or Sheets.',
  'canal', '''
 <p class="lead">Put in the day you leave. Every job gets a date, and anything you should have done already says so. Add the lot to your calendar and stop thinking about it.</p>''' + CHECKLIST + '''
+<p><strong>Planning with other people?</strong> <a href="../files/trip-planning-checklist.xlsx" download>Download the checklist for Excel and Google Sheets</a>. Change the day you leave and every date follows, with a column for whose job it is.</p>
 <h2>The four that catch people out</h2>
 <ul><li><strong>Passports.</strong> Some countries want six months left after you arrive, and renewing can take weeks. In the US it’s <a href="https://travel.state.gov/en/passports/apply/help/processing-time.html" rel="noopener">four to six weeks</a>, or two to three if you pay $60 more. The mail can add up to two weeks each way, so allow ten. Check everyone’s now, not only yours.</li><li><strong>Entry rules.</strong> A visa, an online form or neither, depending on your passport. Use the government’s own site. Lookalike sites charge for free forms. They change, too: Thailand cut its visa-free stay to 30 days in September 2026.</li><li><strong>Insurance.</strong> Buy it soon after you book, so you’re covered if you have to cancel. Check that it covers what you’ll actually do, scooters included.</li><li><strong>Driving.</strong> Many countries want an International Driving Permit as well as your license. Americans don’t need one for Canada or Mexico. In the US, <a href="https://www.usa.gov/international-drivers-license" rel="noopener">only AAA and AATA issue them</a>, and many other sites are scams.</li></ul>
 <h2>Do you need an online permit?</h2>

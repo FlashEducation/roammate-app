@@ -229,8 +229,9 @@ PAGES = [
 
 ('split-trip-costs', 'Trip Cost Splitter: Split Group Travel Costs, No Sign-Up', 'Split trip costs without the awkward part',
  'A free calculator that works out who pays whom, plus rules that prevent arguments.',
- 'Free trip cost splitter. Add who paid for what and see exactly who owes whom, couples and families included. Plus what it costs to pay a friend back.',
+ 'Free trip cost splitter. Add who paid for what and see who owes whom, couples and families included. Use it here or as a spreadsheet for Excel and Google Sheets.',
  'canal', '<p class="lead">Add the people and what each of them paid. You’ll see who pays whom to make everyone even. Leave people out of the costs they weren’t part of. It’s saved in this browser. If you send the list as a link, it travels inside the link, and we don’t keep a copy.</p>' + SPLITTER + '''
+<p><strong>Rather use a spreadsheet?</strong> <a href="../files/trip-expense-spreadsheet.xlsx" download>Download it for Excel and Google Sheets</a>. Up to eight people type in what they paid, and the second page says who pays whom. In Google Sheets, upload it to Drive and share it, so everyone can add their own costs.</p>
 <h2>Agree on this before you leave</h2>
 <ul><li><strong>What’s shared.</strong> Usually rooms, cars, fuel, taxis and groceries.</li><li><strong>What isn’t.</strong> Usually flights, drinks, souvenirs and tours only some people take.</li><li><strong>When you settle up.</strong> Halfway and on the last day works better than “later”.</li></ul>
 <h2>When an even split isn’t fair</h2>
