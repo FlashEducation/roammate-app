@@ -1,8 +1,19 @@
 // When the app is on the App Store, set this to true: every page then leads to the download.
 const LIVE = false;
-document.querySelectorAll('[data-live]').forEach((e) => (e.hidden = !LIVE));
-document.querySelectorAll('[data-soon]').forEach((e) => (e.hidden = LIVE));
-if (LIVE) document.querySelectorAll('.pick a').forEach((e) => (e.href = 'https://apps.apple.com/app/id6846638082'));
+// Until then the pages don't mention a download at all, because search engines and AI readers see hidden buttons too.
+if (LIVE) {
+  const STORE = 'https://apps.apple.com/app/id6846638082';
+  document.querySelectorAll('[data-soon]').forEach((e) => (e.hidden = true));
+  document.querySelectorAll('[data-store]').forEach((e) => {
+    if ('web' in e.dataset) {
+      const web = Object.assign(document.createElement('a'), { className: 'btn line', href: e.href, textContent: 'Use it in your browser' });
+      web.dataset.go = '';
+      e.after(web);
+    }
+    Object.assign(e, { href: STORE, textContent: e.dataset.store });
+  });
+  document.querySelectorAll('.pick a').forEach((e) => (e.href = STORE));
+}
 
 // On phones, the bar at the bottom steps aside while another sign-up button is in view.
 {

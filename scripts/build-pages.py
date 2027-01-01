@@ -330,8 +330,9 @@ late = {x['guide'][0] for x in LATER}
 assert all(offered.count(x) >= 3 for x in BY_SLUG if x not in late), [x for x in BY_SLUG if offered.count(x) < 3]
 assert all(len(x['mention']) >= 3 for x in LATER), 'a new guide is mentioned in three older ones'
 
-def button(text):
-    return f'<a class="btn" data-go data-soon href="../app/">{text}</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the free iPhone app</a>'
+# site.js turns data-store links into App Store links once the app is out, so until then no page mentions a download.
+def button(text, web=''):
+    return f'<a class="btn" data-go data-store="Get the free iPhone app"{web} href="../app/">{text}</a>'
 
 # Phones get their own header photo, cut and shrunk into docs/img/phone. A new photo needs one there and one in docs/img/small.
 TINT = 'linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82))'
@@ -384,14 +385,14 @@ def page(p):
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header><nav aria-label="Main"><a class="logo" href="../">{MARK}Roamsquad</a><a class="wide" href="../guides/">Travel guides</a><a class="btn" data-go data-soon href="../app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a></nav></header>
+<header><nav aria-label="Main"><a class="logo" href="../">{MARK}Roamsquad</a><a class="wide" href="../guides/">Travel guides</a><a class="btn" data-go data-store="Get the app" href="../app/">Sign up free</a></nav></header>
 <main>
 <div class="top"><h1>{h1}</h1></div>
 <article>{body}
 <h2>Common questions</h2>{qs}
 <div class="share" data-share><span>Share this</span><button type="button" data-native hidden>Share</button><a data-to="https://wa.me/?text=%t%20%u">WhatsApp</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=%u">Facebook</a><a data-to="https://www.pinterest.com/pin/create/button/?url=%u&amp;media={quote(SITE, safe="")}img%2Fpins%2F{slug}.jpg&amp;description=%t">Pinterest</a><a data-to="https://x.com/intent/tweet?text=%t&amp;url=%u">X</a><a data-to="mailto:?subject=%t&amp;body=%u">Email</a><button type="button" data-copy>Copy link</button><span role="status"></span></div></article>
 <section class="cta"><div><h2>Find your people, then go</h2><p>Roamsquad is a free app for meeting travel buddies and joining group trips. For travelers 18 and over.</p>
-<p class="acts">{button(go)}<span data-soon>Works in your browser. iPhone app coming soon.</span><a class="btn line" data-go data-live hidden href="../app/">Use it in your browser</a></p></div></section>
+<p class="acts">{button(go, " data-web")}<span data-soon>Works in your browser. iPhone app coming soon.</span></p></div></section>
 <section class="more"><h2>More travel guides</h2><div class="gs">{others}</div><p class="all"><a href="../guides/">See all travel guides</a></p></section>
 </main>
 <div class="stick">{button(go)}</div>
