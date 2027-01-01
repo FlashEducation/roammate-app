@@ -5,7 +5,7 @@ assert len(US) == 51 and len(CA) == 13
 box = lambda names: ''.join(f'<li><label><input type="checkbox" value="{n}"><span>{n}</span></label></li>' for n in names)
 PLATES = f'''<form class="tool" id="tool" aria-label="License plate game">
 <p id="out" role="status"><strong>0 of 51 found</strong></p>
-<style>#us,#ca{{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:2px 10px;margin-top:10px}}@media print{{#us,#ca{{grid-template-columns:repeat(4,1fr)}}#ca{{display:grid!important}}#tool select,#tool label[for=who],#said{{display:none}}}}</style>
+<style>#us,#ca{{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:2px 6px;margin-top:10px}}@media(max-width:480px){{#us,#ca{{font-size:14px}}#us label,#ca label{{gap:8px}}}}@media print{{#us,#ca{{grid-template-columns:repeat(4,1fr)}}#ca{{display:grid!important}}#tool select,#tool label[for=who],#said{{display:none}}}}</style>
 <label for="who">Which plates?</label><select id="who"><option value="us">The 50 states and DC</option><option value="all">The states, DC and Canada</option></select>
 <ul id="us" class="checks">{box(US)}</ul><ul id="ca" class="checks" hidden>{box(CA)}</ul>
 <p class="acts"><button type="submit" class="btn dark">Share our score</button> <button type="button" class="btn plain" id="pr">Print the sheet</button> <button type="button" class="btn plain" id="new">Start again</button></p><p id="said" role="status"></p></form>

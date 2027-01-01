@@ -133,9 +133,9 @@ PLAY = [
   ('Can I use these captions?', 'Yes. They’re ours, and you’re welcome to use them under your own photos.')],
  ('Need more people in the photo?', 'Meet travelers free')),
 
-('road-trip-games', '25 Road Trip Games for Adults, Couples and Kids (Plus Bingo)', 'Road trip games',
- 'Twenty-five games that need nothing but a car, plus a bingo card to tap or print.',
- '25 road trip games for adults, couples and kids that need no equipment, plus a free road trip bingo card you can play on your phone or print.',
+('road-trip-games', '30 Road Trip Games for Adults, Teens and Kids (Plus Bingo)', 'Road trip games',
+ 'Thirty games that need nothing but a car, plus a bingo card to tap or print.',
+ '30 road trip games for adults, couples, teens and kids that need no equipment, plus a free road trip bingo card to play on your phone or print.',
  'canal', '''
 <p class="lead">You’ve got four hours, no signal and one bag of chips. These need nothing but the people in the car. The bingo card works offline once it’s open, and each new card is different.</p>''' + BINGO + '''
 <h2>For everyone</h2>
@@ -144,11 +144,15 @@ PLAY = [
 <ul><li><strong>The perfect heist.</strong> Everyone in the car has a job. Agree who does what, and what you’re stealing.</li><li><strong>Defend it.</strong> One person is given a terrible opinion and a minute to argue for it.</li><li><strong>Guess the year.</strong> Play the first ten seconds of a song. Closest year wins, and it’s surprisingly tense.</li><li><strong>House rules.</strong> Whoever wins a round makes a rule for the car until the next stop.</li><li><strong>Pitch the town.</strong> Pick the next town on a sign. One person has thirty seconds to sell everybody a house there.</li><li><strong>One-star review.</strong> Someone names a wonderful place. You leave it a terrible review. “Grand Canyon: too big.”</li><li><strong>The worst first.</strong> Worst job, worst date, worst haircut. The car votes for the winner.</li><li><strong>Movie in five words.</strong> Describe a film in exactly five words, and let the others guess.</li></ul>
 <h2>For two people</h2>
 <ul><li><strong>Five things.</strong> Name five things in a category in ten seconds. Then it’s your turn.</li><li><strong>Would you rather.</strong> We’ve got <a href="../would-you-rather-travel-questions/">sixty of them</a>.</li><li><strong>Finish my sentence.</strong> Start one about the other person, and see how they end it.</li><li><strong>Plan the next one.</strong> Take turns choosing one thing each: the place, the month, the food, the bed. No vetoes until the end.</li><li><strong>Guess my answer.</strong> Pick one of our <a href="../road-trip-questions/">road trip questions</a> and answer for each other.</li></ul>
+<h2>With teens</h2>
+<ul><li><strong>Swap the music.</strong> They play you a song, you play them one. Everybody gives it a mark out of ten, with reasons.</li><li><strong>Who’s most likely to?</strong> Most likely to get lost, adopt a goat, become a mayor. Count to three and everyone says a name.</li><li><strong>Fortunately, unfortunately.</strong> “Unfortunately, the car is full of bees.” “Fortunately, they’re very polite.” Keep taking turns until the story falls apart.</li><li><strong>Dub the other car.</strong> Pick a car nearby and do the voices for what they’re saying in there.</li><li><strong>Higher or lower.</strong> Guess the miles to the next town or the price of gas at the next exit. Closest one picks the snack.</li></ul>
 <h2>With kids</h2>
 <ul><li><strong>Color cars.</strong> Everyone picks a color. First to ten wins. Whoever picked purple learns about life.</li><li><strong>The quiet game.</strong> It’s a classic. It works for about four minutes.</li><li><strong>I spy.</strong> Choose something that’ll still be there in a minute. Inside the car counts.</li><li><strong>Animal, please.</strong> One person makes the noise, everyone else guesses. Hard mode: a giraffe.</li><li><strong>Count to a hundred cows.</strong> Left side against right side. Pass a cemetery on your side and you start again.</li></ul>
 <h2>For the driver</h2>
 <p>The driver plays only games that are talking, never looking down or reading, and can say “not now” whenever they need to. Someone else handles the phone and the map.</p>''',
  [('What are good road trip games for adults?', 'Guess the year with songs, the perfect heist and defend it all work well, because they get people talking and need no equipment.'),
+  ('What can teens do in the car without a phone?', 'Swap songs and mark them out of ten, play who’s most likely to, or take turns with fortunately, unfortunately. They all work without looking at a screen, so nobody gets carsick.'),
+  ('Is the road trip bingo card printable?', 'Yes, and it’s free. Press print for a paper card, and ask for a new card before each one so that everybody’s is different.'),
   ('How do you play road trip bingo?', 'Give everyone a card, tap or cross off each thing when you see it, and the first person with four in a row wins. The driver doesn’t play.')],
  ('More players make better games. Fill the back seat.', 'Post your road trip free')),
 
