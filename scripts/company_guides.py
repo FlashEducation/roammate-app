@@ -1,5 +1,6 @@
 from drivers import DRIVERS
 from nofly import NOFLY
+from hostels import COUNT as CHAIN_COUNT, TABLE as CHAIN_TABLE
 """A sixth set of guides: finding company for one kind of trip, and going alone. Same shape as more_guides.py."""
 from say import DORM_TOOL
 from more_guides import checks
@@ -171,9 +172,9 @@ COMPANY = [
   ('How should you split road trip costs?', 'Divide fuel, tolls, parking and any rental evenly. If it’s one person’s own car, many groups let them pay less for fuel to allow for wear.')],
  ('Say where you’re driving. Someone needs to go that way.', 'Find a road trip buddy')),
 
-('hostel-etiquette', 'Hostel Etiquette: 15 Dorm Rules Nobody Tells You', 'Hostel etiquette',
+('hostel-etiquette', f'Hostel Etiquette: 15 Dorm Rules, and {CHAIN_COUNT} Chains Compared', 'Hostel etiquette',
  'Alarms, lights, snoring and showers: how to be the one people like.',
- 'Hostel etiquette for first-timers: fifteen dorm rules on lights, alarms, snoring, showers and kitchens, plus what to say to someone who breaks them.',
+ f'Hostel etiquette for first-timers: fifteen dorm rules, and what to say to someone who breaks them. Plus {CHAIN_COUNT} chains compared: towels, lockers and free events.',
  'city', '''
 <p class="lead">There’s one rule: other people are asleep. The other fifteen are just that one, in more detail.</p>
 <h2>In the dorm</h2>
@@ -187,7 +188,7 @@ COMPANY = [
 <p>If anyone makes you feel unsafe, don’t say any of this. Go straight to the staff and ask for another room.</p>
 <h2>Choosing a bed, and a hostel</h2>
 <ul><li><strong>Bottom bunk</strong> if you get up at night. <strong>Top bunk</strong> if you want to be left alone.</li><li><strong>Away from the door and the bathroom</strong> if you sleep lightly.</li><li><strong>Smaller rooms cost a little more</strong> and are far quieter. Four people is one snorer. Twelve is a choir.</li><li><strong>Read the reviews for the word “party”.</strong> It’s praise or a warning, and only you know which.</li><li><strong>Look for a kitchen and a shared table.</strong> That’s where people meet. A bar where everybody’s on their phone isn’t the same.</li></ul>
-<h2>What to bring for a dorm</h2>
+''' + CHAIN_TABLE + '''<h2>What to bring for a dorm</h2>
 <p>A padlock, earplugs, an eye mask, sandals for the shower, a quick-drying towel, a small light, and a long cable, because the socket’s always at the other end. The <a href="../solo-travel-packing-list/">solo packing list</a> has the rest.</p>
 <h2>If you snore</h2>
 <p>You can’t help it, but you can warn people when you arrive, take a bottom bunk in a corner, and keep a few spare earplugs to hand out. It turns a villain into a hero.</p>
