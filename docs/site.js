@@ -25,8 +25,8 @@ if (LIVE) {
   document.querySelectorAll('main [data-go], .hero .split [data-go]').forEach((e) => watch.observe(e));
 }
 
-// Adds one to today's count of visits, or of people who pressed a button to
-// start. Sends the page, and nothing about the person.
+// Adds one to today's count of visits, of first visits, or of people who pressed
+// a button to start. Sends the page, and nothing about the person.
 {
   const API = 'https://byangzcqvhoqmscsfflt.supabase.co/rest/v1/rpc/count_site_event';
   const KEY = 'sb_publishable_sCwlCtwl8dBDcaOgMhbQJw_khIEoANA';
@@ -48,18 +48,24 @@ if (LIVE) {
     try {
       if (sessionStorage.getItem('rm-' + event)) return;
       sessionStorage.setItem('rm-' + event, '1');
+      // A browser with neither note has not been here before. rm-landing came first, and a sign-up removes it.
+      const first = event === 'visit' && !localStorage.getItem('rm-seen') && !localStorage.getItem('rm-landing');
       // The app reads this when a profile is finished, to count a sign-up for the page that led to it.
       if (event === 'visit') localStorage.setItem('rm-landing', (ours ? 'ours' : page) + '/' + design);
       const [p_page, p_design] = ours ? ['ours', design] : (localStorage.getItem('rm-landing') || page + '/' + design).split('/');
       // Search engines run the page too, and they are not visitors.
       const robot = navigator.webdriver || /bot|crawl|spider|google-|lighthouse|headless|facebookexternal|preview/i.test(navigator.userAgent);
       if (location.hostname !== 'roamsquad.app' || robot || document.documentElement.className === 'embed') return;
-      fetch(API, {
-        method: 'POST',
-        keepalive: true,
-        headers: { apikey: KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_page, p_design, p_event: event }),
-      }).catch(() => {});
+      const send = (p_event) =>
+        fetch(API, {
+          method: 'POST',
+          keepalive: true,
+          headers: { apikey: KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_page, p_design, p_event }),
+        }).catch(() => {});
+      send(event);
+      if (first) send('new');
+      localStorage.setItem('rm-seen', '1');
     } catch {
       // Storage is switched off in this browser. Leave the visit uncounted.
     }
