@@ -81,7 +81,7 @@ COMPANY = [
  'festival', '''
 <p class="lead">Your friends like the band. They don’t like the band enough to sleep in a field. Thousands of other people have the same problem and the same ticket.</p>
 <h2>Where to find someone with the same ticket</h2>
-<ul><li><strong>The festival’s own community.</strong> Many have official groups or forums, often with a thread for people going alone. Start there.</li><li><strong>The artist’s fans.</strong> A fan group will have twenty people going to your exact date.</li><li><strong><a href="https://apps.apple.com/us/app/radiate-festivals-edm-events/id939284774" rel="noopener">Radiate</a>.</strong> A free app, mostly for dance music, that shows who’s going to your festival and has a chat for it.</li><li><strong>Ride-share threads.</strong> People with a car and a spare seat want company and gas money.</li><li><strong>Volunteering.</strong> Many festivals swap shifts for a ticket, and you get a team on day one.</li><li><strong>A travel buddy app.</strong> Post the festival name, the days and what you need: a ride, a camp or a friend for one act.</li></ul>
+<ul><li><strong>The festival’s own community.</strong> Many have official groups or forums, often with a thread for people going alone. Start there.</li><li><strong>The artist’s fans.</strong> A fan group will have twenty people going to your exact date.</li><li><strong><a href="https://apps.apple.com/us/app/radiate-festivals-edm-events/id939284774" rel="noopener">Radiate</a>.</strong> A free app, mostly for dance music, that shows who’s going to your festival and has a chat for it.</li><li><strong>Ride-share threads.</strong> People with a car and a spare seat want company and gas money.</li><li><strong>Volunteering.</strong> Many festivals swap shifts for a ticket, and you get a team on day one.</li><li><strong>A travel buddy app.</strong> Post the festival name, the days and what you need: a ride, a camp or a friend for one act.</li><li><strong>On a music cruise, ask the organizer.</strong> Some will <a href="../cruise-buddy/#music">match you with a cabinmate</a>, so you don’t pay for two.</li></ul>
 <h2>2027 festival dates</h2>''' + FESTIVAL_LIST + calendar_links('festivals-2027') + '''
 <p>Dates are from the festivals’ own sites on January 1, 2027. If you can’t camp, or we don’t say, plan on a room.</p>
 <ul><li><strong>Taking 2027 off:</strong> <a href="https://www.bonnaroo.com/" rel="noopener">Bonnaroo</a> and <a href="https://www.bostoncalling.com/" rel="noopener">Boston Calling</a>, which both say so on their sites. <a href="https://www.envisionfestival.com/" rel="noopener">Envision</a> in Costa Rica doesn’t expect to run either.</li><li><strong>No dates yet on January 1:</strong> Lollapalooza in Chicago, and Exit in Serbia, which says July. Be careful with sites that already list dates for those.</li></ul>
@@ -113,7 +113,7 @@ COMPANY = [
 
 ('cruise-buddy', 'Find a Cruise Buddy, or a Solo Cabin: 17 Lines Compared', 'How to find a cruise buddy',
  'Share the cabin, or find a line with solo cabins. We compared 17.',
- 'Seven cruise companies that find you a roommate, and what 17 cruise lines charge one person. Plus a calculator to see whether sharing a cabin is worth it.',
+ 'Eleven cruise companies that find you a roommate, music cruises included, and what 17 lines charge one person. See if sharing a cabin is worth it.',
  'boat', '''
 <p class="lead">Cruise fares are usually priced for two in a cabin, so going alone can cost far more per person. A cruise buddy fixes that. You’ll also be sharing a very small room, so choose carefully. First, see whether sharing is worth it. The amounts are only examples. Put in the ones from your sailing.</p>''' + CABIN + '''
 <h2>Where to look</h2>
@@ -136,6 +136,16 @@ COMPANY = [
 </tbody></table>
 <p>From their own sites on January 1, 2027. We don’t earn anything from these links.</p>
 <p>Everywhere else, you’ll need to find the person yourself. Ask any line two things: “Do you match roommates?” and “What do I pay if you can’t find one?”</p>
+<h2 id="music">Music and party cruises that find you a cabinmate</h2>
+<p>A concert at sea is an easy trip to join alone, because you already have something to talk about. These four will match you with someone to share with, so you don’t have to pay for two.</p>
+<table><thead><tr><th scope="col">Cruise</th><th scope="col">Next dates</th><th scope="col">How sharing works</th></tr></thead><tbody>
+<tr><td><a href="https://shiprocked.com/pages/cabinmate-match-program" rel="noopener">ShipRocked</a> (rock)</td><td>January 24 to 30, 2027. The site shows a waiting list</td><td>You book one bed in a cabin for two, three or four. Matched by gender and age group</td></tr>
+<tr><td><a href="https://70000tons.com/faq/" rel="noopener">70000 Tons of Metal</a></td><td>See its site</td><td>You buy a “single ticket” in a shared cabin, for $100 extra. Matched by gender</td></tr>
+<tr><td><a href="https://atlantisevents.com/solo-travelers" rel="noopener">Atlantis</a> (gay cruises and resorts)</td><td>March 7 to 14 and March 27 to April 3, 2027, then more</td><td>It finds you a roommate for free. A cabin to yourself costs double</td></tr>
+<tr><td><a href="https://welcometojamrockreggaecruise.com/need-a-roommate/" rel="noopener">Welcome to Jamrock</a> (reggae)</td><td>November 13 to 18, 2027</td><td>Two to a balcony cabin. Matched by sex, and within five years of your age if they can. You meet on board</td></tr>
+</tbody></table>
+<p>From their own sites on January 1, 2027. We don’t earn anything from these links. Ask each one what you pay if there’s no match.</p>
+<p>Going on The Rock Boat (February 2 to 7), Cayamo (February 26 to March 5) or EDSea (January 26 to 31)? Their shared organizer, Sixthman, charges one person in a cabin the fare for two, and we found no matching on the pages we read. <a href="../travel-buddy-safety/">Find your own cabinmate carefully</a>, and get both names on the booking before its deadline for changes.</p>
 <h2>Ask before you share a cabin</h2>
 <ul><li>Do you snore? Do you mind if I do?</li><li>What time do you go to bed, and get up?</li><li>Twin beds, confirmed in writing by the cruise line?</li><li>Who gets the bed by the bathroom?</li><li>How do you feel about each of us having the cabin alone for an hour a day?</li><li>Do you smoke or vape?</li></ul>
 <h2>Money and cancellations</h2>
@@ -144,6 +154,7 @@ COMPANY = [
 <p>You can’t leave a ship at sea. Have at least one long video call, and if you can, spend a weekend somewhere first with separate rooms. Keep your own documents, cards and onboard account. Never put someone you’ve just met on your card. Then read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
  [('How do I find someone to share a cruise cabin with?', 'Look at the online roll call for your sailing, ask agents who run solo groups about roommate matching, or post your ship and date on a travel buddy app. Always talk by video before booking together.'),
   ('Do cruise lines match roommates?', 'The big ones mostly don’t. Small expedition lines such as Quark, Oceanwide and Lindblad do, with someone of the same gender, and say you don’t pay extra if they can’t find anyone. The SinglesCruise agency matches people on ordinary ships.'),
+  ('Can I go on a music cruise alone?', 'Yes, and some will find you a cabinmate so you don’t pay for two. ShipRocked, 70000 Tons of Metal and Welcome to Jamrock all do. On cruises run by Sixthman, such as The Rock Boat and Cayamo, one person in a cabin pays the fare for two.'),
   ('Which cruises have no single supplement in 2027?', 'Holland America, Ambassador and AmaWaterways have some cabins for one with no supplement. Avalon drops it on most of its Europe river cruises. Riviera Travel and Uniworld drop it on some dates. These go early, so check your sailing first.'),
   ('Which cruise line is best for solo travelers?', 'For choice, Norwegian: cabins for one on its whole fleet, in several types. For a small river ship with only solo travelers, look at Riviera Travel’s George Eliot. Compare the total price for your dates, because a sale on a normal cabin can beat a solo one.'),
   ('Can you go on a cruise by yourself?', 'Yes. Norwegian has solo cabins on every ship, and Royal Caribbean, Celebrity, Holland America and Virgin have them on some or all of theirs. Check the total fare, because a normal cabin to yourself can cost the price for two.')],
