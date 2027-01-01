@@ -158,7 +158,7 @@ $('unit').onchange=()=>{$('extra').value=$('unit').value==='p'?30:540;show()};$(
 }
 </script>'''
 
-# Each row was read on the company's own page on December 31, 2026.
+# Each row was read on the company's own page on December 31, 2026, or January 1, 2027.
 ROOMS = [
  ('Contiki', 'https://www.contiki.com/en-us/travel-styles/solo-travel', 'Yes, with travelers of the same sex. Usually up to 6 in a room', 'Extra, on many trips. For travelers of 18 to 35'),
  ('EF Go Ahead', 'https://www.goaheadtours.com/travel-styles/solo-travel-tours', 'No need on its solo tours', '<strong>Included on its solo tours.</strong> Extra on the others'),
@@ -176,7 +176,26 @@ ROOMS = [
  ('Topdeck', 'https://www.topdeck.travel/solo-travel', 'Yes, rooms for several people', 'Slightly more, it says. For travelers of 18 to 35'),
  ('Trafalgar', 'https://www.trafalgar.com/en-us/ways-to-go/solo-travel', 'If you ask, same gender. Not on trips in Asia, Africa or the Eastern Mediterranean', 'Extra, with discounts on some dates'),
  ('WeRoad', 'https://www.weroad.com/', 'Yes, same gender unless you’re fine with mixed. Usually 2 to 4 in a room', 'Extra, on some trips. For travelers of 18 to 53'),
+ ('AdventureWomen', 'https://adventurewomen.com/frequently-asked-questions/', 'Yes. Roommates usually change when the hotel does', 'Extra, and only a few. Free on some trips. Women only'),
+ ('Adventures Abroad', 'https://www.adventures-abroad.com/for-singles', 'Yes, same gender. <strong>No match? You get your own room free</strong>', 'Extra'),
+ ('Backroads', 'https://www.backroads.com/faq/solo-travel-if-i-dont-want-or-need-private-room-will-you-find-me-roommate', 'They try, same gender. No match? You pay the extra', 'Extra, less on some dates'),
+ ('Butterfield &amp; Robinson', 'https://www.butterfield.com/frequently-asked-questions', 'Not stated on that page', 'Extra. It depends on the hotel and season'),
+ ('Classic Journeys', 'https://www.classicjourneys.com/terms-conditions/', 'Yes, same gender, on group trips. No match? You pay the extra', 'Extra, and only a few'),
+ ('Collette', 'https://www.gocollette.com/en-us/travel-styles/solo-travel-tours', 'Not stated on that page', 'Available on its tours, at a single rate'),
+ ('Friendship Travel (UK)', 'https://www.friendshiptravel.com/faqs/', 'No need. Some ski rooms can be shared', '<strong>Always included.</strong> From age 25, mostly 40 to 75'),
+ ('Imprint Tours', 'https://www.imprinttours.com/faq/', 'They try, same gender. No match? You pay the extra', 'Extra'),
+ ('Insight Vacations', 'https://www.insightvacations.com/en-us/frequently-asked-questions/before-your-tour', 'Yes, same sex', 'Extra, but less or free on some tours'),
+ ('MT Sobek', 'https://www.mtsobek.com/solo-travelers/', 'They try, same gender. You pay half or all of the extra first, and get it back if they find someone', 'Extra'),
+ ('National Geographic-Lindblad', 'https://www.expeditions.com/reservation-terms-conditions', 'On some ships. <strong>No match? You still pay the shared price</strong>', 'Extra'),
+ ('Odysseys Unlimited', 'https://www.odysseys-unlimited.com/frequently-asked-questions/', 'No', 'Extra, and only a few'),
+ ('One Traveller (UK)', 'https://www.onetraveller.co.uk/faqs', 'No need', '<strong>Always included.</strong> Aimed at over-50s'),
+ ('Rick Steves’ Europe', 'https://www.ricksteves.com/travel-help/tours-faq', 'Not stated on that page', 'Extra, and only a few'),
+ ('Saga (UK)', 'https://holiday.saga.co.uk/holidays/holiday-types/other/singles', 'No need', '<strong>Free at many hotels in Europe.</strong> Extra on some trips. For travelers over 50'),
+ ('TruTravels', 'https://www.trutravels.com/support/get-help', 'Yes, same gender', 'Extra, on some trips. For travelers of 18 to 45'),
+ ('Wild Frontiers', 'https://www.wildfrontierstravel.com/en_US/group-tours/solo-travel', 'Yes, same sex. No match? <strong>Sometimes you get the room free</strong>', 'Extra, on most tours'),
+ ('Wild Women Expeditions', 'https://wildwomenexpeditions.com/faq/', 'Yes, in a room or a tent', 'Extra, on most trips. Women only'),
 ]
+ROOMS.sort(key=lambda x: x[0].lower())
 ROOM_TABLE = '<table><thead><tr><th scope="col">Company</th><th scope="col">Will they put you with someone?</th><th scope="col">Your own room</th></tr></thead><tbody>' + ''.join(f'<tr><th scope="row"><a href="{u}" rel="noopener">{n}</a></th><td>{a}</td><td>{b}</td></tr>' for n, u, a, b in ROOMS) + '</tbody></table>'
 
 FUN = [
@@ -248,27 +267,29 @@ FUN = [
   ('What are cheap group trip ideas?', 'A cabin or camping weekend, visiting a friend in another city, or one big house in a less famous area. Splitting a house and groceries keeps costs down.')],
  ('Picked one? Post it and fill the last spots.', 'Post your trip free')),
 
-('single-supplement', 'Single Supplement: 16 Tour Companies Compared', 'The single supplement',
- 'What 16 tour companies do about it, and six ways to avoid it.',
- 'Who finds you a roommate, and who gives you your own room for free? 16 tour companies’ single supplement rules, plus a calculator and six ways to avoid the fee.',
+('single-supplement', 'Single Supplement: 34 Tour Companies Compared', 'The single supplement',
+ 'What 34 tour companies do about it, and six ways to avoid it.',
+ 'Who finds you a roommate, and who gives you your own room for free? 34 tour companies’ single supplement rules, plus a calculator and six ways to avoid the fee.',
  'santorini', '''
 <p class="lead">A single supplement is the extra you pay on a tour, cruise or package for having a room to yourself. Prices are usually “per person, two sharing”, so when you’re one, they charge you for some or all of the empty bed. See what yours comes to per night. The amounts are only examples.</p>''' + SUPPLEMENT + '''
 <h2>How much is it?</h2>
 <p>It varies a lot. It can be nothing, a fixed fee or, on some cruises, close to a second full fare. Always work it out as a share of the price. A supplement of 400 on a 1,000 trip means you’re paying 40% more than the person next to you at dinner.</p>
-<h2>What 16 tour companies do</h2>
-<p>If you share, there’s normally nothing extra to pay. Every name links to the page where the company says so.</p>''' + ROOM_TABLE + '''
-<p>We read these pages on December 31, 2026, and nobody paid to be here. Rules differ between trips, so check yours before you book. Writing about this? Use the table and link to this page.</p>
+<h2>What 34 tour companies do</h2>
+<p>The short version:</p>
+<ul><li><strong>Your own room, never an extra charge:</strong> Friendship Travel, Just You, One Traveller and Solos. Some of these are British, so check where the trip starts.</li><li><strong>Happy to share, and you don’t pay if nobody’s there to share with:</strong> Adventures Abroad, Exodus, Overseas Adventure Travel and, on some ships, National Geographic-Lindblad.</li><li><strong>Happy to share, but you pay if they can’t find anyone:</strong> Backroads, Classic Journeys and Imprint Tours. MT Sobek takes the money first and gives it back if it finds you someone.</li></ul>
+<p>Every name below links to the page where the company says so.</p>''' + ROOM_TABLE + '''
+<p>We read these pages on December 31, 2026, and January 1, 2027, and nobody paid to be here. Rules differ between trips, so check yours before you book. Writing about this? Use the table and link to this page.</p>
 <h2>Ask this before you pay</h2>
 <blockquote>Hi, I’m booking on my own and happy to share. Will I pay anything extra? If nobody is there to share with, do I keep the room for free? And how many people sleep in it?</blockquote>
 <p>Get the answer by email, so you have it if somebody says something different at the hotel.</p>
 <h2>Six ways to avoid it</h2>
-<ol><li><strong>Ask to be matched.</strong> Many tour companies pair solo travelers of the same gender, and you pay nothing extra. Ask what happens if they can’t find anyone. Exodus and Overseas Adventure Travel both say you then get your own room without the fee.</li><li><strong>Look for “no single supplement” dates.</strong> They’re more common outside busy months. A few companies never charge one: <a href="https://www.solosholidays.com/us/" rel="noopener">Solos</a>, for travelers 50 and over, says your own room never costs extra, and <a href="https://www.roadscholar.org/collections/solo-travel" rel="noopener">Road Scholar</a> has a list of “singles at no extra cost” trips.</li><li><strong>Ask late.</strong> If a departure isn’t full, the company may drop the fee. They can only say no.</li><li><strong>Choose single rooms and solo cabins.</strong> Some ships and smaller hotels have rooms built and priced for one. They go early. For ships, see <a href="../cruise-buddy/">how to find a cruise buddy</a>.</li><li><strong>Go independently.</strong> Hostels with private rooms and guesthouses often price by room or bed, not by couple.</li><li><strong>Bring your own roommate.</strong> Find a travel buddy, share the twin room, and nobody pays the extra.</li></ol>
+<ol><li><strong>Ask to be matched.</strong> Many <a href="../group-trips-for-solo-travelers/">tour companies</a> pair solo travelers of the same gender, and you pay nothing extra. Ask what happens if they can’t find anyone. Exodus, Overseas Adventure Travel and Adventures Abroad say you then get your own room without the fee.</li><li><strong>Look for “no single supplement” dates.</strong> They’re more common outside busy months. A few companies never charge one: <a href="https://www.solosholidays.com/us/" rel="noopener">Solos</a>, for travelers 50 and over, says your own room never costs extra, and <a href="https://www.roadscholar.org/collections/solo-travel" rel="noopener">Road Scholar</a> has a list of “singles at no extra cost” trips.</li><li><strong>Ask late.</strong> If a departure isn’t full, the company may drop the fee. They can only say no.</li><li><strong>Choose single rooms and solo cabins.</strong> Some ships and smaller hotels have rooms built and priced for one. They go early. For ships, see <a href="../cruise-buddy/">how to find a cruise buddy</a>.</li><li><strong>Go independently.</strong> Hostels with private rooms and guesthouses often price by room or bed, not by couple.</li><li><strong>Bring your own roommate.</strong> Find a travel buddy, share the twin room, and nobody pays the extra.</li></ol>
 <h2>When it’s worth paying</h2>
 <p>If you sleep badly, snore, or need an hour alone to be nice to people, pay it and don’t feel guilty. Look at the cost per night above. If it’s less than you’d pay for a decent private room anyway, it isn’t a bad deal.</p>
 <h2>Sharing with someone you haven’t met</h2>
 <p>Talk before you agree. Ask about snoring, alarms, smoking and bedtime. If you found each other yourselves, meet first and read the <a href="../travel-buddy-safety/">safety checklist</a>. Then agree who gets which bed, and how you’ll split anything extra, before you check in.</p>''',
  [('What does single supplement mean?', 'It’s the extra charge a solo traveler pays for having a room or cabin alone, because the advertised price is per person with two people sharing.'),
-  ('Which tour companies have no single supplement?', 'Solos and Just You say they don’t charge one. Overseas Adventure Travel says 92% of its solo places are free, and Road Scholar lists dates when your own room costs no extra. Many others charge nothing if you share.'),
+  ('Which tour companies have no single supplement?', 'Solos, Just You, One Traveller and Friendship Travel say they don’t charge one. Overseas Adventure Travel says 92% of its solo places are free, and Road Scholar lists dates when your own room costs no extra. Many others charge nothing if you share.'),
   ('Can a single supplement be waived?', 'Often. Look for dates advertised without one, ask to be matched with a roommate, or ask the company directly when a departure isn’t full.')],
  ('Share the twin room and skip the extra. Find someone with the same dates.', 'Find a travel buddy free')),
 
@@ -278,7 +299,7 @@ FUN = [
  'waterfall', '''
 <p class="lead">Maybe your partner doesn’t like flying, or isn’t here any more. Maybe your friends keep saying “next year”. You have the time, and quite possibly the best years for it. You don’t have to do it alone, and you don’t have to do it on a coach.</p>
 <h2>Three ways to go</h2>
-<ul><li><strong>A small-group tour.</strong> Everything’s arranged and there’s company at dinner. Ask how many people, what ages have booked and how far you’ll walk each day. <a href="https://www.roadscholar.org/collections/solo-travel" rel="noopener">Road Scholar</a> has hundreds of trips it says solo travelers love, and some have no extra charge for singles. <a href="https://www.solosholidays.com/us/" rel="noopener">Solos</a> is only for people 50 and over traveling alone, with a private room included.</li><li><strong>One base, day trips.</strong> A week or two in one pleasant town with good trains. You unpack once, and the café knows you by Wednesday.</li><li><strong>With one other person.</strong> Same pace, same budget, separate rooms. The company without the coach.</li></ul>
+<ul><li><strong><a href="../group-trips-for-solo-travelers/">A small-group tour</a>.</strong> Everything’s arranged and there’s company at dinner. Ask how many people, what ages have booked and how far you’ll walk each day. <a href="https://www.roadscholar.org/collections/solo-travel" rel="noopener">Road Scholar</a> has hundreds of trips it says solo travelers love, and some have no extra charge for singles. <a href="https://www.solosholidays.com/us/" rel="noopener">Solos</a> is only for people 50 and over traveling alone, with a private room included.</li><li><strong>One base, day trips.</strong> A week or two in one pleasant town with good trains. You unpack once, and the café knows you by Wednesday.</li><li><strong>With one other person.</strong> Same pace, same budget, separate rooms. The company without the coach.</li></ul>
 <h2>Ask about pace, not age</h2>
 <p>There are 70-year-olds who’ll walk you off a mountain and 45-year-olds with bad knees. “Gentle” means nothing in a brochure. Ask for numbers, and send the same questions to two or three companies:</p>''' + tour(1, 2, 3, 6, 7, 11) + '''
 <h2>What to sort out early</h2>
@@ -354,7 +375,7 @@ FUN = [
  'canal', '''
 <p class="lead">“Europe” is about forty trips pretending to be one. You’ll find a buddy much faster if you say “Prague to Budapest, first two weeks of May” than “backpacking Europe this summer”.</p>
 <h2>Three routes that are easy to share</h2>
-<ul><li><strong>Central, ten days:</strong> Berlin, Prague, Vienna, Budapest. Short train rides, kinder prices, plenty of people doing the same thing.</li><li><strong>South, two weeks:</strong> Barcelona, the south of France, Cinque Terre, Florence, Rome. Hotter, busier and dearer. Best in May or late September.</li><li><strong>Slow, any length:</strong> one region and one kind of day. The Balkans by bus, the Alps on foot, or Portugal by the sea.</li></ul>
+<ul><li><strong>Central, ten days:</strong> Berlin, Prague, Vienna, Budapest. Short train rides, kinder prices, plenty of people doing the same thing.</li><li><strong>South, two weeks:</strong> Barcelona, the south of France, Cinque Terre, Florence, Rome. Hotter, busier and dearer. Best in May or late September.</li><li><strong>Slow, any length:</strong> one region and one kind of day. The Balkans by bus, the Alps on foot, or <a href="../travel-buddy-for-portugal/">Portugal</a> by the sea.</li></ul>
 <p>All of them have big stations in the middle, so someone can join for four days and leave again.</p>
 <h2>Rail pass or single tickets?</h2>
 <p>Add up single tickets first. If your dates are fixed, fares booked early are often cheaper than a pass. A pass pays off when you want to change your mind a lot. Some fast and night trains need a paid seat reservation even with a pass. If you travel together, agree on one or the other, or you’ll never be on the same train.</p>
@@ -366,7 +387,7 @@ FUN = [
 <ul><li><strong>Fingerprints and a photo: already happening.</strong> The Entry/Exit System keeps a digital record of when you come and go. It’s free, and there’s nothing to do before you travel. The <a href="https://www.gov.uk/guidance/eu-entryexit-system" rel="noopener">British government</a> says lines can be longer, so don’t book a tight train for the hour after you land.</li><li><strong>ETIAS: not yet.</strong> This will be an online permit for people who don’t need a visa. It will cost €20. The EU agency building it is <a href="https://www.eulisa.europa.eu/news-and-events/news/eu-lisa-briefs-eu-home-affairs-ministers-it-systems-and-upcoming-operational" rel="noopener">working toward a 2027 start</a>, and <a href="https://visasnews.com/en/european-commission-now-plans-to-launch-etias-between-april-and-june-2027/" rel="noopener">VisasNews reports</a> that the European Commission is planning on April to June. No exact date is set, and the EU says it will announce one several months ahead.</li><li><strong>Nobody can sell you one today.</strong> No applications are open. When they are, use only the <a href="https://travel-europe.europa.eu/en/etias" rel="noopener">official EU site</a>.</li><li><strong>Your passport.</strong> It must be <a href="https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm" rel="noopener">less than ten years old on the day you arrive</a>, and good for at least three months after you leave.</li></ul>
 <p>Traveling with someone who has an EU passport? They skip the fingerprints and may be through long before you. Agree on a place to meet past the border.</p>
 <h2>2027 dates to plan around</h2>
-<ul><li><strong>Easter, March 26 to 29.</strong> Trains and rooms are full, and many shops close for a day or two. Orthodox Easter, in Greece and much of the Balkans, is on May 2.</li><li><strong>May.</strong> Lots of public holidays, so lots of long weekends. A lovely month, busy from Thursday to Sunday.</li><li><strong>August.</strong> Italy, France and Spain are on holiday too. Coasts are packed, and some city restaurants are shut.</li><li><strong>Munich, for about two weeks from September 18.</strong> Oktoberfest prices, even if you don’t want a beer.</li><li><strong>Late November to December 23.</strong> Christmas markets. A cold, cheap and very sociable time to go with one other person.</li></ul>
+<ul><li><strong>Easter, March 26 to 29.</strong> Trains and rooms are full, and many shops close for a day or two. Orthodox Easter, in <a href="../travel-buddy-for-greece/">Greece</a> and much of the Balkans, is on May 2.</li><li><strong>May.</strong> Lots of public holidays, so lots of long weekends. A lovely month, busy from Thursday to Sunday.</li><li><strong>August.</strong> Italy, France and Spain are on holiday too. Coasts are packed, and some city restaurants are shut.</li><li><strong>Munich, for about two weeks from September 18.</strong> Oktoberfest prices, even if you don’t want a beer.</li><li><strong>Late November to December 23.</strong> Christmas markets. A cold, cheap and very sociable time to go with one other person.</li></ul>
 <h2>What to agree on</h2>
 <ul><li>Nights per city. Three is a good minimum if you want to like each other.</li><li>Dorm, private room or apartment.</li><li>Museums. One a day at most, and you can go to different ones.</li><li>Cooking. Making dinner twice a week pays for a train.</li><li>What happens if one of you wants to stay longer. Say now that it’s fine.</li></ul>
 <h2>Meet at the first stop</h2>

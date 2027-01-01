@@ -247,7 +247,7 @@ SHAREABLE = [
 <h2>Widen who you’re asking</h2>
 <p>Your closest friends are about five people. The friend of a friend who also has nobody to go with isn’t in that chat. Post your dates where more people can see them, and ask friends to pass it on. Then check you’d get along with the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a>.</p>
 <h2>If the lonely part worries you</h2>
-<p>The evenings are the hard bit, so plan those and leave the days open. A food tour, a class or a hostel dinner on night one helps. So does telling one person at home about your day. If you’ve been feeling low for a while, a trip may be lovely and still not fix it. Talk to someone you trust as well.</p>
+<p>The evenings are the hard bit, so plan those and leave the days open. A food tour, a class or <a href="../hostel-etiquette/">a hostel dinner</a> on night one helps. So does telling one person at home about your day. If you’ve been feeling low for a while, a trip may be lovely and still not fix it. Talk to someone you trust as well.</p>
 <h2>Don’t wait for next year</h2>
 <p>Next year they’ll be busy too. Pick the dates, then see who turns up. If you meet people online, go through the <a href="../travel-buddy-safety/">safety checklist</a> first.</p>''',
  [('Is it normal to have no one to travel with?', 'Yes, very. Work, money and family rarely line up between friends. Many people travel alone, join a group or meet a travel buddy for exactly this reason.'),

@@ -28,6 +28,28 @@ $('tool').oninput=$('tool').onchange=show;$('tool').onsubmit=e=>e.preventDefault
 }
 </script>'''
 
+# Each row was read on the line's own page on January 1, 2027.
+SOLO_CABINS = [
+ ('AmaWaterways', 'https://www.amawaterways.com/offers/solo-travelers', '<strong>A few,</strong> on four or more river ships. No supplement', 'Free, 10% or 25% extra on some dates'),
+ ('Ambassador (UK)', 'https://www.ambassadorcruiseline.com/deals/solo-cruisers/', '<strong>Yes, on every ship.</strong> No supplement', 'Extra, but usually less than double'),
+ ('Avalon Waterways', 'https://www.avalonwaterways.com/why-avalon/solo-traveling/', 'No special cabins', 'No supplement on most of its Europe river cruises'),
+ ('Celebrity', 'https://www.celebritycruises.com/int/things-to-do-onboard/staterooms/single-stateroom', '<strong>Yes,</strong> on Edge Series ships and Silhouette', 'Extra'),
+ ('Fred. Olsen (UK)', 'https://www.fredolsencruises.com/blog/how-to-choose-your-cruise-cabin', '<strong>Yes.</strong> Over 40 on Bolette and on Borealis, over 60 on Balmoral', 'Extra'),
+ ('Holland America', 'https://www.hollandamerica.com/blog/cruise-planning/7-travel-tips-for-cruises-for-singles/', '<strong>Yes,</strong> on Koningsdam, Nieuw Statendam and Rotterdam. No supplement', 'Not stated on that page. Standby fares are double'),
+ ('Hurtigruten', 'https://www.hurtigruten.com/en/why-hurtigruten/cruise-types/solo-cruises-in-norway', '<strong>A few,</strong> on Polarlys, Richard With and Vesterålen', 'Extra, less on some dates'),
+ ('HX', 'https://www.travelhx.com/en-us/offers/solo-traveller-low-rates/', 'No special cabins', '25% to 70% extra until the solo places run out, then double. Free on some dates'),
+ ('Norwegian', 'https://www.ncl.com/staterooms/studio-and-solo', '<strong>Yes, on every ship.</strong> Inside, sea view and balcony', 'Not stated on that page'),
+ ('Riviera Travel', 'https://www.rivieratravel.com/river-cruises/solo-exclusive-river-cruise', '<strong>A whole river ship</strong> for solo travelers, the George Eliot', 'No supplement on some dates'),
+ ('Royal Caribbean', 'https://www.royalcaribbean.com/aus/en/faq/questions/can-i-purchase-a-stateroom-for-one-person', '<strong>Yes,</strong> on Quantum and Oasis Class ships', 'Normally double'),
+ ('Saga (UK)', 'https://travel.saga.co.uk/cruises/ocean/the-saga-cruise-experience/solo-travellers', '<strong>Yes.</strong> 109 balcony cabins for one on each ocean ship', 'Not stated on that page'),
+ ('Seabourn', 'https://www.seabourn.com/en/us/special-offers/offers-card-configuration/solo-travelers', 'None mentioned', 'Normally double. From 25% extra on some dates'),
+ ('Silversea', 'https://www.silversea.com/best-luxury-cruise-deals/single-occupancy-supplements.html', 'None mentioned', 'From 25% extra on some dates'),
+ ('Uniworld', 'https://www.uniworld.com/us/current-offers/2027-solo', 'None mentioned', 'No supplement on some 2027 dates'),
+ ('Virgin Voyages', 'https://www.virginvoyages.com/ahoy/stories/cruising-solo', '<strong>Yes</strong>', 'Less than the usual extra on some dates'),
+ ('Windstar', 'https://www.windstarcruises.com/specials/reduced-single-supplement/', 'None mentioned', 'Normally 75% extra. 20% on some dates'),
+]
+CABIN_TABLE = '<table><thead><tr><th scope="col">Line</th><th scope="col">Cabins for one?</th><th scope="col">A normal cabin to yourself</th></tr></thead><tbody>' + ''.join(f'<tr><th scope="row"><a href="{u}" rel="noopener">{n}</a></th><td>{a}</td><td>{b}</td></tr>' for n, u, a, b in SOLO_CABINS) + '</tbody></table>'
+
 CABIN = '''
 <form class="tool" id="tool" aria-label="Cruise cabin cost calculator">
  <div class="pair"><div><label for="fare">Fare per person, two sharing</label><input type="number" id="fare" min="0" step="any" value="900" inputmode="decimal"></div><div><label for="tax">Taxes and port fees, per person</label><input type="number" id="tax" min="0" step="any" value="150" inputmode="decimal"></div>
@@ -66,18 +88,22 @@ COMPANY = [
   ('How do I find people to go to a concert with?', 'Try the artist’s fan groups and the venue or tour’s own pages, and post your exact date. Meet somewhere public first and keep your own ticket and way home.')],
  ('Going to a festival this year? Post it and find your camp.', 'Find a festival buddy free')),
 
-('cruise-buddy', 'Find a Cruise Buddy: Cabin Share Calculator and Checklist', 'How to find a cruise buddy',
+('cruise-buddy', 'Find a Cruise Buddy, or a Solo Cabin: 17 Lines Compared', 'How to find a cruise buddy',
  'Share the cabin, skip the solo fee, and still get your own space.',
- 'How to find a cruise buddy. See what sharing a cabin saves compared with sailing solo, where to look, what to ask first, and what happens if one cancels.',
+ 'Find someone to share a cruise cabin, or get a cabin for one. 17 cruise lines’ solo cabins and single supplements, plus a cabin share calculator.',
  'boat', '''
 <p class="lead">Cruise fares are usually priced for two in a cabin, so going alone can cost far more per person. A cruise buddy fixes that. You’ll also be sharing a very small room, so choose carefully. First, see whether sharing is worth it. The amounts are only examples. Put in the ones from your sailing.</p>''' + CABIN + '''
 <h2>Where to look</h2>
 <ul><li><strong>Roll calls.</strong> Cruise forums run a thread for each sailing, where passengers say hello before they board. Look for yours.</li><li><strong>Solo cruise groups.</strong> Some travel agents organize groups for people sailing alone and can match roommates. Ask what happens if yours drops out.</li><li><strong>Friends of friends.</strong> Someone’s aunt has been wanting to do this for years.</li><li><strong>Travel buddy apps.</strong> Post the ship, the date and whether you’re after a roommate or just company at dinner.</li></ul>
 <h2>Roommate, or just company?</h2>
 <p>These are different things. If all you want is someone to have dinner and go ashore with, book your own cabin and find people on the roll call. Look at solo cabins and sailings with a reduced <a href="../single-supplement/">single supplement</a> before you decide you need to share.</p>
-<h2>Lines that will match you, or give you a cabin for one</h2>
-<ul><li><strong><a href="https://www.expeditions.com/plan/solo-travelers" rel="noopener">National Geographic-Lindblad</a></strong> matches solo travelers of the same gender on some ships. You pay the two-person rate even if they don’t find you a match.</li><li><strong><a href="https://www.olivia.com/personalized-programming/solos" rel="noopener">Olivia</a>,</strong> which runs trips for lesbians and queer women, has a room share program on certain trips. You can’t book it online, so call.</li><li><strong><a href="https://www.hollandamerica.com/en/ca/news/2026/May/news-06062026-oosterdam-evolution" rel="noopener">Holland America</a></strong> will have balcony cabins for one on the Oosterdam, due back from its refit on December 2, 2027.</li></ul>
-<p>From the lines’ own sites, December 2026. We don’t earn anything from these links. Ask any line two things: “Do you match roommates?” and “What do I pay if you can’t find one?”</p>
+<h2>Which cruise lines have solo cabins?</h2>
+<p>A cabin for one is usually the cheapest way to sail alone without sharing. There aren’t many on each ship, and they go first. “Double” means you pay both fares.</p>''' + CABIN_TABLE + '''
+<p>We read these on the lines’ own sites on January 1, 2027. We don’t earn anything from the links. Dates and offers change, so check your sailing. Cunard, P&amp;O, MSC and Oceania aren’t here because we couldn’t open their pages, so ask them directly.</p>
+<h2>Which lines will find you a roommate?</h2>
+<p>Hardly any. None of the pages in that table offers to. These two do:</p>
+<ul><li><strong><a href="https://www.expeditions.com/plan/solo-travelers" rel="noopener">National Geographic-Lindblad</a></strong> matches solo travelers of the same gender on some ships. You pay the two-person rate even if they don’t find you a match.</li><li><strong><a href="https://www.olivia.com/personalized-programming/solos" rel="noopener">Olivia</a>,</strong> which runs trips for lesbians and queer women, has a room share program on certain trips. You can’t book it online, so call.</li></ul>
+<p>Everywhere else, you’ll need to find the person yourself. Ask any line two things: “Do you match roommates?” and “What do I pay if you can’t find one?”</p>
 <h2>Ask before you share a cabin</h2>
 <ul><li>Do you snore? Do you mind if I do?</li><li>What time do you go to bed, and get up?</li><li>Twin beds, confirmed in writing by the cruise line?</li><li>Who gets the bed by the bathroom?</li><li>How do you feel about each of us having the cabin alone for an hour a day?</li><li>Do you smoke or vape?</li></ul>
 <h2>Money and cancellations</h2>
@@ -86,7 +112,8 @@ COMPANY = [
 <p>You can’t leave a ship at sea. Have at least one long video call, and if you can, spend a weekend somewhere first with separate rooms. Keep your own documents, cards and onboard account. Never put someone you’ve just met on your card. Then read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
  [('How do I find someone to share a cruise cabin with?', 'Look at the online roll call for your sailing, ask agents who run solo groups about roommate matching, or post your ship and date on a travel buddy app. Always talk by video before booking together.'),
   ('Do cruise lines match roommates?', 'A few do, on certain ships or trips, usually with someone of the same gender. Ask what you’d pay if no match is found. Some still charge the two-person rate.'),
-  ('Can you go on a cruise by yourself?', 'Yes. Many ships have solo cabins and meetups for people on their own. Check the total fare, because a normal cabin for one can cost close to the price for two.')],
+  ('Which cruise line is best for solo travelers?', 'For choice, Norwegian: cabins for one on its whole fleet, in several types. For a small river ship with only solo travelers, look at Riviera Travel’s George Eliot. Compare the total price for your dates, because a sale on a normal cabin can beat a solo one.'),
+  ('Can you go on a cruise by yourself?', 'Yes. Norwegian has solo cabins on every ship, and Royal Caribbean, Celebrity, Holland America and Virgin have them on some or all of theirs. Check the total fare, because a normal cabin to yourself can cost the price for two.')],
  ('Name your ship and your date. Someone wants the other bed.', 'Find a cruise buddy free')),
 
 ('find-a-dive-buddy', 'How to Find a Dive Buddy at Home or on a Trip', 'How to find a dive buddy',
@@ -234,7 +261,7 @@ COMPANY = [
 <ul><li><strong>Meet for the weekend that touches.</strong> An early break can end on the same weekend a middle one starts, such as March 13 and 14.</li><li><strong>Go to them.</strong> Their classes, your holiday. Free bed, and you see their real life.</li><li><strong>Save the big one for May.</strong> After finals, everybody’s free and prices are lower. Pick it now with the <a href="../find-a-date-that-works-for-everyone/">date finder</a>.</li></ul>
 <h2>Seven solo spring break trips</h2>
 <p>Your roommates are going home, going broke or going somewhere you’d hate. A solo spring break doesn’t have to mean sitting alone at a loud resort. In fact, please don’t do that one.</p>
-<ol><li><strong>Volunteer week.</strong> Trail work, building or conservation. A bunk, a group and a reason to be there. Often the cheapest of the lot.</li><li><strong>Surf or dive camp.</strong> Everyone turns up knowing nobody and falls off together.</li><li><strong>One city, one hostel.</strong> Choose a place with a nightly dinner or events. Five nights, no moving about.</li><li><strong>A long train ride.</strong> Get off twice. Read, look out of the window, talk in the café car.</li><li><strong>National park base.</strong> Stay in one town and join guided hikes. Check the weather, because it can still be winter in March.</li><li><strong>Visit three friends in three cities.</strong> Free beds, local guides, no planning.</li><li><strong>Join someone’s road trip.</strong> There’s always a car with an empty seat. Here’s <a href="../road-trip-buddy/">how to find one</a>.</li></ol>
+<ol><li><strong>Volunteer week.</strong> Trail work, building or conservation. A bunk, a group and a reason to be there. Often the cheapest of the lot.</li><li><strong>Surf or <a href="../find-a-dive-buddy/">dive camp</a>.</strong> Everyone turns up knowing nobody and falls off together.</li><li><strong>One city, one hostel.</strong> Choose a place with a nightly dinner or events. Five nights, no moving about.</li><li><strong>A long train ride.</strong> Get off twice. Read, look out of the window, talk in the café car.</li><li><strong>National park base.</strong> Stay in one town and join guided hikes. Check the weather, because it can still be winter in March.</li><li><strong>Visit three friends in three cities.</strong> Free beds, local guides, no planning.</li><li><strong>Join someone’s road trip.</strong> There’s always a car with an empty seat. Here’s <a href="../road-trip-buddy/">how to find one</a>.</li></ol>
 <h2>Keep it cheap</h2>
 <ul><li>Travel midweek, and avoid the famous party towns. Prices jump in the busiest weeks.</li><li>Pay for one good thing and make the rest free.</li><li>Eat your big meal at lunch. Outside the US, your money goes further in <a href="../travel-buddy-for-vietnam/">Vietnam</a> or <a href="../travel-buddy-for-thailand/">Thailand</a>.</li><li>Check the age rules. Many hotels and car rental firms have a minimum age or charge extra under 25.</li></ul>
 <p>Put your numbers in the <a href="../group-trip-budget-template/">budget calculator</a> with one person, then with two. You’ll see what a buddy is worth.</p>

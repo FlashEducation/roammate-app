@@ -244,7 +244,7 @@ PAGES = [
  'A checklist, reasons to walk away, and a note to leave with someone at home.',
  'Is it safe to travel with someone you met online? A checklist for before you meet and on the trip, warning signs, and a note to leave with someone at home.',
  'lake', '''
-<p class="lead">Plenty of good trips start with a message from a stranger. No app or checklist can promise that a person is safe, so set the trip up so that you can always leave.</p>
+<p class="lead">Plenty of good trips start with <a href="../travel-with-strangers/">a message from a stranger</a>. No app or checklist can promise that a person is safe, so set the trip up so that you can always leave.</p>
 <h2>Before you agree to anything</h2>
 <ul><li><strong>Have a video call.</strong> Canada’s official travel advice also suggests <a href="https://travel.gc.ca/travelling/health-safety/dating" rel="noopener">looking someone up and checking their photos</a> before you meet. It’s written for dating, and it fits here too.</li><li><strong>Ask ordinary questions.</strong> Work, home town, past trips. You’re listening for answers that change.</li><li><strong>Keep money separate.</strong> Pay hotels and airlines directly. Don’t send money to someone you haven’t met.</li><li><strong>Keep your documents to yourself.</strong> Nobody needs a photo of your passport to plan a trip with you.</li></ul>
 <h2>What to say on the video call</h2>

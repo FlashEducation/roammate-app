@@ -106,7 +106,7 @@ addEventListener('hashchange',()=>location.reload());$('tool').onsubmit=e=>e.pre
 
 GIRLS = [
     ('Going out', 'Nashville', 'Live music from lunchtime. Stay near downtown so nobody has to drive.'),
-    ('Going out', 'New Orleans', 'Music, cocktails and breakfast at noon. Avoid big festival weekends unless that’s the plan.'),
+    ('Going out', 'New Orleans', 'Music, cocktails and breakfast at noon. Avoid <a href="../festival-buddy/">big festival weekends</a> unless that’s the plan.'),
     ('Going out', 'Austin', 'Bands, tacos and a swim at Barton Springs the next morning.'),
     ('Resting', 'Palm Springs', 'A house with a pool and mountains behind it. Fiercely hot in summer, so go in spring or fall.'),
     ('Resting', 'Sedona', 'Red rocks, gentle trails and a lot of spas. Someone will need to drive.'),
@@ -154,7 +154,7 @@ CREW = [
 <ol><li>You add two or more dates and send the link.</li><li>Each friend taps yes, no or “if I have to”, then copies their answer into your chat.</li><li>You paste the answers above. The best date goes to the top.</li></ol>
 <p>The dates travel inside the link and your list stays on this device, so there’s no account and nothing is saved on our side.</p>
 <h2>Offer three or four dates, not ten</h2>
-<p>With ten dates, people put off answering. Before you ask, take out the weekends that don’t work for whoever has to be there, such as the birthday person or the only driver.</p>
+<p>With ten dates, people put off answering. Before you ask, take out the weekends that don’t work for whoever has to be there, such as <a href="../birthday-trip-ideas/">the birthday person</a> or the only driver.</p>
 <h2>This, Rallly or When2meet?</h2>
 <ul><li><strong>This page</strong> is for choosing between whole weekends or weeks. Answers come back in your own chat, so nobody has to open an account or check another site. You do have to paste them in.</li><li><strong><a href="https://rallly.co/" rel="noopener">Rallly</a></strong> collects the votes for you. It’s free, and you can make a poll without an account. Better for a big group.</li><li><strong><a href="https://www.when2meet.com/" rel="noopener">When2meet</a></strong> is best for finding an hour, such as your planning call, and not a weekend.</li></ul>
 <h2>Set a day to decide</h2>
@@ -329,7 +329,7 @@ CREW = [
 <h2>Where to find people</h2>
 <ul><li><strong>The hostel kitchen, two days before you leave.</strong> Half the people there are going the same way.</li><li><strong>Hostel noticeboards and group chats.</strong> Ask at the desk if there’s one.</li><li><strong>Multi-day treks and boat trips.</strong> You’ll come out of it with a group.</li><li><strong>Travel buddy apps, before you fly.</strong> Useful for the first week, when you know nobody.</li></ul>
 <h2>Routes where you’ll never be short of company</h2>
-<ul><li><strong>Thailand, Laos and Vietnam, one to three months.</strong> The most walked path there is. Drier in most places from November to March. Good first legs to share: the slow boat from the Thai border to Luang Prabang, and <a href="../travel-buddy-for-vietnam/">Vietnam from end to end</a>.</li><li><strong>The Balkans, two to five weeks.</strong> Slovenia down to Albania, by bus. Few trains, cheap rooms, and the same faces in every hostel. May, June and September.</li><li><strong>Central America, one to two months.</strong> Mexico to Costa Rica or the other way. Dry from about December to April. Share the shuttles and the volcano hikes.</li><li><strong>Peru and Bolivia, three to five weeks.</strong> Best from May to September. Go up slowly, with someone who’ll notice if you’re not well.</li><li><strong>Europe by rail, two to six weeks.</strong> Night trains are priced by the bed, and four of you can fill a whole compartment.</li></ul>
+<ul><li><strong>Thailand, Laos and Vietnam, one to three months.</strong> The most walked path there is. Drier in most places from November to March. Good first legs to share: the slow boat from the Thai border to Luang Prabang, and <a href="../travel-buddy-for-vietnam/">Vietnam from end to end</a>.</li><li><strong>The Balkans, two to five weeks.</strong> Slovenia down to Albania, by bus. Few trains, cheap rooms, and the same faces in every hostel. May, June and September.</li><li><strong>Central America, one to two months.</strong> Mexico to <a href="../travel-buddy-for-costa-rica/">Costa Rica</a> or the other way. Dry from about December to April. Share the shuttles and the volcano hikes.</li><li><strong>Peru and Bolivia, three to five weeks.</strong> Best from May to September. Go up slowly, with someone who’ll notice if you’re not well.</li><li><strong>Europe by rail, two to six weeks.</strong> Night trains are priced by the bed, and four of you can fill a whole compartment.</li></ul>
 <h2>What you’ll save, and what you won’t</h2>
 <p>Dorm beds, buses and noodles cost the same for two as for one. You save on private rooms, taxis from the bus station at midnight, hired boats, scooters with two helmets, and guides who charge by the day. On a cheap route that’s a few dollars here and there. In Europe or Costa Rica it can be a third of your budget.</p>
 <h2>Five questions for the bus stop</h2>

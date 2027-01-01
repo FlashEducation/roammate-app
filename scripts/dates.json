@@ -10,8 +10,8 @@
   "published": "2026-12-30"
  },
  "cruise-buddy": {
-  "changed": "2026-12-31",
-  "mark": "2db711285cc00c3c",
+  "changed": "2027-01-01",
+  "mark": "227cdf7c7dd1b175",
   "published": "2026-12-30"
  },
  "festival-buddy": {
@@ -21,12 +21,12 @@
  },
  "find-a-backpacking-buddy": {
   "changed": "2027-01-01",
-  "mark": "8a63f25773c09d24",
+  "mark": "43e7d0cc9c72ed78",
   "published": "2026-12-30"
  },
  "find-a-date-that-works-for-everyone": {
-  "changed": "2026-12-31",
-  "mark": "244d70138fe68aa5",
+  "changed": "2027-01-01",
+  "mark": "56dafadfce94d59e",
   "published": "2026-12-30"
  },
  "find-a-dive-buddy": {
@@ -46,7 +46,7 @@
  },
  "first-solo-trip": {
   "changed": "2027-01-01",
-  "mark": "a5824df3c6368476",
+  "mark": "a0da658d7d9dbddd",
   "published": "2026-12-30"
  },
  "flying-alone-first-time": {
@@ -56,17 +56,17 @@
  },
  "friend-canceled-trip": {
   "changed": "2027-01-01",
-  "mark": "eb373560e803142a",
+  "mark": "0b871bfbe566d4c3",
   "published": "2026-12-30"
  },
  "girls-trip-ideas": {
-  "changed": "2026-12-30",
-  "mark": "9959dc8d4af8becd",
+  "changed": "2027-01-01",
+  "mark": "4870f95fdc4d0d14",
   "published": "2026-12-30"
  },
  "group-trip-agreement": {
   "changed": "2027-01-01",
-  "mark": "b8a7b3971239893c",
+  "mark": "33cc00bbaecd0a9d",
   "published": "2026-12-30"
  },
  "group-trip-budget-template": {
@@ -110,8 +110,8 @@
   "published": "2026-12-30"
  },
  "group-trips-in-your-30s-and-40s": {
-  "changed": "2026-12-31",
-  "mark": "dee66bcd520b22dd",
+  "changed": "2027-01-01",
+  "mark": "fcc3a111f2ea6762",
   "published": "2026-12-30"
  },
  "guys-trip-ideas": {
@@ -135,13 +135,13 @@
   "published": "2026-12-30"
  },
  "make-friends-while-traveling": {
-  "changed": "2026-12-30",
-  "mark": "ed6491c417d76451",
+  "changed": "2027-01-01",
+  "mark": "d4ae3b050a918759",
   "published": "2026-12-30"
  },
  "no-one-to-travel-with": {
   "changed": "2027-01-01",
-  "mark": "048a241ddfc8ca9b",
+  "mark": "6bf47440ac3c5c9d",
   "published": "2026-12-30"
  },
  "organize-a-group-trip": {
@@ -175,8 +175,8 @@
   "published": "2026-12-30"
  },
  "single-supplement": {
-  "changed": "2026-12-31",
-  "mark": "091d214cb00af44f",
+  "changed": "2027-01-01",
+  "mark": "70dd63c72e451013",
   "published": "2026-12-30"
  },
  "ski-trip-with-friends": {
@@ -186,7 +186,7 @@
  },
  "solo-spring-break": {
   "changed": "2027-01-01",
-  "mark": "22ec512579570881",
+  "mark": "8c3d4bdca9f1af40",
   "published": "2026-12-30"
  },
  "solo-travel-groups-for-women": {
@@ -195,8 +195,8 @@
   "published": "2026-12-30"
  },
  "solo-travel-over-50": {
-  "changed": "2026-12-30",
-  "mark": "7f2323664d648e5b",
+  "changed": "2027-01-01",
+  "mark": "885ec407af588e60",
   "published": "2026-12-30"
  },
  "solo-travel-packing-list": {
@@ -231,7 +231,7 @@
  },
  "travel-buddy-for-bali": {
   "changed": "2027-01-01",
-  "mark": "587fc870ccd94552",
+  "mark": "1993289bfb63d840",
   "published": "2026-12-30"
  },
  "travel-buddy-for-costa-rica": {
@@ -241,7 +241,7 @@
  },
  "travel-buddy-for-europe": {
   "changed": "2027-01-01",
-  "mark": "0b8541eacdc4922c",
+  "mark": "3660902c3c3925ed",
   "published": "2026-12-30"
  },
  "travel-buddy-for-greece": {
@@ -286,7 +286,7 @@
  },
  "travel-buddy-safety": {
   "changed": "2027-01-01",
-  "mark": "caf2e7d5f35e5867",
+  "mark": "1a87653bb209571b",
   "published": "2026-12-30"
  },
  "travel-captions": {
@@ -300,8 +300,8 @@
   "published": "2026-12-30"
  },
  "travel-with-strangers": {
-  "changed": "2026-12-30",
-  "mark": "d36bfcdc3e208fed",
+  "changed": "2027-01-01",
+  "mark": "b02e9ac8eae38d2d",
   "published": "2026-12-30"
  },
  "trip-countdown": {
