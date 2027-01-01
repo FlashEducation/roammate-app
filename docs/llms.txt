@@ -54,7 +54,7 @@ The tools on these pages are free and need no account.
 - [Find a festival buddy](https://roamsquad.app/festival-buddy/): No one to go to a festival with? See where to find a festival buddy, 2027 dates for 54 festivals from Mardi Gras to Coachella, and how to share a tent.
 - [How to find a cruise buddy](https://roamsquad.app/cruise-buddy/): Seven cruise companies that find you a roommate, and what 17 cruise lines charge one person. Plus a calculator to see whether sharing a cabin is worth it.
 - [How to find a dive buddy](https://roamsquad.app/find-a-dive-buddy/): 25 dive clubs, boats and trips you can join alone, and which ones find you a buddy or roommate. Plus how long to wait before you fly.
-- [How to plan a ski trip with friends](https://roamsquad.app/ski-trip-with-friends/): What does a group ski trip cost per person? Work it out for beginners, renters and non-skiers. Then see which 2027 weeks are quiet in the US, Canada and the Alps.
+- [How to plan a ski trip with friends](https://roamsquad.app/ski-trip-with-friends/): What does a group ski trip cost per person? Work it out for beginners, renters and non-skiers, or get the free budget sheet. Plus the quiet weeks of 2027.
 
 ### Free tools for planning together
 
@@ -118,6 +118,7 @@ The tools on these pages are free and need no account.
 - Itinerary (docx): https://roamsquad.app/files/group-trip-itinerary-template.docx (one line a day, arrivals, bookings, and what to do if something goes wrong)
 - Itinerary (pdf): https://roamsquad.app/files/group-trip-itinerary-template.pdf (one line a day, arrivals, bookings, and what to do if something goes wrong)
 - Budget (xlsx): https://roamsquad.app/files/group-trip-budget-template.xlsx (works out the price for each person)
+- Ski trip budget (xlsx): https://roamsquad.app/files/ski-trip-budget.xlsx (each person’s own total, with or without a pass, rentals or lessons)
 - Bachelorette budget (xlsx): https://roamsquad.app/files/bachelorette-trip-budget.xlsx (splits the bride’s share and tracks who’s paid)
 - Shared costs (xlsx): https://roamsquad.app/files/trip-expense-spreadsheet.xlsx (type in who paid, and it says who pays whom)
 - Checklist (xlsx): https://roamsquad.app/files/trip-planning-checklist.xlsx (21 jobs, each with a date)
@@ -126,6 +127,8 @@ The tools on these pages are free and need no account.
 - Packing list (pdf): https://roamsquad.app/files/group-trip-packing-list.pdf (who brings what, and a page for your own bag)
 - Agreement (docx): https://roamsquad.app/files/group-trip-agreement-template.docx (seven friendly rules, with gaps to fill in)
 - Agreement (pdf): https://roamsquad.app/files/group-trip-agreement-template.pdf (seven friendly rules, with gaps to fill in)
+- Solo packing list (pdf): https://roamsquad.app/files/solo-travel-packing-list.pdf (one page, for when nobody else has a spare)
+- Road trip bingo (pdf): https://roamsquad.app/files/road-trip-bingo.pdf (12 different cards, two to a page)
 - Calendar to subscribe to: https://roamsquad.app/calendars/festivals-2027.ics
 - Calendar to subscribe to: https://roamsquad.app/calendars/hiking-permits-2027.ics
 - Calendar to subscribe to: https://roamsquad.app/calendars/sports-weekends-2027.ics

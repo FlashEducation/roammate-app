@@ -136,11 +136,14 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 # Files made by template_files.py, for the pages that list them all.
 FILES = [('group-trip-itinerary-template', 'Itinerary', 'one line a day, arrivals, bookings, and what to do if something goes wrong', ['xlsx', 'docx', 'pdf']),
          ('group-trip-budget-template', 'Budget', 'works out the price for each person', ['xlsx']),
+         ('ski-trip-budget', 'Ski trip budget', 'each person’s own total, with or without a pass, rentals or lessons', ['xlsx']),
          ('bachelorette-trip-budget', 'Bachelorette budget', 'splits the bride’s share and tracks who’s paid', ['xlsx']),
          ('trip-expense-spreadsheet', 'Shared costs', 'type in who paid, and it says who pays whom', ['xlsx']),
          ('trip-planning-checklist', 'Checklist', '21 jobs, each with a date', ['xlsx', 'pdf']),
          ('group-trip-packing-list', 'Packing list', 'who brings what, and a page for your own bag', ['xlsx', 'pdf']),
-         ('group-trip-agreement-template', 'Agreement', 'seven friendly rules, with gaps to fill in', ['docx', 'pdf'])]
+         ('group-trip-agreement-template', 'Agreement', 'seven friendly rules, with gaps to fill in', ['docx', 'pdf']),
+         ('solo-travel-packing-list', 'Solo packing list', 'one page, for when nobody else has a spare', ['pdf']),
+         ('road-trip-bingo', 'Road trip bingo', '12 different cards, two to a page', ['pdf'])]
 FILE_LIST = '<ul>' + ''.join(f'<li><strong>{n}:</strong> {d}. ' + ', '.join(f'<a href="../files/{f}.{x}"{"" if x == "pdf" else " download"}>{dict(xlsx="Excel and Google Sheets", docx="Word and Google Docs", pdf="PDF to print")[x]}</a>' for x in k) + '.</li>' for f, n, d, k in FILES) + '</ul>'
 
 PAGES = [

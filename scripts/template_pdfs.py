@@ -37,6 +37,15 @@ def agreement():
     return (f'<h1>Group trip agreement</h1><p class="note">This isn’t a contract. It’s seven sentences that save you from having the same argument in a hotel lobby.</p><p style="margin-top:12pt">Trip {gap("3.4in")} &nbsp; Dates {gap("2.4in")}</p><ol>' + ''.join(f'<li><strong>{a}</strong> {b}</li>' for a, b in rules)
             + '</ol><h2>Tick any you want to add</h2><div class="one">' + ''.join(f'<div>{box}{x}</div>' for x in extra) + '</div><h2>Everyone who’s in</h2><table><tr><th>Name</th><th style="width:30%">Date</th></tr>' + '<tr style="height:24pt"><td></td><td></td></tr>' * 7 + '</table>')
 
+def solo():
+    groups = [('Because nobody has a spare', ['A second bank card, in a different bag', 'Power bank and its cable', 'Paper copy of passport and bookings', 'Local cash for the first hour', 'Medicine, painkillers, bandages', 'Door wedge or small padlock', 'A light with batteries in it', 'Plug adapter']),
+              ('To carry', ['One bag I can lift above my head', 'A day bag that closes with a zip', 'Water bottle', 'Rain jacket and one warm layer', 'Shoes I’ve already walked in', 'Sandals']),
+              ('Five days of clothes, whatever the length', ['Four tops', 'Two bottoms', 'Five pairs of underwear', 'Five pairs of socks', 'One outfit for a nice dinner', 'Something that covers shoulders and knees']),
+              ('For my own company', ['Something to read that isn’t my phone', 'Headphones', 'A notebook, and a pen to lend', 'Earplugs and an eye mask', 'A pack of cards', 'Snacks']),
+              ('On my phone', ['Offline map, first address saved', 'Emergency contact on the lock screen', 'Embassy or consulate number', 'Location shared with someone at home', 'Photos of my bag and what’s in it', 'Tickets saved offline']),
+              ('My own', [gap('2.4in')] * 6)]
+    return '<h1>Solo travel packing list</h1><p class="note">When you travel with friends, somebody always has a plug adapter. Alone, you’re that somebody.</p>' + ''.join(f'<h2>{h}</h2><div class="two">' + ''.join(f'<div>{box}{x}</div>' for x in g) + '</div>' for h, g in groups)
+
 def bingo():
     pick, cards, seen = random.Random(2027), [], set()
     while len(cards) < 12:
@@ -46,7 +55,7 @@ def bingo():
     one = lambda i: f'<h1 style="font-size:17pt">Road trip bingo <span class="note" style="font-weight:normal">Card {i + 1}. Cross it off when you see it. Four in a row wins. roamsquad.app</span></h1>{grid(cards[i])}'
     return ''.join(f'<div style="height:9.3in{";break-after:page" if i < 10 else ""}"><div style="height:4.65in">{one(i)}</div>{one(i + 1)}</div>' for i in range(0, 12, 2))
 
-ALL = [('road-trip-bingo', 'Road trip bingo: 12 cards to print', bingo, 'road-trip-games'), ('group-trip-itinerary-template', 'Printable group trip itinerary', itinerary, 'group-trip-itinerary-template'), ('group-trip-packing-list', 'Printable group trip packing list', packing, 'group-trip-packing-list'),
+ALL = [('solo-travel-packing-list', 'Printable solo travel packing list', solo, 'solo-travel-packing-list'), ('road-trip-bingo', 'Road trip bingo: 12 cards to print', bingo, 'road-trip-games'), ('group-trip-itinerary-template', 'Printable group trip itinerary', itinerary, 'group-trip-itinerary-template'), ('group-trip-packing-list', 'Printable group trip packing list', packing, 'group-trip-packing-list'),
        ('trip-planning-checklist', 'Printable trip planning checklist', checklist, 'trip-planning-checklist'), ('group-trip-agreement-template', 'Printable group trip agreement', agreement, 'group-trip-agreement')]
 if __name__ == '__main__':
     for name, title, body, page in [a for a in ALL if len(sys.argv) < 2 or a[0] in sys.argv]:

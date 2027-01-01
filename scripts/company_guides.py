@@ -232,6 +232,7 @@ COMPANY = [
  f'A printable solo travel packing list: what to carry when nobody else has a spare. Plus a cabin bag checker for {BAG_COUNT} airlines, and the new power bank rules.',
  'plane', '''
 <p class="lead">When you travel with friends, somebody always has a plug adapter. Alone, you’re that somebody. So bring fewer clothes and more backups.</p>''' + SOLO_PACK + '''
+<p><strong>Want it on paper?</strong> <a href="../files/solo-travel-packing-list.pdf">Print the one-page PDF</a>, with boxes to tick and room for your own things.</p>
 <h2>The test: can you carry it up the stairs?</h2>
 <p>Nobody’s going to watch your suitcase while you buy a ticket, or take the other end on the steps. Pack, then walk round the block with all of it. If you’re annoyed by the end, take three things out.</p>
 <h2>Split your money</h2>

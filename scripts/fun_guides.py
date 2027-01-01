@@ -359,13 +359,14 @@ FUN = [
 
 ('ski-trip-with-friends', 'Group Ski Trip Cost Calculator, and the Quiet Weeks of 2027', 'How to plan a ski trip with friends',
  'What each person really pays, and which weeks of 2027 are quiet.',
- 'What does a group ski trip cost per person? Work it out for beginners, renters and non-skiers. Then see which 2027 weeks are quiet in the US, Canada and the Alps.',
+ 'What does a group ski trip cost per person? Work it out for beginners, renters and non-skiers, or get the free budget sheet. Plus the quiet weeks of 2027.',
  'mountains', '''
 <p class="lead">A ski trip has more ways to go wrong than most: it’s expensive, everyone’s a different level, and there’s one bathroom. It’s also the best week of the winter if you sort out four things first. Start with the price. These amounts are only examples, so put in your own.</p>''' + SKI + '''
+<p><strong>Everyone paying something different?</strong> <a href="../files/ski-trip-budget.xlsx" download>Get the ski trip budget for Excel and Google Sheets</a>. Say who has a pass, who rents, who needs lessons and who isn’t skiing, and each person gets their own total.</p>
 <h2>1. Get the real price out early</h2>
 <p>People hear “the chalet’s 300 each” and find out about the other half later. Put it all in one message:</p>
 <ul><li>Travel, and the transfer up the mountain.</li><li>Room.</li><li>Lift pass. Fewer days is fine. Not everyone wants six.</li><li>Ski or board, boots and helmet rental.</li><li>Lessons for beginners.</li><li>Food. Lunch on the mountain adds up fast.</li></ul>
-<p>Send round the total, not the nice part. Lift tickets usually cost less online and ahead of time than at the window. If you want a spreadsheet, use the <a href="../group-trip-budget-template/">budget template</a>.</p>
+<p>Send round the total, not the nice part. Lift tickets usually cost less online and ahead of time than at the window.</p>
 <h2>Ask who’s got a season pass</h2>
 <p>One pass holder can make the week cheaper for everyone, because some passes come with discounts to give to friends. For the 2026–27 season:</p>
 <ul><li><strong>Epic Pass.</strong> Many season passes come with Epic Friend Tickets: <a href="https://www.epicpass.com/benefits/friend-tickets.aspx" rel="noopener">half off the window price</a> for friends aged 13 and up, at Vail’s North American resorts. People who bought by April 12 got ten, by May 25 six, and after that five. Children’s tickets are 25% off. They work every day of the season, but the pass holder has to come along. If their own pass is blocked that day, they need one of the tickets too. Epic Day Passes don’t include them.</li><li><strong>Ikon Pass.</strong> Full pass holders get 15 and Ikon Base holders get 10 <a href="https://www.ikonpass.com/en/friends-and-family-discount/" rel="noopener">Friends and Family discounts</a>, at 25% off the window price. New this season, one can go on a beginner bundle instead: half off a lift ticket, rental gear and a lesson, at some resorts. Claim either one online at least 24 hours ahead. Your friend doesn’t have to be there. If their pass is Ikon Base, you’re blocked on the same days as them. About 20 places are left out, including Zermatt and Chamonix, so check the list.</li></ul>

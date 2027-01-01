@@ -203,6 +203,27 @@ def bachelorette():
     for x, y in (('Friday evening', 'Arrive, easy dinner at the house'), ('Saturday morning', 'Slow breakfast'), ('Saturday day', 'The big activity'), ('Saturday night', 'Dinner out'), ('Sunday morning', 'Brunch, photos, clean up'), ('', ''), ('', ''), ('', '')): w.add(('input', x), ('input', y), *[('input', '')] * 3, high=34)
     book(OUT / 'bachelorette-trip-budget.xlsx', 'Bachelorette trip budget', [s, p, w])
 
+def ski():
+    s = Sheet('Ski trip', [30, 13, 14, 13, 13, 15, 13, 15])
+    top(s, 'Group ski trip budget', 'Change the yellow cells. Blue cells work themselves out. The amounts are only examples, in any currency.')
+    s.add(('head', 'Shared by everyone'), ('head', 'Total'), None, ('head', 'Skiing'), ('head', ''), ('head', 'Price'), high=26)
+    P = dict(lodging=2400, cars=400, food=360, lift=140, gear=55, lesson=180)
+    for (a, k), (b, j) in zip((('Lodging', 'lodging'), ('Cars or transfers', 'cars'), ('Groceries', 'food')), (('Lift ticket, a day', 'lift'), ('Rental gear, a day', 'gear'), ('Lessons, total', 'lesson'))):
+        s.add(('label', a), ('money', P[k]), None, ('label', b), ('label', ''), ('money', P[j]), high=32)
+    s.add(); s.add(*[('head', x) for x in ('Name', 'Days skiing', 'Has a pass?', 'Rents gear?', 'Lessons?', 'Getting there', 'Eating out', 'Their total')], high=34)
+    people = [('Sam', 3, 'Yes', 'No', 'No', 150, 120), ('Ana', 3, 'No', 'Yes', 'No', 150, 120), ('Jo', 2, 'No', 'Yes', 'Yes', 210, 120), ('Lee', 0, 'No', 'No', 'No', 150, 160)]
+    a, z, shared, total = len(s.rows) + 1, len(s.rows) + 12, sum(P[k] for k in ('lodging', 'cars', 'food')), 0
+    for i in range(12):
+        r = a + i; n, d, own, gear, les, go, eat = people[i] if i < len(people) else ('', '', '', '', '', '', '')
+        each = (shared / len(people) + d * ((own != 'Yes') * P['lift'] + (gear == 'Yes') * P['gear']) + (les == 'Yes') * P['lesson'] + go + eat) if n else 0; total += each
+        s.add(('input', n), ('check', d), ('check', own), ('check', gear), ('check', les), ('money', go), ('money', eat),
+              ('sum', f'=IF(A{r}="",0,SUM($B$4:$B$6)/SUMPRODUCT(($A${a}:$A${z}<>"")*1)+B{r}*(IF(C{r}="Yes",0,$F$4)+IF(D{r}="Yes",$F$5,0))+IF(E{r}="Yes",$F$6,0)+F{r}+G{r})', each), high=22)
+    s.lists.append((f'C{a}:E{z}', ['Yes', 'No']))
+    s.add(('bold', 'The whole trip'), *[None] * 6, ('sumbold', f'=SUM(H{a}:H{z})', total), high=24)
+    s.add(); s.add(('note', 'Not skiing? Put 0 days. They still share the house, the cars and the groceries.'))
+    s.add(('note', f'Free template from {SITE}/ski-trip-with-friends/, with the quiet weeks of 2027 and passes that come with friend tickets.'))
+    book(OUT / 'ski-trip-budget.xlsx', 'Group ski trip budget', [s])
+
 def checklist():
     from planning_guides import STEPS
     s = Sheet('Checklist', [18, 62, 20, 12], freeze=5)
@@ -322,4 +343,4 @@ def word():
     foot(d, f'A plain-language template for friends, and not legal advice. From {SITE}/group-trip-agreement/'); d.save(OUT / 'group-trip-agreement-template.docx')
 
 if __name__ == '__main__':
-    OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); packing(); meals(); expenses(); checklist(); bachelorette(); word(); print(sorted(p.name for p in OUT.iterdir()))
+    OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); packing(); meals(); expenses(); checklist(); bachelorette(); ski(); word(); print(sorted(p.name for p in OUT.iterdir()))
