@@ -1,6 +1,7 @@
 """A sixth set of guides: finding company for one kind of trip, and going alone. Same shape as more_guides.py."""
 from say import DORM_TOOL
 from more_guides import checks
+from festivals import FESTIVALS, LIST as FESTIVAL_LIST
 from spring_break import LISTS as SPRING_LISTS, TOOL as SPRING_TOOL, BY_STATE as SPRING_STATES, COUNT as OFF, TOTAL
 
 SOLO_PACK = '<form class="tool" id="tool" aria-label="Solo travel packing list" data-keep onsubmit="return false">' + \
@@ -66,16 +67,17 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 </script>'''
 
 COMPANY = [
-('festival-buddy', 'Find a Festival Buddy in 2027: Who to Go With, and Dates', 'Find a festival buddy',
+('festival-buddy', f'Find a Festival Buddy, and {len(FESTIVALS)} Festival Dates for 2027', 'Find a festival buddy',
  'Got a ticket and nobody to go with? Where to find people, and how to share a tent.',
- 'No one to go to a festival or concert with? Where to find a festival buddy, how to meet safely, what to agree on, and how to share a tent and the drive.',
+ f'No one to go to a festival with? See where to find a festival buddy, 2027 dates for {len(FESTIVALS)} festivals, and how to share a tent and the drive.',
  'festival', '''
 <p class="lead">Your friends like the band. They don’t like the band enough to sleep in a field. Thousands of other people have the same problem and the same ticket.</p>
 <h2>Where to find someone with the same ticket</h2>
 <ul><li><strong>The festival’s own community.</strong> Many have official groups or forums, often with a thread for people going alone. Start there.</li><li><strong>The artist’s fans.</strong> A fan group will have twenty people going to your exact date.</li><li><strong>Ride-share threads.</strong> People with a car and a spare seat want company and gas money.</li><li><strong>Volunteering.</strong> Many festivals swap shifts for a ticket, and you get a team on day one.</li><li><strong>A travel buddy app.</strong> Post the festival name, the days and what you need: a ride, a camp or a friend for one act.</li></ul>
-<h2>Big festivals in 2027, and when they are</h2>
-<ul><li><strong><a href="https://www.sxsw.com/" rel="noopener">South by Southwest</a>, Austin:</strong> March 15 to 21. Music, film and tech in one week, and rooms go first.</li><li><strong><a href="https://www.coachella.com/" rel="noopener">Coachella</a>, California:</strong> April 9 to 11 and 16 to 18.</li><li><strong><a href="https://www.nojazzfest.com/" rel="noopener">New Orleans Jazz Fest</a>:</strong> April 22 to May 2. A city festival, so you’ll want a room and not a tent.</li><li><strong><a href="https://www.stagecoachfestival.com/" rel="noopener">Stagecoach</a>, California:</strong> April 23 to 25. Country music.</li><li><strong><a href="https://lasvegas.edc.com/" rel="noopener">EDC Las Vegas</a>:</strong> two weekends, May 14 to 16 and 21 to 23. Agree which one before anybody books.</li><li><strong><a href="https://www.glastonburyfestivals.co.uk/info/" rel="noopener">Glastonbury</a>, England:</strong> June 23 to 27. Sold out, with a resale of returned tickets in spring. Tickets carry your photo, so you can’t use a stranger’s.</li><li><strong><a href="https://www.electricforest.com/" rel="noopener">Electric Forest</a>, Michigan:</strong> June 24 to 27.</li><li><strong><a href="https://www.tomorrowland.com/" rel="noopener">Tomorrowland</a>, Belgium:</strong> July 16 to 18 and 23 to 25.</li><li><strong><a href="https://szigetfestival.com/en/" rel="noopener">Sziget</a>, Budapest:</strong> August 10 to 14.</li><li><strong><a href="https://www.bonnaroo.com/" rel="noopener">Bonnaroo</a>, Tennessee:</strong> taking 2027 off.</li></ul>
-<p>Dates are from the festivals’ own sites, December 2026. Look for company as soon as you’ve got a ticket. Rooms and rides fill up long before the music starts.</p>
+<h2>2027 festival dates</h2>''' + FESTIVAL_LIST + '''
+<p>Dates are from the festivals’ own sites on January 1, 2027. If you can’t camp, or we don’t say, plan on a room.</p>
+<ul><li><strong>Taking 2027 off:</strong> <a href="https://www.bonnaroo.com/" rel="noopener">Bonnaroo</a> and <a href="https://www.bostoncalling.com/" rel="noopener">Boston Calling</a>, which both say so on their sites. <a href="https://www.envisionfestival.com/" rel="noopener">Envision</a> in Costa Rica doesn’t expect to run either.</li><li><strong>No dates yet on January 1:</strong> Lollapalooza in Chicago, and Exit in Serbia, which says July. Be careful with sites that already list dates for those.</li></ul>
+<p>Look for company as soon as you’ve got a ticket. Rooms and rides fill up long before the music starts.</p>
 <h2>What to agree on</h2>
 <ol><li><strong>Which acts you won’t miss.</strong> You don’t need the same list, just one or two in common.</li><li><strong>Front, middle or near the bar.</strong> This matters more than taste in music.</li><li><strong>What time you’ll sleep.</strong></li><li><strong>Drink and drugs.</strong> Say plainly what you do and don’t want around you.</li><li><strong>What happens when you lose each other.</strong> You will.</li></ol>
 <h2>Sharing a tent or a ride</h2>
