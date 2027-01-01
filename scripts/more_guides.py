@@ -239,7 +239,7 @@ MORE = [
 <ul><li>Your real budget, including that you want your own room.</li><li>How many days of leave you have. Ten days with travel is eight.</li><li>Whether you need to be reachable for work or family.</li><li>What time you’d like to be asleep.</li></ul>
 <h2>Start with a long weekend</h2>
 <p>You don’t have to spend your whole year’s leave on people you’ve just met. Do three nights somewhere easy to reach. If it works, you’ve found your group for the big one.</p>
-<p>Or start even smaller, with people who live near you. <a href="../no-one-to-travel-with/#clubs">These 21 local clubs</a> take trips together, and you can go to a meeting before you decide.</p>
+<p>Or start even smaller, with people who live near you. <a href="../no-one-to-travel-with/#clubs">These 25 clubs</a> take trips together, and you can go to a meeting before you decide.</p>
 <h2>Or be the one who sets the date</h2>
 <p>Pick the week you can get off, a place and a budget, and invite people into that. Our guide to <a href="../organize-a-group-trip/">organizing a group trip</a> goes step by step.</p>''',
  [('Am I too old for a group trip?', 'No. Look at the style of the trip and not just the age range: the rooms, the pace and what happens in the evenings.'),
