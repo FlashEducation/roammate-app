@@ -1,3 +1,4 @@
+from swaps import TABLE as SWAP_TABLE
 from shares import table as SHARE
 from say import APPS_TOOL, SAY_TOOL
 """A third set of guides: planning tools, common situations and more destinations. Same shape as more_guides.py."""
@@ -289,17 +290,17 @@ PLANNING = [
   ('How many people is best for a trip with friends?', 'Three to five is easiest. You fit in one car, one table and one apartment, and it’s still possible to agree on dinner.')],
  ('Right trip, wrong friends? Meet people who want the same one.', 'Find travelers free')),
 
-('friend-canceled-trip', 'Friend Backed Out of the Trip? Work Out Who Pays What', 'Your friend canceled the trip',
+('friend-canceled-trip', 'Friend Backed Out of a Trip? Who Pays, Who Can Go', 'Your friend canceled the trip',
  'Work out their share, copy the message, and still go.',
- 'Friend canceled or backed out of a trip? Work out their fair share, copy a kind message about the money, and decide whether to go alone or fill the seat.',
+ 'Friend canceled or backed out of a trip? Work out their fair share, copy a kind message, and see which airlines and tours let someone else take their ticket.',
  'waterfall', '''
 <p class="lead">First: that’s rotten, and you’re allowed to be annoyed. Second: don’t cancel anything tonight. You have more choices than it feels like. Start with the number. These amounts are only examples.</p>''' + DROPOUT + '''
 <h2>In the first hour</h2>
 <ol><li><strong>Find out what’s booked, and in whose name.</strong> Rooms, flights, car, tickets.</li><li><strong>Look up each cancellation deadline.</strong> Some rooms can still be canceled free until a day or two before.</li><li><strong>Don’t let them cancel a shared booking</strong> before you’ve checked it won’t cancel yours too.</li></ol>
 <h2>Change it, don’t scrap it</h2>
-<ul><li>Ask the hotel to switch two beds to one, or to move you to a smaller room.</li><li>Ask the airline about a name change or credit. Many tickets can’t be transferred, but asking is free.</li><li>If your friend is the main driver on the car, call the rental company before you arrive.</li><li>Read the insurance policy. It may cover your friend for illness and not cover you for their change of mind.</li></ul>
-<h2>Booking by booking</h2>
-<ul><li><strong>Their flight.</strong> On the big US airlines you usually can’t give a ticket to somebody else. Your friend may get a credit in their own name, so it’s theirs to sort out. Some low-cost airlines do sell name changes. Compare the fee with a new ticket first.</li><li><strong>The hotel.</strong> Easiest of all. If the room’s in your name, tell them who’s coming instead. If it’s in your friend’s, ask them to add your name before they do anything else, or you could arrive to no room.</li><li><strong>The vacation rental.</strong> Usually whoever booked it stays responsible, and some hosts want that person there. Check the site’s rules, and write to the host through it before you change who’s going.</li><li><strong>Concert and event tickets.</strong> Many can be sent to someone else in the app. Check whether the name is printed on them.</li><li><strong><a href="../group-trips-for-solo-travelers/">A group tour</a>.</strong> Read the terms for “transfer” or “substitute”. Plenty of companies let a new person take the place for a small fee, up to a few weeks before.</li></ul>
+<ul><li>Ask the hotel to switch two beds to one, or to move you to a smaller room.</li><li>Ask the airline about a name change or credit. Many tickets can’t be transferred, but asking is free.</li><li>If your friend is the main driver on the car, call the rental company before you arrive.</li><li>Read the insurance policy. Yours usually pays only if your friend’s reason is on its list, like a serious illness. A change of mind isn’t. And it pays your costs, not theirs.</li></ul>
+''' + SWAP_TABLE + '''<h2>Booking by booking</h2>
+<ul><li><strong>Their flight.</strong> On the big US airlines you usually can’t give a ticket to somebody else. Your friend may get a credit, usually in their own name. Southwest and JetBlue are kinder about that. Some low-cost airlines do sell name changes. Compare the fee with a new ticket first.</li><li><strong>The hotel.</strong> Often the easiest. If the room’s in your name, tell them who’s coming instead. If it’s in your friend’s, ask them to add your name before they do anything else, or you could arrive to no room.</li><li><strong>The vacation rental.</strong> Usually whoever booked it stays responsible, and some hosts want that person there. Check the site’s rules, and write to the host through it before you change who’s going.</li><li><strong>Concert and event tickets.</strong> Many can be sent to someone else in the app. Check whether the name is printed on them.</li><li><strong><a href="../group-trips-for-solo-travelers/">A group tour</a>.</strong> Read the terms for “transfer” or “substitute”. It depends where you booked. Some take a new person for a small fee up to a week before. Others treat a new name as canceling.</li></ul>
 <h2>Who pays for what?</h2>
 <p>A fair starting point: whoever drops out still covers their share of anything that can’t be refunded or refilled. If you find someone to take the place, that share comes off. If they’re ill or grieving, you may decide not to ask at all, and that’s for the group to agree on. Otherwise send the numbers, not a paragraph:</p>
 <ul><li>“The room’s 240 and can’t be refunded, so your half is 120. If I find someone to take it, you won’t owe me anything.”</li></ul>
@@ -309,7 +310,8 @@ PLANNING = [
 <p>Post the exact trip: dates, place, what’s paid, what it costs to join. It’s easier to find someone for a real plan leaving soon than for a vague idea. Don’t skip the checks because you’re in a hurry. Have the video call, offer separate rooms, and use the <a href="../travel-buddy-safety/">safety checklist</a>.</p>
 <h2>Next time</h2>
 <p>Agree on a drop-out date before anyone pays (our <a href="../group-trip-agreement/">group trip agreement</a> has a line for it), and book rooms you can cancel. It’s the least fun sentence in the group chat, and the most useful.</p>''',
- [('Should my friend pay if they cancel a trip?', 'It’s reasonable for them to cover their share of anything that can’t be refunded or refilled. If someone takes their place, that share should come off.'),
+ [('Can I use my friend’s plane ticket if they cancel?', 'Usually not on the big US airlines, where tickets can’t be passed on. Frontier, Ryanair, easyJet, Jet2 and Wizz Air sell name changes. Compare the fee with a new ticket first.'),
+  ('Should my friend pay if they cancel a trip?', 'It’s reasonable for them to cover their share of anything that can’t be refunded or refilled. If someone takes their place, that share should come off.'),
   ('Should I still go if my friend cancels?', 'If you feel safe and can afford the change in cost, often yes. Rework the rooms, drop what you don’t fancy alone, and plan company for the first evening.')],
  ('You’ve got a plan and an empty seat. Someone’s looking for exactly that.', 'Fill the seat free')),
 
