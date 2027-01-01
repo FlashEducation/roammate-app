@@ -9,7 +9,7 @@ COMPANIES = [
     ('Flash Pack', 'https://www.flashpack.com/us/group30to49/', 30, 65, '30 to 49, or 50 to 65', '<strong>Made for this.</strong> Nice hotels. About 12 in a group, and 90% come alone', 'They pair you with one person, or you pay more'),
     ('FTLO Travel', 'https://www.ftlotravel.com/faqs', 25, 39, '25 to 39', 'Relaxed sightseeing. 80% come alone', 'They pair you, or you pay more'),
     ('Friendship Travel (UK)', 'https://www.friendshiptravel.com/faqs/', 25, 99, '25 and over. Mostly 40 to 75', 'Beach, city and ski trips for people alone', '<strong>Your own room</strong>'),
-    ('G Adventures', 'https://www.gadventures.com/faqs/', 18, 99, 'Any adult. Some trips are only for 18 to 39', 'Many kinds of trip. Usually 12 to 16', 'They pair you, or you pay more'),
+    ('G Adventures', 'https://www.gadventures.com/faqs/', 18, 99, 'Any adult. Some trips are only for 18 to 39', 'Many kinds of trip. Up to 15, about 10 on average', 'They pair you, or you pay more'),
     ('Intrepid', 'https://www.intrepidtravel.com/en/solo-travel', 18, 99, 'Any adult. Some trips are only for 18 to 35', 'Local leaders. About 10 in a group, and over half come alone', 'They pair you, or you pay more'),
     ('JoinMyTrip', 'https://www.joinmytrip.com/en/all-trips/group-trips', 18, 49, 'Generally 18 to 49. Mostly 21 to 35', 'Led by another traveler. 3 to 12', 'Shared'),
     ('Just You (UK)', 'https://www.justyou.co.uk/about-us/frequently-asked-questions/', 18, 99, 'Mostly 40s to 60s', 'Guided tours. About 27 in a group, and everyone’s alone', '<strong>Your own room</strong>'),
