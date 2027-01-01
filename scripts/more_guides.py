@@ -96,22 +96,35 @@ def checks(title, items):
 
 
 SHARED = ['First aid kit', 'Plug adapter with several sockets', 'Laundry soap or sheets', 'Portable speaker, if everyone wants one', 'Playing cards', 'Sunscreen, large', 'Corkscrew and a sharp folding knife (checked bag only)', 'Phone mount and charger for the rental car']
+PLACES = [('any', 'Anywhere'), ('house', 'An Airbnb or house in town'), ('cabin', 'A cabin'), ('lake', 'A lake house'), ('beach', 'A beach house'), ('ski', 'A ski trip'), ('camp', 'A campsite')]
+# What each kind of place adds. Only ever add to the end: saved lists and shared links go by position.
+EXTRA = [('Paper towels, toilet paper and trash bags', 'house cabin lake beach ski camp'), ('Coffee, and filters to go with it', 'house cabin lake beach ski camp'), ('Dish soap, sponge and dishwasher tablets', 'house cabin lake beach ski camp'), ('Cooking oil, salt and pepper', 'house cabin lake beach ski camp'), ('Foil and food bags', 'house cabin lake beach ski camp'), ('A sharp kitchen knife (never in a carry-on)', 'house cabin lake beach ski camp'),
+ ('Cooler and ice packs', 'cabin lake beach camp'), ('Charcoal and a lighter (buy there if you’re flying)', 'cabin lake beach camp'), ('Bug spray', 'cabin lake beach camp'), ('Flashlight or lantern', 'cabin lake camp'), ('Board games for a wet day', 'cabin lake beach ski'),
+ ('Floats, and a pump', 'lake'), ('Life jackets, if the house has none', 'lake'), ('Beach umbrella or canopy', 'beach'), ('Wagon, or big bags to carry it all', 'beach'), ('Ice scraper and snow brush for the car', 'ski'), ('Ski tuning bits, tape and a small screwdriver', 'ski'), ('Tent, poles, pegs and mallet', 'camp'), ('Stove, fuel and a pan', 'camp'), ('Water containers', 'camp')]
+OWN = [('Sheets and a pillowcase, if the house doesn’t supply them', 'house cabin lake beach ski'), ('Bath towel, if they’re not supplied', 'house cabin lake beach ski camp'), ('Shampoo and soap', 'house cabin lake beach ski camp'), ('Beach towel', 'lake beach'), ('Water shoes', 'lake beach'), ('Hat and sunglasses', 'lake beach ski camp'), ('Slippers or thick socks', 'cabin ski'), ('Headlamp', 'cabin camp'),
+ ('Helmet and goggles', 'ski'), ('Gloves, and a spare pair', 'ski'), ('Ski socks and base layers', 'ski'), ('Ski pass, loaded before you go', 'ski'), ('Sleeping bag and pad', 'camp'), ('Plate, bowl, mug and fork', 'camp')]
+def own(items):
+    return ''.join(f'<li data-at="{p}" hidden><label><input type="checkbox"> {t}</label></li>' for t, p in items)
+
+
 PACKING = '<form class="tool" id="tool" aria-label="Group trip packing list" data-keep onsubmit="return false">' + \
-    '<h3>One for the whole group</h3><p>Write who’s bringing each one.</p><div id="shared">' + ''.join(f'<div class="bring"><label for="b{i}">{t}</label><input id="b{i}" maxlength="24" autocomplete="off" placeholder="Name"></div>' for i, t in enumerate(SHARED)) + '</div><p class="acts"><button type="button" class="btn dark" id="copy">Copy who’s bringing what</button><button type="button" class="btn plain" id="link">Send it round as a link</button></p><p id="said" role="status"></p>' + \
-    checks('One each', ['Passport or ID, and a copy kept somewhere else', 'Bank card and a second one kept apart', 'Insurance details', 'Your own medicine, in its original packaging', 'Phone, cable and power bank', 'Refillable water bottle', 'Shoes you have already walked in', 'Rain jacket', 'Earplugs and an eye mask', 'Small day bag', 'Swimwear', 'A warm layer, even for hot places']) + \
+    '<label for="where">Where are you staying?</label><select id="where">' + ''.join(f'<option value="{v}">{t}</option>' for v, t in PLACES) + '</select><h3>One for the whole group</h3><p>Write who’s bringing each one.</p><div id="shared">' + ''.join(f'<div class="bring"><label for="b{i}">{t}</label><input id="b{i}" maxlength="24" autocomplete="off" placeholder="Name"></div>' for i, t in enumerate(SHARED)) + ''.join(f'<div class="bring" data-at="{p}" hidden><label for="b{i}">{t}</label><input id="b{i}" maxlength="24" autocomplete="off" placeholder="Name"></div>' for i, (t, p) in enumerate(EXTRA, len(SHARED))) + '</div><p class="acts"><button type="button" class="btn dark" id="copy">Copy who’s bringing what</button><button type="button" class="btn plain" id="link">Send it round as a link</button></p><p id="said" role="status"></p>' + \
+    checks('One each', ['Passport or ID, and a copy kept somewhere else', 'Bank card and a second one kept apart', 'Insurance details', 'Your own medicine, in its original packaging', 'Phone, cable and power bank', 'Refillable water bottle', 'Shoes you have already walked in', 'Rain jacket', 'Earplugs and an eye mask', 'Small day bag', 'Swimwear', 'A warm layer, even for hot places']).replace('</ul>', own(OWN) + '</ul>') + \
     checks('On your phone before you leave', ['Everyone’s number and an emergency contact for each person', 'Offline map of the area', 'Address of the first night, in the local language', 'Tickets and bookings saved offline', 'Who is on which flight']) + \
     '<p class="acts"><button type="button" class="btn dark" onclick="window.print()">Print the list</button></p></form>' + '''
 <script>
 {
-const $=i=>document.getElementById(i),KEY='rm-bring',rows=[...document.querySelectorAll('.bring')].map(r=>[r.querySelector('label').textContent,r.querySelector('input')]);
+const $=i=>document.getElementById(i),KEY='rm-bring',rows=[...document.querySelectorAll('.bring')].map(r=>[r.querySelector('label').textContent,r.querySelector('input'),r]),W=$('where'),isPlace=p=>[...W.options].some(o=>o.value===p),place=()=>document.querySelectorAll('#tool [data-at]').forEach(x=>x.hidden=!x.dataset.at.split(' ').includes(W.value)),shown=()=>rows.filter(r=>!r[2].hidden);
+try{const p=localStorage.getItem('rm-where');if(isPlace(p))W.value=p}catch{}
 try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))rows.forEach((r,i)=>r[1].value=String(v[i]||''))}catch{}
-let given=false;const enc=()=>{let t='';new TextEncoder().encode(JSON.stringify(rows.map(r=>r[1].value.trim()))).forEach(x=>t+=String.fromCharCode(x));return btoa(t).replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'')},address=()=>location.origin+location.pathname+'#w='+enc();
-const m=/^#w=([A-Za-z0-9_-]{8,2000})$/.exec(location.hash);if(m)try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(Array.isArray(v)){rows.forEach((r,i)=>r[1].value=String(v[i]||'').slice(0,24));given=true;$('said').textContent='Someone sent you this list. Put your name beside something, then send your link back.'}}catch{}
+let given=false;const enc=()=>{let t='';new TextEncoder().encode(JSON.stringify(rows.map(r=>r[1].value.trim()))).forEach(x=>t+=String.fromCharCode(x));return btoa(t).replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'')},address=()=>location.origin+location.pathname+'#w='+enc()+'&p='+W.value;
+const m=/^#w=([A-Za-z0-9_-]{8,6000})(?:&p=([a-z]+))?$/.exec(location.hash);if(m)try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(Array.isArray(v)){rows.forEach((r,i)=>r[1].value=String(v[i]||'').slice(0,24));given=true;W.value=isPlace(m[2])?m[2]:'any';$('said').textContent='Someone sent you this list. Put your name beside something, then send your link back.'}}catch{}
+place();W.onchange=()=>{place();$('said').textContent='';if(given)history.replaceState(null,'',address());else try{localStorage.setItem('rm-where',W.value)}catch{}};
 addEventListener('hashchange',()=>location.reload());
 $('link').onclick=async()=>{const u=address();if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Who’s bringing what',text:'Put your name beside something, then send it on.',url:u});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(u);$('said').textContent='Link copied. Whoever opens it can add their name and send it on.'}catch{const a=Object.assign(document.createElement('textarea'),{value:u,rows:3,readOnly:true,ariaLabel:'Copy this link'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
 $('shared').oninput=()=>{$('said').textContent='';if(given){history.replaceState(null,'',address());return}try{localStorage.setItem(KEY,JSON.stringify(rows.map(r=>r[1].value)))}catch{}};
-$('copy').onclick=async()=>{const has=rows.filter(r=>r[1].value.trim()),free=rows.filter(r=>!r[1].value.trim());
+$('copy').onclick=async()=>{const has=shown().filter(r=>r[1].value.trim()),free=shown().filter(r=>!r[1].value.trim());
  const t=['Who’s bringing what:',...has.map(r=>'• '+r[0]+': '+r[1].value.trim()),...(free.length?['','Still needed. Reply to claim one:',...free.map(r=>'• '+r[0])]:[]),'','List from https://roamsquad.app/group-trip-packing-list/'].join('\\n');
  try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=Object.assign(document.createElement('textarea'),{value:t,rows:8,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
 }
@@ -165,11 +178,24 @@ MORE = [
   ('Is it cheaper to travel in a group?', 'Often, because rooms, cars and fuel are divided. Flights, food and tickets cost the same per person however many of you go.')],
  ('An empty seat costs everyone more. Fill it with someone who wants the same trip.', 'Post your trip free')),
 
-('group-trip-packing-list', 'Group Trip Packing List: What to Share and What to Bring', 'Group trip packing list',
+('group-trip-packing-list', 'Packing List for a Cabin, Lake House, Beach House or Ski Trip', 'Group trip packing list',
  'What the group needs one of, what everyone needs, and what to save offline.',
- 'A printable group trip packing list, split into what the whole group shares, what each person brings, and what to save on your phone before you go.',
+ 'A free printable packing list for a cabin, lake house, beach house, Airbnb or ski trip with friends. See what one person brings for everyone, and what you each need.',
  'lake', '''
-<p class="lead">Six people don’t need six first aid kits. Most of the weight in a group’s bags is the same thing packed over and over. Put names beside the shared things, send it to the chat, then tick off your own.</p>''' + PACKING + '''
+<p class="lead">Six people don’t need six first aid kits. Most of the weight in a group’s bags is the same thing packed over and over. Choose where you’re staying, put names beside the shared things, send it to the chat, then tick off your own.</p>''' + PACKING + '''
+<h2>What an Airbnb gives you, and what it doesn’t</h2>
+<p>Airbnb <a href="https://www.airbnb.com/help/article/2343" rel="noopener">“strongly encourages” hosts</a> to provide five things: toilet paper, soap, one towel each, one pillow each, and sheets for the beds. It doesn’t say must. So look for “Essentials” in the listing’s amenities. A host who ticks that and doesn’t provide them can be penalized.</p>
+<p>One towel each is fine until somebody gets in the hot tub. And one roll of paper towels won’t last eight people past breakfast. Send the host one message before you shop:</p>
+<blockquote><p>“Hi! There are eight of us for four nights. Are sheets and towels included? Is there coffee, a filter machine or pods, and dishwasher tablets? And is the grill gas or charcoal?”</p></blockquote>
+<h2>What to bring to a cabin</h2>
+<p>The nearest shop may be forty minutes away, and shut. Bring the boring things: trash bags, paper towels, coffee, oil, salt, and something to start a fire with. Add a flashlight, slippers, and games that don’t need a signal.</p>
+<p><strong>Don’t bring firewood from home.</strong> It can carry insects that kill trees, even when it looks clean. <a href="https://www.dontmovefirewood.org/how-to-help/" rel="noopener">Buy it near where you’ll burn it</a>, within about 50 miles, or buy a heat-treated bundle.</p>
+<h2>What to bring to a lake house</h2>
+<p>Ask what’s on the dock before you pack the car. Many houses have kayaks and life jackets, and some have one of each. Bring water shoes, because lake floors are rocks and weeds, and one pump for everybody’s floats. Pack a beach towel each. The house towels usually aren’t meant to go outside.</p>
+<h2>What to bring to a beach house</h2>
+<p>Don’t assume there are sheets. On North Carolina’s Outer Banks, for example, the rental company Twiddy has <a href="https://www.twiddy.com/outer-banks/guests/twiddy-traditional/" rel="noopener">“Traditional Homes”</a> where sheets and towels aren’t included. You bring them or rent them. Before you buy a canopy, check the town’s beach rules, because some don’t allow them. One wagon saves six people two trips each.</p>
+<h2>What to bring on a ski trip</h2>
+<p>Everything that touches your skin should be yours: gloves, socks, goggles, helmet. Skis and boots can be rented. Bring a second pair of gloves, since the first will still be wet in the morning. Load your pass before you leave home, and put an ice scraper in the rental car. Still choosing where and when? See <a href="../ski-trip-with-friends/">how to plan a ski trip with friends</a>.</p>
 <h2>Put a name beside each shared thing</h2>
 <p>Send the link round in turn, one person at a time, and each of you adds a name. Or copy it: that gives you the shared list with names, and asks for volunteers for the rest. Anything unclaimed two days before you leave gets bought or skipped.</p>
 <h2>Pack for the car, not for the house</h2>
@@ -180,7 +206,9 @@ MORE = [
 <ul><li><strong>Power banks and spare batteries go in your carry-on,</strong> never in a checked bag. That’s <a href="https://www.faa.gov/hazmat/packsafe/lithium-batteries" rel="noopener">the rule in the US</a>, and most airlines say the same. Many now allow only two each, and some only one, so don’t give one friend everybody’s.</li><li><strong>Big shared liquids go in a checked bag.</strong> If nobody’s checking one, buy the sunscreen there.</li><li><strong>Knives and corkscrews with blades</strong> have to be checked too.</li><li><strong>Medicine</strong> that’s ordinary at home can be restricted elsewhere. Check the destination’s official site, and carry your own, in its box.</li></ul>
 <h2>One checked bag between four</h2>
 <p>If your fare only includes a small bag, don’t pay for four big ones. Pay for one checked bag, put in the shared things, the liquids and the boots, and split the fee. Leave some room for the way home, because somebody always buys a bowl. The person whose name is on it shouldn’t be the one with the tightest connection.</p>''',
- [('What do people forget most on group trips?', 'Usually the boring things: a plug adapter, earplugs for shared rooms, a second bank card, and saving the first address offline.'),
+ [('What should I bring to a cabin or lake house with friends?', 'For the group: paper towels, trash bags, coffee and filters, dish soap, cooking oil, a cooler and bug spray. For yourself: a towel and sheets if the house doesn’t supply them, warm layers, water shoes for a lake, and a headlamp. Ask the host what’s there before you shop.'),
+  ('Do Airbnbs provide towels and sheets?', 'Usually, but they don’t have to. Airbnb strongly encourages hosts to provide toilet paper, soap, a towel and a pillow for each guest, and bed linens. Check that the listing shows “Essentials”, and ask the host if you’re not sure.'),
+  ('What do people forget most on group trips?', 'Usually the boring things: a plug adapter, earplugs for shared rooms, a second bank card, and saving the first address offline.'),
   ('How do you decide who brings what?', 'List everything the group needs only one of, post it in the group chat and let people claim items by name.')],
  ('Bags packed, seats empty? Find people going the same way.', 'Find travelers free')),
 
