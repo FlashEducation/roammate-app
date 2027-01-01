@@ -49,7 +49,7 @@ $('tool').onsubmit=e=>{e.preventDefault();const a=Q.map((_,i)=>{const c=document
 
 GAS = '''
 <form class="tool" id="tool" aria-label="Road trip gas split calculator">
- <div class="pair"><div><label for="unit">Units</label><select id="unit"><option value="us">Miles, MPG, gallons</option><option value="km">Kilometers, L/100 km, liters</option></select></div><div><label for="how">Work it out from</label><select id="how"><option value="gas">The price of gas</option><option value="rate">One rate for the distance</option></select></div><div id="brate" hidden><label for="rate" id="lrate"></label><input id="rate" type="number" min="0" step="any" value="0.30" inputmode="decimal"></div><div><label for="people">People in the car</label><input id="people" type="number" min="1" max="20" value="4" inputmode="numeric"></div>
+ <div class="pair"><div><label for="unit">Units</label><select id="unit"><option value="us">Miles, MPG, gallons</option><option value="km">Kilometers, L/100 km, liters</option></select></div><div><label for="how">Work it out from</label><select id="how"><option value="gas">The price of gas</option><option value="rate">One rate for the car</option><option value="each">A rate each passenger pays</option></select></div><div id="brate" hidden><label for="rate" id="lrate"></label><input id="rate" type="number" min="0" step="any" value="0.30" inputmode="decimal"></div><div><label for="people">People in the car</label><input id="people" type="number" min="1" max="20" value="4" inputmode="numeric"></div>
  <div><label for="dist" id="ldist"></label><input id="dist" type="number" min="0" step="any" value="350" inputmode="decimal"></div><div id="beff"><label for="eff" id="leff"></label><input id="eff" type="number" min="0" step="any" value="28" inputmode="decimal"></div>
  <div id="bprice"><label for="price" id="lprice"></label><input id="price" type="number" min="0" step="any" value="3.50" inputmode="decimal"></div><div><label for="tolls">Tolls and parking</label><input id="tolls" type="number" min="0" step="any" value="40" inputmode="decimal"></div>
  <div><label for="car">Rental car, if any</label><input id="car" type="number" min="0" step="any" value="0" inputmode="decimal"></div><div id="bwear"><label for="wear" id="lwear"></label><input id="wear" type="number" min="0" step="any" value="0" inputmode="decimal"></div></div>
@@ -63,7 +63,7 @@ GAS = '''
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),v=i=>Math.max(0,+$(i).value||0),f=x=>x.toFixed(2);
-function label(){const k=$('unit').value==='km';$('ldist').textContent=k?'One-way distance, km':'One-way distance, miles';$('leff').textContent=k?'Fuel use, L/100 km':'Fuel economy, MPG';$('lprice').textContent=k?'Fuel price per liter':'Gas price per gallon';$('lwear').textContent=k?'Wear on the car, per km':'Wear on the car, per mile';$('lrate').textContent=k?'Rate for the car, per km':'Rate for the car, per mile'}
+function label(){const k=$('unit').value==='km';$('ldist').textContent=k?'One-way distance, km':'One-way distance, miles';$('leff').textContent=k?'Fuel use, L/100 km':'Fuel economy, MPG';$('lprice').textContent=k?'Fuel price per liter':'Gas price per gallon';$('lwear').textContent=k?'Wear on the car, per km':'Wear on the car, per mile';$('lrate').textContent=($('how').value==='each'?'Each passenger pays, per ':'Rate for the car, per ')+(k?'km':'mile')}
 const who=[];
 function riders(d,k,p){const box=$('riders');if(!$('part').checked||p<2){box.replaceChildren();return}
  while(who.length<p)who.push({n:who.length?'Person '+(who.length+1):'Driver',a:null,b:null});
@@ -71,19 +71,20 @@ function riders(d,k,p){const box=$('riders');if(!$('part').checked||p<2){box.rep
  const u=k?'km':'mile';box.replaceChildren(el('p',{textContent:`The whole drive is ${Math.round(d)} ${k?'km':'miles'}. Say where each person got in and got out. The driver’s in the car all the way.`}),...who.slice(0,p).map((w,i)=>{const r=el('div',{className:'xt'});
  const box2=(t,val,set,num)=>{const l=el('label',{textContent:t}),q=el('input',{value:val});if(!num)l.style.flex='1.35';else Object.assign(q,{type:'number',min:0,step:'any',inputMode:'decimal'});q.oninput=()=>set(q.value);l.append(q);return l};
  r.append(box2(i?'Name':'Driver',w.n,v=>w.n=v));if(i)r.append(box2('In at '+u,w.a??0,v=>w.a=v===''?null:+v,1),box2('Out at '+u,w.b??Math.round(d),v=>w.b=v===''?null:+v,1));return r}))}
-function legs(d,p,fuel,other,free){const on=who.slice(0,p).map((w,i)=>{const a=i?Math.min(d,Math.max(0,w.a??0)):0,b=i&&w.b!=null&&w.b<Math.round(d)?Math.min(d,Math.max(0,w.b)):d;return [Math.min(a,b),Math.max(a,b)]}),owe=on.map(()=>other/p),cut=[...new Set([0,d,...on.flat()])].sort((x,y)=>x-y);
+const spans=(d,p)=>who.slice(0,p).map((w,i)=>{const a=i?Math.min(d,Math.max(0,w.a??0)):0,b=i&&w.b!=null&&w.b<Math.round(d)?Math.min(d,Math.max(0,w.b)):d;return [Math.min(a,b),Math.max(a,b)]}),ridden=(d,p)=>spans(d,p).map(x=>x[1]-x[0]);
+function legs(d,p,fuel,other,free){const on=spans(d,p),owe=on.map(()=>other/p),cut=[...new Set([0,d,...on.flat()])].sort((x,y)=>x-y);
  for(let j=1;j<cut.length;j++){const a=cut[j-1],b=cut[j],here=on.map((_,i)=>i).filter(i=>on[i][0]<=a&&on[i][1]>=b),pay=free&&here.length>1?here.filter(i=>i):here;pay.forEach(i=>owe[i]+=fuel*(b-a)/d/pay.length)}return owe}
 let said='';
 const text=()=>said+'\\nWorked out at https://roamsquad.app/road-trip-gas-split-calculator/';
 const copy=async()=>{const t=text();try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren('Copy this: ',a);a.select()}};
 function show(){$('said').textContent='';const k=$('unit').value==='km',p=Math.min(20,Math.max(1,Math.floor(+$('people').value)||1)),d=v('dist')*($('back').checked?2:1),e=v('eff'),out=$('out');
- const flat=$('how').value==='rate';$('brate').hidden=!flat;for(const b of ['beff','bprice','bwear'])$(b).hidden=flat;riders(d,k,p);$('copy').disabled=!flat&&!e;if(!flat&&!e){out.textContent='Add how much fuel your car uses.';return}
- const used=flat?0:k?d*e/100:d/e,gas=flat?v('rate')*d:used*v('price'),wear=flat?0:v('wear')*d,fuel=gas+wear,other=v('tolls')+v('car'),free=$('free').checked&&p>1,rider=(free?fuel/(p-1):fuel/p)+other/p,driver=(free?0:fuel/p)+other/p;
- const miles=Math.round(d).toLocaleString('en-US')+(k?' km':' miles'),sum=flat?`${miles} at ${+v('rate').toFixed(3)} a ${k?'km':'mile'}. Driving ${f(gas)}, everything ${f(fuel+other)}.`:`${miles}, about ${used.toFixed(1)} ${k?'liters':'gallons'}. Gas ${f(gas)}${wear?', wear '+f(wear):''}, everything ${f(fuel+other)}.`;
- if($('part').checked&&p>1&&d){const o=legs(d,p,fuel,other,free);said='Who owes what for the drive:\\n'+o.map((x,i)=>'• '+(who[i].n||'Person '+(i+1))+': '+f(x)).join('\\n')+'\\n'+sum;out.replaceChildren(...o.map((x,i)=>{const q=el('p');q.append(el('strong',{textContent:(who[i].n||'Person '+(i+1))+': '}),f(x));return q}),el('p',{textContent:sum}));return}
+ const each=$('how').value==='each',flat=each||$('how').value==='rate';label();$('free').parentNode.hidden=each;$('brate').hidden=!flat;for(const b of ['beff','bprice','bwear'])$(b).hidden=flat;riders(d,k,p);$('copy').disabled=!flat&&!e;if(!flat&&!e){out.textContent='Add how much fuel your car uses.';return}
+ const used=flat?0:k?d*e/100:d/e,gas=each?v('rate')*d*(p-1):flat?v('rate')*d:used*v('price'),wear=flat?0:v('wear')*d,fuel=gas+wear,other=v('tolls')+v('car'),free=(each||$('free').checked)&&p>1,rider=(free?fuel/(p-1):fuel/p)+other/p,driver=(free?0:fuel/p)+other/p;
+ const miles=Math.round(d).toLocaleString('en-US')+(k?' km':' miles'),got=each&&$('part').checked&&p>1?ridden(d,p).slice(1).reduce((a,m)=>a+m*v('rate'),0):gas,sum=flat?`${miles} at ${+v('rate').toFixed(3)} a ${k?'km':'mile'}${each?' from each passenger. The driver gets '+f(got)+(other?', plus the shares of anything else they paid.':'.'):'. Driving '+f(gas)+', everything '+f(fuel+other)+'.'}`:`${miles}, about ${used.toFixed(1)} ${k?'liters':'gallons'}. Gas ${f(gas)}${wear?', wear '+f(wear):''}, everything ${f(fuel+other)}.`;
+ if($('part').checked&&p>1&&d){const o=each?ridden(d,p).map((m,i)=>(i?v('rate')*m:0)+other/p):legs(d,p,fuel,other,free);said='Who owes what for the drive:\\n'+o.map((x,i)=>'• '+(who[i].n||'Person '+(i+1))+': '+f(x)).join('\\n')+'\\n'+sum;out.replaceChildren(...o.map((x,i)=>{const q=el('p');q.append(el('strong',{textContent:(who[i].n||'Person '+(i+1))+': '}),f(x));return q}),el('p',{textContent:sum}));return}
  const head=free?`Each passenger pays ${f(rider)}, the driver pays ${f(driver)}`:`Each person pays ${f(rider)}`;said='The drive: '+head+'.\\n'+sum;out.replaceChildren(el('strong',{textContent:head}),el('p',{textContent:sum}))}
 $('unit').onchange=()=>{const k=$('unit').value==='km';$('dist').value=k?560:350;$('eff').value=k?7.5:28;$('price').value=k?1.7:3.5;for(const i of ['wear','rate'])$(i).value=+(v(i)*(k?1/1.609:1.609)).toFixed(2);label();show()};
-$('copy').onclick=copy;$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();const q=new URLSearchParams(location.search);if(q.get('unit')==='km'){$('unit').value='km';$('unit').onchange()}if(+q.get('rate')>0){$('how').value='rate';$('rate').value=+q.get('rate')}label();show();
+$('copy').onclick=copy;$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();const q=new URLSearchParams(location.search);if(q.get('unit')==='km'){$('unit').value='km';$('unit').onchange()}for(const i of ['rate','each'])if(+q.get(i)>0){$('how').value=i;$('rate').value=+q.get(i)}label();show();
 }
 </script>'''
 
@@ -145,9 +146,9 @@ SHAREABLE = [
   ('What if we get a low score?', 'Talk through the biggest differences the quiz lists, then try a weekend with separate rooms before committing to a longer trip.')],
  ('Know how you travel? Meet people who travel the same way.', 'Find your match free')),
 
-('road-trip-gas-split-calculator', 'Road Trip Gas Split Calculator: Cost per Person', 'Road trip gas split calculator',
+('road-trip-gas-split-calculator', 'Gas Split Calculator for Road Trips and Carpools', 'Road trip gas split calculator',
  'Distance, fuel and people in. What each person owes out.',
- 'Split gas on a road trip or carpool. Enter distance, MPG, gas price, tolls and wear on the car, and see what each person pays, with or without the driver.',
+ 'Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays, and what 13 hiking and walking clubs suggest.',
  'canal', '''
 <p class="lead">Put in the drive and the car, and get what each person owes. It works in miles or kilometers. The prices are only examples, so use what your pump says.</p>''' + GAS + '''
 <h2>How to split gas fairly</h2>
@@ -155,17 +156,32 @@ SHAREABLE = [
 <h2>How much for wear on the car?</h2>
 <p>Outdoor clubs have been working this out for years, because they carpool every weekend. The <a href="https://www.wasatchmountainclub.org/carpool-rates-and-guidelines" rel="noopener">Wasatch Mountain Club</a> in Utah suggests 15 to 20 cents a mile on the highway, plus the fuel, split by everyone in the car. On rougher roads it suggests more. To use that, put 0.15 in the wear box.</p>
 <p>The driver’s own share of it isn’t money anyone hands over. It’s what the drive costs them. Whatever you choose, say it before you leave, not at the last gas stop.</p>
-<h2>What five outdoor clubs charge</h2>
+<h2>What 13 outdoor clubs suggest</h2>
+<p>There are two ways to do it. Some clubs set a rate for the car and everyone in it splits the total, the driver too. Others have each passenger pay a small amount per mile, so the driver gets more when the car is full.</p>
+<h3>US and Canada</h3>
 <table><thead><tr><th scope="col">Club</th><th scope="col">What it suggests</th></tr></thead><tbody>
-<tr><th scope="row"><a href="https://cmcdenver.org/membership/mileagereimbursement" rel="noopener">Colorado Mountain Club, Denver</a></th><td>30 to 44 cents a mile for the car, depending on the gas price, split by everyone in it</td></tr>
-<tr><th scope="row"><a href="https://alpineclubmontreal.ca/carpooling/?lang=en" rel="noopener">Alpine Club of Canada, Montreal</a></th><td>30 to 35 Canadian cents a km for the car, fuel included, split by everyone in it</td></tr>
-<tr><th scope="row"><a href="https://www.wasatchmountainclub.org/carpool-rates-and-guidelines" rel="noopener">Wasatch Mountain Club, Utah</a></th><td>15 to 20 cents a mile on highways, plus the fuel, split by everyone in it</td></tr>
+<tr><th scope="row"><a href="https://www.cmc.org/community/front-range-groups/denver/trip-leader-school-info/mileage-reimbursement-recommendation" rel="noopener">Colorado Mountain Club, Denver</a></th><td>42 to 56 cents a mile for the car, depending on the gas price, split by everyone in it</td></tr>
+<tr><th scope="row"><a href="https://www.wasatchmountainclub.org/carpool-rates-and-guidelines" rel="noopener">Wasatch Mountain Club, Utah</a></th><td>15 to 20 cents a mile for the car on highways, plus the fuel, split by everyone in it</td></tr>
+<tr><th scope="row"><a href="https://www.happyhikersclub.org/faq" rel="noopener">Happy Hikers Club, Colorado</a></th><td>7 cents a mile from each passenger</td></tr>
 <tr><th scope="row"><a href="https://www.smhclub.org/Hike-Carpooling" rel="noopener">Smoky Mountains Hiking Club</a></th><td>7 cents a mile for the round trip, from riders to the driver</td></tr>
+<tr><th scope="row"><a href="https://alpineclubmontreal.ca/carpooling/?lang=en" rel="noopener">Alpine Club of Canada, Montreal</a></th><td>30 to 35 Canadian cents a km for the car, fuel included, split by everyone in it</td></tr>
 <tr><th scope="row"><a href="https://kamloopshikingclub.ca/khc-info/guidelines-and-expectations/" rel="noopener">Kamloops Hiking Club, Canada</a></th><td>5 Canadian dollars from each passenger for every 30 minutes of driving, on day trips</td></tr>
 </tbody></table>
-<p>From their own pages, December 31, 2026. To use a rate like the first two, choose “One rate for the distance” in the calculator.</p>
+<h3>UK</h3>
+<table><thead><tr><th scope="col">Club</th><th scope="col">What it suggests</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.cheltenhamramblingclub.org.uk/news/" rel="noopener">Cheltenham Rambling Club</a></th><td>20p a mile from a passenger. It was 10p until fuel prices went up</td></tr>
+<tr><th scope="row"><a href="https://oxford-hf-rambling.org.uk/WEBSITE%20PROGRAMME.pdf" rel="noopener">Oxford and District HF Rambling Club</a></th><td>At least 20p a mile from each person</td></tr>
+<tr><th scope="row"><a href="https://www.bearsdenandmilngavieramblers.org.uk/advice/walk-grading-and-car-sharing-costs/" rel="noopener">Bearsden and Milngavie Ramblers</a></th><td>12p a mile from each passenger</td></tr>
+<tr><th scope="row"><a href="https://severnside-ramblers.org.uk/walks/car-share.html" rel="noopener">Severnside Ramblers</a></th><td>10p a mile from each passenger, plus parking and tolls</td></tr>
+<tr><th scope="row"><a href="https://www.stainesramblers.org.uk/information/19-car-sharing.html" rel="noopener">Staines Ramblers</a></th><td>10p a mile, for the whole journey</td></tr>
+<tr><th scope="row"><a href="https://www.eastwood-ramblers.org.uk/about-eastwood/car-sharing.html" rel="noopener">Eastwood Ramblers</a></th><td>40p a mile for each car, and the total is split by everyone on the walk</td></tr>
+<tr><th scope="row"><a href="https://harrogateramblingclub.org.uk/walk-information/" rel="noopener">Harrogate Rambling Club</a></th><td>30p a mile for the car, split by everyone in it</td></tr>
+</tbody></table>
+<p>From their own pages, December 31, 2026. Most of them say it’s voluntary. The calculator does both kinds: choose “One rate for the car” or “A rate each passenger pays”.</p>
 <h2>Run a club? Put your rate in it</h2>
-<p>Add your own rate to the link and the calculator opens with it filled in. For 38 cents a mile: <a href="?rate=0.38">roamsquad.app/road-trip-gas-split-calculator/?rate=0.38</a>. For 33 cents a km: <a href="?unit=km&amp;rate=0.33">the same link with ?unit=km&amp;rate=0.33</a>. It’s free for members, with no account.</p>
+<p>Add your rate to the link and the calculator opens with it filled in. Members need no account.</p>
+<ul><li><strong>A rate for the car:</strong> <a href="?rate=0.50">roamsquad.app/road-trip-gas-split-calculator/?rate=0.50</a></li><li><strong>A rate from each passenger:</strong> <a href="?each=0.20">roamsquad.app/road-trip-gas-split-calculator/?each=0.20</a></li><li><strong>In kilometers:</strong> put <a href="?unit=km&amp;rate=0.33">unit=km&amp;</a> before the rate.</li></ul>
+<p>If your rate changes, or you’d like your club listed, the address is on our <a href="../privacy.html">privacy page</a>.</p>
 <h2>Should you use the IRS mileage rate?</h2>
 <p>The US tax office sets a rate every year for people who use their own car for work. For 2027 it’s <a href="https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027" rel="noopener">76.5 cents a mile</a>. It already includes the fuel, along with insurance, repairs and the car losing value.</p>
 <p>So on a 300-mile weekend it comes to $229.50, or about $57 each for four people. That’s what the drive really costs an owner. It’s a lot to ask of friends, because the driver owns the car anyway.</p>
