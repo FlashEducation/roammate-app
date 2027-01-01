@@ -28,7 +28,7 @@ B = [
  ('New Jersey', 'Manasquan', 0, 0, 'Umbrellas up to 8 feet across, and baby tents up to 50 inches each way.', 'https://www.manasquan-nj.gov/beach-faq'),
  ('New Jersey', 'Ocean City', 10, 10, 'Near the dunes when it’s busy, please.', 'https://www.ocnj.us/beach-faqs'),
  ('New Jersey', 'Seaside Heights', 12, 12, 'No walls. Behind the lifeguard stands, and 15 feet from the next one.', 'https://www.nj.gov/dep/cmp/access/docs/finalmpaps/seaside-heights-borugh.pdf'),
- ('New York', 'Fire Island National Seashore', 6, 6, 'A small sun tent that fits in 6 by 6 feet, in daylight.', 'https://home.nps.gov/fiis/learn/management/upload/FIIS-Compendium-2026-Website-PDF-2.pdf'),
+ ('New York', 'Fire Island National Seashore', 6, 6, 'A small sun tent that fits in 6 by 6 feet, in daylight.', 'https://www.nps.gov/fiis/learn/management/lawsandpolicies.htm'),
  ('North Carolina', 'Duck', 12, 12, '9 feet high at most, 10 feet from the next one. Not before 6:30 a.m., and not left alone after 6:30 p.m.', 'https://ducknc.gov/beach-tents/'),
  ('North Carolina', 'Emerald Isle', ANY, ANY, 'By day. Don’t leave it alone after 7 p.m.', 'https://www.emeraldisle-nc.org/FAQ.aspx?QID=92'),
  ('North Carolina', 'Holden Beach', ANY, ANY, 'Take it home at night. Anything left is thrown away.', 'https://hbtownhall.com/renters-information'),
@@ -44,7 +44,6 @@ B = [
  ('South Carolina', 'Myrtle Beach', 0, 11, 'Umbrellas only from Memorial Day to the day after Labor Day, up to 7½ feet. Other months, smaller than 12 by 12 feet.', 'https://cityofmyrtlebeach.com/i_want_to/learn_about/tents_and_umbrellas.php'),
  ('South Carolina', 'North Myrtle Beach', 0, ANY, 'Umbrellas only from May 15. Newer city pages say until Labor Day, older ones September 15.', 'https://www.nmb.us/179/Beach-Ordinances'),
  ('South Carolina', 'Surfside Beach', 10, 10, 'Beside the emergency lane, and 10 feet from the next one. Cleared from 9 p.m. to 7:30 a.m.', 'https://www.surfsidebeach.org/201/Beach-Shading-Devices'),
- ('Texas', 'South Padre Island, city beaches', ANY, ANY, 'Nothing up between 10 p.m. and 9 a.m. Fines go up to $500.', 'https://www.sopadre.com/summer-survival-guide/'),
 ]
 BEACH_COUNT = len(B)
 STATES = list(dict.fromkeys(b[0] for b in B))

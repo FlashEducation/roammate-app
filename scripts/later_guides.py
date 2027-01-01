@@ -7,6 +7,7 @@ import json
 from plates import PLATES
 from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
 from draw import DRAW
+from beach_drinks import DRINK_TOOL, DRINK_TABLE, DRINK_COUNT, DRINK_NO
 from beach_shade import SHADE_TOOL, SHADE_TABLE, BEACH_COUNT, STATE_COUNT, BANNED
 from hotel_or_house import HOUSE_OR_HOTEL
 from where_quiz import WHERE_QUIZ, PLACE_COUNT
@@ -1276,6 +1277,35 @@ LATER = [
  ('Room under the umbrella for one more?', 'Find a travel buddy free'))),
 
  dict(day='2027-01-21', group='Free tools for planning together',
+  next=['beach-canopy-rules', 'solo-spring-break', 'vacation-with-another-family', 'group-trip-packing-list'],
+  mention={
+   'beach-canopy-rules': 'Bringing a cooler too? See <a href="../can-you-drink-on-the-beach/">which beaches allow alcohol</a>.',
+   'solo-spring-break': 'Before you fill a cooler, check <a href="../can-you-drink-on-the-beach/">whether you can drink on that beach</a>.',
+   'bachelorette-trip-planning': 'Beach weekend? <a href="../can-you-drink-on-the-beach/">Most beaches we checked ban alcohol</a>, so look first.',
+   'vacation-with-another-family': 'Beach house with friends? See <a href="../can-you-drink-on-the-beach/">which beaches allow a drink</a>.',
+   'girls-trip-ideas': 'Picking a beach? Here’s <a href="../can-you-drink-on-the-beach/">where you can have a drink on the sand</a>.'},
+  guide=('can-you-drink-on-the-beach', f'Can You Drink on the Beach? Alcohol Rules for {DRINK_COUNT} US Beaches', 'Can you drink on the beach?',
+ f'{DRINK_COUNT} beaches, which ones allow a drink, and the ones that fine you for it.',
+ f'Can you drink alcohol on the beach? Rules for {DRINK_COUNT} US beaches, from Panama City Beach to Myrtle Beach, San Diego and the Jersey Shore, each with its source.',
+ 'sunset', f'''
+<p class="lead">Usually not. Of the {DRINK_COUNT} beaches and stretches of coast we checked, {DRINK_NO} ban it all year. A few say yes, one says yes except in March, and nearly all of them hate glass. Look before somebody fills the cooler.</p>''' + DRINK_TOOL + f'''
+<h2>Alcohol rules, beach by beach</h2>
+<p>These come from each place’s own website, or its official visitor site, read on January 1, 2027. Towns often add rules for spring break and holiday weekends, so open the link the week you go. “No” in the table means all year.</p>''' + DRINK_TABLE + '''
+<h2>Two we couldn’t settle</h2>
+<p><strong>Destin and Tybee Island.</strong> Travel sites say you can drink on both, but they don’t agree on the details, and we didn’t find a clear, current answer on either city’s own site. Destin does say no glass. Call city hall, or ask whoever’s renting you the house.</p>
+<h2>Where it is allowed, the small print</h2>
+<ul><li><strong>You have to be 21.</strong> In every state. Bring your ID, because they do check in spring.</li><li><strong>No glass.</strong> That’s wine bottles too. Pour it into something plastic before you leave the house.</li><li><strong>The sand isn’t the sidewalk.</strong> Some towns allow a drink on the beach and not on the path that takes you there. Keep it closed until you sit down.</li><li><strong>State parks are different.</strong> South Walton allows drinks on the beach, but not in the state parks along it.</li><li><strong>A quiet cup is still a drink.</strong> Several towns ban having alcohol with you, opened or not.</li></ul>
+<h2>If your beach says no</h2>
+<ul><li><strong>Have the drinks at the house.</strong> When you’re choosing a rental, a deck or a pool matters more than being ten steps closer to the sand.</li><li><strong>Find the bar with its feet in the sand.</strong> Some beachfront bars and hotels have a license for their own patch.</li><li><strong>Do beach first, drinks after.</strong> It’s cheaper, and nobody has to carry the cooler back.</li></ul>
+<p>Drinking and swimming don’t mix, in any state. If you’ve had a few, stay out of the water, and keep one person sober enough to count heads and drive.</p>
+<p>Splitting the drinks? Not everyone’s having them, so <a href="../split-trip-costs/">split that bill separately</a>.</p>''',
+ [('Can you drink on the beach in Florida?', 'It depends on the town. Of the ones we checked, Madeira Beach, Pensacola Beach and South Walton allow it, without glass, and so does Panama City Beach except in March. Miami Beach, Fort Lauderdale, Clearwater, Daytona and Jacksonville Beach don’t.'),
+  ('Can you drink on the beach in Myrtle Beach?', 'No. The city bans having or drinking alcohol on the beach, with a fine of up to $500, 30 days in jail, or both. All eight South Carolina beaches we checked ban it, including Hilton Head, Folly Beach and Isle of Palms.'),
+  ('Can you drink on the beach in California?', 'Not at any of the six places we checked: San Diego, Coronado, Laguna Beach, Newport Beach, Huntington Beach and the Los Angeles County beaches.'),
+  ('Can you drink on the beach in North Carolina?', 'In some towns. Emerald Isle and North Topsail Beach allow beer and wine but not spirits, and Cape Hatteras follows the same state law. Carolina Beach, Kure Beach and Ocean Isle Beach don’t allow alcohol.')],
+ ('Found a beach that says yes?', 'Find a travel buddy free'))),
+
+ dict(day='2027-02-08', group='Free tools for planning together',
   next=['road-trip-games', 'road-trip-questions', 'road-trip-gas-split-calculator', 'road-trip-buddy'],
   mention={
    'road-trip-games': 'Long drive? Tap the states as you see them in the <a href="../license-plate-game/">license plate game</a>, or print the sheet.',
