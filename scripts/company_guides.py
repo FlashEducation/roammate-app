@@ -1,7 +1,7 @@
 """A sixth set of guides: finding company for one kind of trip, and going alone. Same shape as more_guides.py."""
 from say import DORM_TOOL
 from more_guides import checks
-from spring_break import LISTS as SPRING_LISTS, TOOL as SPRING_TOOL
+from spring_break import LISTS as SPRING_LISTS, TOOL as SPRING_TOOL, BY_STATE as SPRING_STATES, COUNT as OFF, TOTAL
 
 SOLO_PACK = '<form class="tool" id="tool" aria-label="Solo travel packing list" data-keep onsubmit="return false">' + \
     checks('Because nobody has a spare', ['A second bank card, kept in a different bag', 'Power bank and its cable', 'A paper copy of your passport and bookings', 'A little local cash for the first hour', 'Your own medicine, plus painkillers and bandages', 'A door wedge or small padlock', 'A light with batteries in it']) + \
@@ -217,15 +217,18 @@ COMPANY = [
   ('Can I ask for help at the airport?', 'Yes. Ask airline staff at bag drop or the gate anything you like. If you need assistance because of a disability or health condition, arrange it with the airline before you travel.')],
  ('Flying alone doesn’t mean arriving to nobody.', 'Meet travelers free')),
 
-('solo-spring-break', 'Spring Break 2027 Dates for 85 Colleges, and Solo Trip Ideas', 'Spring break 2027 dates, and trips to take alone',
- 'See when 85 colleges are off, who shares your week, and seven trips that work for one.',
- 'Spring break 2027 dates for 85 colleges, each from the college’s own calendar. See who’s off the same week as you, and pick from seven trips that work for one.',
+('solo-spring-break', f'Spring Break 2027 Dates for {TOTAL} Colleges, by Week and State', 'Spring break 2027 dates, and trips to take alone',
+ f'See when {TOTAL} colleges are off, who shares your week, and seven trips that work for one.',
+ f'Spring break 2027 dates for {TOTAL} colleges, each from the college’s own calendar. See who’s off the same week as you, and pick from seven trips that work for one.',
  'beach', '''
-<p class="lead">Most colleges are off in the week of March 8 or March 15, 2027. That’s 68 of the 85 we checked. Going with friends from another college? See if your weeks match. Going alone? There are seven good trips for one below.</p>
+<p class="lead">Most colleges are off in the week of March 8 or March 15, 2027. That’s ''' + f'{OFF[8] + OFF[15]} of the {TOTAL}' + ''' we checked. Going with friends from another college? See if your weeks match. Going alone? There are seven good trips for one below.</p>
 <h2>When is spring break in 2027?</h2>
-<p>Temple and Georgetown go first, in the week of March 1. Cornell, Missouri and San Diego State go last, at the end of March. Pick your college and a friend’s to see if you’re off together.</p>''' + SPRING_TOOL + '''
+<p>A few go first, in the week of March 1: Temple, Georgetown, Villanova, Ball State and some in Florida, Georgia and South Carolina. Cornell, Brown, Delaware, Missouri and several California State campuses go last, at the end of March. Pick your college and a friend’s to see if you’re off together.</p>''' + SPRING_TOOL + '''
 <h2>Spring break 2027 dates by college</h2>
-<p>Dates are in March unless we say otherwise. They come from each university’s own calendar, checked on December 31, 2026. Law, medical and other schools can differ, and dates do change, so open the link before you book.</p>''' + SPRING_LISTS + '''
+<p>Dates are in March unless we say otherwise. They come from each university’s own calendar, checked on December 31, 2026, or January 1, 2027. Law, medical and other schools can differ, and dates do change, so open the link before you book.</p>''' + SPRING_LISTS + '''
+<h2>Spring break 2027 by state</h2>
+<p>For when your high school friends are at different colleges in the same state. Each date is the Monday of the week off.</p>''' + SPRING_STATES + '''
+<p>In Florida, Georgia, Ohio and South Carolina, the breaks start on three or four different Mondays. In North Carolina, all but NC State go in the same week.</p>
 <p>Yale College gets two weeks: its break starts on March 6, and classes are back on March 22. Easter is March 28, so the last two weeks can be busier and cost more. Not on the list? Search your college’s name with “academic calendar 2026–27”.</p>
 <h2>Friends at different colleges?</h2>
 <ul><li><strong>Meet for the weekend that touches.</strong> An early break can end on the same weekend a middle one starts, such as March 13 and 14.</li><li><strong>Go to them.</strong> Their classes, your holiday. Free bed, and you see their real life.</li><li><strong>Save the big one for May.</strong> After finals, everybody’s free and prices are lower. Pick it now with the <a href="../find-a-date-that-works-for-everyone/">date finder</a>.</li></ul>
@@ -239,9 +242,9 @@ COMPANY = [
 <ul><li>Keep your drink with you, and stop before you need to.</li><li>Have your way home sorted before you go out.</li><li>Share your location with one friend, and agree when you’ll check in.</li><li>If a new group wants to go somewhere else, you can say no and see them tomorrow.</li></ul>
 <h2>Find people before you go</h2>
 <p>Ask in your college’s outdoor or travel club, or post your week on a travel buddy app. Roamsquad is for people 18 and over, and you can’t be messaged unless you’ve both said yes. Meet in public, book your own bed, and read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
- [('When is spring break 2027 for colleges?', 'It depends on the college. Of the 85 calendars we checked, 68 have the week of March 8 or March 15 off. Twelve are off the week of March 22. Temple and Georgetown go in the week of March 1, and Cornell, Missouri and San Diego State go last, from the end of March into April.'),
+ [('When is spring break 2027 for colleges?', f'It depends on the college. Of the {TOTAL} calendars we checked, {OFF[8] + OFF[15]} have the week of March 8 or March 15 off, and {OFF[22]} the week of March 22. Another {OFF[1]} go early, in the week of March 1. The last {OFF[29]}, including Cornell, Brown and Missouri, go from the end of March into April.'),
   ('Where should I go for spring break by myself?', 'Somewhere with a built-in group: a volunteer week, a surf or dive camp, or a sociable hostel in a walkable city. Party resorts are the hardest places to be alone.'),
-  ('Which week is the busiest for spring break 2027?', 'The week of March 15. On our list 38 colleges are off then, and 30 in the week of March 8. The quietest is the week of March 1, with two.'),
+  ('Which week is the busiest for spring break 2027?', f'On our list, {OFF[8]} colleges are off in the week of March 8 and {OFF[15]} in the week of March 15. The quietest weeks are March 1, with {OFF[1]}, and March 29, with {OFF[29]}.'),
   ('Is a solo spring break sad?', 'Only if you copy a group trip without the group. Choose something you’d want to do anyway, where other people come alone too.')],
  ('Same week off, same idea. Find out who else is going.', 'Find spring break company')),
 ]

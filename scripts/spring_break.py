@@ -1,5 +1,5 @@
 """2027 spring break weeks. One table makes both the tool and the lists, so they can't disagree.
-Each date is as printed on the college's own calendar, checked December 31, 2026. week: the Monday, in March."""
+Each date is as printed on the college's own calendar, checked December 31, 2026, or January 1, 2027. week: the Monday, in March."""
 
 COLLEGES = [
     # name, week, dates as printed, page
@@ -88,10 +88,130 @@ COLLEGES = [
     ('UC San Diego', 22, '21 to 28', 'https://parents.ucsd.edu/family-resources/family-calendar.html'),
     ('UC Santa Barbara', 22, '20 to 28', 'https://career.ucsb.edu/recruiters/recruitment-calendar'),
     ('San Diego State', 29, 'March 29 to April 2', 'https://registrar.sdsu.edu/calendars/academic/spring-2027'),
+    # added January 1, 2027
+    ('Penn', 8, '6 to 14', 'https://almanac.upenn.edu/penn-academic-calendar'),
+    ('Princeton', 8, '6 to 14', 'https://advising.princeton.edu/sites/g/files/toruqf2131/files/documents/_%20FINAL%20Academic%20Guide%202026-27.pdf'),
+    ('Columbia', 15, '15 to 19', 'https://bulletin.columbia.edu/columbia-college/academic-calendar/'),
+    ('Brown', 29, 'March 27 to April 4', 'https://bulletin.brown.edu/academic-calendar/'),
+    ('MIT', 22, '22 to 26', 'https://registrar.mit.edu/calendar'),
+    ('Tufts', 22, '20 to 28', 'https://students.tufts.edu/family-engagement/about/important-dates'),
+    ('Vermont', 8, '8 to 12', 'https://www.uvm.edu/registrar/uvm-academic-calendar-2026-2027'),
+    ('New Hampshire', 22, '22 to 26', 'https://catalog.unh.edu/undergraduate/academic-calendar/academic-calendar.pdf'),
+    ('Maine (Orono)', 15, '15 to 19', 'https://www.maine.edu/students/academic-calendar/2026-2027/'),
+    ('Rhode Island', 22, '22 to 28', 'https://web.uri.edu/academic-calendars/'),
+    ('Delaware', 29, 'after class on March 26, back on April 5', 'https://www.udel.edu/academics/registrar/calendar/'),
+    ('Villanova', 1, '1 to 5', 'https://www.villanova.edu/university/student-life/family/dates.html'),
+    ('Fordham', 22, '18 to 29, with Easter', 'https://www.fordham.edu/families/important-dates/'),
+    ('Stony Brook', 15, '15 to 21', 'https://www.stonybrook.edu/registrar/academic-calendar/current-terms/undergrad-calendar-spring-2027.html'),
+    ('Binghamton', 8, '6 to 14', 'https://www.binghamton.edu/academics/academic-calendar.html'),
+    ('Providence College', 8, '6 to 14', 'https://academics.providence.edu/calendar/'),
+    ('Howard', 8, '6 to 14', 'https://howard.edu/calendars'),
+    ('Johns Hopkins', 22, '22 to 26', 'https://registrar.jhu.edu/academic-calendar/'),
+    ('Towson', 15, '14 to 21', 'https://www.towson.edu/registrar/calendars/'),
+    ('Rowan', 15, '15 to 20', 'https://global.rowan.edu/rowan/about/visiting/university_academic_calendar_current.pdf'),
+    ('Montclair State', 8, '8 to 14', 'https://www.montclair.edu/academics/academic-calendar'),
+    ('Quinnipiac', 15, '15 to 20', 'https://www.qu.edu/academics/academic-calendar/2026-27-academic-calendar/spring-2027/'),
+    ('George Washington', 8, '8 to 13', 'https://www.gwu.edu/academic-calendar'),
+    ('Grand Valley State', 8, '7 to 14', 'https://www.gvsu.edu/catalog/navigation/academic-calendar.htm'),
+    ('Central Michigan', 8, 'from 1 p.m. on the 6th, back on the 15th', 'https://www.cmich.edu/offices-departments/registrars-office/calendars/academic-calendar'),
+    ('Ball State', 1, 'February 27 to March 7', 'https://www.bsu.edu/calendar/calendars/academic-calendar/spring-2027'),
+    ('Bowling Green State', 1, '1 to 5', 'https://www.bgsu.edu/registration-records/academic-calendars/spring-academic-calendar.html'),
+    ('Kent State', 15, '15 to 21', 'https://www.kent.edu/academic-calendar'),
+    ('Toledo', 8, '8 to 12', 'https://www.utoledo.edu/offices/provost/calendar/'),
+    ('Akron', 22, '22 to 28', 'https://www.uakron.edu/oaa/docs/UA-Calendar-Fall-2026-Summer-2028.pdf'),
+    ('Dayton', 22, '17 to 24, then Easter to the 28th', 'https://udayton.edu/academics/academic-calendar.php'),
+    ('Marquette', 22, '18 to 29, with Easter', 'https://www.marquette.edu/central/registrar/2027-spring-academic-calendar.php'),
+    ('DePaul', 22, '22 to 26', 'https://academics.depaul.edu/calendar/Pages/default.aspx'),
+    ('Loyola Chicago', 8, '8 to 13', 'https://www.luc.edu/academics/schedules/spring/academic_calendar.shtml'),
+    ('Northwestern', 22, '20 to 29', 'https://catalogs.northwestern.edu/undergraduate/academic-calendar/'),
+    ('Illinois Chicago (UIC)', 22, '22 to 26', 'https://catalog.uic.edu/ucat/academic-calendar/'),
+    ('Illinois State', 8, 'from noon on the 6th, back on the 15th', 'https://registrar.illinoisstate.edu/downloads/Spring%202027%20Important%20Dates%20Calendar.pdf'),
+    ('Northern Illinois', 8, '7 to 14', 'https://www.niu.edu/academics/calendars/index.shtml'),
+    ('Saint Louis', 8, '8 to 12', 'https://www.slu.edu/registrar/calendars/index.php'),
+    ('Missouri State', 15, '13 to 21', 'https://www.missouristate.edu/Registrar/2026-2027-academic-calendar.htm'),
+    ('Oklahoma State', 15, '15 to 19', 'https://catalog.okstate.edu/academic-calendar/'),
+    ('SMU', 15, '15 to 21', 'https://www.smu.edu/enrollment-services/registrar/academic-calendar'),
+    ('UT San Antonio', 8, '8 to 13', 'https://www.utsa.edu/registrar/files/AcademicCal.pdf'),
+    ('UT Arlington', 8, '8 to 12', 'https://www.uta.edu/academics/academic-calendar/spring-2027'),
+    ('North Texas', 8, '8 to 14', 'https://registrar.unt.edu/registration/spring-academic-calendar.html'),
+    ('North Dakota State', 8, '8 to 12', 'https://www.ndsu.edu/onestop/dates/calendar'),
+    ('Creighton', 8, '7 to 14', 'https://catalog.creighton.edu/undergraduate/academic-calendar/'),
+    ('Wisconsin–Milwaukee', 22, '21 to 28', 'https://uwm.edu/secu/resources/calendars-schedules/academic-year-calendar-2026-27/'),
+    ('Florida International (FIU)', 1, '1 to 7', 'https://onestop.fiu.edu/academic-calendar/copy-of-2026-2027_ems__08-11-26.pdf'),
+    ('Florida Atlantic', 8, '6 to 12', 'https://www.fau.edu/registrar/calendar/'),
+    ('East Carolina', 8, '7 to 14', 'https://facultysenate.ecu.edu/academic-calendars-2/spring-2027/'),
+    ('UNC Charlotte', 8, '8 to 13', 'https://registrar.charlotte.edu/calendars-schedules/academic-year-fall-2025-spring-2026-2/'),
+    ('Coastal Carolina', 1, '1 to 6', 'https://www.coastal.edu/registrar/'),
+    ('College of Charleston', 1, 'February 27 to March 7', 'https://charleston.edu/registrar/calendar/index.php'),
+    ('Old Dominion', 8, '8 to 14', 'https://www.odu.edu/academics/calendar/2026-2027'),
+    ('VCU', 8, '7 to 14', 'https://academiccalendars.vcu.edu/AC_view.aspx?term=Spring+2027'),
+    ('West Virginia', 15, '13 to 21', 'https://provost.wvu.edu/academic-calendar/'),
+    ('Marshall', 15, '15 to 19', 'https://www.marshall.edu/academic-calendar/spring-2027-semester/'),
+    ('Memphis', 8, '8 to 14', 'https://www.memphis.edu/registrar/calendars/academic/ay2627.php'),
+    ('Middle Tennessee State', 8, '8 to 13', 'https://www.mtsu.edu/academic-calendar/'),
+    ('UAB', 15, '15 to 21', 'https://www.uab.edu/students/academics/academic-calendar/2026-2027'),
+    ('Troy', 15, '15 to 19', 'https://www.troy.edu/student-life-resources/housing/index.html'),
+    ('Georgia Southern', 15, '15 to 20', 'https://www.georgiasouthern.edu/offices/registrar/academic-calendar'),
+    ('Kennesaw State', 1, '1 to 7', 'https://campus.kennesaw.edu/current-students/registrar/academic-calendars.php'),
+    ('Wake Forest', 8, '6 to 14', 'https://registrar.wfu.edu/calendars/'),
+    ('William &amp; Mary', 15, '13 to 21', 'https://www.wm.edu/offices/registrar/catalogs-calendars-exams/ugcalendar/26-27/'),
+    ('Virginia (UVA)', 8, '6 to 14', 'https://college.as.virginia.edu/calendar/2026-2027-academic-calendar'),
+    ('Mississippi (Ole Miss)', 8, '6 to 14', 'https://honors.olemiss.edu/news/events-and-deadlines/'),
+    ('Appalachian State', 8, '8 to 12', 'https://businessadvising.appstate.edu/'),
+    ('Tulane', 22, '22 to 28', 'https://housing.tulane.edu/important-dates'),
+    ('Utah State', 8, '8 to 12', 'https://www.usu.edu/calendar/academic/'),
+    ('Boise State', 15, '15 to 19', 'https://www.boisestate.edu/registrar/boise-state-academic-calendars/spring-2027-academic-calendar/'),
+    ('Idaho', 15, '15 to 19', 'https://catalog.uidaho.edu/calendar/'),
+    ('Montana', 15, '15 to 19', 'https://www.umt.edu/provost/academiccalendar/default.php'),
+    ('Montana State', 15, '15 to 19', 'https://www.montana.edu/registrar/calendar.html'),
+    ('Colorado State', 15, 'from the 13th, back on the 22nd', 'https://thehub.colostate.edu/wp-content/uploads/sites/2/2025/09/Academic-Calendar-Fall-2026-to-Summer-2028.pdf'),
+    ('Wyoming', 15, '15 to 19', 'https://www.uwyo.edu/registrar/_files/docs/academic-calendars/academic-administrative-calendar-full-year.pdf'),
+    ('New Mexico', 15, '14 to 21', 'https://facgov.unm.edu/filestore/file:0NmvJrYn'),
+    ('UNLV', 15, 'from the 15th, back on the 22nd', 'https://www.unlv.edu/event/spring-break-recess-3'),
+    ('Nevada (Reno)', 22, '20 to 28', 'https://www.unr.edu/admissions/records/academic-calendar'),
+    ('Northern Arizona', 15, '15 to 19', 'https://nau.edu/holidays-campus-closure/'),
+    ('Denver', 22, '20 to 28', 'https://www.du.edu/sites/default/files/2026-10/2026calendar.pdf'),
+    ('Hawaii (Manoa)', 15, '15 to 19', 'https://manoa.hawaii.edu/registrar/academic-calendar/spring-2027/'),
+    ('Cal State Long Beach', 29, 'March 29 to April 4', 'https://www.csulb.edu/academic-affairs/academic-affairs-calendar?page=4'),
+    ('Cal State Fullerton', 29, 'March 29 to April 4', 'https://apps.fullerton.edu/AcademicCalendar/AcademicYear.aspx?Year=2026'),
+    ('Cal State Northridge', 15, '15 to 21', 'https://news.csun.edu/events/category/current-students/student-academic-calendar/day/2027-03-16/'),
+    ('San José State', 29, 'March 29 to April 2', 'https://www.sjsu.edu/classes/calendar/2026-2027.php'),
+    ('Cal Poly (San Luis Obispo)', 15, '15 to 21', 'https://registrar.calpoly.edu/academic-calendar'),
+    ('Fresno State', 22, '22 to 26', 'https://academics.fresnostate.edu/about/calendars/current.html'),
+    ('Sacramento State', 22, '22 to 26', 'https://catalog.csus.edu/academic-calendar/'),
+    ('UC Irvine', 22, '22 to 26', 'https://reg.uci.edu/calendars/quarterly/2026-2027/quarterly26-27.html'),
+    ('UC Riverside', 22, '22 to 27', 'https://registrar.ucr.edu/calendar'),
+    ('UC Davis', 22, 'finals end on the 19th, classes start on the 29th', 'https://www.ucdavis.edu/sites/default/files/media/documents/uc-davis-poster-calendar-2026-2027-online.pdf'),
+    ('UC Santa Cruz', 22, 'finals end on the 19th, classes start on the 29th', 'https://registrar.ucsc.edu/calendars-resources/academic-calendar/'),
+    ('Stanford', 22, 'exams end on the 19th, classes start on the 29th', 'https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027'),
+    ('Portland State', 22, 'finals end on the 20th, classes start on the 29th', 'https://www.pdx.edu/registration/sites/registration.web.wdt.pdx.edu/files/2026-09/Academic_Calendar_2026-27.pdf'),
 ]
 assert len({c[0] for c in COLLEGES}) == len(COLLEGES)
+TOTAL = len(COLLEGES)
 COUNT = {w: sum(c[1] == w for c in COLLEGES) for w in (1, 8, 15, 22, 29)}
 WEEKS = [(1, 'Week of March 1'), (8, 'Week of March 8'), (15, 'Week of March 15'), (22, 'Week of March 22'), (29, 'Week of March 29')]
+
+STATES = {
+    'California': 'Berkeley (UC)|Cal Poly (San Luis Obispo)|Cal State Fullerton|Cal State Long Beach|Cal State Northridge|Fresno State|Sacramento State|San Diego State|San José State|Southern California (USC)|Stanford|UC Davis|UC Irvine|UC Riverside|UC San Diego|UC Santa Barbara|UC Santa Cruz|UCLA',
+    'Florida': 'Central Florida (UCF)|Florida|Florida Atlantic|Florida International (FIU)|Florida State|Miami (Florida)|South Florida (USF)',
+    'Georgia': 'Georgia|Georgia Southern|Georgia Tech|Kennesaw State',
+    'Illinois': 'DePaul|Illinois (Urbana-Champaign)|Illinois Chicago (UIC)|Illinois State|Loyola Chicago|Northern Illinois|Northwestern',
+    'Massachusetts': 'Boston College|Boston University|Harvard College|MIT|Massachusetts (Amherst)|Northeastern|Tufts|UMass Lowell',
+    'Michigan': 'Central Michigan|Grand Valley State|Michigan (Ann Arbor)|Michigan State|Wayne State|Western Michigan',
+    'New York': 'Binghamton|Columbia|Cornell|Fordham|Hofstra|New York University|RIT|Stony Brook|Syracuse',
+    'North Carolina': 'Appalachian State|Duke|East Carolina|NC State|North Carolina (Chapel Hill)|UNC Charlotte|Wake Forest',
+    'Ohio': 'Akron|Bowling Green State|Case Western Reserve|Cincinnati|Dayton|Kent State|Miami (Ohio)|Ohio State|Ohio University|Toledo',
+    'Pennsylvania': 'Drexel|Penn|Penn State|Pittsburgh|Temple|Villanova',
+    'South Carolina': 'Clemson|Coastal Carolina|College of Charleston|South Carolina',
+    'Tennessee': 'Memphis|Middle Tennessee State|Tennessee (Knoxville)|Vanderbilt',
+    'Texas': 'Houston|North Texas|SMU|TCU|Texas A&amp;M|Texas State|Texas Tech|Texas at Austin|UT Arlington|UT San Antonio',
+    'Virginia': 'George Mason|James Madison|Old Dominion|VCU|Virginia (UVA)|Virginia Tech|William &amp; Mary',
+}
+WEEK_OF = {c[0]: c[1] for c in COLLEGES}
+def state(names):
+    names = names.split('|')
+    return '. '.join(f'<strong>March {w}:</strong> ' + ', '.join(sorted(n for n in names if WEEK_OF[n] == w)) for w in (1, 8, 15, 22, 29) if any(WEEK_OF[n] == w for n in names))
+BY_STATE = '<ul>' + ''.join(f'<li><strong>{k}.</strong> {state(v)}.</li>' for k, v in STATES.items() ) + '</ul>'
 
 def options(picked):
     named = ''.join(f'<option value="{w}"{" selected" if n == picked else ""}>{n}</option>' for n, w, _, _ in sorted(COLLEGES))
@@ -101,7 +221,7 @@ def options(picked):
 def listed(week):
     return ''.join(f'<li><a href="{u}" rel="noopener">{n}</a>: {d}</li>' for n, w, d, u in sorted(COLLEGES) if w == week)
 
-LISTS = ''.join(f'<h3>{t}: {COUNT[w]} colleges</h3><ul style="columns:2 240px">{listed(w)}</ul>' for w, t in WEEKS)
+LISTS = ''.join(f'<h3>{t}: {COUNT[w]} colleges</h3><ul class="dates" style="columns:2 240px">{listed(w)}</ul>' for w, t in WEEKS)
 
 # Its own ids, because the page's post writer already uses #tool and #out.
 TOOL = f'''
@@ -117,9 +237,10 @@ const off=w=>day(w-2)+' to '+day(w+6),named=s=>s.selectedOptions[0].parentNode.l
 const show=()=>{{const a=+$('mine').value,b=+$('theirs').value,gap=Math.abs(a-b),late=Math.max(a,b),me=named($('mine')),friend=named($('theirs'));
  const head=gap===0?'Same week. Go together.':gap===7?'You share one weekend: '+day(late-2)+' and '+day(late-1)+'.':'No days in common.';
  const tip=gap===0?'You’re both off '+off(a)+', counting the weekends.':gap===7?'One break ends as the other begins. Meet for those two days, or each find someone on your own week.':'You’re off '+off(a)+'. They’re off '+off(b)+'. Save the big trip for May, and find someone on your week for this one.';
+ const dates=[me,friend].filter((n,i,l)=>n&&l.indexOf(n)===i).map(n=>[...document.querySelectorAll('.dates li')].find(l=>l.firstChild.textContent===n)).filter(Boolean).map(l=>{{const p=el('p');p.append(...[...l.childNodes].map(n=>n.cloneNode(true)));const d=p.lastChild.textContent;if(!/March|Feb/.test(d))p.lastChild.textContent=/^: \\d/.test(d)?d.replace(': ',': March '):d.replace(/the (\\d+)/,'March $1');return p}});
  const same=[...$('mine').querySelectorAll('optgroup:last-child option')].filter(o=>+o.value===a&&o.text!==me&&o.text!==friend).map(o=>o.text);
- $('match').replaceChildren(el('strong',{{className:'big',textContent:head}}),el('p',{{textContent:tip,style:'margin-top:8px'}}),el('p',{{textContent:same.length?'Also off on your week: '+same.join(', ')+'.':'No other college on our list has your week. There are plenty we haven’t listed.'}}))}};
+ $('match').replaceChildren(el('strong',{{className:'big',textContent:head}}),el('p',{{textContent:tip,style:'margin-top:8px'}}),...dates,el('p',{{textContent:same.length?same.length+' other colleges on our list are off that week: '+same.slice(0,12).join(', ')+(same.length>12?' and more, all listed below.':'.'):'No other college on our list has your week. There are plenty we haven’t listed.'}}))}};
 $('weeks').oninput=show;
-$('weeks').onsubmit=e=>{{e.preventDefault();const w=$('when');w.value='the week of '+day(+$('mine').value);w.dispatchEvent(new Event('input',{{bubbles:true}}));$('tool').scrollIntoView();w.focus({{preventScroll:true}})}};show();
+$('weeks').onsubmit=e=>{{e.preventDefault();const w=$('when');w.value='the week of '+day(+$('mine').value);w.dispatchEvent(new Event('input',{{bubbles:true}}));$('tool').scrollIntoView();w.focus({{preventScroll:true}})}};addEventListener('DOMContentLoaded',show);show();
 }}
 </script>'''
