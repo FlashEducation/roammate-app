@@ -1,3 +1,4 @@
+from kids import COUNT as KID_COUNT, TABLE as KID_TABLE
 """A seventh set of guides: trips for a particular crew, and finding a date. Same shape as more_guides.py."""
 
 from say import ARRIVE_TOOL
@@ -264,9 +265,9 @@ CREW = [
   ('How much should a bachelorette trip cost?', 'Whatever the guest with the least to spend can manage. In a 2024 survey of 1,500 couples by Zola, the average was $745 a person, and answers ran from $50 to several thousand. Ask privately, set the total per person before you book, and offer a cheaper event at home for anyone who can’t come.')],
  ('Planning a trip of your own after this one?', 'Find travelers free')),
 
-('vacation-with-another-family', 'Vacation With Another Family: Split Costs and Stay Friends', 'Going on vacation with another family',
- 'Three fair ways to split the bill, and what to settle before you book.',
- 'How to go on vacation with another family and stay friends: splitting the house and food fairly, bedtimes and rules, time apart, and childcare swaps.',
+('vacation-with-another-family', 'Vacation With Another Family: Split Costs, and Where Kids Go Free', 'Going on vacation with another family',
+ 'Three fair ways to split the bill, and where the children go free.',
+ f'How to go on vacation with another family: split the house and food fairly, agree the rules, and see where children go free at {KID_COUNT} hotels, parks and trains.',
  'lake', '''
 <p class="lead">The dream is that the children entertain each other while the adults finish a sentence. It really can be like that. It takes one slightly awkward conversation before you book. Here’s the money part of it. The amounts are only examples.</p>''' + FAMILIES + '''
 <h2>Try a weekend first</h2>
@@ -276,7 +277,7 @@ CREW = [
 <h2>Splitting the bill</h2>
 <ul><li><strong>The house:</strong> two families of a similar size usually go half and half. If one has four people and the other has six, split by bedroom, or count each child as half a person. Pick one before you see the price.</li><li><strong>Groceries:</strong> put money in at the start, and buy wine separately.</li><li><strong>Eating out:</strong> each family pays its own. It saves so much arithmetic.</li></ul>
 <p>The <a href="../room-split-calculator/">room split calculator</a> and the <a href="../split-trip-costs/">cost splitter</a> do the sums.</p>
-<h2>Choose the right house</h2>
+''' + KID_TABLE + '''<h2>Choose the right house</h2>
 <ul><li>A bathroom for each family. This is the one to pay for.</li><li>A door between where children sleep and where adults talk.</li><li>Two places to sit, so one of them can be quiet.</li><li>If there’s water, ask how it’s fenced.</li></ul>
 <h2>Around water, name one person</h2>
 <p>With four adults there, everyone thinks someone else is watching. Take turns, fifteen or twenty minutes each, out loud: “I’ve got them.” No phone, no drink, no book. Then hand over just as clearly.</p>
