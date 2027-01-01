@@ -60,5 +60,5 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:36px max(5vw,2
 .hub .more{scroll-margin-top:16px}.hub [hidden]{display:none}
 @media(max-width:600px){.hub .gs{gap:0}.hub .g{display:grid;grid-template-columns:84px 1fr;column-gap:14px;align-content:center;padding:12px 0;border-bottom:1px solid #e2e8f0}.hub .g img{grid-row:span 2;width:84px;height:84px;margin:0;border-radius:14px}.hub .g b{align-self:end}.hub .g span{font-size:15px;line-height:1.4}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px}.chips a{flex:none}}
 .bring{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center;padding:6px 0}.bring label{font-weight:400;margin:0;font-size:17px;line-height:1.35}.bring input{min-height:44px}
-table{width:100%;border-collapse:collapse;margin:18px 0;font-variant-numeric:tabular-nums}th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #d5dfe8}thead th{font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-variant-numeric:tabular-nums}th,td{vertical-align:top;padding:10px 8px;text-align:left;border-bottom:1px solid #d5dfe8}thead th{font-size:.9em}
 .embed #weeks~.tool,.embed #weeks .acts{display:none}
