@@ -1,3 +1,4 @@
+from birthdays import COUNT as GIFT_COUNT, TABLE as GIFT_TABLE
 from kids import COUNT as KID_COUNT, TABLE as KID_TABLE
 """A seventh set of guides: trips for a particular crew, and finding a date. Same shape as more_guides.py."""
 
@@ -214,21 +215,21 @@ CREW = [
   ('How do you plan a guys trip people actually turn up to?', 'Offer two ideas and three dates, set a booking day, and collect a deposit. People commit to a plan, not to a question.')],
  ('A man down? Fill the spot with someone who’ll turn up.', 'Post your trip free')),
 
-('birthday-trip-ideas', 'Birthday Trip Ideas for Adults: 30th, 40th, 50th and Alone', 'Birthday trip ideas',
- 'By size, budget and season, plus who pays for the birthday person.',
- 'Birthday trip ideas for a 30th, 40th, 50th or a trip alone: eleven places to vote on, ideas by group size and season, and who pays for the birthday person.',
+('birthday-trip-ideas', f'Birthday Trip Ideas for Adults, and {GIFT_COUNT} Places With a Treat', 'Birthday trip ideas',
+ 'By group size and season, and where your birthday gets you in free.',
+ f'Birthday trip ideas for a 30th, 40th, 50th or a trip alone, by group size and season. Plus {GIFT_COUNT} places with something free or cheaper for adults on their birthday.',
  'festival', '''
 <p class="lead">A birthday trip solves the party problem: no hall, no speeches, and only people you’d share a bathroom with. Choose the size first and the place second. Here are some places to start with. Tick a few and send them round.</p>''' + vote('birthday-trip-ideas', 'Birthday trip places to vote on', BIRTHDAYS) + '''
 <h2>Just you</h2>
-<ul><li>Two nights in a city you’ve always liked the sound of, with one very good dinner. Tell them it’s your birthday. There’ll be cake.</li><li>A class that ends with something to show: a pot, a knife, a dive certificate.</li><li>A train with a bed in it.</li></ul>
+<ul><li>Two nights in a city you’ve always liked the sound of, with one very good dinner. Tell them it’s your birthday. There’ll be cake.</li><li>A class that ends with something to show: a pot, a knife, a painting.</li><li>A train with a bed in it.</li></ul>
 <p>Never been away alone? <a href="../first-solo-trip/">Start here</a>.</p>
 <h2>Two to four people</h2>
 <ul><li>A small house with a view and a long lunch.</li><li>The place you nearly went when you were twenty-one.</li><li>One day of something you’ve been scared of, with people who’ll film it.</li></ul>
 <h2>Six or more</h2>
-<ul><li>One big house, one hired cook for one night. Cheaper than eight restaurant bills, and nobody has to book a table.</li><li>A lake, a boat for a day, and a playlist everyone adds to.</li><li>A home-town reunion, for friends who’ve never met each other.</li></ul>
+<ul><li>One big house, one hired cook for one night. <a href="../group-trip-ideas/#bighouse">These take the whole group</a>. Cheaper than eight restaurant bills, and nobody has to book a table.</li><li>A lake, a boat for a day, and a playlist everyone adds to.</li><li>A home-town reunion, for friends who’ve never met each other.</li></ul>
 <h2>By season</h2>
-<ul><li><strong>December and January:</strong> prices jump around the holidays and drop soon after. Move the party to the middle of January, somewhere with a fire or somewhere with sun.</li><li><strong>February and March:</strong> snow, or a city break when museums are empty.</li><li><strong>April to June, and September:</strong> nearly everything’s open and it isn’t too hot. The easiest months to please a group.</li><li><strong>July and August:</strong> book early, go north or go high.</li></ul>
-<h2>Who pays for the birthday person?</h2>
+<ul><li><strong>December and January:</strong> prices jump around the holidays and drop soon after. Move the party to the middle of January, somewhere with a fire or somewhere with sun.</li><li><strong>February and March:</strong> snow, or a city break when museums are quieter.</li><li><strong>April to June, and September:</strong> nearly everything’s open and it isn’t too hot. The easiest months to please a group.</li><li><strong>July and August:</strong> book early, go north or go high.</li></ul>
+''' + GIFT_TABLE + '''<h2>Who pays for the birthday person?</h2>
 <p>There’s no rule, so say it in the invitation. Three fair versions:</p>
 <ul><li><strong>They invited everyone to something expensive:</strong> they pay their own way, and maybe for one dinner.</li><li><strong>Friends planned it as a surprise:</strong> friends cover their room.</li><li><strong>In between:</strong> everyone pays their own way, and the group buys the birthday dinner.</li></ul>
 <h2>Invite people kindly</h2>
