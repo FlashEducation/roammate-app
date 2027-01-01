@@ -11,7 +11,7 @@
  },
  "cruise-buddy": {
   "changed": "2027-01-01",
-  "mark": "227cdf7c7dd1b175",
+  "mark": "3ef72214640a6ef9",
   "published": "2026-12-30"
  },
  "festival-buddy": {
@@ -66,7 +66,7 @@
  },
  "group-trip-agreement": {
   "changed": "2027-01-01",
-  "mark": "33cc00bbaecd0a9d",
+  "mark": "2093116ba352e092",
   "published": "2026-12-30"
  },
  "group-trip-budget-template": {
@@ -236,27 +236,27 @@
  },
  "travel-buddy-for-costa-rica": {
   "changed": "2027-01-01",
-  "mark": "886ea924bfc56263",
+  "mark": "bbe0b009c7e8ebc3",
   "published": "2026-12-30"
  },
  "travel-buddy-for-europe": {
   "changed": "2027-01-01",
-  "mark": "3660902c3c3925ed",
+  "mark": "bd07950f826cf8aa",
   "published": "2026-12-30"
  },
  "travel-buddy-for-greece": {
   "changed": "2027-01-01",
-  "mark": "1d0165545ca1ffbd",
+  "mark": "9d68a63beafc3c43",
   "published": "2026-12-30"
  },
  "travel-buddy-for-iceland": {
   "changed": "2027-01-01",
-  "mark": "85316a0855e4ecbf",
+  "mark": "4712973cdf397791",
   "published": "2026-12-30"
  },
  "travel-buddy-for-japan": {
   "changed": "2027-01-01",
-  "mark": "aaed6f73451ee4d5",
+  "mark": "e65f4022ee5c900b",
   "published": "2026-12-30"
  },
  "travel-buddy-for-morocco": {
@@ -266,17 +266,17 @@
  },
  "travel-buddy-for-new-zealand": {
   "changed": "2027-01-01",
-  "mark": "cbb697c95884e04b",
+  "mark": "9036fe59099cadbb",
   "published": "2026-12-30"
  },
  "travel-buddy-for-portugal": {
   "changed": "2027-01-01",
-  "mark": "56d7ba42415b874d",
+  "mark": "49298371123144b6",
   "published": "2026-12-30"
  },
  "travel-buddy-for-thailand": {
   "changed": "2027-01-01",
-  "mark": "92447990a3f2214b",
+  "mark": "5fa5b4f7de14c434",
   "published": "2026-12-30"
  },
  "travel-buddy-for-vietnam": {

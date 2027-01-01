@@ -1,3 +1,4 @@
+from shares import table as SHARE
 from seniors import COUNT as PERK_COUNT, TABLE as PERK_TABLE
 from houses import COUNT as HOUSE_COUNT, TABLE as HOUSE_TABLE
 from clubs import COUNT as CLUB_COUNT, TABLE as CLUB_TABLE
@@ -384,13 +385,13 @@ FUN = [
  'Three easy routes, train or plane, and how to join up for part of the way.',
  'Looking for a travel buddy for Europe? Three routes that are easy to share, rail pass or single tickets, the 90-day rule, and what’s new at the border in 2027.',
  'canal', '''
-<p class="lead">“Europe” is about forty trips pretending to be one. You’ll find a buddy much faster if you say “Prague to Budapest, first two weeks of May” than “backpacking Europe this summer”.</p>
+<p class="lead">“Europe” is about forty trips pretending to be one. You’ll find a buddy much faster if you say “Prague to Budapest, first two weeks of May” than “backpacking Europe this summer”. If you are backpacking, here’s <a href="../find-a-backpacking-buddy/">how to find company for one leg</a>.</p>
 <h2>Three routes that are easy to share</h2>
 <ul><li><strong>Central, ten days:</strong> Berlin, Prague, Vienna, Budapest. Short train rides, kinder prices, plenty of people doing the same thing.</li><li><strong>South, two weeks:</strong> Barcelona, the south of France, Cinque Terre, Florence, Rome. Hotter, busier and dearer. Best in May or late September.</li><li><strong>Slow, any length:</strong> one region and one kind of day. The Balkans by bus, the Alps on foot, or <a href="../travel-buddy-for-portugal/">Portugal</a> by the sea.</li></ul>
 <p>All of them have big stations in the middle, so someone can join for four days and leave again.</p>
 <h2>Rail pass or single tickets?</h2>
 <p>Add up single tickets first. If your dates are fixed, fares booked early are often cheaper than a pass. A pass pays off when you want to change your mind a lot. Some fast and night trains need a paid seat reservation even with a pass. If you travel together, agree on one or the other, or you’ll never be on the same train.</p>
-<h2>The 90-day rule</h2>
+''' + SHARE('europe') + '''<h2>The 90-day rule</h2>
 <p>Many visitors from outside the EU can spend up to 90 days in any 180 in the Schengen area, which is most of the countries you’ll have on your list. It’s one total across all of them and not 90 days each. Rules depend on your passport, so check the <a href="https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en" rel="noopener">European Commission’s page</a> and your own government’s advice.</p>
 <p>Been to Europe in the last few months? Those days count too. The EU has an <a href="https://travel-europe.europa.eu/ees/check-how-long-you-can-stay" rel="noopener">official calculator</a> that works out how many you have left. Do this separately, because one of you may have fewer days than the other.</p>
 <h2>New at the border in 2027</h2>

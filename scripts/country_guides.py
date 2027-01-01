@@ -24,7 +24,7 @@ COUNTRY = [
 <h2>What’s worth sharing</h2>
 <ul><li><strong>The room on Santorini.</strong> The biggest saving of the trip, by a long way.</li><li><strong>A small car for two days,</strong> on Naxos, Crete or Milos. The best beaches are where the bus doesn’t go.</li><li><strong>A boat for the day.</strong> On some islands you can hire a small one yourselves. Four people makes it reasonable.</li><li><strong>Dinner.</strong> Greek food is built for the middle of the table. Order five things and no main course.</li></ul>
 <p>Ferries cost the same each, however many of you go. The fast ones cost more and are the first to be canceled in wind. Out of season there are fewer, so check that a boat really runs on your day before you book the room at the other end.</p>
-<h2>Scooters and quad bikes</h2>
+''' + SHARE('greece') + f'''<h2>Scooters and quad bikes</h2>
 <p>Someone will suggest it on day one. The British government’s <a href="https://www.gov.uk/foreign-travel-advice/greece/safety-and-security" rel="noopener">safety page for Greece</a> says a provisional license isn’t valid in Greece, that helmets are required, and that standard insurance often leaves out quad bikes. Check your policy first. If one of you would rather not, buses and a shared taxi reach most beaches.</p>
 <h2>What to settle first</h2>
 <ul><li>How many islands. Really.</li><li>Beach days or ruins, and how many of each.</li><li>Dinner at eight or at ten.</li><li>Who books the ferries, and which name goes on what.</li><li>Your own room for the first nights, if you haven’t met. The <a href="../travel-buddy-safety/">safety checklist</a> has the rest.</li></ul>''',
@@ -43,7 +43,7 @@ COUNTRY = [
 <h2>Car and rooms, or a campervan?</h2>
 <ul><li><strong>Car and hostels:</strong> cheaper for two, and you can each have a door to close. The better choice with someone you’ve just met.</li><li><strong>Campervan:</strong> freedom, and no privacy whatsoever. You’ll share a space smaller than most bathrooms.</li></ul>
 <p>If it’s the van, ask these first: Who sleeps where? Are you fine using a camp shower? Who cooks, and who empties the tank? How do you feel about rain, for three days, in there, together? And check the rules on where you can park overnight, because they change from place to place.</p>
-<h2>2027 dates to plan around</h2>
+''' + SHARE('new-zealand') + f'''<h2>2027 dates to plan around</h2>
 <ul><li><strong>Late December to the end of January.</strong> Local summer holidays. Campsites, ferries and huts are booked long before.</li><li><strong>February and March.</strong> Still warm, and much easier. The best time to share a van.</li><li><strong>Easter, March 26 to 29.</strong> A four-day weekend. Most shops are closed on Good Friday and Easter Sunday, so buy your food on Thursday.</li><li><strong>June to August.</strong> Winter. Go for the snow, or for low prices and empty roads in the north.</li></ul>
 <h2>Without a car</h2>
 <p>It works. Buses link the main towns, and you can share a car with people from your hostel for the bits in between. Post the leg you need: “Queenstown to Milford and back, any day that week, will pay for fuel.” The <a href="../road-trip-buddy/">road trip buddy guide</a> tells you what to check about a driver.</p>

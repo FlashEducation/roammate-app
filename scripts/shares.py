@@ -1,6 +1,7 @@
-"""What one, two or four people each pay, in six countries. Providers' own pages, January 1, 2027. 'each' splits a whole price; otherwise the three prices are given."""
+"""What one, two or four people each pay, in eleven places. Providers' own pages, January 1, 2027. 'each' splits a whole price; otherwise the three prices are given."""
 def n(x):
-    return f'{x:,.0f}' if x >= 100 or x == int(x) else f'{x + .0001:.2f}' if x < 20 else f'{x:,.0f}'
+    x += .0001 if x != int(x) else 0
+    return f'{x:.2f}' if x < 20 and x != int(x) else f'{x:,.0f}'
 def each(x, four=None):
     return (x, x / 2, (four or x) / 4)
 def same(x):
@@ -36,6 +37,34 @@ SHARES = {
         ('Small campervan', 'a day, from. Four people need the bigger one', 'https://www.campervaniceland.com/campers', each(6520, 19690)),
         ('Road tax', 'the whole ring road, 1,320 km', 'https://island.is/en/kilometer-fee', each(10626)),
         ('Airport taxi', 'Keflavík to Reykjavík, at least', 'https://www.icelandia.com/flybus', each(20000))]),
+    'japan': ('', 'yen', 'Trains and tickets cost the same for everyone. Cars split, which matters most away from the bullet train.', [
+        ('Small rental car', '24 hours, outside Tokyo, with tax, before fuel and tolls', 'https://rent.toyota.co.jp/eng/pricelist_minicompact.aspx', each(10340)),
+        ('Private airport car', 'Kansai to Kyoto. A bigger one for four', 'https://mktaxi-japan.com/kyoto/airport-transfer/', each(51800, 53900)),
+        ('Bullet train seat', 'Tokyo to Kyoto, one way', 'https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf', same(13970)),
+        ('Yokohama flower expo', 'adult day ticket', 'https://expo2027yokohama.or.jp/en/tickets-index/', same(5500))]),
+    'greece': ('€', 'euros', 'A little boat you can drive yourselves is the day to share. Four people pay about €63 each, not €250.', [
+        ('Boat you drive, no license', 'Antiparos, a full day in May, before fuel', 'https://apolloboats.travelotopos.com/s/1?cids=1', each(250)),
+        ('Small rental car', 'a day on Naxos, from. August costs more', 'https://www.naxosrentacar.com/', each(42)),
+        ('Metro from Athens airport', 'one way', 'https://www.thisisathens.org/getting-around/public-transportation-metro-bus-tram', same(9)),
+        ('National museum, Athens', 'archaeology, one ticket', 'https://archaeologicalmuseums.culture.gov.gr/en/museum/5df34af3deca5e2d79e8c150/national-archaeological-museum', same(20))]),
+    'portugal': ('€', 'euros', 'Your own boat is lovely, and even four of you will pay more than for seats on a shared one.', [
+        ('Tuk-tuk in Lisbon', '90 minutes, just your group, from', 'https://www.ecotuktours.com/en/tuk-tuk-tours/old-town-lisbon', each(88)),
+        ('Your own Benagil boat', 'one hour, up to ten people. Changes with the season', 'https://tarugabenagiltours.pt/', each(380)),
+        ('Seat on a shared Benagil boat', 'one hour, the same company, from', 'https://tarugabenagiltours.pt/', same(35)),
+        ('Train, Lisbon to Faro', 'second class', 'https://www.cp.pt/info/documents/d/cp/precos-intercidades-lisboa-faro-2', same(25.20)),
+        ('Pena Palace', 'adult ticket', 'https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/', same(20))]),
+    'new-zealand': ('$', 'NZ dollars', 'Share the van. Boats, cruises and hut beds are priced by the person.', [
+        ('Campervan for four', 'a day from November to February, before insurance, from', 'https://www.jucy.com/nz/en/tips-tricks-and-road-trips/how-much-does-it-cost-to-hire-a-campervan-in-new-zealand-2026-guide', each(275)),
+        ('The same van in May or June', 'a day, from', 'https://www.jucy.com/nz/en/tips-tricks-and-road-trips/how-much-does-it-cost-to-hire-a-campervan-in-new-zealand-2026-guide', each(75)),
+        ('Milford Sound cruise', 'from', 'https://www.realnz.com/en/experiences/day-cruises/milford-sound-signature-cruise/', same(199)),
+        ('Abel Tasman water taxi', 'one way, from', 'https://aquataxi.co.nz/trips/water-taxi/', same(63)),
+        ('Milford Track hut', 'a night, visitors from abroad', 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/milford-track/', same(152))]),
+    'europe': ('€', 'euros', 'Taxis with a fixed fare are an easy win. On a night train, your own compartment only pays off with four of you.', [
+        ('Taxi from Paris CDG', 'to the Right Bank, fixed fare', 'https://entreprendre.service-public.gouv.fr/actualites/A15396?lang=fr', each(56)),
+        ('Taxi from Rome Fiumicino', 'to the center, fixed fare', 'https://www.comune.roma.it/web-resources/cms/documents/TariffarioTaxi_giugno2026.pdf', each(55)),
+        ('Your own night train compartment', 'European Sleeper, five beds, from', 'https://www.europeansleeper.eu/interrail', each(270)),
+        ('One bed on that train', 'sharing with strangers, from', 'https://www.europeansleeper.eu/interrail', same(80)),
+        ('Youth hostel in Leipzig', 'a night with breakfast, over 26, two nights or more', 'https://www.jugendherberge.de/upload/preise/66/517/1/Preisliste%20Leipzig%20de%20eng%202027%20WEB.pdf', (57, 52, 47))]),
 }
 def table(slug):
     sign, money, line, rows = SHARES[slug]

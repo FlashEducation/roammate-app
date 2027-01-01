@@ -191,7 +191,7 @@ PLAY = [
  'Seven friendly rules about money, lateness and dropping out. Fill in and send.',
  'A free group trip agreement template. Fill in budget, bills, dropping out and time apart, then send seven clear, friendly rules to your group chat.',
  'lake', '''
-<p class="lead">It sounds a bit much until the first person cancels. This isn’t a contract. It’s seven sentences that save you from having <a href="../how-to-travel-with-friends/">the same argument</a> in a hotel lobby.</p>''' + DEAL + '''
+<p class="lead">It sounds a bit much until <a href="../friend-canceled-trip/">the first person cancels</a>. This isn’t a contract. It’s seven sentences that save you from having <a href="../how-to-travel-with-friends/">the same argument</a> in a hotel lobby.</p>''' + DEAL + '''
 <h2>Send it before anyone pays</h2>
 <p>It’s easy to agree on rules when nobody has broken one yet. Send it when dates are fixed and before the first booking. Ask for a one-word reply. If someone wants to change a line, change it.</p>
 <h2>The line that matters most</h2>
