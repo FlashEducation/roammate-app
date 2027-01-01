@@ -889,7 +889,7 @@ LATER = [
   ('Which California beaches allow bonfires?', 'Of the ones we checked, Huntington Beach, Dockweiler Beach, Coronado, San Diego’s city beaches and San Francisco’s Ocean Beach have fire rings. You can’t build a fire outside the rings.')],
  ('Got a fire and nobody to sit round it with?', 'Find a travel buddy free'))),
 
- dict(day='2027-02-09', group='For the car and the group chat',
+ dict(day='2027-02-05', group='For the car and the group chat',
   next=['travel-bucket-list', 'group-trip-ideas', 'trip-countdown', 'no-one-to-travel-with'],
   mention={
    'travel-bucket-list': 'Can’t choose? Let the <a href="../random-trip-picker/">random trip picker</a> do it.',
@@ -1224,7 +1224,7 @@ LATER = [
   ('Is the draw really random?', 'Yes. It uses your browser’s secure random numbers, and every room is equally likely. If you draw again, it says so in the message you copy.')],
  ('There’s still a bed free in the bunk room.', 'Find someone to fill it'))),
 
- dict(day='2027-02-05', group='For the car and the group chat',
+ dict(day='2027-02-09', group='For the car and the group chat',
   next=['random-trip-picker', 'find-a-date-that-works-for-everyone', 'travel-compatibility-quiz', 'group-trip-ideas'],
   mention={
    'group-trip-ideas': 'Everyone wants something different? Take the <a href="../where-should-we-go-quiz/">where should we go quiz</a> together.',
