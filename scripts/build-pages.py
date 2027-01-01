@@ -10,6 +10,7 @@ from fun_guides import FUN
 from group_sizes import ROWS as GROUP_SIZES, TABLE as GROUP_SIZE_TABLE
 from later_guides import LATER
 from more_guides import MORE
+from payback import TABLE as PAYBACK_TABLE
 from planning_guides import PLANNING
 from post import ALSO, STARTERS, post
 from next_guides import NEXT
@@ -221,7 +222,7 @@ PAGES = [
 
 ('split-trip-costs', 'Trip Cost Splitter: Split Group Travel Costs, No Sign-Up', 'Split trip costs without the awkward part',
  'A free calculator that works out who pays whom, plus rules that prevent arguments.',
- 'Free trip cost splitter. Add who paid for what and see exactly who owes whom, even with couples and families in the group. No sign-up needed.',
+ 'Free trip cost splitter. Add who paid for what and see exactly who owes whom, couples and families included. Plus what it costs to pay a friend back.',
  'canal', '<p class="lead">Add the people and what each of them paid. You’ll see who pays whom to make everyone even. Leave people out of the costs they weren’t part of. It’s saved in this browser. If you send the list as a link, it travels inside the link, and we don’t keep a copy.</p>' + SPLITTER + '''
 <h2>Agree on this before you leave</h2>
 <ul><li><strong>What’s shared.</strong> Usually rooms, cars, fuel, taxis and groceries.</li><li><strong>What isn’t.</strong> Usually flights, drinks, souvenirs and tours only some people take.</li><li><strong>When you settle up.</strong> Halfway and on the last day works better than “later”.</li></ul>
@@ -230,7 +231,7 @@ PAGES = [
 <ul><li><strong>Rooms:</strong> whoever takes the big room or a single pays more.</li><li><strong>Couples and families:</strong> write “Dan and Eve (2)” and they pay two parts of every cost, on one bill. If a cost goes by the room, open “For everyone” under it and tick “Count a couple or family as one”.</li><li><strong>Drinks:</strong> put them on a separate bill, so non-drinkers don’t subsidize the wine.</li><li><strong>Late arrivals:</strong> charge by the night.</li><li><strong>The boat trip two people skipped:</strong> open “For everyone” under that cost and untick them.</li></ul>
 <h2>When someone pays you back during the trip</h2>
 <p>Press “Someone paid back”, choose who gave the money to whom, and put in the amount. It changes who owes whom, and the trip total stays the same. If you got a refund, lower the original cost to what was really paid.</p>
-<h2>Should whoever earns more pay more?</h2>
+''' + PAYBACK_TABLE + '''<h2>Should whoever earns more pay more?</h2>
 <p>Only if everyone agrees before booking. One kind way is to split just the house by income and keep food and tickets equal. On a 1,200 house, people earning 3,000, 2,000 and 1,000 a month would pay 600, 400 and 200.</p>
 <h2>Paying in another currency</h2>
 <p>Record what actually left your bank account in your own currency, fees included. It avoids arguing about which day’s exchange rate to use.</p>
@@ -242,6 +243,7 @@ PAGES = [
  [('How do you split costs fairly on a group trip?', 'Agree what is shared before you go, record each shared cost when it happens, divide it between the people who used it, and settle up at least once before the last day.'),
   ('Is there a free Splitwise alternative with no sign-up?', 'Yes. This page splits a whole trip’s costs without an account, an app or a daily limit. It suits one person keeping the list. If everyone needs to add costs from their own phone, use an app such as Tricount.'),
   ('How do you split a cost only some people shared?', 'Divide it only between the people who took part, then add it to everything else before you settle up. In the calculator on this page, untick anyone who wasn’t part of that cost.'),
+  ('What is the cheapest way to pay a friend back after a trip?', 'In the US, Venmo and Cash App charge nothing to send from your balance or a debit card, and Zelle is usually free. Sending by credit card costs 3% on Venmo and Cash App. Moving the money to a bank right away can cost extra, and waiting one to three business days is free.'),
   ('Should couples pay double on a group trip?', 'For food, tickets and transport, count a couple as two people. For accommodation, it is common to charge by the room. In the calculator on this page, write the couple as one name with a 2, such as “Dan and Eve (2)”. Then choose for each cost whether they count as two people or as one.')]),
 
 ('travel-buddy-safety', 'Is It Safe to Travel With Someone You Met Online?', 'Traveling with someone you met online',
@@ -438,7 +440,7 @@ for p in PAGES:
     (d / 'index.html').write_text(page(p))
 
 # Straight to the tables inside guides, for people who only want one fact.
-LOOKUPS = [('solo-travel-packing-list/#bagbox', 'Does my bag fit this airline?'), ('flying-alone-first-time/#young', 'How old do you have to be to fly alone?'), ('vacation-with-another-family/#kidbox', 'Where do children go free?'), ('group-trip-ideas/#bighouse', 'Where can we all stay together?'), ('birthday-trip-ideas/#treats', 'What’s free on my birthday?'), ('organize-a-group-trip/#sizes', 'How many people get a group discount?'), ('solo-travel-over-50/#perks', 'Which discounts start at my age?'), ('single-supplement/', 'What does your own room cost on a tour?'), ('cruise-buddy/', 'Which cruise lines have solo cabins?'), ('group-trips-in-your-30s-and-40s/#agebox', 'Which group tours take my age?'), ('solo-travel-groups-for-women/', 'Who runs trips only for women?'), ('road-trip-buddy/#rental', 'What does a second driver cost?'), ('bachelorette-trip-planning/#henbox', 'What does a bachelorette cost?'), ('find-a-dive-buddy/#divebox', 'Where can I dive on my own?'), ('guys-trip-ideas/#gamebox', 'When are the big sports weekends?'), ('group-trip-budget-template/#citytax', 'How much is the hotel tax?'), ('friend-canceled-trip/#swapbox', 'Can someone else use their ticket?'), ('find-a-backpacking-buddy/#hopbox', 'Which backpacker bus or group?'), ('make-friends-while-traveling/#joinbox', 'What can I join by myself tonight?'), ('find-a-hiking-buddy/#clubs', 'Is there a hiking club near me?'), ('festival-buddy/#pick', 'When are the 2027 festivals?'), ('ski-trip-with-friends/#weeks', 'Which ski weeks are quiet?'), ('solo-spring-break/', 'When is my college’s spring break?'), ('hostel-etiquette/', 'Which hostel chain suits me?'), ('find-a-dive-buddy/#nofly', 'How long after diving can I fly?')]
+LOOKUPS = [('split-trip-costs/#payback', 'What does it cost to pay a friend back?'), ('solo-travel-packing-list/#bagbox', 'Does my bag fit this airline?'), ('flying-alone-first-time/#young', 'How old do you have to be to fly alone?'), ('vacation-with-another-family/#kidbox', 'Where do children go free?'), ('group-trip-ideas/#bighouse', 'Where can we all stay together?'), ('birthday-trip-ideas/#treats', 'What’s free on my birthday?'), ('organize-a-group-trip/#sizes', 'How many people get a group discount?'), ('solo-travel-over-50/#perks', 'Which discounts start at my age?'), ('single-supplement/', 'What does your own room cost on a tour?'), ('cruise-buddy/', 'Which cruise lines have solo cabins?'), ('group-trips-in-your-30s-and-40s/#agebox', 'Which group tours take my age?'), ('solo-travel-groups-for-women/', 'Who runs trips only for women?'), ('road-trip-buddy/#rental', 'What does a second driver cost?'), ('bachelorette-trip-planning/#henbox', 'What does a bachelorette cost?'), ('find-a-dive-buddy/#divebox', 'Where can I dive on my own?'), ('guys-trip-ideas/#gamebox', 'When are the big sports weekends?'), ('group-trip-budget-template/#citytax', 'How much is the hotel tax?'), ('friend-canceled-trip/#swapbox', 'Can someone else use their ticket?'), ('find-a-backpacking-buddy/#hopbox', 'Which backpacker bus or group?'), ('make-friends-while-traveling/#joinbox', 'What can I join by myself tonight?'), ('find-a-hiking-buddy/#clubs', 'Is there a hiking club near me?'), ('festival-buddy/#pick', 'When are the 2027 festivals?'), ('ski-trip-with-friends/#weeks', 'Which ski weeks are quiet?'), ('solo-spring-break/', 'When is my college’s spring break?'), ('hostel-etiquette/', 'Which hostel chain suits me?'), ('find-a-dive-buddy/#nofly', 'How long after diving can I fly?')]
 
 # The page listing every guide, made from a guide page's own frame.
 def hub():
