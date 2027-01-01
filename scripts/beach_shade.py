@@ -5,6 +5,12 @@ ANY = 99  # allowed, and no size limit found
 B = [
  ('Alabama', 'Gulf Shores', 7, 7, 'Anything over 7 by 7 feet, or taller than 4 feet, only in the marked area at Gulf Place.', 'https://www.gulfshoresal.gov/1138/Beach-Rules-Regulations'),
  ('Alabama', 'Orange Beach', 12, 12, 'If it’s over 7 feet wide or 4 feet high, it goes behind the marker flags. Take it down within an hour of sunset.', 'https://www.orangebeachal.gov/233/Leave-Only-Footprints-Campaign'),
+ ('California', 'Del Mar', 10, 10, 'Two walls at most. Lifeguards can ask you to take it down if it’s in their view.', 'https://www.delmar.ca.us/FAQ.aspx?QID=92'),
+ ('California', 'Huntington Beach, city beach', 10, 10, 'Open on at least two sides.', 'https://ecode360.com/43799489'),
+ ('California', 'Laguna Beach', 0, 0, 'Canopies only in the marked zones at Main Beach and Aliso. Everywhere else, umbrellas under 6 feet wide and 6 feet tall.', 'https://www.lagunabeachcity.net/government/departments/marine-safety/new-beach-rules'),
+ ('California', 'Newport Beach', 6, 6, 'New in 2026. 6 feet high at most, never joined together, 5 feet from the next one and 50 from a lifeguard tower.', 'https://www.newportbeachca.gov/Home/Components/News/News/44695/2720'),
+ ('California', 'San Diego, city beaches', ANY, ANY, 'Open on at least two sides, and somebody has to stay with it.', 'https://docs.sandiego.gov/municode/municodechapter06/ch06art03division00.pdf'),
+ ('California', 'Seal Beach', ANY, ANY, 'No tents. A shade is fine if it’s open on at least two sides.', 'https://www.sealbeachca.gov/Departments/Marine-Safety-Lifeguards/Beach-Rules'),
  ('Delaware', 'Bethany Beach', 0, 0, 'Upright umbrellas, and baby tents up to 3 by 4 by 5 feet.', 'https://www.townofbethanybeach.com/explore/beach/beach_boardwalk_regulations.php'),
  ('Delaware', 'Fenwick Island', 10, 10, 'Open on at least three sides, 8 feet high at most, 10 feet from the next one, 7 a.m. to 9 p.m.', 'https://fenwickisland.delaware.gov/beach-rules-regulations/'),
  ('Delaware', 'Rehoboth Beach', 0, 0, 'Umbrellas up to 8 feet across. Baby tents up to 3 by 3 by 4 feet.', 'https://www.rehobothbeachde.gov/164/Beach-Boardwalk-Rules'),
@@ -17,6 +23,7 @@ B = [
  ('Maryland', 'Ocean City', 15, 15, 'Open on every side. Anything with walls is banned. The council raised it from 10 by 10 feet. Don’t leave one alone before 10 a.m.', 'https://oceancitymd.gov/oc/city-hall/ocean-city-ordinances/'),
  ('New Jersey', 'Beach Haven', 0, 0, 'Umbrellas up to 7 feet, with an anchor, and baby pop-ups up to 4 by 4 feet.', 'https://beachhaven-nj.gov/wp-content/uploads/2026/03/Letter-to-Renters.pdf'),
  ('New Jersey', 'Belmar', 0, ANY, 'Banned from the Friday of Memorial Day weekend to Labor Day. Umbrellas up to 6 feet.', 'https://www.belmar.com/government/meeting-documents/2025-mayor-council-meeting-documents/2025-ordinances-mayor-council/748-ord-2025-14-amend-chapter-18-beach-tent-ordinance/file'),
+ ('New Jersey', 'Island Beach State Park', 0, 0, 'In the swimming area, umbrellas on one pole and children’s tents up to 3 by 3 by 3 feet.', 'https://www.nj.gov/dep/parksandforests/parks/islandbeachstatepark.html'),
  ('New Jersey', 'Lavallette', 10, 10, '15 feet from the next one. Umbrellas up to 8 feet.', 'https://www.lavallette.org/forms/BeachFlyer.pdf'),
  ('New Jersey', 'Manasquan', 0, 0, 'Umbrellas up to 8 feet across, and baby tents up to 50 inches each way.', 'https://www.manasquan-nj.gov/beach-faq'),
  ('New Jersey', 'Ocean City', 10, 10, 'Near the dunes when it’s busy, please.', 'https://www.ocnj.us/beach-faqs'),
@@ -37,6 +44,7 @@ B = [
  ('South Carolina', 'Myrtle Beach', 0, 11, 'Umbrellas only from Memorial Day to the day after Labor Day, up to 7½ feet. Other months, smaller than 12 by 12 feet.', 'https://cityofmyrtlebeach.com/i_want_to/learn_about/tents_and_umbrellas.php'),
  ('South Carolina', 'North Myrtle Beach', 0, ANY, 'Umbrellas only from May 15. Newer city pages say until Labor Day, older ones September 15.', 'https://www.nmb.us/179/Beach-Ordinances'),
  ('South Carolina', 'Surfside Beach', 10, 10, 'Beside the emergency lane, and 10 feet from the next one. Cleared from 9 p.m. to 7:30 a.m.', 'https://www.surfsidebeach.org/201/Beach-Shading-Devices'),
+ ('Texas', 'South Padre Island, city beaches', ANY, ANY, 'Nothing up between 10 p.m. and 9 a.m. Fines go up to $500.', 'https://www.sopadre.com/summer-survival-guide/'),
 ]
 BEACH_COUNT = len(B)
 STATES = list(dict.fromkeys(b[0] for b in B))

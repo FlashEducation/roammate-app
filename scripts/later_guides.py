@@ -799,7 +799,7 @@ LATER = [
 <ol><li>How many games, and how much for a ticket?</li><li>If your team goes out, do we stay or go?</li><li>Do we share a room, with separate beds?</li><li>How do we get back after a night game?</li></ol>
 <p>Have a video call first and meet somewhere public. Read your government’s advice for Brazil, and leave the note from our <a href="../travel-buddy-safety/">safety checklist</a> with someone at home.</p>''',
  [('When and where is the 2027 Women’s World Cup?', 'It runs from June 24 to July 25, 2027, in eight Brazilian cities: Rio de Janeiro, São Paulo, Belo Horizonte, Brasília, Salvador, Recife, Fortaleza and Porto Alegre.'),
-  ('Do Americans need a visa for the Women’s World Cup in Brazil?', 'Yes, at the time of writing in December 2026. US, Canadian and Australian visitors need an electronic visa. Check the consulate’s page before you book.'),
+  ('Do Americans need a visa for the Women’s World Cup in Brazil?', 'Yes, as of January 1, 2027. US, Canadian and Australian visitors need an electronic visa, and it costs US$80.90. Check the consulate’s page before you book.'),
   ('Can I go to the Women’s World Cup alone?', 'Yes, and supporters’ groups make it easy to meet people. A travel buddy helps most with the cost of rooms and with getting home after night games.')],
  ('Same team, same city, one spare bed.', 'Find a World Cup buddy free'))),
 
@@ -1260,7 +1260,7 @@ LATER = [
  'beach', f'''
 <p class="lead">Somebody in the group owns a canopy and is very proud of it. At {BANNED} of these {BEACH_COUNT} beaches, they’d be told to take it down in summer. Two towns next to each other can have opposite rules, so check before it goes in the car.</p>''' + SHADE_TOOL + f'''
 <h2>Canopy and tent rules, beach by beach</h2>
-<p>We used each town’s, county’s or park’s own website or ordinance, on January 1, 2027. Most were written for summer 2026, and towns often change them in spring, so open the link before you go. “Yes” without a size means we found no size limit there.</p>''' + SHADE_TABLE + '''
+<p>We used each town’s, county’s or park’s own rules, on January 1, 2027. Most were written for summer 2026, and towns often change them in spring, so open the link before you go. “Yes” without a size means we found no size limit there.</p>''' + SHADE_TABLE + '''
 <h2>Rules that are nearly the same everywhere</h2>
 <ul><li><strong>Take it down every evening.</strong> A canopy left overnight gets in the way of beach patrols and, in the South, nesting sea turtles. Many towns throw it away.</li><li><strong>Don’t block the lifeguards.</strong> Set up behind the stands, never between a guard and the water.</li><li><strong>Keep your ropes inside your own roof.</strong> Several towns count ropes and sandbags as part of the size.</li><li><strong>Leave room for a truck.</strong> The bare strip near the dunes is often the emergency lane.</li><li><strong>If it’s windy, take it down.</strong> A flying canopy can really hurt someone.</li></ul>
 <h2>What to bring if canopies are banned</h2>
@@ -1271,7 +1271,8 @@ LATER = [
  [('Are canopies allowed on Myrtle Beach?', 'Not in summer. From Memorial Day until the day after Labor Day, the city allows only umbrellas up to 7½ feet across, plus small baby tents. The rest of the year, canopies smaller than 12 by 12 feet are fine. Horry County’s beaches nearby ban them all year.'),
   ('Can you use a canopy on the Outer Banks?', 'Yes, in the towns we checked. Duck, Kill Devil Hills and Nags Head allow up to 12 by 12 feet. We found no size limit for Kitty Hawk. Take it down every evening.'),
   ('Does Ocean City allow beach canopies?', 'Both do. Ocean City, Maryland allows canopies that are open on every side, up to 15 by 15 feet on its ordinance page, and bans tents with walls. Ocean City, New Jersey allows tents and canopies up to 10 by 10 feet.'),
-  ('Which beaches only allow umbrellas?', 'Of the ones we checked: Rehoboth Beach and Bethany Beach in Delaware, Manasquan and Beach Haven in New Jersey, Ocean Isle Beach in North Carolina, and Horry County in South Carolina, all year. Belmar, Myrtle Beach and North Myrtle Beach do the same in summer.')],
+  ('Are beach canopies banned in California?', 'Not across the state. Newport Beach now allows nothing over 6 by 6 feet, and Laguna Beach keeps canopies to marked zones at Main Beach and Aliso. Huntington Beach and Del Mar allow up to 10 by 10 feet. San Diego wants at least two open sides and somebody with it.'),
+  ('Which beaches only allow umbrellas?', 'Of the ones we checked: Rehoboth Beach and Bethany Beach in Delaware, Manasquan, Beach Haven and the swimming area at Island Beach State Park in New Jersey, Ocean Isle Beach in North Carolina, and Horry County in South Carolina, all year. Belmar, Myrtle Beach and North Myrtle Beach do the same in summer.')],
  ('Room under the umbrella for one more?', 'Find a travel buddy free'))),
 
  dict(day='2027-01-21', group='Free tools for planning together',
