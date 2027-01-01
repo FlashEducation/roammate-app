@@ -266,6 +266,7 @@ MORE = [
 <p class="lead">For the first two hours it’s a bit awkward. Then somebody gets lost or orders the wrong thing, and it isn’t. Traveling with people you’ve just met is mostly a matter of choosing well and surviving that first dinner.</p>
 <h2>Why people do it</h2>
 <ul><li>Friends can’t get the same weeks off.</li><li>Rooms, cars and boats are cheaper shared.</li><li>You meet each other as you are now, not as you were at school.</li></ul>
+<p>It’s also more normal than it feels. At the 10 group trip companies we found that publish a number, <a href="../group-trips-for-solo-travelers/">at least half of the travelers come alone</a>. At WeRoad it’s 95%.</p>
 <h2>Four ways to do it, from easiest to bravest</h2>
 <ol><li><strong>One day.</strong> A hike or a day trip near home. If it’s dull, you’re back for dinner.</li><li><strong><a href="../group-trips-for-solo-travelers/">An organized tour</a>.</strong> Someone else does the planning and deals with problems. It costs more, and you don’t choose the people.</li><li><strong>One leg of a longer trip.</strong> You’re both going to <a href="../travel-buddy-for-vietnam/">Vietnam</a> anyway, so you share a week of it.</li><li><strong>A whole trip you plan together.</strong> The cheapest and the most freedom. It needs the most talking first.</li></ol>
 <p>Nervous? Do them in order. There’s no prize for starting at four.</p>
@@ -281,7 +282,7 @@ MORE = [
 <p>One bad sign is enough. You don’t owe a stranger a reason.</p>
 <h2>When it isn’t working</h2>
 <p>Sometimes you just don’t click. Take a day apart, meet for dinner, and see. If something feels wrong and not merely annoying, leave. That’s easy if you kept your own room, money and ticket, which is why the <a href="../travel-buddy-safety/">safety checklist</a> starts there.</p>''',
- [('Is it weird to travel with strangers?', 'No. It’s how most organized tours work, and lots of travelers team up on the road. The first day can be awkward, so plan something simple to do together.'),
+ [('Is it weird to travel with strangers?', 'No. Ten group trip companies say half or more of their travelers book alone, up to 95% at WeRoad, so most people there are strangers on day one. The first day can be awkward, so plan something simple to do together.'),
   ('Is it safe to travel with strangers?', 'It carries real risk. Have a video call first, meet in public, book your own room at the start, keep your own money and documents, and tell someone at home your plans.')],
  ('See who’s going where you want to go. You only talk if you both say yes.', 'Meet travelers free')),
 

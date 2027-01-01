@@ -257,7 +257,7 @@ SHAREABLE = [
 <p>The evenings are the hard bit, so plan those and leave the days open. A food tour, a class or <a href="../hostel-etiquette/">a hostel dinner</a> on night one helps. So does telling one person at home about your day. If you’ve been feeling low for a while, a trip may be lovely and still not fix it. Talk to someone you trust as well.</p>
 <h2>Don’t wait for next year</h2>
 <p>Next year they’ll be busy too. Pick the dates, then see who turns up. If you meet people online, go through the <a href="../travel-buddy-safety/">safety checklist</a> first.</p>''',
- [('Is it normal to have no one to travel with?', 'Yes, very. Work, money and family rarely line up between friends. Many people travel alone, join a group or meet a travel buddy for exactly this reason.'),
+ [('Is it normal to have no one to travel with?', 'Yes, very. Work, money and family rarely line up between friends. At Contiki 57% of travelers come on their own, and at Topdeck it’s over 70%. Many people travel alone, join a group or meet a travel buddy for exactly this reason.'),
   ('How do I find someone to travel with?', 'Fix your dates, place and budget first, then share them widely: friends of friends, clubs, travel communities and travel buddy apps. Have a video call before you agree to anything.')],
  ('You’re not the only one with the tabs open. See who else wants to go.', 'Find someone to go with')),
 ]
