@@ -341,7 +341,7 @@ FUN = [
  ('Got a trail and dates? Find someone who means the hill.', 'Find a hiking buddy free')),
 
 ('ski-trip-with-friends', 'Group Ski Trip Cost Calculator, and the Quiet Weeks of 2027', 'How to plan a ski trip with friends',
- 'What each person really pays, beginner or expert, before anyone says yes.',
+ 'What each person really pays, and which weeks of 2027 are quiet.',
  'What does a group ski trip cost per person? Work it out for beginners, renters and non-skiers. Then see which 2027 weeks are quiet in the US, Canada and the Alps.',
  'mountains', '''
 <p class="lead">A ski trip has more ways to go wrong than most: it’s expensive, everyone’s a different level, and there’s one bathroom. It’s also the best week of the winter if you sort out four things first. Start with the price. These amounts are only examples, so put in your own.</p>''' + SKI + '''

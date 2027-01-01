@@ -182,7 +182,7 @@ MORE = [
  ('Bags packed, seats empty? Find people going the same way.', 'Find travelers free')),
 
 ('group-trips-in-your-30s-and-40s', f'Group Trips in Your 30s and 40s: {AGE_COUNT} Companies by Age', 'Group trips in your 30s and 40s',
- 'Friends busy with kids, work and mortgages? How to find a group that fits.',
+ 'Put in your age and see which of 19 companies take you.',
  f'Want a group trip in your 30s or 40s without the party hostel? See which of {AGE_COUNT} companies take your age, who really comes, and if you’d share a room.',
  'santorini', '''
 <p class="lead">At 24, someone was always free. Now getting four friends into the same week takes a spreadsheet and a miracle. Going with people you haven’t met yet isn’t a backup plan. For a lot of people it’s the only way the trip happens.</p>
@@ -206,7 +206,7 @@ MORE = [
  ('Set your dates, your budget and your pace, and find people who want the same.', 'Find your group free')),
 
 ('solo-travel-groups-for-women', 'Solo Travel Groups for Women: 15 Companies Compared', 'Solo travel groups for women',
- 'Tours, communities and small groups, and what to ask each before you say yes.',
+ '15 companies with women-only trips, and what to ask before you say yes.',
  'Women-only group trips compared: typical ages, group size and rooms at 15 companies. Plus what to ask before you book, and how to keep your own way out.',
  'waterfall', '''
 <p class="lead">Wanting company and wanting to feel safe are the same search for a lot of women. A group can give you both, as long as you check who’s in it and keep your own way out.</p>

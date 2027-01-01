@@ -341,7 +341,7 @@ LATEST = max(v['changed'] for v in seen.values())
 assert sorted(BY_SLUG) == sorted(x for _, g in GROUPS for x in g), 'every guide belongs to one group'
 
 # Links people need at this time of year: guide, short name, last day worth showing. Shown once the guide is out.
-SEASON = [('vacation-day-planner', 'Plan your 2027 days off', '2027-02-28'), ('hiking-permit-lottery-dates', 'Hiking permit draws', '2027-04-20'), ('solo-spring-break', 'Spring break dates', '2027-03-28'), ('share-a-us-national-park-pass', 'Share a park pass', '2027-09-30'), ('find-an-eclipse-buddy', 'The August eclipse', '2027-08-01')]
+SEASON = [('vacation-day-planner', 'Plan your 2027 days off', '2027-02-28'), ('hiking-permit-lottery-dates', 'Hiking permit draws', '2027-04-20'), ('solo-spring-break', 'Spring break dates', '2027-03-28'), ('ski-trip-with-friends', 'Quiet ski weeks', '2027-03-31'), ('festival-buddy', 'Festival dates', '2027-08-31'), ('share-a-us-national-park-pass', 'Share a park pass', '2027-09-30'), ('find-an-eclipse-buddy', 'The August eclipse', '2027-08-01')]
 def season(up):
     return ''.join(f'<a href="{up}{slug}/">{name}</a>' for slug, name, last in SEASON if slug in BY_SLUG and TODAY <= last)
 

@@ -70,7 +70,7 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 
 COMPANY = [
 ('festival-buddy', f'Find a Festival Buddy, and {len(FESTIVALS)} Festival Dates for 2027', 'Find a festival buddy',
- 'Got a ticket and nobody to go with? Where to find people, and how to share a tent.',
+ 'Got a ticket and nobody to go with? Dates for 47 festivals, and where to find people.',
  f'No one to go to a festival with? See where to find a festival buddy, 2027 dates for {len(FESTIVALS)} festivals, and how to share a tent and the drive.',
  'festival', '''
 <p class="lead">Your friends like the band. They don’t like the band enough to sleep in a field. Thousands of other people have the same problem and the same ticket.</p>
@@ -93,7 +93,7 @@ COMPANY = [
  ('Going to a festival this year? Post it and find your camp.', 'Find a festival buddy free')),
 
 ('cruise-buddy', 'Find a Cruise Buddy, or a Solo Cabin: 17 Lines Compared', 'How to find a cruise buddy',
- 'Share the cabin, skip the solo fee, and still get your own space.',
+ 'Share the cabin, or find a line with solo cabins. We compared 17.',
  'Find someone to share a cruise cabin, or get a cabin for one. 17 cruise lines’ solo cabins and single supplements, plus a cabin share calculator.',
  'boat', '''
 <p class="lead">Cruise fares are usually priced for two in a cabin, so going alone can cost far more per person. A cruise buddy fixes that. You’ll also be sharing a very small room, so choose carefully. First, see whether sharing is worth it. The amounts are only examples. Put in the ones from your sailing.</p>''' + CABIN + '''
@@ -121,7 +121,7 @@ COMPANY = [
  ('Name your ship and your date. Someone wants the other bed.', 'Find a cruise buddy free')),
 
 ('find-a-dive-buddy', 'How to Find a Dive Buddy, and When to Stop Before You Fly', 'How to find a dive buddy',
- 'Where divers find each other, what to ask, and how to dive with someone new.',
+ 'Where divers find each other, what to ask, and when to stop before you fly.',
  'How to find a dive buddy, what to ask someone new, and what to agree on before you get in. Plus a tool for your last dive: how long to wait before you fly.',
  'reef', '''
 <p class="lead">You’re certified, you’ve got the logbook, and your partner gets seasick. Diving alone isn’t the answer, and you don’t need to put up with whoever’s left over on the boat, either.</p>
@@ -144,7 +144,7 @@ COMPANY = [
  ('Your dates, your level, your reef. Find someone to go down with.', 'Find a dive buddy free')),
 
 ('road-trip-buddy', 'Find a Road Trip Buddy, and What a Second Driver Costs', 'Find a road trip buddy',
- 'Where to look, what to ask about driving, and a safe first leg.',
+ 'Where to look, what to ask, and what a second driver costs.',
  'How to find a road trip buddy, and what to ask before you share a car. Plus what 11 US rental companies charge for a second driver, worked out for your trip.',
  'road', '''
 <p class="lead">A road trip alone is lovely for two days. Then you’re paying for all the gas, eating a sandwich at a pump, with nobody to say “look at that” to.</p>
