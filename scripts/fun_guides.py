@@ -245,7 +245,7 @@ FUN = [
 <h2>How to not make it weird</h2>
 <ul><li>Start with easy ones. Save the deeper ones for after dark, when nobody can see each other’s faces.</li><li>Whoever asks also answers.</li><li>“Pass” is a complete answer.</li><li>If a question starts a good story, forget the list.</li></ul>
 <h2>Before the next stop</h2>
-<p>Settle the fuel with the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>, or argue about <a href="../would-you-rather-travel-questions/">would you rather: travel edition</a>.</p>''',
+<p>Settle the fuel with the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>, argue about <a href="../would-you-rather-travel-questions/">would you rather: travel edition</a>, or play one of these <a href="../road-trip-games/">30 road trip games</a>.</p>''',
  [('What are good road trip questions for people who don’t know each other well?', 'Ask about trips and small habits before anything personal: how they ended up on this trip, what they always do in a new city, or their worst travel story.'),
   ('How do you keep a long drive fun?', 'Switch the front seat, the music and the game every couple of hours, stop before people need to, and let someone sleep without teasing them.')],
  ('Good questions need good company. Fill the back seat.', 'Post your road trip free')),

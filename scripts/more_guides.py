@@ -261,7 +261,7 @@ MORE = [
 <p>Have a video call before you agree to anything. Ask about her last trip, what she’d do if plans changed, and how she feels about splitting up for an afternoon. Someone who’s annoyed by careful questions has answered them.</p>
 <h2>Keep your own exit</h2>
 <ul><li>Hold your own passport, bank card and return ticket.</li><li>Book your own room for the first nights.</li><li>Tell someone at home where you are, and agree when you’ll check in.</li><li>Read your government’s advice for women in that country, and save the local emergency number.</li></ul>
-<p>The full list is in our <a href="../travel-buddy-safety/">travel buddy safety checklist</a>.</p>
+<p>The full list is in our <a href="../travel-buddy-safety/">travel buddy safety checklist</a>. Traveling later in life? See <a href="../solo-travel-over-50/">solo travel over 50</a>.</p>
 <h2>How Roamsquad works here</h2>
 <p>Nobody can message you until you’ve both said yes, and you can block or report from any card or chat. An organizer can also turn on approvals, so nobody joins unless everyone aboard agrees. Roamsquad isn’t women-only and doesn’t run background checks, so please ask the questions above every time.</p>''',
  [('Are women-only group trips safer?', 'They can feel more comfortable, but women-only doesn’t mean checked. Ask how the group is run, who has verified the people in it, and what happens if you want to leave.'),
