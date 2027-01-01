@@ -1,4 +1,5 @@
 from say import CALL_TOOL, LINES_TOOL, tour
+from ages import COUNT as AGE_COUNT, TABLE as AGE_TABLE
 """More guide pages for build-pages.py: planning tools, kinds of traveler, and destinations.
 
 Each entry: slug, browser title, heading, card text, description, photo, body, questions.
@@ -180,18 +181,18 @@ MORE = [
   ('How do you decide who brings what?', 'List everything the group needs only one of, post it in the group chat and let people claim items by name.')],
  ('Bags packed, seats empty? Find people going the same way.', 'Find travelers free')),
 
-('group-trips-in-your-30s-and-40s', 'Group Trips in Your 30s and 40s: How to Find Your People', 'Group trips in your 30s and 40s',
+('group-trips-in-your-30s-and-40s', f'Group Trips in Your 30s and 40s: {AGE_COUNT} Companies by Age', 'Group trips in your 30s and 40s',
  'Friends busy with kids, work and mortgages? How to find a group that fits.',
- 'Want a group trip in your 30s or 40s without the party hostel? How to choose a tour or a small group, what to ask, and how to start your own.',
+ f'Want a group trip in your 30s or 40s without the party hostel? See which of {AGE_COUNT} companies take your age, who really comes, and if you’d share a room.',
  'santorini', '''
 <p class="lead">At 24, someone was always free. Now getting four friends into the same week takes a spreadsheet and a miracle. Going with people you haven’t met yet isn’t a backup plan. For a lot of people it’s the only way the trip happens.</p>
 <h2>Know what you’re trying to avoid</h2>
 <p>When people ask for a group “in their 30s and 40s” they rarely mean the birthday. They mean: a proper bed, dinner you can hear each other at, and no pub crawl. Search for those things directly, because a group’s style tells you more than its average age.</p>
 <h2>Three ways to go</h2>
 <ul><li><strong><a href="../group-trips-for-solo-travelers/">Small-group tours</a>.</strong> Many companies run departures for an age range. There’s an email with what to ask further down.</li><li><strong>Trips built around one thing.</strong> A walking route, a dive course, a cooking week. You arrive with something to talk about, and ages mix easily.</li><li><strong>Traveler-led trips.</strong> Three to six people who like the same plan and share the cost. You get your own room and your own say.</li></ul>
-<h2>Companies that do this</h2>
-<ul><li><strong><a href="https://www.flashpack.com/" rel="noopener">Flash Pack</a>:</strong> group trips for ages 30 to 49, and others for 50 to 65. It says 90% of its travelers come solo.</li><li><strong><a href="https://www.weroad.com/" rel="noopener">WeRoad</a>:</strong> says 95% of its travelers come alone, with an average age of 27 to 41. It takes people from 18 to 53. Trips are grouped as 18 to 25, 25 to 35 or mixed ages, so if you’re over 35, look for mixed ages.</li><li><strong><a href="https://www.backroads.com/" rel="noopener">Backroads</a>:</strong> walking and cycling trips, for people who like a full day outside. Ask about its 30s and 40s departures.</li><li><strong>Probably not <a href="https://www.contiki.com/" rel="noopener">Contiki</a>.</strong> It’s fun, and it’s for 18 to 35.</li></ul>
-<p>Details are from the companies’ own sites and travel press, December 2026. We don’t earn anything from these links, and we haven’t traveled with these companies.</p>
+<h2>Which companies take people your age?</h2>
+<p>Put in your age. Flash Pack is the only one here with trips just for people of 30 to 49. The others mix ages, so the second column matters most.</p>''' + AGE_TABLE + '''
+<p>Details are from the companies’ own sites on January 1, 2027. We don’t earn anything from these links, and we haven’t traveled with these companies. Most of them expect you to share a room. If you’d rather not, see <a href="../single-supplement/">what your own room costs at 34 companies</a>.</p>
 <h2>What to ask before you pay</h2>
 <p>Tick your questions, copy the email, and send it to two or three companies.</p>''' + tour(0, 1, 2, 3, 9) + '''
 <h2>Say these things before you book</h2>
