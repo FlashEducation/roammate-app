@@ -133,6 +133,30 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 
 # slug, browser title, heading, card text, description, photo, body, questions
 
+# The picture of each file (template_pictures.py makes them): its height at 900 wide, and what it shows.
+PICTURES = {
+    'group-trip-itinerary-template': (558, 'Group trip itinerary template in Excel: a line for each day with where, the plan, the time, where you sleep and who books it'),
+    'group-trip-budget-template': (554, 'Group trip budget template in Excel, with shared costs, personal costs and the price for each person'),
+    'trip-expense-spreadsheet': (306, 'Trip expense spreadsheet with who paid, how much, and who was in on each cost'),
+    'trip-planning-checklist': (629, 'Trip planning checklist in Excel with a date for each job'),
+    'group-trip-packing-list': (630, 'Group packing list template showing who brings each shared thing'),
+    'bachelorette-trip-budget': (587, 'Bachelorette trip budget template showing what each guest pays with the bride covered'),
+    'ski-trip-budget': (619, 'Group ski trip budget spreadsheet with a total for each skier'),
+    'group-trip-agreement-template': (990, 'Printable group trip agreement with seven rules and gaps to fill in'),
+    'solo-travel-packing-list': (1125, 'Printable solo travel packing list with boxes to tick'),
+    'road-trip-bingo': (1035, 'Two printable road trip bingo cards on one page'),
+    'group-trip-meal-planner': (558, 'Group trip meal planner template with dinners, cooks and who washes up'),
+    'group-trip-payment-tracker': (540, 'Group trip payment tracker showing deposits, payments and what’s still owed'),
+    'family-reunion-budget': (674, 'Family reunion budget template that splits costs by household'),
+    'bachelor-party-budget': (587, 'Bachelor party budget template showing what each person pays with the groom covered'),
+}
+def pictured(body):
+    """Puts a file's picture under the line that offers it. Returns the body and the picture's address."""
+    m = re.search(r'<p><strong>[^<]*</strong> [^<]*<a href="\.\./files/([\w-]+)\.\w+".*?</p>', body)
+    if not m: return body, None
+    high, shows = PICTURES[m[1]]
+    return body[:m.end()] + f'\n<p class="shot"><img src="../img/files/{m[1]}.jpg" alt="{shows}" loading="lazy" width="900" height="{high}"></p>' + body[m.end():], f'{SITE}img/files/{m[1]}.jpg'
+
 # Files made by template_files.py, for the pages that list them all.
 FILES = [('group-trip-itinerary-template', 'Itinerary', 'one line a day, arrivals, bookings, and what to do if something goes wrong', ['xlsx', 'docx', 'pdf']),
          ('group-trip-budget-template', 'Budget', 'works out the price for each person', ['xlsx']),
@@ -423,10 +447,11 @@ sheet(DATASETS['vacation-with-another-family'][2], ['School district or province
 
 def page(p):
     slug, title, h1, _, desc, photo, body, faq = p
+    body, shot = pictured(body)
     url = f'{SITE}{slug}/'
     e = html.escape
     data = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Article', 'headline': h1, 'description': desc, 'image': f'{SITE}img/{photo}.jpg', 'datePublished': seen[slug]['published'], 'dateModified': seen[slug]['changed'],
+        {'@type': 'Article', 'headline': h1, 'description': desc, 'image': [f'{SITE}img/{photo}.jpg', shot] if shot else f'{SITE}img/{photo}.jpg', 'datePublished': seen[slug]['published'], 'dateModified': seen[slug]['changed'],
          'mainEntityOfPage': url, 'author': {'@type': 'Organization', 'name': 'Roamsquad', 'url': SITE + 'about/'}, 'publisher': {'@type': 'Organization', 'name': 'Flash Education LLC'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Roamsquad', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]}
@@ -571,6 +596,8 @@ home.write_text(s)
 urls = [('', LATEST), ('guides/', LATEST)] + [(p[0] + '/', seen[p[0]]['changed']) for p in PAGES] + [('about/', DATE), ('privacy.html', DATE), ('terms.html', '2026-12-13')]
 def entry(u, day):
     pic = f'<image:image><image:loc>{SITE}img/share/{u[:-1]}.jpg</image:loc></image:image>' if u[:-1] in BY_SLUG else ''
+    shot = pictured(BY_SLUG[u[:-1]][6])[1] if pic else None
+    if shot: pic += f'<image:image><image:loc>{shot}</image:loc></image:image>'
     return f'  <url><loc>{SITE}{u}</loc><lastmod>{day}</lastmod>{pic}</url>\n'
 (DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(entry(u, d) for u, d in urls) + '</urlset>\n')
 # The newest guides first, for feed readers and search engines.

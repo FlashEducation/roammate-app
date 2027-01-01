@@ -62,3 +62,4 @@ footer{background:var(--ink);color:#c2cfdb;font-size:15px;padding:36px max(5vw,2
 .bring{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center;padding:6px 0}.bring label{font-weight:400;margin:0;font-size:17px;line-height:1.35}.bring input{min-height:44px}
 table{width:100%;border-collapse:collapse;margin:18px 0;font-variant-numeric:tabular-nums}th,td{vertical-align:top;padding:10px 8px;text-align:left;border-bottom:1px solid #d5dfe8}thead th{font-size:.9em}@media(max-width:440px){table{font-size:.88em;hyphens:auto}th,td{padding:10px 5px}}@media(max-width:370px){table{font-size:.82em}th,td{padding:10px 4px}}
 .embed #tool~.tool,.embed #weeks~.tool,.embed #weeks .acts{display:none}
+.shot img{width:100%;height:auto;border:1px solid #cbd5e1;border-radius:14px}@media print{.shot{display:none}}
