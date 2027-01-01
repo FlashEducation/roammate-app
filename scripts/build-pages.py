@@ -167,7 +167,7 @@ PAGES = [
 <h2>Companies that find you a roommate</h2>
 <p>These three pair up solo travelers who book alone, so you pay the shared price:</p>
 <ul><li><strong><a href="https://www.contiki.com/en-us/travel-styles/solo-travel" rel="noopener">Contiki</a></strong>, for travelers of 18 to 35. It says it’ll match you with a roomie if you want one, or give you your own space for a little extra.</li><li><strong><a href="https://www.intrepidtravel.com/us/solo-travel" rel="noopener">Intrepid</a></strong> pairs solo travelers by the gender marker on their passports. On most trips you can pay for your own room.</li><li><strong><a href="https://www.gadventures.com/faqs/" rel="noopener">G Adventures</a></strong> has you share a twin room with someone of the same sex, and offers a room of your own as an extra.</li></ul>
-<p>From their own sites, December 2026. We don’t earn anything from these links. Ten more are in our <a href="../single-supplement/">single supplement table</a>. Ask what happens if there’s nobody to pair you with. If your gender isn’t the one in your passport, write to them before you book.</p>
+<p>From their own sites, December 2026. We don’t earn anything from these links. Others are in our <a href="../single-supplement/">single supplement table</a>. Ask what happens if there’s nobody to pair you with. If your gender isn’t the one in your passport, write to them before you book.</p>
 <h2>How to be the person everyone’s glad came</h2>
 <ul><li>Say your limits early: money, food, sleep, heights.</li><li>Pay your share the day you owe it.</li><li>Take one job, such as finding dinner or reading the map.</li><li>Take an afternoon alone when you need one. Say so, and go.</li></ul>
 <h2>Joining a trip on RoamMate</h2>

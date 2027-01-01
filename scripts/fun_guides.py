@@ -161,15 +161,18 @@ $('unit').onchange=()=>{$('extra').value=$('unit').value==='p'?30:540;show()};$(
 # Each row was read on the company's own page on December 31, 2026.
 ROOMS = [
  ('Contiki', 'https://www.contiki.com/en-us/travel-styles/solo-travel', 'Yes, with travelers of the same sex. Usually up to 6 in a room', 'Extra, on many trips'),
+ ('EF Go Ahead', 'https://www.goaheadtours.com/travel-styles/solo-travel-tours', 'No need on its solo tours', '<strong>Included on its solo tours.</strong> Extra on the others'),
  ('EF Ultimate Break', 'https://www.efultimatebreak.com/trip-collections/solo-travel-trips', 'Yes, same gender. Often 2 to 6 in a room', 'Extra. Checkout shows the price'),
  ('Exodus', 'https://www.exodustravels.com/insights/solo-travel-room-sharing', 'Yes, same gender. <strong>No match? You get your own room free</strong>', 'Extra, in most places'),
  ('Explore Worldwide', 'https://www.exploreworldwide.com/experiences/holidays-for-solo-travellers', 'Yes, same sex', 'Extra, on most tours, though not always every night'),
  ('Flash Pack', 'https://www.flashpack.com/us/solo-travel/', 'Yes, they match you', 'Not stated on that page'),
  ('G Adventures', 'https://www.gadventures.com/faqs/', 'Yes, same sex', 'Extra, called “My Own Room”. A few tours have a fee you can’t avoid'),
  ('Intrepid', 'https://www.intrepidtravel.com/us/solo-travel', 'Yes, by the gender on your passport', 'Extra, on most trips'),
- ('Overseas Adventure Travel', 'https://www.oattravel.com/ways-to-save/leader-in-solo-travel', 'Not stated on that page', '<strong>Free for 92% of its solo places</strong>, it says. For travelers over 50'),
+ ('Just You', 'https://www.justyou.com/', 'No need', '<strong>No single supplement,</strong> it says'),
+ ('Overseas Adventure Travel', 'https://www.oattravel.com/ways-to-save/leader-in-solo-travel', 'Yes, same gender. <strong>No match? You get your own room free</strong>', '<strong>Free for 92% of its solo places</strong>, it says. For travelers over 50'),
  ('Road Scholar', 'https://www.roadscholar.org/special-offers/singles-at-no-extra-cost/', 'Not stated on that page', '<strong>Free on certain dates</strong>, which it lists'),
  ('Solos', 'https://www.solosholidays.com/us/', 'No need', '<strong>Always included.</strong> For travelers over 50'),
+ ('Tauck', 'https://www.tauck.com/guest-travel/solo', 'Not stated on that page', '<strong>Free in Category 1 cabins on European river cruises.</strong> Savings on some other trips'),
  ('Topdeck', 'https://www.topdeck.travel/solo-travel', 'Yes, rooms for several people', 'Slightly more, it says'),
  ('Trafalgar', 'https://www.trafalgar.com/en-us/ways-to-go/solo-travel', 'If you ask, same gender. Not on trips in Asia, Africa or the Eastern Mediterranean', 'Extra, with discounts on some dates'),
  ('WeRoad', 'https://www.weroad.com/', 'Yes, same gender unless you’re fine with mixed. Usually 2 to 4 in a room', 'Extra, on some trips'),
@@ -245,27 +248,27 @@ FUN = [
   ('What are cheap group trip ideas?', 'A cabin or camping weekend, visiting a friend in another city, or one big house in a less famous area. Splitting a house and groceries keeps costs down.')],
  ('Picked one? Post it and fill the last spots.', 'Post your trip free')),
 
-('single-supplement', 'Single Supplement: 13 Tour Companies Compared', 'The single supplement',
- 'What 13 tour companies do about it, and six ways to avoid it.',
- 'Who finds you a roommate, and who gives you your own room for free? 13 tour companies’ single supplement rules, plus a calculator and six ways to avoid the fee.',
+('single-supplement', 'Single Supplement: 16 Tour Companies Compared', 'The single supplement',
+ 'What 16 tour companies do about it, and six ways to avoid it.',
+ 'Who finds you a roommate, and who gives you your own room for free? 16 tour companies’ single supplement rules, plus a calculator and six ways to avoid the fee.',
  'santorini', '''
 <p class="lead">A single supplement is the extra you pay on a tour, cruise or package for having a room to yourself. Prices are usually “per person, two sharing”, so when you’re one, they charge you for some or all of the empty bed. See what yours comes to per night. The amounts are only examples.</p>''' + SUPPLEMENT + '''
 <h2>How much is it?</h2>
 <p>It varies a lot. It can be nothing, a fixed fee or, on some cruises, close to a second full fare. Always work it out as a share of the price. A supplement of 400 on a 1,000 trip means you’re paying 40% more than the person next to you at dinner.</p>
-<h2>What 13 tour companies do</h2>
+<h2>What 16 tour companies do</h2>
 <p>If you share, there’s normally nothing extra to pay. Every name links to the page where the company says so.</p>''' + ROOM_TABLE + '''
 <p>We read these pages on December 31, 2026, and nobody paid to be here. Rules differ between trips, so check yours before you book. Writing about this? Use the table and link to this page.</p>
 <h2>Ask this before you pay</h2>
 <blockquote>Hi, I’m booking on my own and happy to share. Will I pay anything extra? If nobody is there to share with, do I keep the room for free? And how many people sleep in it?</blockquote>
 <p>Get the answer by email, so you have it if somebody says something different at the hotel.</p>
 <h2>Six ways to avoid it</h2>
-<ol><li><strong>Ask to be matched.</strong> Many tour companies pair solo travelers of the same gender, and you pay nothing extra. Ask what happens if they can’t find anyone. Exodus, for one, says you then get a private room without the fee.</li><li><strong>Look for “no single supplement” dates.</strong> They’re more common outside busy months. A few companies never charge one: <a href="https://www.solosholidays.com/us/" rel="noopener">Solos</a>, for travelers 50 and over, says your own room never costs extra, and <a href="https://www.roadscholar.org/collections/solo-travel" rel="noopener">Road Scholar</a> has a list of “singles at no extra cost” trips.</li><li><strong>Ask late.</strong> If a departure isn’t full, the company may drop the fee. They can only say no.</li><li><strong>Choose single rooms and solo cabins.</strong> Some ships and smaller hotels have rooms built and priced for one. They go early. For ships, see <a href="../cruise-buddy/">how to find a cruise buddy</a>.</li><li><strong>Go independently.</strong> Hostels with private rooms and guesthouses often price by room or bed, not by couple.</li><li><strong>Bring your own roommate.</strong> Find a travel buddy, share the twin room, and nobody pays the extra.</li></ol>
+<ol><li><strong>Ask to be matched.</strong> Many tour companies pair solo travelers of the same gender, and you pay nothing extra. Ask what happens if they can’t find anyone. Exodus and Overseas Adventure Travel both say you then get your own room without the fee.</li><li><strong>Look for “no single supplement” dates.</strong> They’re more common outside busy months. A few companies never charge one: <a href="https://www.solosholidays.com/us/" rel="noopener">Solos</a>, for travelers 50 and over, says your own room never costs extra, and <a href="https://www.roadscholar.org/collections/solo-travel" rel="noopener">Road Scholar</a> has a list of “singles at no extra cost” trips.</li><li><strong>Ask late.</strong> If a departure isn’t full, the company may drop the fee. They can only say no.</li><li><strong>Choose single rooms and solo cabins.</strong> Some ships and smaller hotels have rooms built and priced for one. They go early. For ships, see <a href="../cruise-buddy/">how to find a cruise buddy</a>.</li><li><strong>Go independently.</strong> Hostels with private rooms and guesthouses often price by room or bed, not by couple.</li><li><strong>Bring your own roommate.</strong> Find a travel buddy, share the twin room, and nobody pays the extra.</li></ol>
 <h2>When it’s worth paying</h2>
 <p>If you sleep badly, snore, or need an hour alone to be nice to people, pay it and don’t feel guilty. Look at the cost per night above. If it’s less than you’d pay for a decent private room anyway, it isn’t a bad deal.</p>
 <h2>Sharing with someone you haven’t met</h2>
 <p>Talk before you agree. Ask about snoring, alarms, smoking and bedtime. If you found each other yourselves, meet first and read the <a href="../travel-buddy-safety/">safety checklist</a>. Then agree who gets which bed, and how you’ll split anything extra, before you check in.</p>''',
  [('What does single supplement mean?', 'It’s the extra charge a solo traveler pays for having a room or cabin alone, because the advertised price is per person with two people sharing.'),
-  ('Which tour companies have no single supplement?', 'Solos says it never charges one. Overseas Adventure Travel says 92% of its solo places are free, and Road Scholar lists dates when your own room costs no extra. Many others charge nothing if you share.'),
+  ('Which tour companies have no single supplement?', 'Solos and Just You say they don’t charge one. Overseas Adventure Travel says 92% of its solo places are free, and Road Scholar lists dates when your own room costs no extra. Many others charge nothing if you share.'),
   ('Can a single supplement be waived?', 'Often. Look for dates advertised without one, ask to be matched with a roommate, or ask the company directly when a departure isn’t full.')],
  ('Share the twin room and skip the extra. Find someone with the same dates.', 'Find a travel buddy free')),
 
