@@ -35,9 +35,10 @@ def listed(codes):
             out += f'<li><strong>{v}.</strong> ' + '. '.join(f'<a href="{u}" rel="noopener">{n}</a>: {span(a, b)}' + (f' (also {x})' if x else '') for n, _, _, a, b, x, u in rows) + '.</li>'
     return f'<ul>{out}</ul>'
 
-TABLE = f'''<h2 id="schools">Spring break 2027 dates for {COUNT} school districts</h2>
+HEAD = f'''<h2 id="schools">Spring break 2027 dates for {COUNT} school districts</h2>
 <p>Two families, two schools, two different weeks off. Check that before you look at a single house.</p>
-<form class="tool" id="schoolbox" aria-label="Do your school breaks match?">
+'''
+TOOL = f'''<form class="tool" id="schoolbox" aria-label="Do your school breaks match?">
  <div class="pair" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"><div><label for="ourschool">Your schools</label><select id="ourschool">{options('Cobb County')}</select></div><div><label for="theirschool">Their schools</label><select id="theirschool">{options('Chicago')}</select></div></div>
  <div id="schoolsaid" role="status" style="margin-top:18px"></div>
 </form>
@@ -51,12 +52,15 @@ const show=()=>{const a=wide(get($('ourschool'))),b=wide(get($('theirschool'))),
  $('schoolsaid').replaceChildren(el('strong',{className:'big',textContent:head}),el('p',{textContent:tip,style:'margin-top:8px'}),...(same?[]:[$('ourschool'),$('theirschool')].map(s=>el('p',{textContent:name(s)+': '+wide(get(s)).map(say).join(' to ')+', with weekends.'}))))};
 $('schoolbox').oninput=show;$('schoolbox').onsubmit=e=>e.preventDefault();show();
 }
-</script>''' + f'''
+</script>'''
+TABLE = HEAD + TOOL + f'''
 <p>Easter is March 28, and {EASTER} of the {len(US)} US districts on our list take the week before it or the week after. Houses near a beach or a theme park tend to go first for those two weeks.</p>
 {listed(NAMES)}
 <h3>March break in Canada</h3>
 {listed(CANADA)}
 <p>These are first and last weekdays, from each district’s or province’s own calendar on January 1, 2027. Good Friday is counted if it touches the break. Snow days can eat into a break, and some schools keep their own calendar, so ask yours before you pay. College students in the group? Here are <a href="../solo-spring-break/">their dates</a>. You can also <a href="../data/spring-break-2027-school-districts.csv" download>download this list as a spreadsheet</a>.</p>
 '''
+# What the family page shows once the dates have a page of their own.
+SHORT = HEAD + TOOL + '<p>Every date, state by state, with a link to each calendar: <a href="../school-spring-break-dates/">school spring break dates for 2027</a>.</p>\n'
 if __name__ == '__main__':
     print(COUNT, len(US), {str(k): v for k, v in WEEKLY.items()}, EASTER)

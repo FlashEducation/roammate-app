@@ -11,6 +11,7 @@ from crew_guides import CREW
 from fun_guides import FUN
 from group_sizes import ROWS as GROUP_SIZES, TABLE as GROUP_SIZE_TABLE
 from districts_data import ROWS as DISTRICTS
+import districts
 from later_guides import LATER
 from spring_break import COLLEGES
 from more_guides import MORE
@@ -379,6 +380,10 @@ for n, p in enumerate(PAGES):
         PAGES[n] = p[:6] + ('<h2>'.join([first, second, section, rest]),) + p[7:]
 # Guides whose day has come.
 due = [x for x in LATER if x['day'] <= TODAY or os.environ.get('SHOW_LATER')]
+SCHOOLS = 'school-spring-break-dates'
+if any(x['guide'][0] == SCHOOLS for x in due):
+    PAGES = [p[:6] + (p[6].replace(districts.TABLE, districts.SHORT),) + p[7:] if p[0] == 'vacation-with-another-family' else p for p in PAGES]
+else: SCHOOLS = 'vacation-with-another-family'
 for x in due:
     slug = x['guide'][0]
     PAGES.append(x['guide'][:8]); ACTIONS[slug] = x['guide'][8]
@@ -439,7 +444,7 @@ def ask_at(body):
 # Lists people can download. Google's dataset search reads these.
 DATASETS = {
     'solo-spring-break': (f'Spring break 2027 dates for {len(COLLEGES)} US colleges', f'The week and dates of spring break 2027 at {len(COLLEGES)} US colleges and universities, each with a link to the college’s own academic calendar.', 'data/spring-break-2027-colleges.csv'),
-    'vacation-with-another-family': (f'Spring break 2027 dates for {len(DISTRICTS)} school districts', f'First and last weekday of spring break or March break 2027 for {len(DISTRICTS)} school districts and provinces in the US and Canada, each with a link to the official calendar.', 'data/spring-break-2027-school-districts.csv'),
+    SCHOOLS: (f'Spring break 2027 dates for {len(DISTRICTS)} school districts', f'First and last weekday of spring break or March break 2027 for {len(DISTRICTS)} school districts and provinces in the US and Canada, each with a link to the official calendar.', 'data/spring-break-2027-school-districts.csv'),
 }
 def sheet(file, head, rows):
     import csv
@@ -447,7 +452,7 @@ def sheet(file, head, rows):
     with open(DOCS / file, 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.writer(f); w.writerow(head); w.writerows([html.unescape(str(c)) for c in r] for r in rows)
 sheet(DATASETS['solo-spring-break'][2], ['College', 'Week of', 'Dates (March unless it says otherwise)', 'Official calendar'], [(n, f'2027-03-{w:02}', d, u) for n, w, d, u in sorted(COLLEGES)])
-sheet(DATASETS['vacation-with-another-family'][2], ['School district or province', 'City', 'State or province', 'First weekday off', 'Last weekday off', 'Also off', 'Official calendar'], DISTRICTS)
+sheet(DATASETS[SCHOOLS][2], ['School district or province', 'City', 'State or province', 'First weekday off', 'Last weekday off', 'Also off', 'Official calendar'], DISTRICTS)
 
 def page(p):
     slug, title, h1, _, desc, photo, body, faq = p
@@ -524,7 +529,7 @@ for p in PAGES:
     (d / 'index.html').write_text(page(p))
 
 # Straight to the tables inside guides, for people who only want one fact.
-LOOKUPS = [('ski-trip-with-friends/#friends', 'Does my friend’s ski pass get me a discount?'), ('solo-spring-break/#checkin', 'Which spring break hotels take you at 18?'), ('vacation-with-another-family/#schools', 'When is spring break at our schools?'), ('find-a-travel-buddy/#saved', 'What does a travel buddy save me?'), ('split-trip-costs/#payback', 'What does it cost to pay a friend back?'), ('solo-travel-packing-list/#bagbox', 'Does my bag fit this airline?'), ('flying-alone-first-time/#young', 'How old do you have to be to fly alone?'), ('vacation-with-another-family/#kidbox', 'Where do children go free?'), ('group-trip-ideas/#bighouse', 'Where can we all stay together?'), ('birthday-trip-ideas/#treats', 'What’s free on my birthday?'), ('organize-a-group-trip/#sizes', 'How many people get a group discount?'), ('solo-travel-over-50/#perks', 'Which discounts start at my age?'), ('single-supplement/', 'What does your own room cost on a tour?'), ('cruise-buddy/', 'Which cruise lines have solo cabins?'), ('group-trips-in-your-30s-and-40s/#agebox', 'Which group tours take my age?'), ('solo-travel-groups-for-women/', 'Who runs trips only for women?'), ('road-trip-buddy/#rental', 'What does a second driver cost?'), ('bachelorette-trip-planning/#henbox', 'What does a bachelorette cost?'), ('find-a-dive-buddy/#divebox', 'Where can I dive on my own?'), ('guys-trip-ideas/#gamebox', 'When are the big sports weekends?'), ('group-trip-budget-template/#citytax', 'How much is the hotel tax?'), ('friend-canceled-trip/#swapbox', 'Can someone else use their ticket?'), ('find-a-backpacking-buddy/#hopbox', 'Which backpacker bus or group?'), ('make-friends-while-traveling/#joinbox', 'What can I join by myself tonight?'), ('find-a-hiking-buddy/#clubs', 'Is there a hiking club near me?'), ('festival-buddy/#pick', 'When are the 2027 festivals?'), ('ski-trip-with-friends/#weeks', 'Which ski weeks are quiet?'), ('solo-spring-break/', 'When is my college’s spring break?'), ('hostel-etiquette/', 'Which hostel chain suits me?'), ('find-a-dive-buddy/#nofly', 'How long after diving can I fly?')]
+LOOKUPS = [('ski-trip-with-friends/#friends', 'Does my friend’s ski pass get me a discount?'), ('solo-spring-break/#checkin', 'Which spring break hotels take you at 18?'), (f'{SCHOOLS}/#schools', 'When is spring break at our schools?'), ('find-a-travel-buddy/#saved', 'What does a travel buddy save me?'), ('split-trip-costs/#payback', 'What does it cost to pay a friend back?'), ('solo-travel-packing-list/#bagbox', 'Does my bag fit this airline?'), ('flying-alone-first-time/#young', 'How old do you have to be to fly alone?'), ('vacation-with-another-family/#kidbox', 'Where do children go free?'), ('group-trip-ideas/#bighouse', 'Where can we all stay together?'), ('birthday-trip-ideas/#treats', 'What’s free on my birthday?'), ('organize-a-group-trip/#sizes', 'How many people get a group discount?'), ('solo-travel-over-50/#perks', 'Which discounts start at my age?'), ('single-supplement/', 'What does your own room cost on a tour?'), ('cruise-buddy/', 'Which cruise lines have solo cabins?'), ('group-trips-in-your-30s-and-40s/#agebox', 'Which group tours take my age?'), ('solo-travel-groups-for-women/', 'Who runs trips only for women?'), ('road-trip-buddy/#rental', 'What does a second driver cost?'), ('bachelorette-trip-planning/#henbox', 'What does a bachelorette cost?'), ('find-a-dive-buddy/#divebox', 'Where can I dive on my own?'), ('guys-trip-ideas/#gamebox', 'When are the big sports weekends?'), ('group-trip-budget-template/#citytax', 'How much is the hotel tax?'), ('friend-canceled-trip/#swapbox', 'Can someone else use their ticket?'), ('find-a-backpacking-buddy/#hopbox', 'Which backpacker bus or group?'), ('make-friends-while-traveling/#joinbox', 'What can I join by myself tonight?'), ('find-a-hiking-buddy/#clubs', 'Is there a hiking club near me?'), ('festival-buddy/#pick', 'When are the 2027 festivals?'), ('ski-trip-with-friends/#weeks', 'Which ski weeks are quiet?'), ('solo-spring-break/', 'When is my college’s spring break?'), ('hostel-etiquette/', 'Which hostel chain suits me?'), ('find-a-dive-buddy/#nofly', 'How long after diving can I fly?')]
 
 # The page listing every guide, made from a guide page's own frame.
 def hub():
