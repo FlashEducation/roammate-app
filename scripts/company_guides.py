@@ -10,7 +10,7 @@ from say import DORM_TOOL
 from more_guides import checks
 from calendars import links as calendar_links
 from festivals import FESTIVALS, LIST as FESTIVAL_LIST
-from spring_break import LISTS as SPRING_LISTS, TOOL as SPRING_TOOL, BUSY as SPRING_BUSY, BY_STATE as SPRING_STATES, COUNT as OFF, TOTAL
+from spring_break import LISTS as SPRING_LISTS, TOOL as SPRING_TOOL, BUSY as SPRING_BUSY, BY_STATE as SPRING_STATES, COUNT as OFF, TOTAL, CC_LISTS, CC
 
 SOLO_PACK = '<form class="tool" id="tool" aria-label="Solo travel packing list" data-keep onsubmit="return false">' + \
     checks('Because nobody has a spare', ['A second bank card, kept in a different bag', 'Power bank and its cable', 'A paper copy of your passport and bookings', 'A little local cash for the first hour', 'Your own medicine, plus painkillers and bandages', 'A door wedge or small padlock', 'A light with batteries in it']) + \
@@ -294,6 +294,10 @@ COMPANY = [
 <p>These are the colleges and the big US school districts we checked, not all of them. Traveling with children? Here are <a href="../vacation-with-another-family/#schools">the school districts’ dates</a>.</p>
 <h2>Spring break 2027 dates by college</h2>
 <p>Dates are in March unless we say otherwise. They come from each university’s own calendar, checked on December 31, 2026, or January 1, 2027. Law, medical and other schools can differ, and dates do change, so open the link before you book.</p>''' + SPRING_LISTS + '''
+<h2 id="community">Community college spring break 2027</h2>
+<p>''' + f'Of these {len(CC)} community and technical colleges, {sum(c[2] == 15 for c in CC)} are off in the week of March 15. That’s the busiest week for universities too, so book early if it’s yours.' + ''' Each date links to the college’s own calendar. They’re in the week matcher too.</p>
+''' + CC_LISTS + '''
+<p>Some wait until April: <a href="https://www.lbcc.edu/sites/main/files/file-attachments/22625_approved_academic_calendar_2026-2027.pdf" rel="noopener">Long Beach City College</a> (April 5 to 11), <a href="https://www.chattahoocheetech.edu/academic-support/docs/academic-calendar-spring.pdf" rel="noopener">Chattahoochee Tech</a> (April 5 to 10) and <a href="https://catalog.smc.edu/current/calendar/index.pdf" rel="noopener">Santa Monica College</a> (April 12 to 18).</p>
 <h2>Spring break 2027 by state</h2>
 <p>For when your high school friends are at different colleges in the same state. Each date is the Monday of the week off. Three go nowhere near March’s crowds: <a href="https://www.highpoint.edu/registrar/academic-calendars/" rel="noopener">High Point</a> and <a href="https://www.stjohns.edu/my-st-johns/academic-calendar" rel="noopener">St. John’s in New York</a> are off in the week of February 22, and <a href="https://www.cuny.edu/academics/academic-calendars/" rel="noopener">CUNY</a> is off April 21 to 29.</p>''' + SPRING_STATES + '''
 <p>In Florida, Georgia, Ohio and South Carolina, the breaks start on three or four different Mondays. In New York there are five. North Carolina is easier: eight of the ten we checked go in the week of March 8.</p>
@@ -322,6 +326,7 @@ COMPANY = [
 <p>Ask in your college’s outdoor or travel club, or post your week on a travel buddy app. Roamsquad is for people 18 and over, and you can’t be messaged unless you’ve both said yes. Meet in public, book your own bed, and read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
  [('When is spring break 2027 for colleges?', f'It depends on the college. Of the {TOTAL} calendars we checked, {OFF[8] + OFF[15]} have the week of March 8 or March 15 off, and {OFF[22]} the week of March 22. Another {OFF[1]} go early, in the week of March 1. The last {OFF[29]}, including Cornell, Brown and Missouri, go from the end of March into April.'),
   ('Which colleges have the same spring break as mine?', f'Pick your college and a friend’s at the top of this page. It says whether you’re off together, and names others off that week. The biggest group we found is the week of March 15, with {OFF[15]} colleges, Ohio State, Florida and Texas at Austin among them.'),
+  ('When is spring break 2027 for community colleges?', 'Each one picks its own. The week of March 15 is the most common on our list: Dallas College, Maricopa, Valencia, Montgomery College and Bunker Hill are off then. Northern Virginia, Tri-C in Cleveland and Palm Beach State go a week earlier. Miami Dade and CCAC in Pittsburgh go a week later.'),
   ('Can you stay in Cancún for spring break at 18?', 'At some hotels. Krystal Cancún and Sunscape Cancún check you in at 18. RIU takes spring break groups from 21, at five hotels only, and you have to ask first. Hard Rock and AVA want someone over 30 in each student room. Check your hotel’s own policy before you pay.'),
   ('Can you go on a spring break cruise at 18 without your parents?', 'Yes, on a few. Virgin Voyages and Margaritaville at Sea let you book at 18, and Disney Cruise Line only asks for an older adult with under 18s. From the US, Royal Caribbean, Norwegian, Princess and Holland America want someone who’s 21, and Carnival wants a parent, guardian, husband or wife, or a relative of 25 or over.'),
   ('Can you go to the Bahamas for spring break at 18?', 'Yes, if you pick the hotel with care. Atlantis and Baha Mar take guests from 18, except at Harborside. Warwick Paradise Island is 21 and over from February 15 to April 15, and Breezes wants someone who’s 25 from March to July, unless you book through its groups team.'),

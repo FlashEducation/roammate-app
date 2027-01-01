@@ -3,6 +3,7 @@ Each date is as printed on the college's own calendar, checked December 31, 2026
 
 import districts
 from spring_more import MORE
+from spring_cc import CC
 
 COLLEGES = [
     # name, week, dates as printed, page
@@ -230,11 +231,17 @@ BY_STATE = '<ul>' + ''.join(f'<li><strong>{k}.</strong> {state(v)}.</li>' for k,
 def options(picked):
     named = ''.join(f'<option value="{w}"{" selected" if n == picked else ""}{" data-long" if "two weeks" in d else ""}>{n}</option>' for n, w, d, _ in sorted(COLLEGES))
     other = ''.join(f'<option value="{w}">Week of March {w}</option>' for w in (1, 8, 15, 22, 29))
-    return f'<optgroup label="Not listed? Pick your week">{other}</optgroup><optgroup label="Colleges">{named}</optgroup>'
+    two_year = ''.join(f'<option value="{w}">{n}</option>' for n, _, w, *_ in sorted(CC))
+    return f'<optgroup label="Not listed? Pick your week">{other}</optgroup><optgroup label="Community colleges">{two_year}</optgroup><optgroup label="Colleges">{named}</optgroup>'
 
 def listed(week):
     return ''.join(f'<li><a href="{u}" rel="noopener">{n}</a>: {d}</li>' for n, w, d, u in sorted(COLLEGES) if w == week)
 
+# Two-year colleges keep their own list, so TOTAL stays the four-year count.
+def two_year(week):
+    return ''.join(f'<li><a href="{u}" rel="noopener">{n}</a> ({s}): {d}</li>' for n, s, w, d, u in sorted(CC) if w == week)
+CC_LISTS = ''.join(f'<h3>{t}: {sum(c[2] == w for c in CC)} community colleges</h3><ul class="dates" style="columns:2 240px">{two_year(w)}</ul>' for w, t in WEEKS if any(c[2] == w for c in CC))
+CC_TOP = max(WEEKS, key=lambda x: sum(c[2] == x[0] for c in CC))[1].replace('Week of ', '')
 LISTS = ''.join(f'<h3>{t}: {COUNT[w]} colleges</h3><ul class="dates" style="columns:2 240px">{listed(w)}</ul>' for w, t in WEEKS)
 
 # Its own ids, because the page's post writer already uses #tool and #out.
@@ -247,7 +254,7 @@ TOOL = f'''
 <script>
 {{
 const $=i=>document.getElementById(i),el=(t,p={{}})=>Object.assign(document.createElement(t),p),day=n=>new Date(2027,2,n).toLocaleDateString('en-US',{{month:'long',day:'numeric'}});
-const long=s=>'long' in s.selectedOptions[0].dataset?7:0,named=s=>s.selectedOptions[0].parentNode.label==='Colleges'?s.selectedOptions[0].text:'';
+const long=s=>'long' in s.selectedOptions[0].dataset?7:0,named=s=>s.selectedOptions[0].parentNode.label.endsWith('olleges')?s.selectedOptions[0].text:'';
 const show=()=>{{const a=+$('mine').value,b=+$('theirs').value,endA=a+6+long($('mine')),endB=b+6+long($('theirs')),from=Math.max(a,b)-2,to=Math.min(endA,endB),days=to-from+1,both=day(from)+' to '+day(to),me=named($('mine')),friend=named($('theirs'));
  const head=days>6?(a===b?'Same week. Go together.':'You share a week. Go together.'):days>0?'You share one weekend: '+day(from)+' and '+day(to)+'.':'No days in common.';
  const tip=days>6?'You’re both off '+both+', counting the weekends.':days>0?'One break ends as the other begins. Meet for those two days, or each find someone on your own week.':'You’re off '+day(a-2)+' to '+day(endA)+'. They’re off '+day(b-2)+' to '+day(endB)+'. Save the big trip for May, and find someone on your week for this one.';
