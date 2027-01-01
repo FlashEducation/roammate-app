@@ -244,7 +244,7 @@ const cards=[
  {k:'Solo Traveler',r:'28',n:'Elin',a:'Iceland, Norway',b:'$$ budget',p:'waterfall',g:['Nature','Adventure'],m:1,s:1},
  {k:'Group Trip',r:'5 spots left',n:'High Trails of Peru',a:'Cusco, Sacred Valley, Peru',b:'Apr 29 – May 11',p:'mountains',g:['Hiking','Adventure'],m:1}];
 let at=0,mine=[],cur=null,timer;
-const pic=p=>`background-image:url(img/${p}.jpg)`;
+const pic=p=>`background-image:url(img/phone/${p}.jpg)`;
 const card=(c,top)=>`<article class="card" ${top?'id="top"':'style="transform:scale(.95) translateY(10px)" aria-hidden="true"'}><div class="pic" style="${pic(c.p)}"><span class="chip l">${c.k}</span><span class="chip r">${c.r}</span><span class="stamp y">LIKE</span><span class="stamp n">PASS</span></div><div class="t"><b>${c.n}</b><p>${c.a}</p><p>${c.b}</p>${c.g.map(t=>`<span class="tag">${t}</span>`).join('')}</div></article>`;
 function deal(){const c=cards[at%cards.length],n=cards[(at+1)%cards.length];$('deck').innerHTML=card(n)+card(c,1);grab($('top'))}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),2200)}
