@@ -741,15 +741,15 @@ LATER = [
    'road-trip-buddy': 'If the driver’s under 25, look up <a href="../what-can-you-book-at-18/">the age rules for rental cars</a> first.'},
   guide=('what-can-you-book-at-18', 'Can You Get a Hotel at 18? Airbnb, Cruise and Car Rules Too', 'What can you book at 18, 19 or 20?',
  'Pick your age. See which cruises, hotels, hostels and cars will take you.',
- 'Can an 18-year-old check into a hotel, rent an Airbnb, book a cruise or rent a car? The age rules of 25 companies, with a link to each, and what to do if it’s no.',
+ 'Can an 18-year-old check into a hotel, rent an Airbnb, book a cruise or rent a car? The age rules of 27 companies, with a link to each, and what to do if it’s no.',
  'beach', '''
 <p class="lead">You can vote, sign a contract and join the army. Then a hotel desk tells you to come back with your mom. Pick your age and see who’ll take you before you pay.</p>''' + AGE_TOOL + '''
 <h2>Can you book a cruise at 18?</h2>
-<p>From the US, mostly not without someone who’s 21. Virgin Voyages is the big exception. And some lines that say 21 in Florida say 18 in Barcelona.</p>''' + ages('Cruises') + '''
+<p>From the US, mostly not without someone who’s 21. Virgin Voyages, Margaritaville at Sea and Disney are the exceptions we found. And some lines that say 21 in Florida say 18 in Barcelona.</p>''' + ages('Cruises') + '''
 <p>Carnival, Royal Caribbean, Celebrity and Norwegian make exceptions for married couples and people in the US or Canadian military, with proof. Your age counts on the day you sail. On most ships that leave from the US, you have to be 21 to drink as well.</p>
 <h2>Can an 18-year-old rent a hotel room or an Airbnb?</h2>
 <p>Often, yes. There’s no single rule for hotels. Many chains let each hotel choose, so two with the same sign outside can want different ages. <a href="https://www.woodspring.com/policies" rel="noopener">WoodSpring Suites</a> tells you to ask the one you want. Beach and party towns are the strictest.</p>''' + ages('Places to stay') + '''
-<p>For any other hotel, search its page for “minimum check-in age” before you book. In a spring break town? We looked up <a href="../solo-spring-break/#checkin">''' + f'{len(BEACH_HOTELS)} hotels in spring break towns</a>, and {sum(h[2] == 18 for h in BEACH_HOTELS)}' + ''' of them take you at 18.</p>
+<p>For any other hotel, search its page for “minimum check-in age” before you book. Going for spring break? We looked up <a href="../solo-spring-break/#checkin">''' + f'{len(BEACH_HOTELS)} hotels in spring break towns</a>, and {sum(h[2] == 18 for h in BEACH_HOTELS)}' + ''' of them take you at 18. In Mexico and the Dominican Republic, <a href="../solo-spring-break/#checkin">some resorts also want someone over 30 in each student room</a>.</p>
 <h2>Can you rent a car at 18?</h2>
 <p>In New York and Michigan, yes. In most other states, you’ll wait until 20 or 21. Expect to pay extra each day until you’re 25.</p>''' + ages('Rental cars, US') + '''
 <p>Work out the daily fee for the whole trip before you choose a driver. If one of you is 25, let them drive.</p>
@@ -763,9 +763,10 @@ LATER = [
 <p>Have a video call, meet somewhere public first, and keep your own booking. The <a href="../travel-buddy-safety/">safety checklist</a> takes five minutes. Roamsquad is for people of 18 and over.</p>
 <p>We read these rules on each company’s own site on January 1, 2027. They do change, so open the link before you pay.</p>''',
  [('Can an 18-year-old check into a hotel?', 'At many hotels, yes, but each one sets its own age. Motel 6 says 18, with 19 to 21 at some locations. In beach and party towns, 21 is common and a few say 25. Check the hotel’s own page before you pay.'),
+  ('Can you stay at an all-inclusive in Mexico at 18?', 'At some. Krystal Cancún, Sunscape Cancún and Casa Dorada in Cabo San Lucas check you in at 18. Hard Rock wants someone over 30 in each student room, and RIU takes spring break groups from 21, at five of its hotels only. Ask for the student policy before you pay.'),
   ('Can you stay at Disney World or Universal at 18?', 'Disney World’s 2025 package terms say you have to be 18 to check in. Universal Orlando’s hotels want someone who’s 21, or active military ID.'),
   ('Can you rent an Airbnb at 18?', 'Yes. Airbnb’s minimum age for an account is 18. In the US, a host can set a minimum age of up to 25, but only for the person who books, and they have to tell you before you book.'),
-  ('Can you go on a cruise at 18 without your parents?', 'On Virgin Voyages, yes. Royal Caribbean and Celebrity say 21 from North America and 18 from Europe. Norwegian, Princess and Holland America want someone of 21 with you, and Carnival wants a parent, guardian, husband or wife, or a relative of 25 or over.'),
+  ('Can you go on a cruise at 18 without your parents?', 'On Virgin Voyages, Margaritaville at Sea and Disney Cruise Line, yes. Royal Caribbean and Celebrity say 21 from North America and 18 from Europe. Norwegian, Princess and Holland America want someone of 21 with you, and Carnival wants a parent, guardian, husband or wife, or a relative of 25 or over.'),
   ('Can you rent a car at 18 in the US?', 'In New York and Michigan, yes, for a large daily fee. Hertz starts at 20 in most other states, and Enterprise, Avis and Budget at 21.')],
  ('Old enough to go. Nobody free to come.', 'Find a travel buddy free'))),
 

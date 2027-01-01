@@ -2,6 +2,8 @@
 R = [
     # kind, company, age to do it alone, page, note, what someone younger than that can do
     ('Cruises', 'Virgin Voyages', 18, 'https://www.virginvoyages.com/faq/before-you-sail/pre-voyage-policies', 'You must be 18 to book and to sail. Everyone on board is an adult.', ''),
+    ('Cruises', 'Margaritaville at Sea', 18, 'https://www.margaritavilleatsea.com/faqs/safety/what-are-the-minimum-age-requirements-to-sail', 'The person who books has to be 18 on the day it sails.', ''),
+    ('Cruises', 'Disney Cruise Line', 18, 'https://disneycruise.disney.go.com/contracts-terms-safety/terms-conditions/united-states/', 'Under 18s without a parent need someone of 21 in the cabin. Its US terms ask for nobody older once you’re 18.', ''),
     ('Cruises', 'Marella Cruises, UK', 18, 'https://www.tui.co.uk/destinations/faq/cruises/before-you-go-on-your-marella-cruise/how-old-do-i-need-to-be-to-go-on-a-marella-cruise-on-my-own', 'Except Caribbean routes that stop in the US Virgin Islands, where it’s 21.', ''),
     ('Cruises', 'Royal Caribbean', 21, 'https://www.royalcaribbean.com/faq/questions/international-age-policy', '21 from North America. 18 from Europe, Asia, South America, Australia and New Zealand.', 'Sail from Europe, Asia, South America, Australia or New Zealand, or share a cabin with someone who’s 21.'),
     ('Cruises', 'Celebrity', 21, 'https://www.celebritycruises.com/faqs/manage-plan', '21 from North America. 18 from Europe, Asia, South America, Australia and New Zealand.', 'Sail from Europe, Asia, South America, Australia or New Zealand, or share a cabin with someone who’s 21.'),
