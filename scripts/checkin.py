@@ -33,7 +33,14 @@ H = [
     ('Cocoa Beach', 'Westgate Cocoa Beach Resort', 21, 'https://www.westgateresorts.com/hotels/florida/cocoa-beach/westgate-cocoa-beach-resort/existing-reservations-faq', 'Deposit of $50 on a card or $200 in cash'),
     ('Virginia Beach', 'Coastal Hotel &amp; Suites', 21, 'https://www.coastalhotelvb.com/policies', ''),
     ('Cancún', 'Sunscape Cancún', 18, 'https://www.resortsbyhyatt.com/sunscape/sunscape-cancun/frequently-asked-questions', ''),
-    ('Cancún', 'Riu Cancún, Riu Caribe and Riu Latino', 21, 'https://www.riu.com/dam/pdf/RIU-Student-Group---Spring-Breaker-Policy-2027-UPD-Aug.pdf', 'For spring break groups, who have to ask first. Read the warning below'),
+    ('Cancún', 'Riu Cancún, Riu Caribe and Riu Latino', 21, 'https://www.riu.com/dam/pdf/RIU-Student-Group---Spring-Breaker-Policy-2027-UPD-Aug.pdf', 'For spring break groups, who have to ask first. See the rules below'),
+    ('Cancún', 'Krystal Cancún', 18, 'https://en.krystal-cancun.com/faq/', '18 to check in on your own'),
+    ('Cabo San Lucas', 'Casa Dorada', 18, 'https://www.casadorada.com/spring-break-policies.html', 'It has its own spring break rules. A card is held at check-in'),
+    ('Cabo San Lucas', 'Solmar hotels', 21, 'https://www.solmar.com/en/faq/', 'Or share with someone over 21'),
+    ('Bahamas', 'Atlantis', 18, 'https://www.atlantisbahamas.com/terms', 'At The Coral, Royal, Cove and Reef. Harborside is 21'),
+    ('Bahamas', 'Baha Mar', 18, 'https://bahamar.com/faq/', '18 to book'),
+    ('Bahamas', 'Warwick Paradise Island', 21, 'https://www.warwickhotels.com/warwick-paradise-island-bahamas/resort-policy', 'For everyone staying, February 15 to April 15'),
+    ('Bahamas', 'Breezes', 25, 'https://breezes.com/terms', '25 from March to July, 21 the rest of the year. Groups can ask'),
 ]
 COUNT = len(H)
 TABLE = f'''<h2 id="checkin">Spring break hotels: can you check in at 18?</h2>
@@ -49,8 +56,15 @@ $('agebox').oninput=show;$('agebox').onsubmit=e=>e.preventDefault();show();
 }
 </script>
 <p>Read on each hotel’s own site on January 1, 2027. The big chains set the age hotel by hotel, so look for “minimum age to check in” on that hotel’s page, or call.</p>
-<h3>Cancún: read this before you book a RIU</h3>
-<p>RIU’s <a href="https://www.riu.com/dam/pdf/RIU-Student-Group---Spring-Breaker-Policy-2027-UPD-Aug.pdf" rel="noopener">2027 spring break policy</a> takes student and spring break groups at five hotels only: Riu Cancún, Riu Caribe, Riu Latino, Riu Santa Fé and Riu República. You have to be 21, and the hotel has to agree first. At its other hotels, it says it will turn away anyone of high school or college age who’s there for spring break, with no refund, even if they come alone. Ask any resort for its spring break policy in writing before you pay.</p>
+<p>Booking an Airbnb instead? In the US, <a href="https://www.airbnb.com/help/article/3930" rel="noopener">a host can set a minimum age of up to 25</a>. It only counts for the person who books, and they have to tell you before you do.</p>
+<h3>Resorts abroad with rules for students</h3>
+<p>Being old enough to check in isn’t always enough. Some all-inclusive resorts have a separate policy for students, and the booking site may not mention it.</p>
+<ul>
+<li><strong>RIU:</strong> its <a href="https://www.riu.com/dam/pdf/RIU-Student-Group---Spring-Breaker-Policy-2027-UPD-Aug.pdf" rel="noopener">2027 policy</a> takes student and spring break groups at five hotels only: Riu Cancún, Riu Caribe, Riu Latino, Riu Santa Fé and Riu República. You have to be 21, and the hotel has to agree first. At its other hotels, it says it will turn away anyone of high school or college age who’s there for spring break, with no refund, even if they come alone.</li>
+<li><strong>Hard Rock:</strong> students can book at any age, but <a href="https://hotel.hardrock.com/cancun/student-group-policy.aspx" rel="noopener">someone over 30 has to stay in each room</a>. That’s the rule in Cancún, <a href="https://hotel.hardrock.com/riviera-maya/student-group-policy.aspx" rel="noopener">Riviera Maya</a>, <a href="https://hotel.hardrock.com/vallarta/student-group-policy.aspx" rel="noopener">Vallarta</a>, <a href="https://hotel.hardrock.com/los-cabos/student-group-policy.aspx" rel="noopener">Los Cabos</a> and <a href="https://hotel.hardrock.com/punta-cana/student-group-policy.aspx" rel="noopener">Punta Cana</a>.</li>
+<li><strong>AVA Resort Cancún:</strong> the <a href="https://www.avaresortcancun.com/student-policy.htm" rel="noopener">same over-30 rule</a> for student groups.</li>
+</ul>
+<p>Going somewhere else? Ask the resort for its student policy in writing before you pay.</p>
 <h3>House rules by the beach</h3>
 <ul><li><strong>Panama City Beach:</strong> <a href="https://www.visitpanamacitybeach.com/stay-pcb-current/knowbeforeyougo/" rel="noopener">no alcohol on the sand</a> at any hour in March. You have to be 21 to rent a vacation home.</li><li><strong>Gulf Shores, Alabama:</strong> <a href="https://www.gulfshoresal.gov/AgendaCenter/ViewFile/Item/13808?fileID=37603" rel="noopener">no alcohol on the beach during spring break</a>. In 2026 that meant March 1 to April 28. The 2027 dates weren’t out on January 1.</li><li><strong>Port Aransas, Texas:</strong> <a href="https://www.portaransas.org/blog/stories/post/top-10-faqs-of-port-aransas/" rel="noopener">no alcohol after 6 p.m.</a> during spring break, and never any glass.</li><li><strong>Daytona Beach:</strong> <a href="https://www.volusia.org/services/public-protection/beach-safety/beach-rules.stml" rel="noopener">no alcohol or glass</a> on the beach.</li><li><strong>Miami Beach:</strong> <a href="https://www.miamibeachfl.gov/miami-beach-invites-visitors-to-wake-up-to-a-new-march-2/" rel="noopener">no alcohol or smoking</a> on the beach, all year.</li><li><strong>Myrtle Beach:</strong> <a href="https://www.cityofmyrtlebeach.com/i_want_to/learn_about/beach_conditions.php" rel="noopener">no alcohol on the beach</a>.</li></ul>
 <p>We couldn’t find any town’s special orders for spring break 2027 yet. Some come out in January or February, and they can add curfews and closures, so look again the week before you go.</p>

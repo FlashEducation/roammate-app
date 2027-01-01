@@ -9,7 +9,7 @@ R = [
     ('Cruises', 'Carnival', 21, 'https://www.carnival.com/about-carnival/legal-notice/ticket-contract', '', 'You need a parent, guardian, husband or wife, or a relative of 25 or over. A friend won’t do.'),
     ('Cruises', 'Princess', 21, 'https://www.princess.com/legal/passage-contract/plc', '', 'You can’t book. You can share a cabin with someone who’s 21.'),
     ('Cruises', 'Holland America', 21, 'https://www.hollandamerica.com/en/us/legal-privacy/cruise-contract', '', 'You can’t book. You can share a cabin with someone who’s 21.'),
-    ('Places to stay', 'Airbnb', 18, 'https://www.airbnb.com/help/article/3047', 'In the US, a host can ask for the person booking to be older. Read the house rules.', ''),
+    ('Places to stay', 'Airbnb', 18, 'https://www.airbnb.com/help/article/3047', 'In the US, a host can set a minimum age of up to 25 for the person booking. Read the listing first.', ''),
     ('Places to stay', 'Motel 6 and Studio 6', 18, 'https://www.motel6.com/pages/policies/reservation-policies/', 'Some locations want 19, 20 or 21. Bring photo ID.', ''),
     ('Places to stay', 'Disney World resort hotels', 18, 'https://disneyworld.disney.go.com/terms-conditions-package-2025/', 'That’s in Disney’s 2025 package terms, the latest we found.', ''),
     ('Places to stay', 'Universal Orlando hotels', 21, 'https://www.loewshotels.com/terra-luna-resort', '', 'You can book with active military ID.'),

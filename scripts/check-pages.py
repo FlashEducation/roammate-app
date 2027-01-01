@@ -22,6 +22,7 @@ for url in urls:
     if not image or not (DOCS / image[1]).exists(): bad.append(f'{path}: no share picture')
     if path.endswith('.html'): continue
     if len(re.findall(r'<h1\b', markup)) != 1: bad.append(f'{path}: needs one h1')
+    if re.search(r'&lt;/?(a|strong|em|br|p|li)\b', markup): bad.append(f'{path}: raw code showing in the text')
     for name, seen, found, most in (('title', titles, re.search(r'<title>(.*?)</title>', s), 78), ('description', descs, re.search(r'name="description" content="(.*?)"', s), 165)):
         if not found: bad.append(f'{path}: no {name}'); continue
         if found[1] in seen: bad.append(f'{path}: same {name} as {seen[found[1]]}')
