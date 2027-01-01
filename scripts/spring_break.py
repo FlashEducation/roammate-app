@@ -59,8 +59,39 @@ COLLEGES = [
     ('Wisconsin–Madison', 22, '20 to 28', 'https://secfac.wisc.edu/academic-calendar/'),
     ('Cornell', 29, 'March 27 to April 4', 'https://registrar.cornell.edu/calendars-exams/academic-calendar'),
     ('Missouri', 29, 'March 27 to April 4', 'https://calendar.missouri.edu/academic-calendar/all/search/Spring%2027'),
+    ('Georgetown', 1, 'February 27, back on March 8', 'https://registrar.georgetown.edu/main-campus-multi-year-academic-calendar/'),
+    ('Temple', 1, '1 to 7', 'https://registrar.temple.edu/academic-calendar/2026-2027-academic-calendar'),
+    ('Boston College', 8, '8 to 13', 'https://events.bc.edu/event/spring-vacation'),
+    ('Duke', 8, 'from 7 p.m. on the 5th, back on the 15th', 'https://registrar.duke.edu/2026-2027-academic-calendar/'),
+    ('Georgia Tech', 8, '8 to 12', 'https://registrar.gatech.edu/current-academic-calendar'),
+    ('George Mason', 8, '8 to 14', 'https://registrar.gmu.edu/calendars-2/spring_2027/'),
+    ('Miami (Florida)', 8, '6 to 14', 'https://registrar.miami.edu/_assets/pdf/academic-calendar-spring-2027.pdf'),
+    ('Mississippi State', 8, '8 to 12', 'https://www.registrar.msstate.edu/calendars/academic-calendar/2027/spring'),
+    ('Northeastern', 8, 'from the 8th, back on the 15th', 'https://registrar.northeastern.edu/wp-content/uploads/sites/9/2026-2027-Academic-Calendar.pdf'),
+    ('Notre Dame', 8, '6 to 14', 'https://registrar.nd.edu/calendars/'),
+    ('Pittsburgh', 8, '7 to 14', 'https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf'),
+    ('Utah', 8, '6 to 14', 'https://registrar.utah.edu/academic-calendars/spring2027.php'),
+    ('Connecticut (UConn)', 15, '14 to 21', 'https://registrar.uconn.edu/academic-calendar/'),
+    ('Harvard College', 15, '13 to 21', 'https://events.college.harvard.edu/academic_calendar/event/197620-spring-recess-3132027-3212027'),
+    ('Houston', 15, '15 to 21', 'https://www.uh.edu/one-stop/academic-calendars/2026-2027/spring/'),
+    ('James Madison', 15, '15 to 19', 'https://www.jmu.edu/registrar/academic-calendar.shtml'),
+    ('Kansas State', 15, '14 to 21', 'https://www.k-state.edu/registrar/students/calendar/'),
+    ('Kentucky', 15, '15 to 20', 'https://registrar.uky.edu/calendars/academic-calendar'),
+    ('Louisville', 15, '15 to 21', 'https://louisville.edu/academics/calendars/undergraduate-graduate-program-calendars'),
+    ('Massachusetts (Amherst)', 15, 'from the 14th, back on the 22nd', 'https://www.umass.edu/registrar/academic-calendar'),
+    ('TCU', 15, 'from 10 p.m. on the 12th, back on the 22nd', 'https://registrar.tcu.edu/spring-academic-dates.php'),
+    ('Texas State', 15, '14 to 21', 'https://www.registrar.txst.edu/registration/ac/academic-calendar.html'),
+    ('Texas Tech', 15, '13 to 21', 'https://www.depts.ttu.edu/officialpublications/calendar/26-27_cal_glance.php'),
+    ('Washington State', 15, '15 to 19', 'https://catalog.wsu.edu/AcademicCalendar'),
+    ('Arkansas', 22, '22 to 26', 'https://registrar.uark.edu/academic-dates/3-year-academic-calendar/2026-2027-five-year-academic-calendar.php'),
+    ('Miami (Ohio)', 22, '22 to 28', 'https://miamioh.edu/academic-programs/academic-calendar/2026-2027.html'),
+    ('UC San Diego', 22, '21 to 28', 'https://parents.ucsd.edu/family-resources/family-calendar.html'),
+    ('UC Santa Barbara', 22, '20 to 28', 'https://career.ucsb.edu/recruiters/recruitment-calendar'),
+    ('San Diego State', 29, 'March 29 to April 2', 'https://registrar.sdsu.edu/calendars/academic/spring-2027'),
 ]
-WEEKS = [(8, 'Week of March 8'), (15, 'Week of March 15'), (22, 'Week of March 22'), (29, 'Week of March 29')]
+assert len({c[0] for c in COLLEGES}) == len(COLLEGES)
+COUNT = {w: sum(c[1] == w for c in COLLEGES) for w in (1, 8, 15, 22, 29)}
+WEEKS = [(1, 'Week of March 1'), (8, 'Week of March 8'), (15, 'Week of March 15'), (22, 'Week of March 22'), (29, 'Week of March 29')]
 
 def options(picked):
     named = ''.join(f'<option value="{w}"{" selected" if n == picked else ""}>{n}</option>' for n, w, _, _ in sorted(COLLEGES))
@@ -68,9 +99,9 @@ def options(picked):
     return f'<optgroup label="Not listed? Pick your week">{other}</optgroup><optgroup label="Colleges">{named}</optgroup>'
 
 def listed(week):
-    return ', '.join(f'<a href="{u}" rel="noopener">{n}</a> ({d})' for n, w, d, u in COLLEGES if w == week)
+    return ''.join(f'<li><a href="{u}" rel="noopener">{n}</a>: {d}</li>' for n, w, d, u in sorted(COLLEGES) if w == week)
 
-LISTS = '<ul>' + ''.join(f'<li><strong>{t}:</strong> {listed(w)}.</li>' for w, t in WEEKS) + '</ul>'
+LISTS = ''.join(f'<h3>{t}: {COUNT[w]} colleges</h3><ul style="columns:2 240px">{listed(w)}</ul>' for w, t in WEEKS)
 
 # Its own ids, because the page's post writer already uses #tool and #out.
 TOOL = f'''
