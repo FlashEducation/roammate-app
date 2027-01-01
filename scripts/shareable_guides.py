@@ -148,7 +148,7 @@ SHAREABLE = [
 
 ('road-trip-gas-split-calculator', 'Gas Split Calculator for Road Trips and Carpools', 'Road trip gas split calculator',
  'Distance, fuel and people in. What each person owes out.',
- 'Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays, and what 24 hiking and walking clubs suggest.',
+ 'Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays, and what 26 hiking and walking clubs suggest.',
  'canal', '''
 <p class="lead">Put in the drive and the car, and get what each person owes. It works in miles or kilometers. The prices are only examples, so use what your pump says.</p>''' + GAS + '''
 <h2>How to split gas fairly</h2>
@@ -156,7 +156,7 @@ SHAREABLE = [
 <h2>How much for wear on the car?</h2>
 <p>Outdoor clubs have been working this out for years, because they carpool every weekend. The <a href="https://www.wasatchmountainclub.org/carpool-rates-and-guidelines" rel="noopener">Wasatch Mountain Club</a> in Utah suggests 15 to 20 cents a mile on the highway, plus the fuel, split by everyone in the car. On rougher roads it suggests more. To use that, put 0.15 in the wear box.</p>
 <p>The driver’s own share of it isn’t money anyone hands over. It’s what the drive costs them. Whatever you choose, say it before you leave, not at the last gas stop.</p>
-<h2>What 24 outdoor clubs suggest</h2>
+<h2>What 26 outdoor clubs suggest</h2>
 <p>There are two ways to do it. Some clubs set a rate for the car and everyone in it splits the total, the driver too. Others have each passenger pay a small amount per mile, so the driver gets more when the car is full.</p>
 <h3>US and Canada</h3>
 <table><thead><tr><th scope="col">Club</th><th scope="col">What it suggests</th></tr></thead><tbody>
@@ -164,6 +164,8 @@ SHAREABLE = [
 <tr><th scope="row"><a href="https://www.wasatchmountainclub.org/carpool-rates-and-guidelines" rel="noopener">Wasatch Mountain Club, Utah</a></th><td>15 to 20 cents a mile for the car on highways, plus the fuel, split by everyone in it</td></tr>
 <tr><th scope="row"><a href="https://www.happyhikersclub.org/faq" rel="noopener">Happy Hikers Club, Colorado</a></th><td>7 cents a mile from each passenger</td></tr>
 <tr><th scope="row"><a href="https://www.smhclub.org/Hike-Carpooling" rel="noopener">Smoky Mountains Hiking Club</a></th><td>7 cents a mile for the round trip, from riders to the driver</td></tr>
+<tr><th scope="row"><a href="https://www.nmmountainclub.org/climb-policies" rel="noopener">New Mexico Mountain Club</a></th><td>15 cents a mile from each passenger, on climbing trips</td></tr>
+<tr><th scope="row"><a href="https://accvancouver.ca/wp-content/uploads/2021/04/Driving_Expense_Guideline.pdf" rel="noopener">Alpine Club of Canada, Vancouver</a></th><td>34 Canadian cents a km for the car, split by everyone in it</td></tr>
 <tr><th scope="row"><a href="https://alpineclubmontreal.ca/carpooling/?lang=en" rel="noopener">Alpine Club of Canada, Montreal</a></th><td>30 to 35 Canadian cents a km for the car, fuel included, split by everyone in it</td></tr>
 <tr><th scope="row"><a href="https://kamloopshikingclub.ca/khc-info/guidelines-and-expectations/" rel="noopener">Kamloops Hiking Club, Canada</a></th><td>5 Canadian dollars from each passenger for every 30 minutes of driving, on day trips</td></tr>
 <tr><th scope="row"><a href="https://bcmc.ca/driver-compensation-guidelines" rel="noopener">British Columbia Mountaineering Club</a></th><td>About 14 Canadian cents a km from each passenger. With three or more passengers, they share the cost of two</td></tr>
