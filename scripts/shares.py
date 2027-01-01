@@ -52,7 +52,7 @@ SHARES = {
         ('Your own Benagil boat', 'one hour, up to ten people. Changes with the season', 'https://tarugabenagiltours.pt/', each(380)),
         ('Seat on a shared Benagil boat', 'one hour, the same company, from', 'https://tarugabenagiltours.pt/', same(35)),
         ('Train, Lisbon to Faro', 'second class', 'https://www.cp.pt/info/documents/d/cp/precos-intercidades-lisboa-faro-2', same(25.20)),
-        ('Pena Palace', 'adult ticket', 'https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/', same(20))]),
+        ('Pena Palace', 'adult, Essential Visit', 'https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/', same(20))]),
     'new-zealand': ('$', 'NZ dollars', 'Share the van. Boats, cruises and hut beds are priced by the person.', [
         ('Campervan for four', 'a day from November to February, before insurance, from', 'https://www.jucy.com/nz/en/tips-tricks-and-road-trips/how-much-does-it-cost-to-hire-a-campervan-in-new-zealand-2026-guide', each(275)),
         ('The same van in May or June', 'a day, from', 'https://www.jucy.com/nz/en/tips-tricks-and-road-trips/how-much-does-it-cost-to-hire-a-campervan-in-new-zealand-2026-guide', each(75)),
