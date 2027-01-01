@@ -1,0 +1,196 @@
+"""Makes the Excel and Word templates people download, in docs/files/. Run by hand after changing one:
+python3 scripts/template_files.py   (needs python-docx for the Word files)"""
+import datetime, pathlib, zipfile
+from xml.sax.saxutils import escape
+
+OUT = pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'files'
+SITE = 'roamsquad.app'
+WHEN = (2027, 1, 1, 12, 0, 0)  # so the same content always makes the same file
+
+# Cell looks, in the order they're written to the styles part.
+LOOKS = ['plain', 'title', 'note', 'head', 'input', 'date', 'example', 'sum', 'sumbold', 'money', 'label', 'big', 'inputdate', 'check']
+def styles():
+    font = lambda size, color='FF151B2B', bold='', ital='': f'<font>{bold}{ital}<sz val="{size}"/><color rgb="{color}"/><name val="Arial"/><family val="2"/></font>'
+    fonts = [font(11), font(18, bold='<b/>'), font(10, 'FF5B6478'), font(11, 'FFFFFFFF', '<b/>'), font(11, 'FF0000FF'), font(10, 'FF5B6478', ital='<i/>'), font(11, bold='<b/>'), font(14, bold='<b/>')]
+    fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'] + [f'<fill><patternFill patternType="solid"><fgColor rgb="{c}"/><bgColor indexed="64"/></patternFill></fill>' for c in ('FF151B2B', 'FFFFF9DB', 'FFEAF8FD')]
+    line = '<left style="thin"><color rgb="FFD5DAE3"/></left><right style="thin"><color rgb="FFD5DAE3"/></right><top style="thin"><color rgb="FFD5DAE3"/></top><bottom style="thin"><color rgb="FFD5DAE3"/></bottom><diagonal/>'
+    x = lambda fo, fi=0, bo=0, nf=0, al='vertical="center" wrapText="1"': f'<xf numFmtId="{nf}" fontId="{fo}" fillId="{fi}" borderId="{bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment {al}/></xf>'
+    flat = 'vertical="center"'
+    xfs = [x(0), x(1, al=flat), x(2, al=flat), x(3, 2, 1), x(4, 3, 1), x(0, 0, 1, 164), x(5, 0, 1), x(0, 4, 1, 3), x(6, 4, 1, 3), x(4, 3, 1, 3), x(0, 0, 1), x(7, 4, 1, 3), x(4, 3, 1, 164), x(4, 3, 1, al='horizontal="center" vertical="center"')]
+    return f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="ddd, mmm d"/></numFmts><fonts count="{len(fonts)}">{"".join(fonts)}</fonts><fills count="{len(fills)}">{"".join(fills)}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>{line}</border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="{len(xfs)}">{"".join(xfs)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+
+def serial(d): return (d - datetime.date(1899, 12, 30)).days
+def col(n): return chr(65 + n)
+
+class Sheet:
+    def __init__(self, name, widths, freeze=0, landscape=True):
+        self.name, self.widths, self.freeze, self.landscape, self.rows, self.lists = name, widths, freeze, landscape, [], []
+    def add(self, *cells, high=None):
+        """Each cell is None, or (look, value) or (look, '=formula', the answer)."""
+        self.rows.append((cells, high)); return len(self.rows)
+    def xml(self, first):
+        out = []
+        for r, (cells, high) in enumerate(self.rows, 1):
+            cs = ''
+            for c, cell in enumerate(cells):
+                if cell is None: continue
+                look, v = cell[0], cell[1]; at = f'r="{col(c)}{r}" s="{LOOKS.index(look)}"'
+                if isinstance(v, datetime.date): v = serial(v)
+                if v in ('', None): cs += f'<c {at}/>'
+                elif isinstance(v, str) and v.startswith('='): cs += f'<c {at}{" t=" + chr(34) + "str" + chr(34) if isinstance(cell[2], str) else ""}><f>{escape(v[1:])}</f><v>{cell[2]}</v></c>'
+                elif isinstance(v, str): cs += f'<c {at} t="inlineStr"><is><t xml:space="preserve">{escape(v)}</t></is></c>'
+                else: cs += f'<c {at}><v>{v}</v></c>'
+            out.append(f'<row r="{r}"{f" ht={chr(34)}{high}{chr(34)} customHeight={chr(34)}1{chr(34)}" if high else ""}>{cs}</row>')
+        pane = f'<pane ySplit="{self.freeze}" topLeftCell="A{self.freeze + 1}" activePane="bottomLeft" state="frozen"/>' if self.freeze else ''
+        lists = f'<dataValidations count="{len(self.lists)}">' + ''.join(f'<dataValidation type="list" allowBlank="1" sqref="{ref}"><formula1>"{",".join(o)}"</formula1></dataValidation>' for ref, o in self.lists) + '</dataValidations>' if self.lists else ''
+        return f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0"{" tabSelected=" + chr(34) + "1" + chr(34) if first else ""} workbookViewId="0">{pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>{"".join(f"<col min={chr(34)}{i}{chr(34)} max={chr(34)}{i}{chr(34)} width={chr(34)}{w}{chr(34)} customWidth={chr(34)}1{chr(34)}/>" for i, w in enumerate(self.widths, 1))}</cols><sheetData>{"".join(out)}</sheetData>{lists}<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="{"landscape" if self.landscape else "portrait"}" fitToWidth="1" fitToHeight="0"/></worksheet>'
+
+def book(path, title, sheets):
+    kind, rel = 'application/vnd.openxmlformats-officedocument.spreadsheetml', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+    head, n = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', range(1, len(sheets) + 1)
+    parts = {
+        '[Content_Types].xml': f'{head}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="{kind}.sheet.main+xml"/>' + ''.join(f'<Override PartName="/xl/worksheets/sheet{i}.xml" ContentType="{kind}.worksheet+xml"/>' for i in n) + f'<Override PartName="/xl/styles.xml" ContentType="{kind}.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>',
+        '_rels/.rels': f'{head}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="{rel}/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>',
+        'docProps/core.xml': f'{head}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>{escape(title)}</dc:title><dc:creator>Roamsquad</dc:creator></cp:coreProperties>',
+        'xl/workbook.xml': f'{head}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="{rel}"><sheets>' + ''.join(f'<sheet name="{escape(s.name)}" sheetId="{i}" r:id="rId{i}"/>' for i, s in enumerate(sheets, 1)) + '</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>',
+        'xl/_rels/workbook.xml.rels': f'{head}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + ''.join(f'<Relationship Id="rId{i}" Type="{rel}/worksheet" Target="worksheets/sheet{i}.xml"/>' for i in n) + f'<Relationship Id="rId{len(sheets) + 1}" Type="{rel}/styles" Target="styles.xml"/></Relationships>',
+        'xl/styles.xml': styles(), **{f'xl/worksheets/sheet{i}.xml': s.xml(i == 1) for i, s in enumerate(sheets, 1)}}
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+        for k, v in parts.items(): z.writestr(zipfile.ZipInfo(k, WHEN), v, zipfile.ZIP_DEFLATED)
+
+def top(s, title, note):
+    s.add(('title', title), high=30); s.add(('note', note), high=20)
+
+def itinerary():
+    plan = Sheet('Plan', [14, 20, 34, 11, 26, 26, 12], freeze=5)
+    top(plan, 'Group trip itinerary', 'Type in the yellow cells. Change the first day and every date follows. The grey line is an example, so delete it.')
+    start = datetime.date(2027, 6, 11)
+    plan.add(('label', 'First day'), ('inputdate', start)); plan.add()
+    plan.add(*[('head', x) for x in ('Date', 'Where', 'The one thing we’re doing', 'Time', 'Where we sleep', 'Who’s booking it', 'Booked?')], high=32)
+    plan.add(*[('example', x) for x in ('Example', 'Lisbon', 'Old town walk, then one booked dinner', '8 p.m.', 'The flat in Alfama', 'Sam books dinner by May 1', 'Yes')], high=32)
+    for i in range(14):
+        r = len(plan.rows) + 1
+        plan.add(('date', f'=IF($B$3="","Day {i + 1}",$B$3+{i})', serial(start) + i), *[('input', '')] * 5, ('check', ''), high=32)
+    plan.lists.append((f'G7:G{len(plan.rows)}', ['Yes', 'Not yet', 'No need']))
+    plan.add(); plan.add(('note', f'One fixed thing a day is plenty for a group. Free template from {SITE}/group-trip-itinerary-template/'))
+    who = Sheet('Who arrives when', [22, 30, 30, 18, 30], freeze=3)
+    top(who, 'Who arrives when', 'One line each. Send it round the day before you go.')
+    who.add(*[('head', x) for x in ('Name', 'Arrives: day, time, flight or train', 'Leaves: day, time, flight or train', 'Needs a ride?', 'Someone at home to call')], high=32)
+    who.add(*[('example', x) for x in ('Example: Sam', 'Fri 4:10 p.m., flight TP 210', 'Mon 11 a.m., train', 'Yes', 'Sister, number in the group chat')], high=32)
+    for _ in range(12): who.add(*[('input', '')] * 5, high=24)
+    who.add(); who.add(('note', 'Keep passport numbers, door codes and card details out of a shared sheet. Send those to one person.'))
+    got = Sheet('Bookings', [30, 24, 20, 20, 14, 24], freeze=3)
+    top(got, 'Bookings', 'Give every booking one owner and a date. “We should book that” means nobody will.')
+    got.add(*[('head', x) for x in ('What', 'Day and time', 'Who books it', 'Book it by', 'Paid?', 'Free to cancel until')], high=32)
+    got.add(*[('example', x) for x in ('Example: dinner for six', 'Sat, 8 p.m.', 'Sam', 'May 1', 'Deposit', 'The day before')], high=32)
+    for _ in range(14): got.add(*[('input', '')] * 6, high=24)
+    got.lists.append((f'E5:E{len(got.rows)}', ['Yes', 'Deposit', 'Not yet']))
+    sos = Sheet('If it goes wrong', [38, 60], landscape=False)
+    top(sos, 'If something goes wrong', 'Fill this in before you leave, and save it offline.')
+    sos.add()
+    for x in ('Local emergency number', 'Nearest hospital', 'Address where we’re staying', 'Who the booking is under', 'Travel insurance, and who has the number', 'Our country’s embassy or consulate', 'Where we meet if phones don’t work'): sos.add(('label', x), ('input', ''), high=30)
+    book(OUT / 'group-trip-itinerary-template.xlsx', 'Group trip itinerary template', [plan, who, got, sos])
+
+def budget():
+    s = Sheet('Budget', [36, 16, 20, 18, 18], landscape=False)
+    top(s, 'Group trip budget', 'Change the yellow cells. Blue cells work themselves out. The amounts are only examples, in any currency.')
+    s.add()
+    people, nights = 4, 3
+    s.add(('label', 'People'), ('input', people)); s.add(('label', 'Nights'), ('input', nights)); s.add()
+    lines = []
+    def block(title, items, shared):
+        s.add(*[('head', x) for x in (title, 'Amount', 'Counted', 'Whole group', 'Each person')], high=26); a = len(s.rows) + 1
+        for name, amount, per in items:
+            r = len(s.rows) + 1
+            times, f = {'Once': (1, '1'), 'Every night': (nights, '$B$5'), 'Every day': (nights + 1, '($B$5+1)')}[per]
+            each = amount * times / people if shared else amount * times
+            test = f'IF(C{r}="Every night",$B$5,IF(C{r}="Every day",$B$5+1,1))'
+            s.add(('input', name), ('money', amount), ('input', per), ('sum', f'=B{r}*{test}' + ('' if shared else '*$B$4'), each * people), ('sum', f'=IF($B$4>0,D{r}/$B$4,0)', each)); lines.append(each)
+        z = len(s.rows); s.lists.append((f'C{a}:C{z}', ['Once', 'Every night', 'Every day'])); s.add(); return a, z
+    a1, z1 = block('Shared by the group', [('Places to stay', 180, 'Every night'), ('Car or van', 320, 'Once'), ('Fuel, tolls and parking', 90, 'Once'), ('Groceries', 120, 'Once'), ('', 0, 'Once'), ('', 0, 'Once')], True)
+    a2, z2 = block('Each person pays', [('Flights or trains', 250, 'Once'), ('Food and drinks', 45, 'Every day'), ('Tickets and activities', 110, 'Once'), ('Insurance', 35, 'Once'), ('', 0, 'Once'), ('', 0, 'Once')], False)
+    each = sum(lines)
+    r = s.add(('label', 'Extra for surprises, percent'), ('input', 10)); s.add()
+    t = s.add(('label', 'Each person'), ('sumbold', f'=SUM(E{a1}:E{z1})+SUM(E{a2}:E{z2})', each), high=24)
+    c = s.add(('label', 'Each person, with the extra'), ('big', f'=B{t}*(1+B{r}/100)', each * 1.1), high=28)
+    s.add(('label', 'Whole group, with the extra'), ('sumbold', f'=B{c}*$B$4', each * 1.1 * people), high=24)
+    s.add(); s.add(('note', '“Every day” counts one more than the nights. Three nights is four days of eating.')); s.add(('note', f'Free template from {SITE}/group-trip-budget-template/. It has hotel taxes by city too.'))
+    paid = Sheet('Who paid what', [20, 30, 16, 34], freeze=3, landscape=False)
+    top(paid, 'Who paid what', 'Write it down the same day. Delete the grey example.')
+    paid.add(*[('head', x) for x in ('Who paid', 'What for', 'How much', 'Who it was for')], high=26)
+    paid.add(('example', 'Example: Sam'), ('example', 'Taxi from the airport'), ('example', '24'), ('example', 'Everyone except Lee'))
+    for _ in range(30): paid.add(('input', ''), ('input', ''), ('money', ''), ('input', ''), high=20)
+    z = len(paid.rows); paid.add(('label', 'Total'), None, ('sumbold', f'=SUM(C5:C{z})', 0)); paid.add(('note', f'To see who owes whom, use {SITE}/split-trip-costs/'))
+    book(OUT / 'group-trip-budget-template.xlsx', 'Group trip budget template', [s, paid])
+    return each
+
+def word():
+    from docx import Document
+    from docx.enum.section import WD_ORIENT
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.shared import Inches, Pt, RGBColor
+    def new(title, wide=False):
+        d = Document(); s = d.sections[0]; s.page_width, s.page_height = (Inches(11), Inches(8.5)) if wide else (Inches(8.5), Inches(11))
+        if wide: s.orientation = WD_ORIENT.LANDSCAPE
+        for m in ('left_margin', 'right_margin', 'top_margin', 'bottom_margin'): setattr(s, m, Inches(.8))
+        for n, size in (('Normal', 11), ('Title', 24), ('Heading 1', 15)):
+            st = d.styles[n]; st.font.name, st.font.size, st.font.color.rgb = 'Arial', Pt(size), RGBColor(0x15, 0x1B, 0x2B)
+            f = st.element.get_or_add_rPr().get_or_add_rFonts()
+            for k in list(f.attrib):
+                if 'Theme' in k: del f.attrib[k]
+            for k in ('w:ascii', 'w:hAnsi', 'w:eastAsia', 'w:cs'): f.set(qn(k), 'Arial')
+        d.styles['Title'].font.bold = True
+        b = d.styles['Title'].element.get_or_add_pPr().find(qn('w:pBdr'))
+        if b is not None: b.getparent().remove(b)
+        p = d.core_properties; p.title, p.author, p.comments, p.created, p.modified = title, 'Roamsquad', '', *[datetime.datetime(*WHEN)] * 2
+        d.add_paragraph(title, 'Title'); return d
+    def table(d, heads, rows, widths):
+        t = d.add_table(1 + len(rows), len(heads)); t.style = 'Table Grid'; t.autofit = False
+        pr = t._tbl.tblPr
+        for old in pr.findall(qn('w:tblW')): pr.remove(old)
+        def part(tag, kids=(), **at):
+            x = OxmlElement(tag)
+            for k, v in at.items(): x.set(qn('w:' + k), str(v))
+            for k in kids: x.append(k)
+            return x
+        lay = pr.find(qn('w:tblLayout')); at = list(pr).index(lay)
+        pr.insert(at, part('w:tblBorders', [part('w:' + k, val='single', sz=6, space=0, color='AEB6C4') for k in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV')]))
+        pr.insert(at, part('w:tblW', w=int(sum(widths) * 1440), type='dxa'))
+        for r, line in enumerate([heads] + rows):
+            for c, x in enumerate(line):
+                cell = t.cell(r, c); cell.width = Inches(widths[c]); p = cell.paragraphs[0]; p.paragraph_format.space_before = p.paragraph_format.space_after = Pt(5); run = p.add_run(x); run.font.size = Pt(10)
+                if not r:
+                    run.bold = True; run.font.color.rgb = RGBColor(255, 255, 255); sh = OxmlElement('w:shd')
+                    for k, v in (('w:val', 'clear'), ('w:color', 'auto'), ('w:fill', '151B2B')): sh.set(qn(k), v)
+                    cell._tc.get_or_add_tcPr().append(sh)
+                elif rows[0] == line and x.startswith('Example') or (r == 1 and rows[0][0].startswith('Example')): run.italic = True; run.font.color.rgb = RGBColor(0x5B, 0x64, 0x78)
+        h = OxmlElement('w:tblHeader'); h.set(qn('w:val'), 'true'); t.rows[0]._tr.get_or_add_trPr().append(h)
+        for c, w in enumerate(widths): t.columns[c].width = Inches(w)
+        d.add_paragraph()
+    def foot(d, text):
+        p = d.sections[0].footer.paragraphs[0]; r = p.add_run(text); r.font.size = Pt(9); r.font.color.rgb = RGBColor(0x5B, 0x64, 0x78)
+
+    d = new('Group trip itinerary', True)
+    d.add_paragraph('Trip: ______________________     Dates: ______________________     Who’s going: ______________________________')
+    table(d, ['Day', 'Where', 'The one thing we’re doing, and when', 'Where we sleep', 'Who’s booking it'], [['Example: Sat, June 12', 'Lisbon', 'Old town walk. Dinner at 8 p.m.', 'The flat in Alfama', 'Sam books dinner by May 1']] + [[''] * 5] * 7, [1.6, 1.4, 3.0, 1.7, 1.7])
+    d.add_page_break()
+    d.add_heading('Who arrives when', 1)
+    table(d, ['Name', 'Arrives: day, time, flight or train', 'Leaves', 'Needs a ride?'], [['Example: Sam', 'Fri 4:10 p.m., flight TP 210', 'Mon 11 a.m., train', 'Yes']] + [[''] * 4] * 6, [2.2, 3.4, 2.4, 1.4])
+    d.add_heading('If something goes wrong', 1)
+    table(d, ['What', 'Write it here'], [[x, ''] for x in ('Local emergency number', 'Nearest hospital', 'Address where we’re staying', 'Who the booking is under', 'Where we meet if phones don’t work')], [3.4, 6.0])
+    foot(d, f'Free template from {SITE}/group-trip-itinerary-template/'); d.save(OUT / 'group-trip-itinerary-template.docx')
+
+    d = new('Group trip agreement')
+    d.add_paragraph('This isn’t a contract. It’s seven sentences that save you from having the same argument in a hotel lobby. Fill in the gaps, cross out what doesn’t fit, and send it before anyone pays.')
+    for x in ('Trip: ________________________________________', 'Who’s going: ____________________________________________________'): d.add_paragraph(x)
+    for head, text in (('Money.', 'We plan around __________ a day each, not counting transport to get there.'), ('Restaurants.', 'We split evenly every time / everyone pays for what they had.'), ('Shared costs.', 'Written down the same day, and settled on the last night / within a week of getting home.'), ('Dropping out.', 'Free until ____________________. After that, you pay your share of what can’t be refunded, unless someone takes your place.'), ('Running late.', 'We wait ______ minutes, then go.'), ('Time apart.', 'One free afternoon every two days / whenever anyone likes. Nobody has to explain.'), ('If something bothers you,', 'say it that day, kindly.')):
+        p = d.add_paragraph(style='List Number'); p.paragraph_format.space_after = Pt(9); p.add_run(head + ' ').bold = True; p.add_run(text)
+    d.add_heading('Add one or two of these if you need them', 1)
+    for x in ('Whoever’s driving picks the music and doesn’t drink. Fines belong to the driver.', 'Any damage to the house is paid by whoever did it. If nobody owns up, by everyone.', 'Ask the group before you invite a partner or a friend.', 'Ask before you post a picture of somebody.', 'Nobody goes home alone, and nobody gets left.'): d.add_paragraph(x, 'List Bullet')
+    d.add_heading('Everyone who’s in', 1)
+    table(d, ['Name', 'Date'], [['', '']] * 6, [4.6, 2.3])
+    foot(d, f'A plain-language template for friends, and not legal advice. From {SITE}/group-trip-agreement/'); d.save(OUT / 'group-trip-agreement-template.docx')
+
+if __name__ == '__main__':
+    OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); word(); print(sorted(p.name for p in OUT.iterdir()))

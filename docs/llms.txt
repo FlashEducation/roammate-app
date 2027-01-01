@@ -59,7 +59,7 @@ The tools on these pages are free and need no account.
 ### Free tools for planning together
 
 - [Find a date that works for everyone](https://roamsquad.app/find-a-date-that-works-for-everyone/): Free tool to find a date that works for everyone. Add a few weekends, send the link, and see which one most people can make. No sign-up or email needed.
-- [Group trip itinerary template](https://roamsquad.app/group-trip-itinerary-template/): A free group trip itinerary template with examples. Fill in your days, share it with friends by link, or download it for Google Sheets or Excel. No sign-up.
+- [Group trip itinerary template](https://roamsquad.app/group-trip-itinerary-template/): A free group trip itinerary template with examples. Fill it in and share it by link, or download it for Google Sheets, Excel, Word or Google Docs. No sign-up.
 - [Group trip budget template](https://roamsquad.app/group-trip-budget-template/): A free group trip budget template and calculator. See the price per person, download it, and work out the 2027 hotel tax in 22 places.
 - [Split trip costs without the awkward part](https://roamsquad.app/split-trip-costs/): Free trip cost splitter. Add who paid for what and see exactly who owes whom, couples and families included. Plus what it costs to pay a friend back.
 - [Room split calculator](https://roamsquad.app/room-split-calculator/): Split the cost of a vacation rental or hotel fairly. Add your rooms, who’s in each and how good they are, and see what each person should pay.
@@ -67,7 +67,7 @@ The tools on these pages are free and need no account.
 - [Trip planning checklist](https://roamsquad.app/trip-planning-checklist/): A free trip planning checklist with dates. Enter the day you leave, see what to do and when, tick it off, print it or add it to your calendar.
 - [Group trip packing list](https://roamsquad.app/group-trip-packing-list/): A free printable packing list for a cabin, lake house, beach house, Airbnb or ski trip with friends. See what one person brings for everyone, and what you each need.
 - [Group trip survey questions](https://roamsquad.app/group-trip-survey-questions/): A free group trip survey. Tick from 16 questions about dates, budget, rooms and pace, share the form with a link, and friends answer without an account.
-- [Group trip agreement](https://roamsquad.app/group-trip-agreement/): A free group trip agreement template. Fill in budget, bills, dropping out and time apart, then send seven clear, friendly rules to your group chat.
+- [Group trip agreement](https://roamsquad.app/group-trip-agreement/): A free group trip agreement template. Fill in budget, bills, dropping out and time apart, then send seven friendly rules to the chat, or print the Word version.
 - [Trip countdown](https://roamsquad.app/trip-countdown/): A free vacation countdown. See how many days are left until your trip, send the live countdown to your group, or print a chart for kids to cross off.
 - [2027 vacation day planner](https://roamsquad.app/vacation-day-planner/): Which days to book off in 2027 for the longest breaks. Turn nine vacation days into 29 days off, in the US, UK, Canada, Australia, Singapore and seven more places.
 - [2027 hiking permit lottery dates](https://roamsquad.app/hiking-permit-lottery-dates/): When to enter the 2027 permit lotteries for Angels Landing, The Wave, Half Dome, Mount Whitney, the Wonderland Trail, Yosemite and Yellowstone. Plus your odds.

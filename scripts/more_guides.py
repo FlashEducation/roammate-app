@@ -131,11 +131,12 @@ $('copy').onclick=async()=>{const has=shown().filter(r=>r[1].value.trim()),free=
 </script>'''
 
 MORE = [
-('group-trip-itinerary-template', 'Free Group Trip Itinerary Template (Google Sheets, Excel)', 'Group trip itinerary template',
+('group-trip-itinerary-template', 'Group Trip Itinerary Template: Google Sheets, Excel, Word', 'Group trip itinerary template',
  'Start from an example, share the plan by link, or download it for Google Sheets.',
- 'A free group trip itinerary template with examples. Fill in your days, share it with friends by link, or download it for Google Sheets or Excel. No sign-up.',
+ 'A free group trip itinerary template with examples. Fill it in and share it by link, or download it for Google Sheets, Excel, Word or Google Docs. No sign-up.',
  'canal', '''
 <p class="lead">A group itinerary needs less than you think: where you are, one thing you’re doing, where you sleep, and whose job it is to book it. Fill it in below. It’s saved in this browser, so you can come back to it. If you share a link, the plan travels inside the link, and we don’t keep a copy.</p>''' + ITINERARY + '''
+<p><strong>Want a blank one to keep?</strong> <a href="../files/group-trip-itinerary-template.xlsx" download>Excel and Google Sheets</a> or <a href="../files/group-trip-itinerary-template.docx" download>Word and Google Docs</a>. Change the first day in the sheet and every date follows. It also has pages for who arrives when, bookings, and what to do if something goes wrong.</p>
 <h2>Plan one thing a day</h2>
 <p>With two people you can fit in three sights before lunch. With six, someone is always in the shower. Pick one thing the group does together each day, give it a time, and leave the rest open. People fill the gaps themselves, and nobody resents the schedule.</p>
 <h2>An example: three days, six friends</h2>
@@ -156,11 +157,12 @@ MORE = [
   ('How detailed should a group itinerary be?', 'One shared activity a day, plus transport and where you’re sleeping. More than that tends to fall apart by day two.')],
  ('Itinerary ready, but short on people? Post the trip and choose who joins.', 'Post your trip free')),
 
-('group-trip-budget-template', 'Group Trip Budget Template and Calculator, With Taxes', 'Group trip budget template',
+('group-trip-budget-template', 'Group Trip Budget Template: Excel, Google Sheets, Calculator', 'Group trip budget template',
  'See what a trip costs each person, then download it as a spreadsheet.',
  'A free group trip budget template and calculator. See the price per person, download it, and work out the 2027 hotel tax in 22 places.',
  'mountains', '''
 <p class="lead">Money ends more group trips than bad weather does, usually because nobody said a number out loud. Change the figures below to get one. The amounts are only examples, in any currency you like.</p>''' + BUDGET + '''
+<p><strong>Want a blank one to keep?</strong> <a href="../files/group-trip-budget-template.xlsx" download>Download it for Excel and Google Sheets</a>. The sums are built in, and there’s a second page for who paid what.</p>
 <h2>Agree on the daily number first</h2>
 <p>Ask everyone privately what they’re comfortable spending per day, not counting flights. Plan to the lowest answer. The people with more can always order dessert, but the person with less can’t undo a hotel you already booked.</p>
 <h2>No idea what to put in? Start with these</h2>

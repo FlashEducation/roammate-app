@@ -66,12 +66,12 @@
  },
  "group-trip-agreement": {
   "changed": "2027-01-01",
-  "mark": "2093116ba352e092",
+  "mark": "5f567833c604262d",
   "published": "2026-12-30"
  },
  "group-trip-budget-template": {
   "changed": "2027-01-01",
-  "mark": "4ba6188a715bfaaf",
+  "mark": "f5cf511f18da424b",
   "published": "2026-12-30"
  },
  "group-trip-ideas": {
@@ -81,7 +81,7 @@
  },
  "group-trip-itinerary-template": {
   "changed": "2027-01-01",
-  "mark": "4ae527fa0a466a0e",
+  "mark": "12112403eb0e1510",
   "published": "2026-12-30"
  },
  "group-trip-names": {
