@@ -370,6 +370,18 @@ def button(text, web=''):
 # Phones get their own header photo, cut and shrunk into docs/img/phone. A new photo needs one there and one in docs/img/small.
 TINT = 'linear-gradient(rgba(10,27,46,.5),rgba(10,27,46,.82))'
 
+# The sign-up box goes after the first section, or after the one that follows a tool. Where a long table would push it
+# far down, it goes straight after the tool instead, or after the first section if the tool is low on the page too.
+def ask_at(body):
+    words = lambda end: len(re.sub(r'<(script|style|option)\b.*?</\1>|<[^>]+>', '', body[:end], flags=re.S).split())
+    second = lambda start: body.index('<h2>', body.index('<h2>', start) + 4)
+    if '</form>' not in body: return second(0)
+    tool = body.index('</form>')
+    cut, after = second(tool), body.index('<h2>', tool)
+    # Under 100 words means the page is a list of questions or captions, and that list is what people came for.
+    if words(cut) <= 400 or words(after) < 100: return cut
+    return after if words(after) <= 450 else second(0)
+
 def page(p):
     slug, title, h1, _, desc, photo, body, faq = p
     url = f'{SITE}{slug}/'
@@ -387,7 +399,7 @@ def page(p):
         code = e(f'<iframe src="{url}?embed" title="{h1}" width="100%" height="{EMBED[slug]}" style="border:0" loading="lazy"></iframe>')
         body += f'<details class="embed-code"><summary>Put this on your own website</summary><p>It’s free to use. Copy this into your page:</p><textarea readonly rows="5" aria-label="Code to copy" onfocus="this.select()">{code}</textarea></details>'
     prompt = f'<aside class="ask"><p><strong>{ask}</strong></p>{button(go)}</aside>'
-    cut = body.index('<h2>', body.index('<h2>', body.index('</form>') if '</form>' in body else 0) + 4)
+    cut = ask_at(body)
     body = body[:cut] + prompt + body[cut:]
     others = ''.join(card(o, '../') for o in NEXT[slug])
     qs = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
