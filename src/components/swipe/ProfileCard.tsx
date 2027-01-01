@@ -5,7 +5,7 @@ import { Image, Pressable, Text, View } from 'react-native';
 
 import { AvatarStack } from '@/components/ui/Avatar';
 import { Pill } from '@/components/ui/Pill';
-import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
+import { CheckBadges, VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import { colors } from '@/constants/theme';
 import { useDesktop } from '@/lib/useDesktop';
 import type { ProfileRow } from '@/types/database';
@@ -133,19 +133,26 @@ export function ProfileCard({ profile, onViewRoster, children }: ProfileCardProp
             gallery.length > 1 ? 'top-6' : 'top-4'
           }`}
         >
-          <View className="flex-row items-center">
-            <View className="flex-row items-center rounded-full bg-ink-900/70 px-3 py-1.5">
-              <Ionicons name={isGroup ? 'people' : 'person'} size={14} color="#FFFFFF" />
-              <Text className="ml-1.5 text-xs font-semibold text-white">
-                {isGroup ? 'Group Trip' : 'Solo Traveler'}
-              </Text>
-            </View>
-
-            {profile.phone_verified ? (
-              <View className="ml-2">
-                <VerifiedBadge verified size="sm" tone="dark" />
+          <View className="flex-shrink">
+            <View className="flex-row items-center">
+              <View className="flex-row items-center rounded-full bg-ink-900/70 px-3 py-1.5">
+                <Ionicons name={isGroup ? 'people' : 'person'} size={14} color="#FFFFFF" />
+                <Text className="ml-1.5 text-xs font-semibold text-white">
+                  {isGroup ? 'Group Trip' : 'Solo Traveler'}
+                </Text>
               </View>
-            ) : null}
+
+              {profile.phone_verified ? (
+                <View className="ml-2">
+                  <VerifiedBadge verified size="sm" tone="dark" />
+                </View>
+              ) : null}
+            </View>
+            <CheckBadges
+              idVerifiedAt={profile.id_verified_at}
+              registryCheckedAt={profile.registry_checked_at}
+              tone="dark"
+            />
           </View>
 
           {isGroup && profile.spots_available !== null ? (

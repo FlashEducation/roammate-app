@@ -46,7 +46,7 @@
 
 <body>
     <h1>Roamsquad Privacy Policy</h1>
-    <small>Last updated: December 2026</small>
+    <small>Last updated: January 2027</small>
     <p>Roamsquad helps solo travelers meet, plan trips together, and split shared costs. This policy explains what
         information the app collects, how it is used, and the choices you have. Roamsquad is operated by Flash Education
         LLC. Questions can be sent to lbalogun16@gmail.com.</p>
@@ -57,7 +57,16 @@
         address, and we then receive a relay address instead.</p>
     <p><strong>Profile information.</strong> Your name, age, bio, photos, travel styles, destinations, and budget range.
         Your profile is shown to other signed-in Roamsquad users so they can decide whether to connect with you. Your
-        email address and phone number are never shown on your profile.</p>
+        email address and phone number are never shown on your profile. If you pass an optional ID or registry check, a
+        badge says so. If you have not done one, or a check found something, other users are not told.</p>
+    <p><strong>ID verification, if you choose it.</strong> You give a photo of your ID and a selfie to Stripe, which uses
+        face recognition to check that they match. Our app and database never hold either one. Our server reads your
+        name, date of birth, and the country that issued the ID from Stripe's result, to confirm you are 18 or over and
+        to run a registry check if you asked for one, and does not save them. We keep whether you passed, when, and what
+        you agreed to.</p>
+    <p><strong>Registry check, if you choose it.</strong> With your permission we send the name and date of birth on your
+        ID to Offenders.io, which searches US sex offender registries. We keep the outcome, not the records. If there is
+        a possible match, someone at Roamsquad compares it with your ID to decide whether it is you.</p>
     <p><strong>Activity and content.</strong> Swipes, matches, messages you send to matched travelers, trips you create
         or join, invitations, and shared expenses you record with trip members.</p>
     <p><strong>Safety information.</strong> Reports and blocks you submit, kept so we can review safety issues and
@@ -85,7 +94,8 @@
     <h2>Service providers</h2>
     <p>We rely on a small set of processors that handle data on our behalf: Supabase (database, authentication, and file
         storage), Apple (sign in, push notifications, and App Store payments), Google (sign in and Google Play
-        payments), Twilio (sending verification text messages), and Resend (sending email). These providers process information only as needed
+        payments), Twilio (sending verification text messages), Resend (sending email), Stripe (checking IDs and selfies, if you
+        choose ID verification), and Offenders.io (searching US sex offender registries, if you choose a registry check). These providers process information only as needed
         to provide their services.</p>
     <h2>What we do not do</h2>
     <p>We do not sell your personal information. We do not run third-party advertising and the app contains no
@@ -94,6 +104,11 @@
     <p>You can delete your account at any time inside the app from Profile, then Account, then Delete account. Deleting
         your account permanently removes your profile, photos, swipes, matches, and the messages you sent, and removes
         your login. Reports you filed may be retained in anonymized form so we can keep the service safe.</p>
+    <p>We ask Stripe to delete your ID photos and selfie as soon as you are verified or, if a check was never finished,
+        when you delete your account. If a registry check finds a possible match, they are kept until someone has
+        reviewed it. Stripe can take up to seven days to delete them. Offenders.io handles the searches we send it under
+        its own policy. After you delete your account we keep a record that a verification took place, without your name
+        or account.</p>
     <h2>Security</h2>
     <p>Data is transferred over encrypted connections and access to production systems is limited. No system is
         perfectly secure, but we work to protect your information and to fix issues quickly when they are found.</p>

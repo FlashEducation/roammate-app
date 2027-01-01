@@ -1,15 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import * as WebBrowser from 'expo-web-browser';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/ui/Avatar';
 import { galleryFor, PhotoGallery } from '@/components/ui/PhotoGallery';
 import { Pill } from '@/components/ui/Pill';
-import { VerifiedBadge } from '@/components/ui/VerifiedBadge';
+import { CheckBadges, VerifiedBadge } from '@/components/ui/VerifiedBadge';
 import {
   MAX_PROFILE_PHOTOS,
   PRIVACY_POLICY_URL,
@@ -19,6 +19,7 @@ import {
 import { colors } from '@/constants/theme';
 import { useAuth } from '@/context/AuthContext';
 import type { RootStackParamList } from '@/navigation/types';
+import { getVerificationStatus } from '@/services/verification';
 import { formatTripDates, pluralize } from '@/utils/format';
 
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
@@ -68,6 +69,23 @@ export function ProfileScreen() {
   const navigation = useNavigation<Navigation>();
   const { profile, signOut, deleteAccount } = useAuth();
   const [busy, setBusy] = useState(false);
+  const [canVerify, setCanVerify] = useState(false);
+
+  // Offered only once the server has a provider to send people to. A row that
+  // opens onto "not available" is worse than no row.
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      getVerificationStatus()
+        .then((status) => {
+          if (active) setCanVerify(status.identityAvailable);
+        })
+        .catch(() => undefined);
+      return () => {
+        active = false;
+      };
+    }, []),
+  );
 
   const isGroup = profile?.profile_type === 'GROUP';
   const gallery = galleryFor(profile?.avatar_url, profile?.photos);
@@ -163,6 +181,10 @@ export function ProfileScreen() {
               <VerifiedBadge verified />
             </View>
           ) : null}
+          <CheckBadges
+            idVerifiedAt={profile?.id_verified_at}
+            registryCheckedAt={profile?.registry_checked_at}
+          />
 
           <View className="mt-2 flex-row items-center rounded-full bg-brand-50 px-3 py-1.5">
             <Ionicons name={isGroup ? 'people' : 'person'} size={14} color={colors.brand} />
@@ -247,6 +269,14 @@ export function ProfileScreen() {
             label="Edit profile & preferences"
             onPress={() => navigation.navigate('EditProfile')}
           />
+          {!isGroup && (canVerify || profile?.id_verified_at) ? (
+            <Row
+              icon="id-card-outline"
+              label="ID verification"
+              trailing={profile?.id_verified_at ? 'Verified' : undefined}
+              onPress={() => navigation.navigate('Verification')}
+            />
+          ) : null}
           <Row
             icon="notifications-outline"
             label="Email notifications"

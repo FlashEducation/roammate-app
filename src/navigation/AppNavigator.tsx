@@ -28,6 +28,7 @@ import { ProfileUnavailableScreen } from '@/screens/ProfileUnavailableScreen';
 import { SetNewPasswordScreen } from '@/screens/SetNewPasswordScreen';
 import { TripScreen } from '@/screens/TripScreen';
 import { TripVotesScreen } from '@/screens/TripVotesScreen';
+import { VerificationScreen } from '@/screens/VerificationScreen';
 import { WhoLikedYouScreen } from '@/screens/WhoLikedYouScreen';
 import { conversationName, listConversations } from '@/services/matches';
 import { type NotificationTarget, targetFromNotification } from '@/services/notifications';
@@ -349,6 +350,15 @@ export function AppNavigator() {
                 options={{
                   headerShown: true,
                   title: 'Email notifications',
+                  animation: 'slide_from_right',
+                }}
+              />
+              <Stack.Screen
+                name="Verification"
+                component={VerificationScreen}
+                options={{
+                  headerShown: true,
+                  title: 'Verification',
                   animation: 'slide_from_right',
                 }}
               />

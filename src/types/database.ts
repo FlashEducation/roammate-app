@@ -35,6 +35,10 @@ export type ProfileRow = {
   boosted_until: string | null;
   /** Mirrored from auth.users by a trigger; the number itself never leaves auth. */
   phone_verified: boolean;
+  /** When Stripe matched this traveler to a real ID. Set by the server, never by a client. */
+  id_verified_at: string | null;
+  /** When a US sex offender registry check last came back clear. Stale after a year. */
+  registry_checked_at: string | null;
   created_at: string;
   updated_at: string;
   trip_title: string | null;

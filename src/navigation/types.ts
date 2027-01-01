@@ -27,6 +27,7 @@ export type RootStackParamList = {
   BlockedUsers: undefined;
   Credits: undefined;
   EmailSettings: undefined;
+  Verification: undefined;
   SetNewPassword: undefined;
 };
 

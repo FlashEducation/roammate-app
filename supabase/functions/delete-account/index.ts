@@ -9,6 +9,7 @@
 //
 // deno-lint-ignore-file no-explicit-any
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+import { redactSession } from '../_shared/stripe.ts';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -66,6 +67,30 @@ Deno.serve(async (req: Request) => {
       await admin.storage
         .from('avatars')
         .remove(files.map((file: any) => `${userId}/${file.name}`));
+    }
+
+    // 1b. Have Stripe delete any ID photo or selfie it still holds. A finished
+    //     check was deleted when it ended, so this is for abandoned and failed
+    //     ones. It must never stand between somebody and deleting their
+    //     account: on failure the row stays, without a name, redacted_at null.
+    const stripeKey = Deno.env.get('STRIPE_IDENTITY_KEY');
+    const { data: checks } = await admin
+      .from('verification_requests')
+      .select('id, stripe_session_id')
+      .eq('profile_id', userId)
+      .is('redacted_at', null)
+      .not('stripe_session_id', 'is', null);
+    for (const check of checks ?? []) {
+      try {
+        if (!stripeKey) throw new Error('STRIPE_IDENTITY_KEY is not set');
+        await redactSession(stripeKey, check.stripe_session_id);
+        await admin
+          .from('verification_requests')
+          .update({ redacted_at: new Date().toISOString() })
+          .eq('id', check.id);
+      } catch (redactError) {
+        console.error('ID left at Stripe for request', check.id, redactError);
+      }
     }
 
     // 2. Remove application rows. profiles cascades from auth.users, but the

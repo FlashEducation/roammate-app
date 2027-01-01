@@ -111,3 +111,10 @@ verify_jwt = false
 # Called by mail apps, which are nobody's session; the token is the credential.
 [functions.email-unsubscribe]
 verify_jwt = false
+
+[functions.verify-identity]
+verify_jwt = true
+
+# Called by Stripe, which signs the body instead of presenting a JWT.
+[functions.stripe-identity-webhook]
+verify_jwt = false
