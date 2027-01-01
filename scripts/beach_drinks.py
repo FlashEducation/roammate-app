@@ -39,6 +39,7 @@ D = [
  ('North Carolina', 'Kure Beach', 'no', '', 'https://www.townofkurebeach.org/police-department/faqs'),
  ('North Carolina', 'North Topsail Beach', 'bw', 'Not at the town park or the county’s beach entrances.', 'https://www.northtopsailbeachnc.gov/215/Beach-Rules-Activities'),
  ('North Carolina', 'Ocean Isle Beach', 'no', '', 'https://www.oibgov.com/20792/beach-rules'),
+ ('North Carolina', 'Wrightsville Beach', 'no', 'Nor anywhere else on town property.', 'https://www.townofwrightsvillebeach.com/184/Special-Event-Permits'),
  ('South Carolina', 'Folly Beach', 'no', 'City fines go up to $1,092.', 'https://visitfolly.com/faq-items/can-you-drink-alcohol-on-the-beach/'),
  ('South Carolina', 'Hilton Head Island', 'no', 'Having it with you counts too.', 'https://hiltonheadislandsc.gov/beach/regulations.cfm'),
  ('South Carolina', 'Horry County beaches, outside the towns', 'no', '', 'https://horrycountysc.gov/departments/code-enforcement/permits/vendor/local-laws/'),

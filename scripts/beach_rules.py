@@ -5,7 +5,7 @@ import beach_shade as sh, beach_drinks as dr, beach_fires as fi, beach_dogs as d
 T = [
  ('Alabama', 'Gulf Shores', 'Gulf Shores', 'Gulf Shores', 'Gulf Shores', 'Gulf Shores'),
  ('Alabama', 'Orange Beach', 'Orange Beach', 'Orange Beach', 'Orange Beach', 'Orange Beach'),
- ('California', 'Coronado', None, 'Coronado', 'Coronado', 'Coronado'),
+ ('California', 'Coronado', 'Coronado', 'Coronado', 'Coronado', 'Coronado'),
  ('California', 'Huntington Beach', 'Huntington Beach, city beach', 'Huntington Beach', 'Huntington Beach, city beach', 'Huntington Beach, city beach'),
  ('California', 'Newport Beach', 'Newport Beach', 'Newport Beach', 'Newport Beach', 'Newport Beach'),
  ('California', 'San Diego', 'San Diego, city beaches', 'San Diego and Mission Bay', 'San Diego, city beaches', 'San Diego, city beaches'),
@@ -13,9 +13,13 @@ T = [
  ('Delaware', 'Fenwick Island', 'Fenwick Island', 'Fenwick Island', 'Fenwick Island', 'Fenwick Island'),
  ('Delaware', 'Rehoboth Beach', 'Rehoboth Beach', 'Rehoboth Beach', 'Rehoboth Beach', 'Rehoboth Beach'),
  ('Florida', '30A and South Walton', 'Walton County and 30A, public beaches', 'South Walton and 30A', 'South Walton and 30A', 'South Walton and 30A'),
+ ('Florida', 'Clearwater Beach', 'Clearwater Beach', 'Clearwater Beach', 'Clearwater Beach', 'Clearwater Beach'),
  ('Florida', 'Daytona Beach and New Smyrna Beach', None, 'Daytona, New Smyrna and the rest of Volusia County', 'Daytona, New Smyrna and the rest of Volusia County', 'Daytona, New Smyrna and the rest of Volusia County'),
+ ('Florida', 'Fort Lauderdale', 'Fort Lauderdale', 'Fort Lauderdale', None, 'Fort Lauderdale'),
+ ('Florida', 'Miami Beach', 'Miami Beach', 'Miami Beach', None, 'Miami Beach'),
  ('Florida', 'Panama City Beach', 'Panama City Beach', 'Panama City Beach', 'Panama City Beach', 'Panama City Beach'),
  ('Florida', 'Pensacola Beach', 'Pensacola Beach', 'Pensacola Beach', 'Pensacola Beach', 'Pensacola Beach'),
+ ('Georgia', 'Tybee Island', 'Tybee Island', None, 'Tybee Island', 'Tybee Island'),
  ('Maryland', 'Assateague Island', 'Assateague Island National Seashore', 'Assateague Island, Maryland side', 'Assateague Island, Maryland side', 'Assateague Island, Maryland side'),
  ('Maryland', 'Ocean City, Maryland', 'Ocean City', 'Ocean City', 'Ocean City', 'Ocean City'),
  ('New Jersey', 'Ocean City, New Jersey', 'Ocean City', 'Ocean City', 'Ocean City', 'Ocean City'),
@@ -23,12 +27,16 @@ T = [
  ('North Carolina', 'Carolina Beach', None, 'Carolina Beach', 'Carolina Beach', 'Carolina Beach'),
  ('North Carolina', 'Duck', 'Duck', None, 'Duck', 'Duck'),
  ('North Carolina', 'Nags Head', 'Nags Head', None, 'Nags Head', 'Nags Head'),
+ ('North Carolina', 'Oak Island', 'Oak Island', None, 'Oak Island', 'Oak Island'),
+ ('North Carolina', 'Wrightsville Beach', 'Wrightsville Beach', 'Wrightsville Beach', 'Wrightsville Beach', 'Wrightsville Beach'),
  ('South Carolina', 'Folly Beach', 'Folly Beach', 'Folly Beach', 'Folly Beach', 'Folly Beach'),
+ ('South Carolina', 'Hilton Head Island', 'Hilton Head Island', 'Hilton Head Island', 'Hilton Head Island', 'Hilton Head Island'),
  ('South Carolina', 'Isle of Palms', 'Isle of Palms', 'Isle of Palms', 'Isle of Palms', 'Isle of Palms'),
  ('South Carolina', 'Myrtle Beach', 'Myrtle Beach', 'Myrtle Beach', 'Myrtle Beach', 'Myrtle Beach'),
  ('South Carolina', 'North Myrtle Beach', 'North Myrtle Beach', 'North Myrtle Beach', 'North Myrtle Beach', 'North Myrtle Beach'),
  ('Texas', 'Galveston', 'Galveston, Stewart Beach and East Beach', 'Galveston', 'Galveston', 'East Beach, Galveston'),
  ('Texas', 'Port Aransas', None, 'Port Aransas', 'Port Aransas', 'Port Aransas'),
+ ('Virginia', 'Virginia Beach', None, 'Virginia Beach', 'Virginia Beach', 'Virginia Beach, 1st to 42nd Street'),
 ]
 TOWN_COUNT = len(T)
 
@@ -42,13 +50,14 @@ def lines(st, c, a, f, d):
     else: out.append(('Canopy', None, '', ''))
     if a: r = one(dr.D, st, a); out.append(('Alcohol', r[4], dr.W[r[2]], r[3]))
     else: out.append(('Alcohol', None, '', ''))
-    r = one(fi.F, st, f); out.append(('Fire', r[4], fi.W[r[2]], r[3]))
+    if f: r = one(fi.F, st, f); out.append(('Fire', r[4], fi.W[r[2]], r[3]))
+    else: out.append(('Fire', None, '', ''))
     r = one(do.D, st, d); out.append(('Dogs', r[7], re.sub('</?strong>', '', do._rule(r)), r[6]))
     return out
 
 
 def li(label, url, answer, note):
-    if not url: return f'<li><strong>{label}:</strong> we couldn’t find a rule. Ask the beach patrol.</li>'
+    if not url: return f'<li><strong>{label}:</strong> We couldn’t find an official rule. Ask the beach patrol.</li>'
     return f'<li><strong><a href="{html.escape(url)}" rel="noopener">{label}</a>:</strong> {answer.rstrip(".")}. {note}</li>'
 
 

@@ -889,7 +889,7 @@ LATER = [
 <ul><li><strong>Look for a rental with a fire pit.</strong> Search for it before you book, and read the house rules for quiet hours.</li><li><strong>Ask about propane.</strong> Some places ban wood and allow a small gas fire pit. Others count it as the same thing.</li><li><strong>Hire it.</strong> In South Walton and Panama City Beach, companies bring the fire, the chairs and the permit. Split between eight people it can be reasonable, so <a href="../split-trip-costs/">work out each share</a> first.</li></ul>''',
  [('Do you need a permit for a bonfire on the beach?', 'Often. Cape Cod National Seashore and Cape Hatteras give them out free, Truro charges $10, Fenwick Island $100 and South Walton $150 for wood. Oregon’s and Washington’s ocean beaches, Port Aransas and Corpus Christi let you light a small one without a permit.'),
   ('Can you have a bonfire on the beach in the Outer Banks?', 'In Nags Head, with a permit you ask for that evening, and on the Cape Hatteras National Seashore, with a free permit. Duck and the Corolla beaches don’t allow fires.'),
-  ('Can you have a bonfire on the beach in Florida?', 'In some places. Volusia County, which includes Daytona Beach, has fire rings you can book from November 1 to April 23, and none in turtle season. South Walton and Panama City Beach need a permit. Destin and Pensacola Beach don’t allow bonfires.'),
+  ('Can you have a bonfire on the beach in Florida?', 'In some places. Volusia County, which includes Daytona Beach, has fire rings you can book from November 1 to April 23, and none in turtle season. South Walton and Panama City Beach need a permit. Destin, Clearwater Beach and Pensacola Beach don’t allow bonfires.'),
   ('Which California beaches allow bonfires?', 'Of the ones we checked, Huntington Beach, Dockweiler Beach, Coronado, San Diego’s city beaches and San Francisco’s Ocean Beach have fire rings. You can’t build a fire outside the rings.')],
  ('Got a fire and nobody to sit round it with?', 'Find a travel buddy free'))),
 
@@ -1250,7 +1250,7 @@ LATER = [
 <p>It isn’t only about mess. Small birds such as plovers nest right on the sand in spring and early summer, and to them every dog is a fox. Sea turtles use the same beaches in the South. When you see string or signs around a patch of sand, go well round it with the leash on.</p>''',
  [('Are dogs allowed on the beach in summer?', f'Often only early and late. Myrtle Beach, for example, allows them before 10 a.m. and after 5 p.m. from May 1 to Labor Day. Some towns ban them all day, such as Rehoboth Beach from May 15 to September 15.'),
   ('Which beaches allow dogs all year?', 'Carmel in California, Duck and Nags Head in North Carolina, Isle of Palms in South Carolina, Port Aransas in Texas and the ocean beaches in Washington are among those that do. Most want a leash.'),
-  ('Are dogs allowed on beaches in Florida?', 'On few of the ones we checked, and mostly in marked places. Volusia County, Miami Beach and Pensacola Beach have dog beaches. On 30A, only people who live or own a home in the county can get a permit.'),
+  ('Are dogs allowed on beaches in Florida?', 'On few of the ones we checked, and mostly in marked places. Volusia County, Miami Beach, Fort Lauderdale, Panama City Beach and Pensacola Beach have dog beaches. Clearwater Beach says no. On 30A, only people who live or own a home in the county can get a permit.'),
   ('Are dogs allowed on the beach in the Outer Banks?', 'Yes, with different rules in each town. Duck lets them off the leash, Nags Head wants a leash, and Southern Shores and Kill Devil Hills only allow them before 9 a.m. and after 6 p.m. in summer.')],
  ('Want company for the trip, with or without a tail?', 'Find a travel buddy free'))),
 
@@ -1332,7 +1332,7 @@ LATER = [
   ('Can you use a canopy on the Outer Banks?', 'Yes, in the towns we checked. Duck, Kill Devil Hills and Nags Head allow up to 12 by 12 feet. We found no size limit for Kitty Hawk. Take it down every evening.'),
   ('Does Ocean City allow beach canopies?', 'Both do. Ocean City, Maryland allows canopies that are open on every side, up to 15 by 15 feet on its ordinance page, and bans tents with walls. Ocean City, New Jersey allows tents and canopies up to 10 by 10 feet.'),
   ('Are beach canopies banned in California?', 'Not across the state. Newport Beach now allows nothing over 6 by 6 feet, and Laguna Beach keeps canopies to marked zones at Main Beach and Aliso. Huntington Beach and Del Mar allow up to 10 by 10 feet. San Diego wants at least two open sides and somebody with it.'),
-  ('Can you put up a canopy on a Florida beach?', 'It depends on the town. Fort Lauderdale bans them. Cocoa Beach, Okaloosa County’s beach parks and Walton County, which includes 30A, allow up to 10 by 10 feet. Clearwater Beach, Destin, Panama City Beach and Pensacola Beach allow them, and we found no size limit.'),
+  ('Can you put up a canopy on a Florida beach?', 'It depends on the town. Fort Lauderdale and Miami Beach ban them. Cocoa Beach, Okaloosa County’s beach parks and Walton County, which includes 30A, allow up to 10 by 10 feet. Clearwater Beach, Destin, Panama City Beach and Pensacola Beach allow them, and we found no size limit.'),
   ('Which beaches only allow umbrellas?', 'Of the ones we checked: Rehoboth Beach and Bethany Beach in Delaware, Asbury Park, Avon-by-the-Sea, Manasquan, Beach Haven and the swimming area at Island Beach State Park in New Jersey, Ocean Isle Beach in North Carolina, and Horry County in South Carolina, all year. Belmar, Myrtle Beach and North Myrtle Beach do the same in summer.')],
  ('Room under the umbrella for one more?', 'Find a travel buddy free'))),
 
@@ -1362,7 +1362,7 @@ LATER = [
  [('Can you drink on the beach in Florida?', 'It depends on the town. Of the ones we checked, Madeira Beach, Pensacola Beach and South Walton allow it, without glass, and so does Panama City Beach except in March. Miami Beach, Fort Lauderdale, Clearwater, Daytona and Jacksonville Beach don’t.'),
   ('Can you drink on the beach in Myrtle Beach?', 'No. The city bans having or drinking alcohol on the beach, with a fine of up to $500, 30 days in jail, or both. All eight South Carolina beaches we checked ban it, including Hilton Head, Folly Beach and Isle of Palms.'),
   ('Can you drink on the beach in California?', 'Not at any of the six places we checked: San Diego, Coronado, Laguna Beach, Newport Beach, Huntington Beach and the Los Angeles County beaches.'),
-  ('Can you drink on the beach in North Carolina?', 'In some towns. Emerald Isle and North Topsail Beach allow beer and wine but not spirits, and Cape Hatteras follows the same state law. Carolina Beach, Kure Beach and Ocean Isle Beach don’t allow alcohol.')],
+  ('Can you drink on the beach in North Carolina?', 'In some towns. Emerald Isle and North Topsail Beach allow beer and wine but not spirits, and Cape Hatteras follows the same state law. Carolina Beach, Kure Beach, Ocean Isle Beach and Wrightsville Beach don’t allow alcohol.')],
  ('Found a beach that says yes?', 'Find a travel buddy free'))),
 
  dict(day='2027-02-08', group='Free tools for planning together',
@@ -1775,7 +1775,7 @@ LATER = [
    'solo-spring-break': 'Read <a href="../beach-rules-by-town/">your beach’s rules</a> before you pack the cooler.'},
   guide=('beach-rules-by-town', 'Beach Rules by Town: Canopies, Alcohol, Fires and Dogs', 'Beach rules by town',
  f'Pick your beach. See if you can bring the canopy, the cooler, the firewood and the dog.',
- f'Myrtle Beach, Gulf Shores, Ocean City and {TOWN_COUNT - 3} more: can you bring a canopy, drink, light a fire or take the dog? Every answer links to the official rule.',
+ f'Myrtle Beach, Gulf Shores, Hilton Head and {TOWN_COUNT - 3} more: can you bring a canopy, drink, light a fire or take the dog? Every answer links to the official rule.',
  'sunset', f'''
 <p class="lead">Eight people, two cars, one canopy, a cooler, a bundle of firewood and a dog. At some beaches all of it’s fine. At others you’d be fined for most of it. Pick yours, and send the answer to whoever’s packing.</p>''' + TOWN_TOOL + f'''
 <h2>The rules at all {TOWN_COUNT} beaches</h2>
