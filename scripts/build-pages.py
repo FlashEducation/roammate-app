@@ -136,6 +136,7 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 # Files made by template_files.py, for the pages that list them all.
 FILES = [('group-trip-itinerary-template', 'Itinerary', 'one line a day, arrivals, bookings, and what to do if something goes wrong', ['xlsx', 'docx', 'pdf']),
          ('group-trip-budget-template', 'Budget', 'works out the price for each person', ['xlsx']),
+         ('bachelorette-trip-budget', 'Bachelorette budget', 'splits the bride’s share and tracks who’s paid', ['xlsx']),
          ('trip-expense-spreadsheet', 'Shared costs', 'type in who paid, and it says who pays whom', ['xlsx']),
          ('trip-planning-checklist', 'Checklist', '21 jobs, each with a date', ['xlsx', 'pdf']),
          ('group-trip-packing-list', 'Packing list', 'who brings what, and a page for your own bag', ['xlsx', 'pdf']),

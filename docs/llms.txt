@@ -43,7 +43,7 @@ The tools on these pages are free and need no account.
 - [Girls trip ideas](https://roamsquad.app/girls-trip-ideas/): Where to go on a girls trip: 12 places by mood, from Nashville to Sedona, plus cheap weekend ideas. Tick your favorites and send the group a vote.
 - [Guys trip ideas](https://roamsquad.app/guys-trip-ideas/): Guys trip ideas beyond the same old bar: ten places to vote on, 36 sports weekends with 2027 dates and ticket prices, and how to get everyone to commit.
 - [Birthday trip ideas](https://roamsquad.app/birthday-trip-ideas/): Birthday trip ideas for a 21st, 30th, 40th, 50th, 60th or a solo trip. Plus 24 places with something free or cheaper on your birthday.
-- [Planning a bachelorette trip](https://roamsquad.app/bachelorette-trip-planning/): Who pays for a bachelorette trip? Work out what each guest pays, with or without the bride’s share, and see what 25 activities cost in 13 cities.
+- [Planning a bachelorette trip](https://roamsquad.app/bachelorette-trip-planning/): Who pays for a bachelorette trip? Work out each guest’s share, see what 25 activities cost in 13 cities, and get a free budget sheet.
 - [Going on vacation with another family](https://roamsquad.app/vacation-with-another-family/): How to go on vacation with another family: split costs fairly, check if your 2027 school breaks match, and see 21 places where children go free.
 
 ### Company for one kind of trip
@@ -118,6 +118,7 @@ The tools on these pages are free and need no account.
 - Itinerary (docx): https://roamsquad.app/files/group-trip-itinerary-template.docx (one line a day, arrivals, bookings, and what to do if something goes wrong)
 - Itinerary (pdf): https://roamsquad.app/files/group-trip-itinerary-template.pdf (one line a day, arrivals, bookings, and what to do if something goes wrong)
 - Budget (xlsx): https://roamsquad.app/files/group-trip-budget-template.xlsx (works out the price for each person)
+- Bachelorette budget (xlsx): https://roamsquad.app/files/bachelorette-trip-budget.xlsx (splits the bride’s share and tracks who’s paid)
 - Shared costs (xlsx): https://roamsquad.app/files/trip-expense-spreadsheet.xlsx (type in who paid, and it says who pays whom)
 - Checklist (xlsx): https://roamsquad.app/files/trip-planning-checklist.xlsx (21 jobs, each with a date)
 - Checklist (pdf): https://roamsquad.app/files/trip-planning-checklist.pdf (21 jobs, each with a date)

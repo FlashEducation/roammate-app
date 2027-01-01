@@ -268,9 +268,10 @@ CREW = [
 
 ('bachelorette-trip-planning', 'Bachelorette Trip Cost Calculator, and Real 2027 Prices', 'Planning a bachelorette trip',
  'See what each guest pays, with or without covering the bride.',
- f'Who pays for a bachelorette trip? Work out what each guest pays, with or without the bride’s share, and see what {HEN_COUNT} activities cost in 13 cities.',
+ f'Who pays for a bachelorette trip? Work out each guest’s share, see what {HEN_COUNT} activities cost in 13 cities, and get a free budget sheet.',
  'santorini', '''
 <p class="lead">You’ve been put in charge of one person’s happiness and nine people’s bank accounts. The hard part isn’t the matching shirts. It’s the money, so do that first. The amounts below are only examples, in any currency.</p>''' + BRIDE + '''
+<p><strong>Want it as a spreadsheet?</strong> <a href="../files/bachelorette-trip-budget.xlsx" download>Download the bachelorette budget for Excel and Google Sheets</a>. It splits the bride’s share for you, keeps track of who’s paid, and has a page to plan the weekend.</p>
 <h2>Start with the bride</h2>
 <p>Ask her four things, and believe the answers:</p>
 <ol><li>Who has to be there?</li><li>What would you hate? (Strippers, sashes, surprises.)</li><li>Rest, party or both?</li><li>Is anyone on the list short of money, pregnant or not drinking?</li></ol>
@@ -278,7 +279,7 @@ CREW = [
 <p>There isn’t a rule, whatever anyone’s cousin says. What’s common in the US is that guests pay their own way and split the bride’s share of the room and the activities. She often pays for her own flight. If that makes it too expensive, do it differently:</p>
 <ul><li>Everyone treats her to one dinner, and she pays for the rest herself.</li><li>Those who can put more in do it quietly, through you.</li><li>Choose a cheaper trip. This one fixes most problems.</li></ul>
 <h2>Say the whole number</h2>
-<p>Before you book, send one total for each person: room, activities, group dinners, decorations, the bride’s share. Leave flights as a separate line. The calculator above does the sum. If you want every cost in a spreadsheet, use the <a href="../group-trip-budget-template/">budget template</a>, and settle up afterward with the <a href="../split-trip-costs/">cost splitter</a>.</p>
+<p>Before you book, send one total for each person: room, activities, group dinners, decorations, the bride’s share. Leave flights as a separate line. The calculator above does the sum. The <a href="../files/bachelorette-trip-budget.xlsx" download>spreadsheet</a> does too, and keeps it. Settle up afterward with the <a href="../split-trip-costs/">cost splitter</a>.</p>
 ''' + HEN_TABLE + '''<h2>What do people usually spend?</h2>
 <p>Zola, a wedding website, <a href="https://www.zola.com/expert-advice/bachelorette-party-checklist" rel="noopener">asked 1,500 couples</a> in September 2024. The most common answer was $375 a person. Zola puts the average at $745, though the answers it lists work out at nearer $620. Don’t treat any of them as a target.</p>
 <p><strong>How long?</strong> Two nights is plenty if people can drive. If most are flying, a third night makes the fare worth it.</p>

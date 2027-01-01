@@ -175,6 +175,34 @@ def expenses():
     b.lists.append(('A4:B33', 'Costs!$E$4:$L$4'))
     book(OUT / 'trip-expense-spreadsheet.xlsx', 'Trip expense spreadsheet', [s, u, b])
 
+def bachelorette():
+    s = Sheet('Budget', [34, 14, 20, 20, 16, 16])
+    top(s, 'Bachelorette trip budget', 'Change the yellow cells. Blue cells work themselves out. The amounts are only examples, in any currency.')
+    guests = 8; s.add(('label', 'Guests, without the bride'), ('input', guests)); s.add()
+    s.add(*[('head', x) for x in ('What', 'Amount', 'Is that price for', 'Guests cover the bride?', 'Each guest pays', 'The bride pays')], high=34)
+    a, tg, tb = len(s.rows) + 1, 0, 0
+    for what, amount, per, cover in [('House or rooms', 1800, 'The group', 'Yes'), ('Party boat, tour or class', 110, 'Each person', 'Yes'), ('Spa or second activity', 60, 'Each person', 'No'), ('Saturday dinner', 65, 'Each person', 'Yes'), ('Groceries and drinks', 240, 'The group', 'Yes'), ('Decorations and extras', 120, 'The group', 'Yes'), ('Rides', 160, 'The group', 'No')] + [('', 0, 'The group', 'Yes')] * 4:
+        r, yes, each = len(s.rows) + 1, cover == 'Yes', per == 'Each person'
+        g = amount + (amount / guests if yes else 0) if each else amount / (guests if yes else guests + 1); b = 0 if yes else amount if each else amount / (guests + 1); tg += g; tb += b
+        s.add(('input', what), ('money', amount), ('input', per), ('input', cover), ('sumcents', f'=IF($B$3<1,0,IF(C{r}="Each person",B{r}+IF(D{r}="Yes",B{r}/$B$3,0),IF(D{r}="Yes",B{r}/$B$3,B{r}/($B$3+1))))', g), ('sumcents', f'=IF(D{r}="Yes",0,IF(C{r}="Each person",B{r},B{r}/($B$3+1)))', b), high=22)
+    z = len(s.rows); s.lists += [(f'C{a}:C{z}', ['The group', 'Each person']), (f'D{a}:D{z}', ['Yes', 'No'])]
+    t = s.add(('bold', 'Total for each'), None, None, None, ('sumcents', f'=SUM(E{a}:E{z})', tg), ('sumcents', f'=SUM(F{a}:F{z})', tb), high=26)
+    s.add(); s.add(('note', 'Flights and the bride’s own travel aren’t in here. Say so when you send the total.'))
+    s.add(('note', f'Free template from {SITE}/bachelorette-trip-planning/, with prices for 25 activities in 13 cities.'))
+    p = Sheet('Guests', [24, 14, 14, 14, 14, 34], freeze=3)
+    top(p, 'Guests', 'Ask about money one to one. This page is for you, so don’t share it with the group.')
+    p.add(*[('head', x) for x in ('Name', 'Coming?', 'Owes', 'Has paid', 'Still to pay', 'Allergies, no alcohol, room, arrival')], high=34)
+    p.add(*[('example', x) for x in ('Example: Priya', 'Yes', 'Fills in', '100', 'Fills in', 'No nuts. Sharing with Kat. Fri 5 p.m.')], high=22)
+    for _ in range(16):
+        r = len(p.rows) + 1; p.add(('input', ''), ('check', ''), ('sumcents', f'=IF(B{r}="Yes",Budget!$E${t},0)', 0), ('cents', ''), ('sumcents', f'=C{r}-D{r}', 0), ('input', ''), high=22)
+    z = len(p.rows); p.lists.append((f'B5:B{z}', ['Yes', 'No', 'Waiting']))
+    p.add(('bold', 'Total'), ('bold', f'=COUNTIF(B5:B{z},"Yes")', 0), *[('sumcents', f'=SUM({c}5:{c}{z})', 0) for c in 'CDE'], high=24)
+    w = Sheet('The weekend', [16, 30, 14, 30, 24], freeze=3)
+    top(w, 'The weekend', 'One plan for each half day is plenty. Keep a quiet hour for the bride.')
+    w.add(*[('head', x) for x in ('When', 'Plan', 'Time', 'Where, and how we get there', 'Who’s in charge')], high=26)
+    for x, y in (('Friday evening', 'Arrive, easy dinner at the house'), ('Saturday morning', 'Slow breakfast'), ('Saturday day', 'The big activity'), ('Saturday night', 'Dinner out'), ('Sunday morning', 'Brunch, photos, clean up'), ('', ''), ('', ''), ('', '')): w.add(('input', x), ('input', y), *[('input', '')] * 3, high=34)
+    book(OUT / 'bachelorette-trip-budget.xlsx', 'Bachelorette trip budget', [s, p, w])
+
 def checklist():
     from planning_guides import STEPS
     s = Sheet('Checklist', [18, 62, 20, 12], freeze=5)
@@ -294,4 +322,4 @@ def word():
     foot(d, f'A plain-language template for friends, and not legal advice. From {SITE}/group-trip-agreement/'); d.save(OUT / 'group-trip-agreement-template.docx')
 
 if __name__ == '__main__':
-    OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); packing(); meals(); expenses(); checklist(); word(); print(sorted(p.name for p in OUT.iterdir()))
+    OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); packing(); meals(); expenses(); checklist(); bachelorette(); word(); print(sorted(p.name for p in OUT.iterdir()))
