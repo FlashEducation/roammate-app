@@ -4,6 +4,7 @@ group: heading in GROUPS. next: its four cards. mention: a line added to the end
 
 import json
 
+from plates import PLATES
 from book_at_18 import TOOL as AGE_TOOL, table as ages
 from crew_guides import BRIDE
 from park_dates import TABLE as PARK_ENTRY, TOOL as PARK_TOOL
@@ -1065,7 +1066,7 @@ LATER = [
   ('How long do you need in Australia?', 'Two weeks is enough for one stretch, such as Sydney to Brisbane plus the reef. For the whole east coast, allow three or four.')],
  ('Pick a side of the country. Someone else did too.', 'Find a buddy for Australia'))),
 
- dict(day='2027-01-21', group='Free tools for planning together',
+ dict(day='2027-01-31', group='Free tools for planning together',
   next=['road-trip-gas-split-calculator', 'group-trip-ideas', 'organize-a-group-trip', 'split-trip-costs'],
   mention={
    'road-trip-gas-split-calculator': 'Could you take the train? Three or more friends <a href="../amtrak-group-discount-calculator/">pay less each on Amtrak</a>.',
@@ -1094,6 +1095,33 @@ LATER = [
   ('Do two people get a group discount on Amtrak?', 'No. Share Fares start with three people. With two, look at the student, senior or child discounts, or find one more friend.'),
   ('What if there are more than eight of us?', 'One Share Fares booking takes up to eight, and Amtrak asks groups of nine to 14 to call 1-800-USA-RAIL. Ask whether two smaller bookings would cost less. With 15 or more, ask for a group price.')],
  ('Three seats booked, five to fill?', 'Find people to come free'))),
+
+ dict(day='2027-01-21', group='Free tools for planning together',
+  next=['road-trip-games', 'road-trip-questions', 'road-trip-gas-split-calculator', 'road-trip-buddy'],
+  mention={
+   'road-trip-games': 'Long drive? Tap the states as you see them in the <a href="../license-plate-game/">license plate game</a>, or print the sheet.',
+   'road-trip-questions': 'Run out of questions? Play the <a href="../license-plate-game/">license plate game</a>.',
+   'road-trip-buddy': 'For the boring stretch, there’s the <a href="../license-plate-game/">license plate game</a>.',
+   'vacation-with-another-family': 'Two cars? Give each one the <a href="../license-plate-game/">license plate game</a> and compare at lunch.'},
+  guide=('license-plate-game', 'License Plate Game: Play Online Free or Print the Sheet', 'The license plate game',
+ 'Tap each state when you see its plate, or print the sheet for the back seat.',
+ 'Play the license plate game on your phone or print a free sheet. All 50 states, DC and Canada, rules for kids, teens and adults, and your score is saved.',
+ 'road', '''
+<p class="lead">See a plate, shout the state, tap the box. It’s kept the back seat quiet for generations, apart from the shouting.</p>''' + PLATES + '''
+<p>Your plates stay on this phone, so you can close the page at lunch and carry on after. We don’t see them.</p>
+<h2>The rules</h2>
+<ol><li><strong>Everyone looks.</strong> The driver can call one out, but never taps.</li><li><strong>First to say it gets it.</strong> Each state counts once.</li><li><strong>Somebody else has to see it too.</strong> This rule is there because of one person. You know who.</li><li><strong>Moving cars and parked cars both count.</strong> Trucks too, which is how you’ll find the far-off states.</li><li><strong>Stop when you arrive,</strong> or keep the sheet going all vacation.</li></ol>
+<h2>Six ways to play</h2>
+<ul><li><strong>Together.</strong> The whole car against the map. Best with young kids, because nobody loses.</li><li><strong>Two teams.</strong> Left side against right side. Swap at every stop, because one side always gets the parking lots.</li><li><strong>Far from home.</strong> One point for a neighbor state, two for anywhere further, five for Alaska and ten for Hawaii.</li><li><strong>A to Z.</strong> Forget the states. Find the letters of the alphabet in order, on plates only. You’ll be on Q for an hour.</li><li><strong>Make a sentence.</strong> Take the letters on a plate and turn them into words. BTK is “Bring the ketchup”. Best one wins.</li><li><strong>Two cars.</strong> Give each car the sheet and compare at lunch. Loser buys the ice cream.</li></ul>
+<h2>For little kids, and for teens</h2>
+<ul><li><strong>Under six:</strong> skip the states. Look for a color, a number or the first letter of their name.</li><li><strong>Six to ten:</strong> print the sheet and give them a clipboard and a pen. Being in charge of it is half the fun.</li><li><strong>Teens:</strong> play for something real, such as the front seat, the music or the first shower.</li><li><strong>Adults:</strong> whoever finds the last state picks dinner.</li></ul>
+<h2>Where to find the rare ones</h2>
+<ul><li>The parking lot of a national park, a theme park or a big beach.</li><li>Rest areas on the interstate, above all the truck side. Look from your own car, and don’t let kids walk between trucks.</li><li>Airport rental lots and hotel garages.</li></ul>
+<p>Bored of plates? Here are <a href="../road-trip-games/">25 more games</a> and a bingo card, and <a href="../road-trip-questions/">questions for the quiet bit</a>.</p>''',
+ [('How do you play the license plate game?', 'Look for plates from as many different states as you can. The first person to call one out gets it, and each state counts once. Tap it on the page or cross it off a printed sheet. The driver doesn’t keep score.'),
+  ('Is there a printable license plate game?', 'Yes. Press “Print the sheet” for a page with all 50 states, Washington DC and Canada’s provinces and territories, with a box beside each. It’s free and there’s no sign-up.'),
+  ('Can you play the license plate game online?', 'Yes. Tap each state when you see it. Your list is saved on your phone, so you can close the page and come back to it.')],
+ ('Four hours of highway and an empty seat.', 'Find someone to ride with'))),
 
  dict(day='2027-01-22', group='Where to go',
   next=['find-an-eclipse-buddy', 'travel-buddy-for-morocco', 'travel-buddy-safety', 'find-a-dive-buddy'],

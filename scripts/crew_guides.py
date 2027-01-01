@@ -137,15 +137,21 @@ GUYS = [
     ('Games and noise', 'Indianapolis', 'Racing in May, basketball in winter, and a walkable downtown.'),
 ]
 BIRTHDAYS = [
+    ('21st', 'Las Vegas', 'Take the friends who are 21 already. Everybody gets asked for ID.'),
+    ('21st', 'Austin', 'Live music every night, tacos at two in the morning, and a river for the day after.'),
+    ('21st', 'San Juan, Puerto Rico', 'Beach by day, music by night. Americans don’t need a passport.'),
     ('30th', 'New Orleans', 'Easy to reach, hard to go to bed. Good for a mixed group who haven’t met.'),
     ('30th', 'Montreal', 'Feels further away than it is, with late dinners and later bars.'),
     ('30th', 'Lisbon', 'Sun, rooftops, and good food at every budget.'),
     ('40th', 'Sonoma or Napa', 'One house, one long lunch, and a driver you’ve booked.'),
     ('40th', 'Palm Springs', 'A pool, mountains and nobody asking what time it is.'),
     ('40th', 'Tuscany', 'A farmhouse for a week. Split between eight, it can cost less than you’d think.'),
-    ('50th and up', 'Santa Fe', 'Art, desert light and dinners worth dressing for.'),
-    ('50th and up', 'A river cruise', 'Unpack once, see six towns, and everyone’s together at dinner.'),
-    ('50th and up', 'Kyoto', 'The trip you kept putting off. Go in spring or fall and book very early.'),
+    ('50th', 'Santa Fe', 'Art, desert light and dinners worth dressing for.'),
+    ('60th and up', 'A river cruise', 'Unpack once, see six towns, and everyone’s together at dinner.'),
+    ('50th', 'Kyoto', 'The trip you kept putting off. Go in spring or fall and book very early.'),
+    ('50th', 'A cooking week in Italy', 'Cook in the morning, eat it at lunch, and do very little after that.'),
+    ('60th and up', 'The Canadian Rockies', 'Big mountains you can see from a train, a car or a hotel bath.'),
+    ('60th and up', 'A house by a lake', 'Three generations, a long table, and somebody else doing the cooking one night.'),
     ('Just you', 'Québec City', 'Old streets, good restaurants, and small enough to feel at home by day two.'),
     ('Just you', 'Edinburgh', 'A castle, a hill to climb before breakfast, and pubs that are kind to one.'),
 ]
@@ -219,14 +225,18 @@ CREW = [
   ('How do you plan a guys trip people actually turn up to?', 'Offer two ideas and three dates, set a booking day, and collect a deposit. People commit to a plan, not to a question.')],
  ('A man down? Fill the spot with someone who’ll turn up.', 'Post your trip free')),
 
-('birthday-trip-ideas', f'Birthday Trip Ideas for Adults, and {GIFT_COUNT} Places With a Treat', 'Birthday trip ideas',
+('birthday-trip-ideas', f'Birthday Trip Ideas: 21st to 60th, Solo, and {GIFT_COUNT} Birthday Treats', 'Birthday trip ideas',
  'By group size and season, and where your birthday gets you in free.',
- f'Birthday trip ideas for a 30th, 40th, 50th or a trip alone, by group size and season. Plus {GIFT_COUNT} places with something free or cheaper for adults on their birthday.',
+ f'Birthday trip ideas for a 21st, 30th, 40th, 50th, 60th or a solo trip. Plus {GIFT_COUNT} places with something free or cheaper on your birthday.',
  'festival', '''
 <p class="lead">A birthday trip solves the party problem: no hall, no speeches, and only people you’d share a bathroom with. Choose the size first and the place second. Here are some places to start with. Tick a few and send them round.</p>''' + vote('birthday-trip-ideas', 'Birthday trip places to vote on', BIRTHDAYS) + '''
-<h2>Just you</h2>
+<h2>Solo birthday trips</h2>
 <ul><li>Two nights in a city you’ve always liked the sound of, with one very good dinner. Tell them it’s your birthday. There’ll be cake.</li><li>A class that ends with something to show: a pot, a knife, a painting.</li><li>A train with a bed in it.</li></ul>
 <p>Never been away alone? <a href="../first-solo-trip/">Start here</a>.</p>
+<h2>21st birthday trips</h2>
+<ul><li><strong>Count the people who are 20.</strong> In the US, bars won’t let them in, so plan things they can do too.</li><li><strong>Check the hotel’s minimum age.</strong> Some want the person checking in to be 21, and a few say 25.</li><li><strong>On a budget?</strong> One night out, one big breakfast, and a room you share four ways. Sunday to Tuesday costs less than a weekend.</li></ul>
+<h2>60th birthday trips</h2>
+<ul><li><strong>Ask what they’d hate.</strong> A surprise party in a hired castle is somebody else’s dream.</li><li><strong>Think about stairs.</strong> If a parent or a bad knee is coming, book somewhere with an elevator and a bath.</li><li><strong>Give people a shorter way in.</strong> The family comes for the weekend. The two of you stay on for the week.</li></ul>
 <h2>Two to four people</h2>
 <ul><li>A small house with a view and a long lunch.</li><li>The place you nearly went when you were twenty-one.</li><li>One day of something you’ve been scared of, with people who’ll film it.</li></ul>
 <h2>Six or more</h2>

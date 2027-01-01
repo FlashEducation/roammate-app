@@ -106,7 +106,7 @@ COMPANY = [
 <ul><li><strong>Roll calls.</strong> Cruise forums run a thread for each sailing, where passengers say hello before they board. Look for yours.</li><li><strong>Solo cruise groups.</strong> Some travel agents organize groups for people sailing alone and can match roommates. Ask <a href="../friend-canceled-trip/">what happens if yours drops out</a>.</li><li><strong>Friends of friends.</strong> Someone’s aunt has been wanting to do this for years.</li><li><strong>Travel buddy apps.</strong> Post the ship, the date and whether you’re after a roommate or just company at dinner.</li></ul>
 <h2>Roommate, or just company?</h2>
 <p>These are different things. If all you want is someone to have dinner and go ashore with, book your own cabin and find people on the roll call. Look at solo cabins and sailings with a reduced <a href="../single-supplement/">single supplement</a> before you decide you need to share.</p>
-<h2>Which cruise lines have solo cabins?</h2>
+<h2>Cruises with solo cabins or no single supplement</h2>
 <p>A cabin for one is usually the cheapest way to sail alone without sharing. There aren’t many on each ship, and they go first. “Double” means you pay both fares.</p>''' + CABIN_TABLE + '''
 <p>We read these on the lines’ own sites on January 1, 2027. We don’t earn anything from the links. Dates and offers change, so check your sailing. Cunard, P&amp;O, MSC and Oceania aren’t here because we couldn’t open their pages, so ask them directly.</p>
 <h2>Which lines will find you a roommate?</h2>
@@ -121,6 +121,7 @@ COMPANY = [
 <p>You can’t leave a ship at sea. Have at least one long video call, and if you can, spend a weekend somewhere first with separate rooms. Keep your own documents, cards and onboard account. Never put someone you’ve just met on your card. Then read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
  [('How do I find someone to share a cruise cabin with?', 'Look at the online roll call for your sailing, ask agents who run solo groups about roommate matching, or post your ship and date on a travel buddy app. Always talk by video before booking together.'),
   ('Do cruise lines match roommates?', 'A few do, on certain ships or trips, usually with someone of the same gender. Ask what you’d pay if no match is found. Some still charge the two-person rate.'),
+  ('Which cruises have no single supplement in 2027?', 'Holland America, Ambassador and AmaWaterways have some cabins for one with no supplement. Avalon drops it on most of its Europe river cruises. Riviera Travel and Uniworld drop it on some dates. These go early, so check your sailing first.'),
   ('Which cruise line is best for solo travelers?', 'For choice, Norwegian: cabins for one on its whole fleet, in several types. For a small river ship with only solo travelers, look at Riviera Travel’s George Eliot. Compare the total price for your dates, because a sale on a normal cabin can beat a solo one.'),
   ('Can you go on a cruise by yourself?', 'Yes. Norwegian has solo cabins on every ship, and Royal Caribbean, Celebrity, Holland America and Virgin have them on some or all of theirs. Check the total fare, because a normal cabin to yourself can cost the price for two.')],
  ('Name your ship and your date. Someone wants the other bed.', 'Find a cruise buddy free')),
