@@ -26,7 +26,6 @@ from canada_parks import TOOL as CANADA_TOOL, TABLE as CANADA_TABLE, COUNT as CA
 from park_dates import TABLE as PARK_ENTRY, TOOL as PARK_TOOL
 from post import post
 from solo_stats import STATS
-import school_dates as school
 from checkin import H as BEACH_HOTELS
 
 MEALS = '''
@@ -844,7 +843,7 @@ LATER = [
   ('How far ahead should you plan a family reunion trip?', 'About a year if people are traveling or you need a large house. The date is the hardest part, so settle that first.')],
  ('For the trips your family won’t come on.', 'Find a travel buddy free'))),
 
- dict(day='2027-02-16', group='Where to go',
+ dict(day='2027-01-02', group='Where to go',
   next=['travel-buddy-for-greece', 'travel-buddy-for-europe', 'travel-buddy-for-portugal', 'find-a-travel-buddy'],
   mention={
    'travel-buddy-for-europe': 'Only want one country, with trains between the famous cities? See <a href="../travel-buddy-for-italy/">finding a travel buddy for Italy</a>.',
@@ -1068,7 +1067,7 @@ LATER = [
  ('One place, one weekend, two spare beds.', 'Post your weekend free'))),
 
  dict(day='2027-01-15', group='Where to go',
-  next=['travel-buddy-for-europe', 'travel-buddy-for-portugal', 'travel-buddy-for-morocco', 'find-a-camino-buddy'],
+  next=['travel-buddy-for-italy', 'travel-buddy-for-portugal', 'travel-buddy-for-morocco', 'find-a-camino-buddy'],
   mention={
    'travel-buddy-for-portugal': 'Carrying on over the border? See <a href="../travel-buddy-for-spain/">finding a buddy for Spain</a>.',
    'travel-buddy-for-morocco': 'Taking the ferry from Spain? Here’s <a href="../travel-buddy-for-spain/">a travel buddy for Spain</a> first.',
@@ -1124,42 +1123,6 @@ LATER = [
   ('Can I go to the Rugby World Cup on my own?', 'Yes. Crowds are friendly, and supporters’ groups are easy to join. A travel buddy mostly helps with the cost of rooms, cars and long distances.'),
   ('How long should I stay for the Rugby World Cup?', 'Two weeks is enough for two or three games on one side of the country, with time to get over the flight and see something other than a stadium.')],
  ('Your mates said maybe. Someone else said yes.', 'Find a rugby buddy free'))),
-
- dict(day='2027-01-02', group='Trips for your kind of group',
-  next=['vacation-with-another-family', 'solo-spring-break', 'find-a-date-that-works-for-everyone', 'group-trip-packing-list'],
-  mention={
-   'solo-spring-break': 'Is anyone coming with school-age children? Here are <a href="../school-spring-break-dates/">2027 spring break dates for schools</a>.',
-   'girls-trip-ideas': 'Moms in the group? Check <a href="../school-spring-break-dates/">when each school has spring break</a> before you pick a week.',
-   'find-a-date-that-works-for-everyone': 'Children in the group? Look up <a href="../school-spring-break-dates/">your schools’ spring break dates</a> first.',
-   'group-trip-packing-list': 'Going in spring break? See <a href="../school-spring-break-dates/">which week each school district is off</a>.'},
-  guide=('school-spring-break-dates', f'Spring Break 2027 School Dates: {school.N} Districts by State', 'Spring break 2027 dates for schools',
- 'Pick two school districts and see if you’re off together. Every date links to the official calendar.',
- f'When is spring break 2027? Dates for {school.N} school districts by state, each from an official calendar. Pick two districts to see if your families are off together.',
- 'beach', f'''
-<p class="lead">There’s no national spring break. Each school district picks its own, so your week and your cousins’ week can be a month apart. Pick two districts below and find out.</p>
-<h2 id="schools">Are your schools off at the same time?</h2>
-{school.S.TOOL}
-<h2>Which week is the busiest?</h2>
-<p>The weeks of {school.say(school.TOP[0])} and {school.say(school.TOP[1])} are popular in the most states. Of the {school.US} US districts we checked, {school.WEEK[school.TOP[0]]} are off in the first and {school.WEEK[school.TOP[1]]} in the second. Book early if you’re traveling then. The week of April 5 looks busy too, but most of those districts are in Washington State.</p>
-{school.weeks()}
-<p>We count a district if it’s off for at least three days that week. Most colleges go earlier: see <a href="../solo-spring-break/">spring break dates for {school.COLLEGES} colleges</a>.</p>
-<h2>School spring break dates by state</h2>
-<p>These are the first and last weekdays off. Add the weekends on each side.</p>
-{school.JUMP}
-{school.LISTS}
-<p>In Washington State but not on the list? The state’s education office has <a href="https://ospi.k12.wa.us/about-ospi/about-school-districts/2026-27-school-breaks" rel="noopener">every district’s breaks in one table</a>.</p>
-<h2>Is spring break always at Easter?</h2>
-<p>No. Easter is March 28 in 2027. Of our {school.US} US districts, {school.S.EASTER} are off in the week before it or the week after. The rest don’t move their break to match, though many still close for Good Friday, March 26.</p>
-<h2>Before you book anything</h2>
-<ul><li><strong>Open the district’s own calendar.</strong> Every name above links to one. We read them on January 1, 2027, and districts do change them.</li><li><strong>Ask about snow days.</strong> Some districts take days back from the break to make up for a bad winter.</li><li><strong>Check your own school.</strong> Charter, private and year-round schools often keep different dates.</li></ul>
-<h2>Different weeks? You still have options</h2>
-<ul><li><strong>Share the weekend in between.</strong> If one break ends as the other starts, meet halfway for two nights.</li><li><strong>Use a long weekend.</strong> Memorial Day is May 31, so most schools are off May 29 to 31.</li><li><strong>Wait for summer</strong> and <a href="../vacation-with-another-family/">plan the vacation with the other family</a> properly, costs and bedtimes included.</li></ul>
-<p>Want to use the list? <a href="../data/spring-break-2027-school-districts.csv" download>Download it as a spreadsheet</a>. Use it anywhere, and please link back here.</p>''',
- [('When is spring break 2027 for schools?', f'There’s no single date. Of the {school.US} US school districts we checked, the weeks of {school.say(school.TOP[0])} and {school.say(school.TOP[1])} are popular in the most states. Breaks run from early March to late April.'),
-  school.ask('FL', 'Florida'), school.ask('TX', 'Texas'), school.ask('CA', 'California'),
-  ('When is spring break 2027 in Washington State?', 'Mostly April 5 to 9, in Tacoma, Kent, Bellingham, Vancouver and Yakima, for example. Seattle, Spokane, Lake Washington and Issaquah go a week later, April 12 to 16. The state’s education office lists every district.'),
-  ('When is March break 2027 in Canada?', 'Ontario is off March 15 to 19, Nova Scotia March 8 to 12, and New Brunswick and Montreal’s CSSDM schools March 1 to 5. Vancouver is off March 15 to 29, and Manitoba March 26 to April 2.')],
- ('The kids have plans for spring break. Do you?', 'Find a travel buddy'))),
 
  dict(day='2027-01-03', group='Free tools for planning together',
   next=['road-trip-buddy', 'road-trip-gas-split-calculator', 'find-a-hiking-buddy', 'group-trip-budget-template'],
