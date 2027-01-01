@@ -43,6 +43,7 @@ F = [
  ('Texas', 'Corpus Christi, Gulf beaches', 'open', 'Up to 3 by 3 by 3 feet, no pallets. Not at North Beach or McGee Beach.', 'https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/beach-rules/'),
  ('Texas', 'Galveston', 'permit', 'A wood fire needs a permit from the city. None at all on the Seawall beaches. Grills are fine.', 'https://www.galvestonparkboard.org/201/Seawall-Urban-Park'),
  ('Texas', 'Port Aransas', 'open', 'Up to 3 by 3 feet.', 'https://cityofportaransas.org/departments/parks-and-recreation/port-aransas-beach/'),
+ ('Texas', 'South Padre Island', 'no', 'No open flames at all. Fines go up to $2,000.', 'https://www.myspi.org/egov/documents/1773437004_80275.pdf'),
  ('Virginia', 'Virginia Beach', 'no', 'No grills either.', 'https://virginiabeach.gov/connect/blog/ocean-safety-beach-rules'),
  ('Washington', 'Alki and Golden Gardens, Seattle', 'ring', 'Late May to early September. First come, first served. Out by 10 p.m.', 'https://parkways.seattle.gov/2026/04/13/seattle-parks-and-recreation-2026-summer-hours-for-alki-beach-and-golden-gardens/'),
  ('Washington', 'The ocean beaches', 'open', 'Up to 4 by 4 by 4 feet, 100 feet from dunes and plants. Some state parks don’t allow it.', 'https://parks.wa.gov/node/3347'),

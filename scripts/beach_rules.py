@@ -36,6 +36,7 @@ T = [
  ('South Carolina', 'North Myrtle Beach', 'North Myrtle Beach', 'North Myrtle Beach', 'North Myrtle Beach', 'North Myrtle Beach'),
  ('Texas', 'Galveston', 'Galveston, Stewart Beach and East Beach', 'Galveston', 'Galveston', 'East Beach, Galveston'),
  ('Texas', 'Port Aransas', None, 'Port Aransas', 'Port Aransas', 'Port Aransas'),
+ ('Texas', 'South Padre Island', None, None, 'South Padre Island', 'South Padre Island'),
  ('Virginia', 'Virginia Beach', None, 'Virginia Beach', 'Virginia Beach', 'Virginia Beach, 1st to 42nd Street'),
 ]
 TOWN_COUNT = len(T)

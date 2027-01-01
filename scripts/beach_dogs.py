@@ -61,6 +61,7 @@ D = [
  ('Texas', 'East Beach, Galveston', '', '', 'yes', 'yes', 'On a leash.', 'https://www.galveston.com/whattodo/outdoorfun/beaches/eastbeach/'),
  ('Texas', 'Padre Island National Seashore', '', '', 'yes', 'yes', 'On a leash of 6 feet or less. Not right in front of the visitor center.', 'https://www.nps.gov/pais/planyourvisit/pets.htm'),
  ('Texas', 'Port Aransas', '', '', 'yes', 'yes', 'On a leash. Coyotes live nearby.', 'https://www.portaransas.org/blog/stories/post/top-10-faqs-of-port-aransas/'),
+ ('Texas', 'South Padre Island', '', '', 'yes', 'yes', 'On a leash.', 'https://www.myspi.org/egov/documents/1750272727_19068.pdf'),
  ('Virginia', 'Virginia Beach, 1st to 42nd Street', 'M-3', 'L', 'no', 'yes', 'In summer, try north of 42nd Street, or Croatan and Sandbridge, before 10 a.m. or after 6 p.m.', 'https://virginiabeach.gov/connect/blog/ocean-safety-beach-rules'),
  ('Washington', 'Seattle’s city beaches', '', '', 'no', 'no', 'Not even on a leash.', 'https://parkways.seattle.gov/2017/05/25/dogs-must-leash-parks/'),
  ('Washington', 'The ocean beaches', '', '', 'yes', 'yes', 'No leash needed if you have good control.', 'https://parks.wa.gov/node/3347'),
