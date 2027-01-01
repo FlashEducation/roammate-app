@@ -4,6 +4,7 @@ group: heading in GROUPS. next: its four cards. mention: a line added to the end
 
 import json
 
+from book_at_18 import TOOL as AGE_TOOL, table as ages
 from crew_guides import BRIDE
 from park_dates import TABLE as PARK_ENTRY, TOOL as PARK_TOOL
 from post import post
@@ -584,7 +585,7 @@ LATER = [
   ('How far ahead should I book the Inca Trail?', 'Several months for the dry season, from May to September. Permits for 2027 went on sale in December 2026, and the trail closes in February.')],
  ('Same week, same operator, same mountain.', 'Find a buddy for Peru'))),
 
- dict(day='2027-01-05', group='Free tools for planning together',
+ dict(day='2027-01-06', group='Free tools for planning together',
   next=['group-trip-packing-list', 'split-trip-costs', 'group-trip-itinerary-template', 'vacation-with-another-family'],
   mention={
    'group-trip-packing-list': 'Cooking at the house? The <a href="../group-trip-meal-planner/">group trip meal planner</a> shares out the dinners and the washing up.',
@@ -609,7 +610,43 @@ LATER = [
   ('What are easy meals for a big group on vacation?', 'Things people finish themselves: tacos, baked potatoes, pizza, burgers, or a big pot of chili or curry with rice. They cope with fussy eaters and late arrivals.')],
  ('There’s a spare chair at dinner. Find someone who’d like it.', 'Post your trip free'))),
 
- dict(day='2027-01-06', group='Free tools for planning together',
+ dict(day='2027-01-05', group='Free tools for planning together',
+  next=['solo-spring-break', 'first-solo-trip', 'group-trips-for-solo-travelers', 'hostel-etiquette'],
+  mention={
+   'solo-spring-break': 'Under 21? See <a href="../what-can-you-book-at-18/">which cruises, hotels and rental cars you can book</a>.',
+   'cruise-buddy': 'Are either of you under 21? Check <a href="../what-can-you-book-at-18/">which cruise lines let you sail without someone older</a>.',
+   'first-solo-trip': 'Is it your first trip at 18 or 19? Here’s <a href="../what-can-you-book-at-18/">what you can book on your own</a>.',
+   'road-trip-buddy': 'If the driver’s under 25, look up <a href="../what-can-you-book-at-18/">the age rules for rental cars</a> first.'},
+  guide=('what-can-you-book-at-18', 'What Can You Book at 18? Hotels, Airbnb, Cruises and Cars', 'What can you book at 18, 19 or 20?',
+ 'Pick your age. See which cruises, hotels, hostels and cars will take you.',
+ 'Can an 18-year-old check into a hotel, rent an Airbnb, book a cruise or rent a car? The age rules of 22 companies, with a link to each, and what to do if it’s no.',
+ 'beach', '''
+<p class="lead">You can vote, sign a contract and join the army. Then a hotel desk tells you to come back with your mom. Pick your age and see who’ll take you before you pay.</p>''' + AGE_TOOL + '''
+<h2>Can you book a cruise at 18?</h2>
+<p>From the US, mostly not without someone who’s 21. Virgin Voyages is the big exception. And some lines that say 21 in Florida say 18 in Barcelona.</p>''' + ages('Cruises') + '''
+<p>Carnival, Royal Caribbean, Celebrity and Norwegian make exceptions for married couples and people in the US or Canadian military, with proof. Your age counts on the day you sail. On most ships that leave from the US, you have to be 21 to drink as well.</p>
+<h2>Can an 18-year-old rent a hotel room or an Airbnb?</h2>
+<p>Often, yes. There’s no single rule for hotels. The big chains let each hotel choose, so two with the same sign outside can want different ages. Beach and party towns are the strictest.</p>''' + ages('Places to stay') + '''
+<p>For any other hotel, search its page for “minimum check-in age” before you book. In a spring break town? We looked up <a href="../solo-spring-break/#checkin">22 hotels by the beach</a>, and four of them take you at 18.</p>
+<h2>Can you rent a car at 18?</h2>
+<p>In New York and Michigan, yes. In most other states, you’ll wait until 20 or 21. Expect to pay extra each day until you’re 25.</p>''' + ages('Rental cars, US') + '''
+<p>Work out the daily fee for the whole trip before you choose a driver. If one of you is 25, let them drive.</p>
+<h2>Group tours for 18 and up</h2>
+<p>These are made for your age, so nobody asks where your parents are. The rooms, the bus and the company are sorted.</p>''' + ages('Group tours') + '''
+<h2>Trains and buses</h2>
+''' + ages('Trains and buses') + '''
+<h2>If they say no</h2>
+<ul><li><strong>Call the hotel, not the booking site.</strong> Ask, “I’m 19. Can I check in on my own on March 12?” Then ask for the answer by email.</li><li><strong>Put the oldest friend’s name on it.</strong> They have to be there at check-in, with the card and the ID.</li><li><strong>Try a hostel.</strong> Most of the people in the kitchen will be your age.</li><li><strong>Don’t lie about it.</strong> They check ID at the desk, and you could lose the room and the money.</li></ul>
+<h2>Going with someone you met online?</h2>
+<p>Have a video call, meet somewhere public first, and keep your own booking. The <a href="../travel-buddy-safety/">safety checklist</a> takes five minutes. Roamsquad is for people of 18 and over.</p>
+<p>We read these rules on each company’s own site on January 1, 2027. They do change, so open the link before you pay.</p>''',
+ [('Can an 18-year-old check into a hotel?', 'At many hotels, yes, but each one sets its own age. Motel 6 says 18, with 19 to 21 at some locations. In beach and party towns, 21 is common and a few say 25. Check the hotel’s own page before you pay.'),
+  ('Can you rent an Airbnb at 18?', 'Yes. Airbnb’s minimum age for an account is 18. In the US, a host can ask for the person booking to be older, so read the house rules first.'),
+  ('Can you go on a cruise at 18 without your parents?', 'On Virgin Voyages, yes. Royal Caribbean and Celebrity say 21 from North America and 18 from Europe. Norwegian, Princess and Holland America want someone of 21 with you, and Carnival wants a parent, guardian, husband or wife, or a relative of 25 or over.'),
+  ('Can you rent a car at 18 in the US?', 'In New York and Michigan, yes, for a large daily fee. Hertz starts at 20 in most other states, and Enterprise, Avis and Budget at 21.')],
+ ('Old enough to go. Nobody free to come.', 'Find a travel buddy free'))),
+
+ dict(day='2027-01-07', group='Free tools for planning together',
   next=['room-split-calculator', 'split-trip-costs', 'group-trip-agreement', 'group-trip-meal-planner'],
   mention={
    'room-split-calculator': 'Couples and singles in one house? <a href="../split-costs-couples-and-singles/">Compare three fair ways to split it</a>.',
@@ -632,7 +669,7 @@ LATER = [
   ('How do you split an Airbnb with one couple and one single person?', 'By person, each pays a third. By room, the couple pays half between them and the single person pays half. Half and half puts the single person at about 42% and each of the couple at about 29%.')],
  ('Tired of being the odd one out? Meet other people going solo.', 'Find travelers free'))),
 
- dict(day='2027-01-07', group='Free tools for planning together',
+ dict(day='2027-01-08', group='Free tools for planning together',
   next=['friend-canceled-trip', 'group-trip-agreement', 'group-trip-budget-template', 'split-costs-couples-and-singles'],
   mention={
    'organize-a-group-trip': 'Collect before you book. This <a href="../collect-money-for-a-group-trip/">payment schedule and tracker</a> keeps it friendly.',
@@ -656,7 +693,7 @@ LATER = [
   ('How do I ask friends to pay for a trip upfront?', 'Give the full price, the dates and the reason together: “It’s 750 each, 150 by Friday to hold the house. I’ll book once everyone’s deposit is in.”')],
  ('A place opened up? Offer it to someone who wants to go.', 'Post your trip free'))),
 
- dict(day='2027-01-08', group='Trips for your kind of group',
+ dict(day='2027-01-30', group='Trips for your kind of group',
   next=['vacation-with-another-family', 'group-trip-meal-planner', 'find-a-date-that-works-for-everyone', 'collect-money-for-a-group-trip'],
   mention={
    'vacation-with-another-family': 'Bringing three generations? See the <a href="../family-reunion-trip-planner/">family reunion trip planner</a>.',
@@ -1196,7 +1233,7 @@ LATER = [
 <table><thead><tr><th>Start walking</th><th>Enter</th><th>You hear</th></tr></thead><tbody><tr><td>Jun 20 to 26</td><td>Dec 27 to Jan 2</td><td>Jan 4</td></tr><tr><td>Jun 27 to Jul 3</td><td>Jan 3 to 9</td><td>Jan 11</td></tr><tr><td>Jul 4 to 10</td><td>Jan 10 to 16</td><td>Jan 18</td></tr><tr><td>Jul 11 to 17</td><td>Jan 17 to 23</td><td>Jan 25</td></tr><tr><td>Jul 18 to 24</td><td>Jan 24 to 30</td><td>Feb 1</td></tr><tr><td>Jul 25 to 31</td><td>Jan 31 to Feb 6</td><td>Feb 8</td></tr><tr><td>Aug 1 to 7</td><td>Feb 7 to 13</td><td>Feb 15</td></tr><tr><td>Aug 8 to 14</td><td>Feb 14 to 20</td><td>Feb 22</td></tr><tr><td>Aug 15 to 21</td><td>Feb 21 to 27</td><td>Mar 1</td></tr><tr><td>Aug 22 to 28</td><td>Feb 28 to Mar 6</td><td>Mar 8</td></tr><tr><td>Aug 29 to Sep 4</td><td>Mar 7 to 13</td><td>Mar 15</td></tr><tr><td>Sep 5 to 11</td><td>Mar 14 to 20</td><td>Mar 22</td></tr><tr><td>Sep 12 to 18</td><td>Mar 21 to 27</td><td>Mar 29</td></tr><tr><td>Sep 19 to 25</td><td>Mar 28 to Apr 3</td><td>Apr 5</td></tr><tr><td>Sep 26 to Oct 2</td><td>Apr 4 to 10</td><td>Apr 12</td></tr><tr><td>Oct 3 to 9</td><td>Apr 11 to 17</td><td>Apr 19</td></tr><tr><td>Oct 10 to 16</td><td>Apr 18 to 24</td><td>Apr 26</td></tr><tr><td>Oct 17 to 24</td><td>Apr 25 to May 1</td><td>May 3</td></tr></tbody></table>
 <p>It costs $10 to enter, and $5 each if you win. You have until that Thursday night to accept. What’s left is released on the Friday at 9 a.m. The dates are from the <a href="https://www.nps.gov/yose/planyourvisit/wildpermitdates.htm" rel="noopener">park’s own table</a>, read on December 31, 2026.</p>
 <h2>More to put in your calendar</h2>
-<ul><li><strong>Until January 31: four wild rivers.</strong> The draw for running the <a href="https://www.recreation.gov/permits/234625" rel="noopener">Snake River in Hells Canyon</a> without a guide opened on December 1. It’s part of the Four Rivers draw, with the Selway, the Salmon and its Middle Fork.</li><li><strong>February: Mount Rainier.</strong> The <a href="https://www.nps.gov/mora/planyourvisit/wilderness-permit.htm" rel="noopener">early draw</a> covers the Wonderland Trail. The park says it opens in February each year, but the 2027 day wasn’t out when we looked.</li><li><strong>March 1, 8 a.m. Mountain Time: Rocky Mountain.</strong> No draw here. <a href="https://www.nps.gov/romo/planyourvisit/wild_guide.htm" rel="noopener">Camping places for May to October</a> go to whoever books first, for $36 a trip.</li><li><strong>March: Glacier.</strong> In 2026 the <a href="https://www.nps.gov/glac/planyourvisit/backcountry-reservations.htm" rel="noopener">draws</a> lasted one day each: March 1 for groups of 9 to 12, and March 15 for everyone else. The 2027 dates weren’t out when we looked.</li></ul>
+<ul><li><strong>Until January 31: four wild rivers.</strong> The draw for running the <a href="https://www.recreation.gov/permits/234625" rel="noopener">Snake River in Hells Canyon</a> without a guide opened on December 1. It’s part of the Four Rivers draw, with the Selway, the Salmon and its Middle Fork.</li><li><strong>February 10 to March 3: Mount Rainier.</strong> The <a href="https://www.recreation.gov/permits/4675317" rel="noopener">early draw</a> covers camping on the Wonderland Trail. It opens at 7 a.m. Pacific and closes at 7 p.m. You hear on March 15. Win, and you get a time to book from March 21, before everyone else. What’s left goes on sale on April 25.</li><li><strong>March 1, 8 a.m. Mountain Time: Rocky Mountain.</strong> No draw here. <a href="https://www.nps.gov/romo/planyourvisit/wild_guide.htm" rel="noopener">Camping places for May to October</a> go to whoever books first, for $36 a trip.</li><li><strong>March: Glacier.</strong> In 2026 the <a href="https://www.nps.gov/glac/planyourvisit/backcountry-reservations.htm" rel="noopener">draws</a> lasted one day each: March 1 for groups of 9 to 12, and March 15 for everyone else. The 2027 dates weren’t out when we looked.</li></ul>
 <h2>What it costs, and when you’ll hear</h2>
 <p>You pay a small fee to enter, and you don’t get it back. If you win, there’s usually a fee for each person too. Here’s what four friends would pay if they win:</p>
 <ul><li><strong><a href="https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm" rel="noopener">Angels Landing</a>: $18.</strong> That’s $6 to enter and $3 each. You hear on January 25 for spring, April 25 for summer and July 25 for fall. Don’t pick April 19 to 22: the trail is being repaired, and there are no permits for those days.</li><li><strong><a href="https://www.nps.gov/yose/planyourvisit/hdpermits.htm" rel="noopener">Half Dome</a>: $50.</strong> $10 to enter and $10 each. You hear in the middle of April. If you cancel by the night before, you get the $10 each back.</li><li><strong><a href="https://www.recreation.gov/permits/445860" rel="noopener">Mount Whitney</a>: $66.</strong> $6 for the booking and $15 each. You hear on March 15, and you have to accept and pay by April 21 or you lose it.</li><li><strong><a href="https://www.nps.gov/grca/planyourvisit/backcountry-permit.htm" rel="noopener">Three nights in the Grand Canyon</a>, below the rim: $190.</strong> $10 to enter, then $15 each a night. You hear the day after the draw closes. That wins you a time to book, so have your route ready. Bright Angel and Cottonwood campgrounds were closed until further notice when we looked, so check <a href="https://www.recreation.gov/permits/4675337" rel="noopener">what’s open</a> first.</li><li><strong><a href="https://www.recreation.gov/permits/274309" rel="noopener">The Wave</a>: $34.</strong> $6 to enter and $7 each. You hear on the first of the next month, and you have to pay by the 15th.</li><li><strong><a href="https://www.nps.gov/zion/planyourvisit/thesubway.htm" rel="noopener">The Subway</a>: $46.</strong> $6 to enter and $10 each. You hear on the 27th of the month you entered, and you have two weeks to claim it.</li><li><strong><a href="https://www.recreation.gov/permits/233273" rel="noopener">The Enchantments</a>: $6 to enter, then $5 each a day.</strong> You hear on March 15, and you have to accept and pay by March 31.</li></ul>
