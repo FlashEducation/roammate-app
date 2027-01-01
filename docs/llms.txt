@@ -112,6 +112,23 @@ The tools on these pages are free and need no account.
 - [Find a travel buddy for Costa Rica](https://roamsquad.app/travel-buddy-for-costa-rica/): How to find a travel buddy for Costa Rica: choosing a coast, sharing a car and driver, rainy season, staying safe in the sea, and what to agree on before you go.
 - [Find a travel buddy for New Zealand](https://roamsquad.app/travel-buddy-for-new-zealand/): How to find a travel buddy for New Zealand: sharing a car or campervan, one island or two, what to ask before you live in a van, and how to go without a car.
 
+### Free files
+
+- Itinerary (xlsx): https://roamsquad.app/files/group-trip-itinerary-template.xlsx (one line a day, arrivals, bookings, and what to do if something goes wrong)
+- Itinerary (docx): https://roamsquad.app/files/group-trip-itinerary-template.docx (one line a day, arrivals, bookings, and what to do if something goes wrong)
+- Itinerary (pdf): https://roamsquad.app/files/group-trip-itinerary-template.pdf (one line a day, arrivals, bookings, and what to do if something goes wrong)
+- Budget (xlsx): https://roamsquad.app/files/group-trip-budget-template.xlsx (works out the price for each person)
+- Shared costs (xlsx): https://roamsquad.app/files/trip-expense-spreadsheet.xlsx (type in who paid, and it says who pays whom)
+- Checklist (xlsx): https://roamsquad.app/files/trip-planning-checklist.xlsx (21 jobs, each with a date)
+- Checklist (pdf): https://roamsquad.app/files/trip-planning-checklist.pdf (21 jobs, each with a date)
+- Packing list (xlsx): https://roamsquad.app/files/group-trip-packing-list.xlsx (who brings what, and a page for your own bag)
+- Packing list (pdf): https://roamsquad.app/files/group-trip-packing-list.pdf (who brings what, and a page for your own bag)
+- Agreement (docx): https://roamsquad.app/files/group-trip-agreement-template.docx (seven friendly rules, with gaps to fill in)
+- Agreement (pdf): https://roamsquad.app/files/group-trip-agreement-template.pdf (seven friendly rules, with gaps to fill in)
+- Calendar to subscribe to: https://roamsquad.app/calendars/festivals-2027.ics
+- Calendar to subscribe to: https://roamsquad.app/calendars/hiking-permits-2027.ics
+- Calendar to subscribe to: https://roamsquad.app/calendars/sports-weekends-2027.ics
+
 ### Legal
 
 - Privacy Policy: https://roamsquad.app/privacy.html

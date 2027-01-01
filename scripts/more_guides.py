@@ -131,12 +131,12 @@ $('copy').onclick=async()=>{const has=shown().filter(r=>r[1].value.trim()),free=
 </script>'''
 
 MORE = [
-('group-trip-itinerary-template', 'Group Trip Itinerary Template: Google Sheets, Excel, Word', 'Group trip itinerary template',
+('group-trip-itinerary-template', 'Group Trip Itinerary Template: Google Sheets, Excel, Word, PDF', 'Group trip itinerary template',
  'Start from an example, share the plan by link, or download it for Google Sheets.',
  'A free group trip itinerary template with examples. Fill it in and share it by link, or download it for Google Sheets, Excel, Word or Google Docs. No sign-up.',
  'canal', '''
 <p class="lead">A group itinerary needs less than you think: where you are, one thing you’re doing, where you sleep, and whose job it is to book it. Fill it in below. It’s saved in this browser, so you can come back to it. If you share a link, the plan travels inside the link, and we don’t keep a copy.</p>''' + ITINERARY + '''
-<p><strong>Want a blank one to keep?</strong> <a href="../files/group-trip-itinerary-template.xlsx" download>Excel and Google Sheets</a> or <a href="../files/group-trip-itinerary-template.docx" download>Word and Google Docs</a>. Change the first day in the sheet and every date follows. It also has pages for who arrives when, bookings, and what to do if something goes wrong.</p>
+<p><strong>Want a blank one to keep?</strong> <a href="../files/group-trip-itinerary-template.xlsx" download>Excel and Google Sheets</a> or <a href="../files/group-trip-itinerary-template.docx" download>Word and Google Docs</a> or <a href="../files/group-trip-itinerary-template.pdf">a PDF to print</a>. Change the first day in the sheet and every date follows. It also has pages for who arrives when, bookings, and what to do if something goes wrong.</p>
 <h2>Plan one thing a day</h2>
 <p>With two people you can fit in three sights before lunch. With six, someone is always in the shower. Pick one thing the group does together each day, give it a time, and leave the rest open. People fill the gaps themselves, and nobody resents the schedule.</p>
 <h2>An example: three days, six friends</h2>
@@ -191,7 +191,7 @@ MORE = [
  'A free packing list for a cabin, lake house, beach house, Airbnb or ski trip with friends. See who brings what, print it, or download it for Excel and Google Sheets.',
  'lake', '''
 <p class="lead">Six people don’t need six first aid kits. Most of the weight in a group’s bags is the same thing packed over and over. Choose where you’re staying, put names beside the shared things, send it to the chat, then tick off your own.</p>''' + PACKING + '''
-<p><strong>Rather use a shared sheet?</strong> <a href="../files/group-trip-packing-list.xlsx" download>Download it for Excel and Google Sheets</a>. Everyone puts a name beside one thing, and there’s a page for your own bag.</p>
+<p><strong>Rather use a shared sheet?</strong> <a href="../files/group-trip-packing-list.xlsx" download>Download it for Excel and Google Sheets</a>. Everyone puts a name beside one thing, and there’s a page for your own bag. On paper, <a href="../files/group-trip-packing-list.pdf">this one-page PDF</a> has both.</p>
 <h2>What an Airbnb gives you, and what it doesn’t</h2>
 <p>Airbnb <a href="https://www.airbnb.com/help/article/2343" rel="noopener">“strongly encourages” hosts</a> to provide five things: toilet paper, soap, one towel each, one pillow each, and sheets for the beds. It doesn’t say must. So look for “Essentials” in the listing’s amenities. A host who ticks that and doesn’t provide them can be penalized.</p>
 <p>One towel each is fine until somebody gets in the hot tub. And one roll of paper towels won’t last eight people past breakfast. Send the host one message before you shop:</p>

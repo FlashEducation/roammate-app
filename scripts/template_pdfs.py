@@ -1,0 +1,48 @@
+"""Makes the one-page PDFs people print, in docs/files/. Run by hand after changing one: python3 scripts/template_pdfs.py
+Needs Google Chrome, which it opens out of sight with an empty profile."""
+import pathlib, re, subprocess, sys, tempfile
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from planning_guides import STEPS
+
+OUT = pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'files'
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+CSS = '''@page{size:letter;margin:.55in .6in}*{box-sizing:border-box}body{font:11pt/1.35 Arial,sans-serif;color:#151b2b;margin:0}h1{font-size:22pt;margin:0 0 4pt}h2{font-size:13pt;margin:14pt 0 5pt}p{margin:0 0 8pt}
+.note,footer{color:#5b6478;font-size:9.5pt}footer{margin-top:12pt}footer a{color:#0e7490}table{width:100%;border-collapse:collapse}th{background:#151b2b;color:#fff;text-align:left;font-size:10pt;padding:6pt;-webkit-print-color-adjust:exact}td{border:1px solid #aeb6c4;padding:3.5pt 6pt}
+.box{display:inline-block;width:10pt;height:10pt;border:1.2pt solid #151b2b;border-radius:2pt;margin-right:7pt;vertical-align:-1pt}.line{display:inline-block;border-bottom:1px solid #151b2b;height:12pt}.two{columns:2;column-gap:26pt}.two div,.one div{padding:3.3pt 0;break-inside:avoid}.shared div{display:flex;align-items:flex-end;gap:6pt}.shared .line{flex:1}ol{padding-left:18pt}ol li{margin-bottom:8pt}'''
+gap = lambda w: f'<span class="line" style="width:{w}"></span>'
+box = '<span class="box"></span>'
+
+def itinerary():
+    top = f'<h1>Group trip itinerary</h1><p>Trip {gap("1.9in")} &nbsp; Dates {gap("1.35in")} &nbsp; Who’s going {gap("1.75in")}</p>'
+    days = '<table><tr><th style="width:13%">Day</th><th style="width:16%">Where</th><th>The one thing we’re doing, and when</th><th style="width:19%">Where we sleep</th><th style="width:17%">Who books it</th></tr>' + '<tr style="height:38pt"><td></td><td></td><td></td><td></td><td></td></tr>' * 7 + '</table>'
+    who = '<h2>Who arrives when</h2><table><tr><th style="width:24%">Name</th><th>Arrives: day, time, flight or train</th><th style="width:24%">Leaves</th></tr>' + '<tr style="height:21pt"><td></td><td></td><td></td></tr>' * 6 + '</table>'
+    sos = f'<h2>If something goes wrong</h2><p>Emergency number {gap("1in")} &nbsp; Where we’re staying {gap("2.9in")}</p><p>Where we meet if phones don’t work {gap("4.5in")}</p>'
+    return top + days + who + sos
+
+def packing():
+    shared = ['First aid kit', 'Plug adapter, several sockets', 'Laundry soap', 'Cards or a board game', 'Sunscreen, large', 'Phone mount for the car', 'Paper towels, trash bags', 'Coffee and filters', 'Dish soap and sponge', 'Oil, salt and pepper', 'Foil and food bags', 'Cooler and ice packs', 'Charcoal and a lighter', 'Bug spray', 'Flashlight or lantern', 'Beach umbrella', 'Snow brush for the car', '']
+    own = ['Passport or ID, and a copy', 'Bank card, and a second one', 'Insurance details', 'Medicine, in its packaging', 'Phone, cable, power bank', 'Water bottle', 'Shoes I’ve already walked in', 'Rain jacket', 'A warm layer', 'Earplugs and eye mask', 'Small day bag', 'Swimwear', 'Sheets and towel, if not supplied', 'Shampoo and soap', 'Underwear and socks', 'Sleepwear', *[gap('2.4in')] * 6]
+    phone = ['Everyone’s number', 'An emergency contact for each person', 'Offline map of the area', 'Address of the first night', 'Tickets and bookings, saved offline', 'Who is on which flight']
+    return ('<h1>Group trip packing list</h1><p class="note">Six people don’t need six first aid kits. Write a name beside each shared thing, then tick off your own.</p><h2>One for the whole group: who’s bringing it?</h2><div class="two shared">' + ''.join(f'<div>{box}{x or gap("1in")} <span class="line"></span></div>' for x in shared)
+            + '</div><h2>One each</h2><div class="two">' + ''.join(f'<div>{box}{x}</div>' for x in own) + '</div><h2>On my phone before we leave</h2><div class="two">' + ''.join(f'<div>{box}{x}</div>' for x in phone) + '</div>')
+
+def checklist():
+    return (f'<h1>Trip planning checklist</h1><p>We’re going to {gap("2.4in")} &nbsp; We leave on {gap("1.9in")}</p><table><tr><th style="width:19%">When</th><th>Job</th><th style="width:22%">Who</th></tr>'
+            + ''.join(f'<tr><td>{d} days before</td><td>{box}{t}</td><td></td></tr>'.replace('>0 days before', '>The day we go').replace('>1 days', '>1 day') for d, t in STEPS) + f'<tr><td>&nbsp;</td><td>{box}</td><td></td></tr>' * 2 + '</table>')
+
+def agreement():
+    rules = [('Money.', f'We plan around {gap("1in")} a day each, not counting transport to get there.'), ('Restaurants.', f'{box}We split evenly every time &nbsp; {box}Everyone pays for what they had'), ('Shared costs.', f'Written down the same day, and settled {box}on the last night &nbsp; {box}within a week of getting home'), ('Dropping out.', f'Free until {gap("1.6in")}. After that, you pay your share of what can’t be refunded, unless someone takes your place.'), ('Running late.', f'We wait {gap(".6in")} minutes, then go.'), ('Time apart.', f'{box}One free afternoon every two days &nbsp; {box}Whenever anyone likes. Nobody has to explain.'), ('If something bothers you,', 'say it that day, kindly.')]
+    extra = ['Whoever’s driving picks the music and doesn’t drink. Fines belong to the driver.', 'Damage to the house is paid by whoever did it. If nobody owns up, by everyone.', 'Ask the group before you invite a partner or a friend.', 'Ask before you post a picture of somebody.', 'Nobody goes home alone, and nobody gets left.']
+    return (f'<h1>Group trip agreement</h1><p class="note">This isn’t a contract. It’s seven sentences that save you from having the same argument in a hotel lobby.</p><p style="margin-top:12pt">Trip {gap("3.4in")} &nbsp; Dates {gap("2.4in")}</p><ol>' + ''.join(f'<li><strong>{a}</strong> {b}</li>' for a, b in rules)
+            + '</ol><h2>Tick any you want to add</h2><div class="one">' + ''.join(f'<div>{box}{x}</div>' for x in extra) + '</div><h2>Everyone who’s in</h2><table><tr><th>Name</th><th style="width:30%">Date</th></tr>' + '<tr style="height:24pt"><td></td><td></td></tr>' * 7 + '</table>')
+
+ALL = [('group-trip-itinerary-template', 'Printable group trip itinerary', itinerary, 'group-trip-itinerary-template'), ('group-trip-packing-list', 'Printable group trip packing list', packing, 'group-trip-packing-list'),
+       ('trip-planning-checklist', 'Printable trip planning checklist', checklist, 'trip-planning-checklist'), ('group-trip-agreement-template', 'Printable group trip agreement', agreement, 'group-trip-agreement')]
+if __name__ == '__main__':
+    for name, title, body, page in ALL:
+        with tempfile.TemporaryDirectory() as d:
+            h = pathlib.Path(d) / 'p.html'
+            h.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{title} | Roamsquad</title><style>{CSS}</style><body>{body()}<footer>Free from <a href="https://roamsquad.app/{page}/">roamsquad.app/{page}</a></footer></body></html>', encoding='utf-8')
+            subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-first-run', '--no-pdf-header-footer', f'--user-data-dir={d}/u', f'--print-to-pdf={OUT / name}.pdf', h.as_uri()], check=True, capture_output=True, timeout=40)
+        data = (OUT / f'{name}.pdf').read_bytes()
+        print(name, len(data), 'bytes,', len(re.findall(rb'/Type\s*/Page\b', data)), 'page(s)')

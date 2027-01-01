@@ -66,7 +66,7 @@
  },
  "group-trip-agreement": {
   "changed": "2027-01-01",
-  "mark": "5f567833c604262d",
+  "mark": "01b87a3c74fbe778",
   "published": "2026-12-30"
  },
  "group-trip-budget-template": {
@@ -81,7 +81,7 @@
  },
  "group-trip-itinerary-template": {
   "changed": "2027-01-01",
-  "mark": "12112403eb0e1510",
+  "mark": "e53d0497162faa21",
   "published": "2026-12-30"
  },
  "group-trip-names": {
@@ -91,7 +91,7 @@
  },
  "group-trip-packing-list": {
   "changed": "2027-01-01",
-  "mark": "37d4fe3377ca9a8a",
+  "mark": "0363678bc3451090",
   "published": "2026-12-30"
  },
  "group-trip-role-quiz": {
@@ -146,7 +146,7 @@
  },
  "organize-a-group-trip": {
   "changed": "2027-01-01",
-  "mark": "a7922b646fdba6fe",
+  "mark": "5b5a464d420d8c0c",
   "published": "2026-12-30"
  },
  "road-trip-buddy": {
@@ -311,7 +311,7 @@
  },
  "trip-planning-checklist": {
   "changed": "2027-01-01",
-  "mark": "b801d83d6a068092",
+  "mark": "bed976115a839bbd",
   "published": "2026-12-30"
  },
  "vacation-day-planner": {

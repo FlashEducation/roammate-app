@@ -134,13 +134,13 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 # slug, browser title, heading, card text, description, photo, body, questions
 
 # Files made by template_files.py, for the pages that list them all.
-FILES = [('group-trip-itinerary-template', 'Itinerary', 'one line a day, arrivals, bookings, and what to do if something goes wrong', ['xlsx', 'docx']),
+FILES = [('group-trip-itinerary-template', 'Itinerary', 'one line a day, arrivals, bookings, and what to do if something goes wrong', ['xlsx', 'docx', 'pdf']),
          ('group-trip-budget-template', 'Budget', 'works out the price for each person', ['xlsx']),
          ('trip-expense-spreadsheet', 'Shared costs', 'type in who paid, and it says who pays whom', ['xlsx']),
-         ('trip-planning-checklist', 'Checklist', '21 jobs, each with a date', ['xlsx']),
-         ('group-trip-packing-list', 'Packing list', 'who brings what, and a page for your own bag', ['xlsx']),
-         ('group-trip-agreement-template', 'Agreement', 'seven friendly rules, with gaps to fill in', ['docx'])]
-FILE_LIST = '<ul>' + ''.join(f'<li><strong>{n}:</strong> {d}. ' + ' or '.join(f'<a href="../files/{f}.{x}" download>{"Excel and Google Sheets" if x == "xlsx" else "Word and Google Docs"}</a>' for x in k) + '.</li>' for f, n, d, k in FILES) + '</ul>'
+         ('trip-planning-checklist', 'Checklist', '21 jobs, each with a date', ['xlsx', 'pdf']),
+         ('group-trip-packing-list', 'Packing list', 'who brings what, and a page for your own bag', ['xlsx', 'pdf']),
+         ('group-trip-agreement-template', 'Agreement', 'seven friendly rules, with gaps to fill in', ['docx', 'pdf'])]
+FILE_LIST = '<ul>' + ''.join(f'<li><strong>{n}:</strong> {d}. ' + ', '.join(f'<a href="../files/{f}.{x}"{"" if x == "pdf" else " download"}>{dict(xlsx="Excel and Google Sheets", docx="Word and Google Docs", pdf="PDF to print")[x]}</a>' for x in k) + '.</li>' for f, n, d, k in FILES) + '</ul>'
 
 PAGES = [
 ('find-a-travel-buddy', 'How to Find a Travel Buddy (With a Free Post Writer)', 'How to find a travel buddy',
@@ -585,6 +585,7 @@ llms = DOCS / 'llms.txt'
 s = llms.read_text()
 top, end = s.index('## Pages'), s.index('- Privacy Policy:')
 lists = ''.join(f'### {h}\n\n' + ''.join(f'- [{BY_SLUG[x][2]}]({SITE}{x}/): {BY_SLUG[x][4]}\n' for x in g) + '\n' for h, g in GROUPS)
+lists += '### Free files\n\n' + ''.join(f'- {n} ({x}): {SITE}files/{f}.{x} ({d})\n' for f, n, d, k in FILES for x in k) + ''.join(f'- Calendar to subscribe to: {SITE}calendars/{c.name}\n' for c in sorted((DOCS / 'calendars').glob('*.ics'))) + '\n'
 llms.write_text(s[:top] + f'## Pages\n\nThe tools on these pages are free and need no account.\n\n- [Home]({SITE})\n- [All travel guides]({SITE}guides/)\n- [About Roamsquad]({SITE}about/): who makes it and how the guides are checked\n\n{lists}### Legal\n\n' + s[end:])
 
 # What a wrong address shows: the same list of guides, kept out of search results.

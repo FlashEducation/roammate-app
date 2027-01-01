@@ -199,7 +199,7 @@ PLAY = [
  'A free group trip agreement template. Fill in budget, bills, dropping out and time apart, then send seven friendly rules to the chat, or print the Word version.',
  'lake', '''
 <p class="lead">It sounds a bit much until <a href="../friend-canceled-trip/">the first person cancels</a>. This isn’t a contract. It’s seven sentences that save you from having <a href="../how-to-travel-with-friends/">the same argument</a> in a hotel lobby.</p>''' + DEAL + '''
-<p><strong>Want it on paper?</strong> <a href="../files/group-trip-agreement-template.docx" download>Download it for Word and Google Docs</a>. It has gaps to fill in, five extra rules to choose from, and a place for everyone’s name.</p>
+<p><strong>Want it on paper?</strong> <a href="../files/group-trip-agreement-template.docx" download>Download it for Word and Google Docs</a>, or <a href="../files/group-trip-agreement-template.pdf">print the PDF</a>. It has gaps to fill in, five extra rules to choose from, and a place for everyone’s name.</p>
 <h2>Send it before anyone pays</h2>
 <p>It’s easy to agree on rules when nobody has broken one yet. Send it when dates are fixed and before the first booking. Ask for a one-word reply. If someone wants to change a line, change it.</p>
 <h2>The line that matters most</h2>
