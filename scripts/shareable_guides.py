@@ -154,9 +154,10 @@ SHAREABLE = [
 
 ('road-trip-gas-split-calculator', 'Gas Split Calculator for Road Trips and Carpools', 'Road trip gas split calculator',
  'Distance, fuel and people in. What each person owes out.',
- 'Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays, and what 26 hiking and walking clubs suggest.',
+ 'Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays and what 26 clubs suggest, or get a free road trip planner.',
  'canal', '''
 <p class="lead">Put in the drive and the car, and get what each person owes. It works in miles or kilometers. The prices are only examples, so use what your pump says.</p>''' + GAS + '''
+<p><strong>More than one day of driving?</strong> <a href="../files/road-trip-planner.xlsx" download>Get the road trip planner for Excel and Google Sheets</a>. Type in each leg, and it works out the hours, the gas and the rooms, for everyone and for each of you.</p>
 <h2>How to split gas fairly</h2>
 <ul><li><strong>Rental car.</strong> Split everything evenly: car, gas, tolls, parking. Nobody’s car is wearing out.</li><li><strong>Someone’s own car.</strong> Many groups let the driver off the gas, because tires, servicing and the driving aren’t free. Tick the box above to see it. Or put in an amount per mile for wear.</li><li><strong>Someone joins halfway.</strong> Tick “part of the way” and say where each person got in and out. Every mile is shared by whoever was in the car for it.</li></ul>
 <h2>How much for wear on the car?</h2>

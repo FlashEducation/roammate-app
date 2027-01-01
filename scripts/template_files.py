@@ -8,7 +8,7 @@ SITE = 'roamsquad.app'
 WHEN = (2027, 1, 1, 12, 0, 0)  # so the same content always makes the same file
 
 # Cell looks, in the order they're written to the styles part.
-LOOKS = ['plain', 'title', 'note', 'head', 'input', 'date', 'example', 'sum', 'sumbold', 'money', 'label', 'big', 'inputdate', 'check', 'cents', 'sumcents', 'bold']
+LOOKS = ['plain', 'title', 'note', 'head', 'input', 'date', 'example', 'sum', 'sumbold', 'money', 'label', 'big', 'inputdate', 'check', 'cents', 'sumcents', 'bold', 'sum1']
 def styles():
     font = lambda size, color='FF151B2B', bold='', ital='': f'<font>{bold}{ital}<sz val="{size}"/><color rgb="{color}"/><name val="Arial"/><family val="2"/></font>'
     fonts = [font(11), font(18, bold='<b/>'), font(10, 'FF5B6478'), font(11, 'FFFFFFFF', '<b/>'), font(11, 'FF0000FF'), font(10, 'FF5B6478', ital='<i/>'), font(11, bold='<b/>'), font(14, bold='<b/>')]
@@ -16,8 +16,8 @@ def styles():
     line = '<left style="thin"><color rgb="FFD5DAE3"/></left><right style="thin"><color rgb="FFD5DAE3"/></right><top style="thin"><color rgb="FFD5DAE3"/></top><bottom style="thin"><color rgb="FFD5DAE3"/></bottom><diagonal/>'
     x = lambda fo, fi=0, bo=0, nf=0, al='vertical="center" wrapText="1"': f'<xf numFmtId="{nf}" fontId="{fo}" fillId="{fi}" borderId="{bo}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment {al}/></xf>'
     flat = 'vertical="center"'
-    xfs = [x(0), x(1, al=flat), x(2, al=flat), x(3, 2, 1), x(4, 3, 1), x(0, 0, 1, 164), x(5, 0, 1), x(0, 4, 1, 3), x(6, 4, 1, 3), x(4, 3, 1, 3), x(0, 0, 1), x(7, 4, 1, 3), x(4, 3, 1, 164), x(4, 3, 1, al='horizontal="center" vertical="center"'), x(4, 3, 1, 4), x(0, 4, 1, 4), x(6, 4, 1)]
-    return f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="ddd, mmm d"/></numFmts><fonts count="{len(fonts)}">{"".join(fonts)}</fonts><fills count="{len(fills)}">{"".join(fills)}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>{line}</border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="{len(xfs)}">{"".join(xfs)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+    xfs = [x(0), x(1, al=flat), x(2, al=flat), x(3, 2, 1), x(4, 3, 1), x(0, 0, 1, 164), x(5, 0, 1), x(0, 4, 1, 3), x(6, 4, 1, 3), x(4, 3, 1, 3), x(0, 0, 1), x(7, 4, 1, 3), x(4, 3, 1, 164), x(4, 3, 1, al='horizontal="center" vertical="center"'), x(4, 3, 1, 4), x(0, 4, 1, 4), x(6, 4, 1), x(0, 4, 1, 165)]
+    return f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="ddd, mmm d"/><numFmt numFmtId="165" formatCode="0.0"/></numFmts><fonts count="{len(fonts)}">{"".join(fonts)}</fonts><fills count="{len(fills)}">{"".join(fills)}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>{line}</border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="{len(xfs)}">{"".join(xfs)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
 
 def serial(d): return (d - datetime.date(1899, 12, 30)).days
 def col(n): return chr(65 + n)
@@ -203,6 +203,25 @@ def party(kind, who, cap, page, file, extra, calm):
     for x, y in (('Friday evening', 'Arrive, easy dinner at the house'), ('Saturday morning', 'Slow breakfast'), ('Saturday day', 'The big activity'), ('Saturday night', 'Dinner out'), ('Sunday morning', 'Brunch, photos, clean up'), ('', ''), ('', ''), ('', '')): w.add(('input', x), ('input', y), *[('input', '')] * 3, high=34)
     book(OUT / file, f'{kind} budget', [s, p, w])
 
+def road():
+    s = Sheet('Route', [17, 22, 22, 11, 13, 12, 16, 24, 13, 28], freeze=10)
+    top(s, 'Road trip planner', 'Change the yellow cells. Blue cells work themselves out. The route and prices are only examples.')
+    people, mpg, price, speed, start = 4, 28, 3.2, 50, datetime.date(2027, 6, 11)
+    for a, v, look in (('First day', start, 'inputdate'), ('People', people, 'input'), ('Miles per gallon', mpg, 'input'), ('Gas, a gallon', price, 'cents'), ('Average speed', speed, 'input')): s.add(('label', a), None, (look, v), high=20)
+    s.add(('note', 'In kilometers? Type kilometers per liter, the price of a liter and your speed in km/h. The sums work the same.')); s.add()
+    s.add(*[('head', x) for x in ('Day', 'From', 'To', 'Miles', 'Hours driving', 'Gas', 'Who drives', 'Where we sleep', 'Room cost', 'Stops worth making')], high=34)
+    legs = [('San Francisco', 'Monterey', 120, 'Sam', 'Two rooms by the harbor', 260, 'Lunch in Half Moon Bay'), ('', 'San Luis Obispo', 145, 'Ana', 'Motel with parking', 190, 'Check the coast road is open'), ('', 'Los Angeles', 190, 'Jo, then Lee', 'Friend’s sofa', 0, 'Swap drivers halfway')]
+    miles = gas = rooms = 0; was = ''
+    for i in range(14):
+        r = i + 11; a, b, m, who, bed, cost, stop = legs[i] if i < 3 else ('', '', '', '', '', '', ''); m0 = m or 0; miles += m0; gas += m0 / mpg * price; rooms += cost or 0
+        s.add(('date', f'=IF($C$3="","Day {i + 1}",$C$3+{i})', serial(start) + i), ('input', a) if not i else ('bold', f'=IF(C{r - 1}="","",C{r - 1})', was), ('input', b), ('money', m), ('sum1', f'=IF($C$7>0,D{r}/$C$7,0)', m0 / speed), ('sumcents', f'=IF($C$5>0,D{r}/$C$5*$C$6,0)', m0 / mpg * price), ('input', who), ('input', bed), ('money', cost), ('input', stop), high=24)
+        was = b
+    s.add(('bold', 'Total'), None, None, ('sum', '=SUM(D11:D24)', miles), ('sum1', '=SUM(E11:E24)', miles / speed), ('sumcents', '=SUM(F11:F24)', gas), None, None, ('sum', '=SUM(I11:I24)', rooms), high=24)
+    s.add(('bold', 'Each person'), None, None, None, None, ('sumcents', '=IF($C$4>0,F25/$C$4,0)', gas / people), None, None, ('sumcents', '=IF($C$4>0,I25/$C$4,0)', rooms / people), high=24)
+    s.add(); s.add(('note', 'Hours are only driving. Add time for food, gas and getting lost. If a day goes over five or six hours, plan two drivers or a shorter day.'))
+    s.add(('note', f'Free template from {SITE}/road-trip-gas-split-calculator/'))
+    book(OUT / 'road-trip-planner.xlsx', 'Road trip planner', [s])
+
 def payments():
     s = Sheet('Payments', [26, 16, 16, 16, 16, 16, 16], freeze=8)
     top(s, 'Group trip payment tracker', 'Fill in the yellow cells. When someone pays, type the amount beside their name. The names and amounts are examples.')
@@ -385,4 +404,4 @@ def word():
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); packing(); meals(); expenses(); checklist(); party('Bachelorette trip', 'the bride', 'The bride', 'bachelorette-trip-planning', 'bachelorette-trip-budget.xlsx', ', with prices for 25 activities in 13 cities.', 'One plan for each half day is plenty. Keep a quiet hour for the bride.'); party('Bachelor party', 'the groom', 'The groom', 'bachelor-party-cost-calculator', 'bachelor-party-budget.xlsx', '', 'One plan for each half day is plenty. Everyone needs a slow Sunday.')
-    ski(); payments(); reunion(); word(); print(sorted(p.name for p in OUT.iterdir()))
+    ski(); road(); payments(); reunion(); word(); print(sorted(p.name for p in OUT.iterdir()))

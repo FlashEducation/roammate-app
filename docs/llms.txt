@@ -63,7 +63,7 @@ The tools on these pages are free and need no account.
 - [Group trip budget template](https://roamsquad.app/group-trip-budget-template/): A free group trip budget template and calculator. See the price per person, download it, and work out the 2027 hotel tax in 22 places.
 - [Split trip costs without the awkward part](https://roamsquad.app/split-trip-costs/): Free trip cost splitter. Add who paid for what and see who owes whom, couples and families included. Use it here or as a spreadsheet for Excel and Google Sheets.
 - [Room split calculator](https://roamsquad.app/room-split-calculator/): Split the cost of a vacation rental or hotel fairly. Add your rooms, who’s in each and how good they are, and see what each person should pay.
-- [Road trip gas split calculator](https://roamsquad.app/road-trip-gas-split-calculator/): Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays, and what 26 hiking and walking clubs suggest.
+- [Road trip gas split calculator](https://roamsquad.app/road-trip-gas-split-calculator/): Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays and what 26 clubs suggest, or get a free road trip planner.
 - [Trip planning checklist](https://roamsquad.app/trip-planning-checklist/): A free trip planning checklist with dates. Enter the day you leave, see what to do by when, then print it, add it to your calendar or open it in Excel or Sheets.
 - [Group trip packing list](https://roamsquad.app/group-trip-packing-list/): A free packing list for a cabin, lake house, beach house, Airbnb or ski trip with friends. See who brings what, print it, or download it for Excel and Google Sheets.
 - [Group trip survey questions](https://roamsquad.app/group-trip-survey-questions/): A free group trip survey. Tick from 16 questions about dates, budget, rooms and pace, share the form with a link, and friends answer without an account.
@@ -118,6 +118,7 @@ The tools on these pages are free and need no account.
 - Itinerary (docx): https://roamsquad.app/files/group-trip-itinerary-template.docx (one line a day, arrivals, bookings, and what to do if something goes wrong)
 - Itinerary (pdf): https://roamsquad.app/files/group-trip-itinerary-template.pdf (one line a day, arrivals, bookings, and what to do if something goes wrong)
 - Budget (xlsx): https://roamsquad.app/files/group-trip-budget-template.xlsx (works out the price for each person)
+- Road trip planner (xlsx): https://roamsquad.app/files/road-trip-planner.xlsx (hours, gas, drivers and rooms for each day)
 - Ski trip budget (xlsx): https://roamsquad.app/files/ski-trip-budget.xlsx (each person’s own total, with or without a pass, rentals or lessons)
 - Bachelorette budget (xlsx): https://roamsquad.app/files/bachelorette-trip-budget.xlsx (splits the bride’s share and tracks who’s paid)
 - Shared costs (xlsx): https://roamsquad.app/files/trip-expense-spreadsheet.xlsx (type in who paid, and it says who pays whom)

@@ -145,6 +145,7 @@ PICTURES = {
     'group-trip-agreement-template': (990, 'Printable group trip agreement with seven rules and gaps to fill in'),
     'solo-travel-packing-list': (1125, 'Printable solo travel packing list with boxes to tick'),
     'road-trip-bingo': (1035, 'Two printable road trip bingo cards on one page'),
+    'road-trip-planner': (540, 'Road trip planner spreadsheet with a route, hours of driving, gas cost, drivers and rooms for each day'),
     'group-trip-meal-planner': (558, 'Group trip meal planner template with dinners, cooks and who washes up'),
     'group-trip-payment-tracker': (540, 'Group trip payment tracker showing deposits, payments and what’s still owed'),
     'family-reunion-budget': (674, 'Family reunion budget template that splits costs by household'),
@@ -160,6 +161,7 @@ def pictured(body):
 # Files made by template_files.py, for the pages that list them all.
 FILES = [('group-trip-itinerary-template', 'Itinerary', 'one line a day, arrivals, bookings, and what to do if something goes wrong', ['xlsx', 'docx', 'pdf']),
          ('group-trip-budget-template', 'Budget', 'works out the price for each person', ['xlsx']),
+         ('road-trip-planner', 'Road trip planner', 'hours, gas, drivers and rooms for each day', ['xlsx']),
          ('ski-trip-budget', 'Ski trip budget', 'each person’s own total, with or without a pass, rentals or lessons', ['xlsx']),
          ('bachelorette-trip-budget', 'Bachelorette budget', 'splits the bride’s share and tracks who’s paid', ['xlsx']),
          ('trip-expense-spreadsheet', 'Shared costs', 'type in who paid, and it says who pays whom', ['xlsx']),

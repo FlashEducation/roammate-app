@@ -181,6 +181,7 @@ COMPANY = [
 <p>Write one line that somebody could say yes to:</p>
 <ul><li>“Denver to Moab and back, 8 to 14 May. My car, two of us, cheap motels and one splurge. Looking for someone who can drive.”</li></ul>
 <p>Say whose car it is, whether you need another driver, and what you expect each person to pay.</p>
+<p><strong>Planning the route together?</strong> <a href="../files/road-trip-planner.xlsx" download>Get the road trip planner for Excel and Google Sheets</a>. Each leg gets its hours, its gas, a driver and a bed.</p>
 <h2>Routes people say yes to</h2>
 <ul><li><strong>Three days:</strong> a loop from one city, with one national park in it. Easy to join and easy to forgive. If it’s for a famous hike, <a href="../hiking-permit-lottery-dates/">check the permit dates</a> before you fix yours.</li><li><strong>A week:</strong> the Utah parks, the California coast, or the Blue Ridge Parkway in fall.</li><li><strong>Two weeks:</strong> Denver to Seattle through Yellowstone, or New Orleans to Chicago by way of a lot of music.</li><li><strong>One way:</strong> you’re moving house or bringing back a car. Someone else needs to get there too, and you both save.</li></ul>
 <p>Keep it under about 300 miles a day, less in the mountains. Past that you’re not on a trip together, you’re on a shift.</p>

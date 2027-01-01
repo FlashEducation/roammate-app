@@ -1,11 +1,11 @@
 """Makes the small pictures of the template files, in docs/img/files/. Mac only, by hand, after the files change: python3 scripts/template_pictures.py"""
-import pathlib, struct, subprocess, tempfile, zlib
+import pathlib, struct, subprocess, sys, tempfile, zlib
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
 OUT = DOCS / 'img' / 'files'
 # file: how much of the page's height to keep at most, as a share of its width
 WANT = {'group-trip-itinerary-template.xlsx': .62, 'group-trip-budget-template.xlsx': .75, 'trip-expense-spreadsheet.xlsx': .34, 'trip-planning-checklist.xlsx': .7, 'group-trip-packing-list.xlsx': .7, 'bachelorette-trip-budget.xlsx': .7,
-        'ski-trip-budget.xlsx': .75, 'group-trip-agreement-template.pdf': 1.1, 'solo-travel-packing-list.pdf': 1.25, 'road-trip-bingo.pdf': 1.15, 'group-trip-meal-planner.xlsx': .62, 'group-trip-payment-tracker.xlsx': .6, 'family-reunion-budget.xlsx': .75, 'bachelor-party-budget.xlsx': .7}
+        'ski-trip-budget.xlsx': .75, 'road-trip-planner.xlsx': .6, 'group-trip-agreement-template.pdf': 1.1, 'solo-travel-packing-list.pdf': 1.25, 'road-trip-bingo.pdf': 1.15, 'group-trip-meal-planner.xlsx': .62, 'group-trip-payment-tracker.xlsx': .6, 'family-reunion-budget.xlsx': .75, 'bachelor-party-budget.xlsx': .7}
 
 def rows(png):
     """Each row of an 8-bit PNG, as raw bytes, and the bytes in one dot."""
@@ -29,7 +29,7 @@ def rows(png):
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    for name, most in WANT.items():
+    for name, most in [w for w in WANT.items() if len(sys.argv) < 2 or w[0] in sys.argv]:
         src = DOCS / 'files' / name
         with tempfile.TemporaryDirectory() as t:
             t = pathlib.Path(t); big = t / 'big.png'
