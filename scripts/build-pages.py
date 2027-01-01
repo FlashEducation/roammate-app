@@ -132,6 +132,16 @@ $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 </script>'''
 
 # slug, browser title, heading, card text, description, photo, body, questions
+
+# Files made by template_files.py, for the pages that list them all.
+FILES = [('group-trip-itinerary-template', 'Itinerary', 'one line a day, arrivals, bookings, and what to do if something goes wrong', ['xlsx', 'docx']),
+         ('group-trip-budget-template', 'Budget', 'works out the price for each person', ['xlsx']),
+         ('trip-expense-spreadsheet', 'Shared costs', 'type in who paid, and it says who pays whom', ['xlsx']),
+         ('trip-planning-checklist', 'Checklist', '21 jobs, each with a date', ['xlsx']),
+         ('group-trip-packing-list', 'Packing list', 'who brings what, and a page for your own bag', ['xlsx']),
+         ('group-trip-agreement-template', 'Agreement', 'seven friendly rules, with gaps to fill in', ['docx'])]
+FILE_LIST = '<ul>' + ''.join(f'<li><strong>{n}:</strong> {d}. ' + ' or '.join(f'<a href="../files/{f}.{x}" download>{"Excel and Google Sheets" if x == "xlsx" else "Word and Google Docs"}</a>' for x in k) + '.</li>' for f, n, d, k in FILES) + '</ul>'
+
 PAGES = [
 ('find-a-travel-buddy', 'How to Find a Travel Buddy (With a Free Post Writer)', 'How to find a travel buddy',
  'Where to look, what to ask first, and how to tell if you’ll travel well together.',
@@ -221,7 +231,9 @@ PAGES = [
 <h3>How many people count as a group?</h3>
 <p>Put in your number and see who’ll treat you as one.</p>''' + GROUP_SIZE_TABLE + '''
 <h2>7. Plan less than you want to</h2>
-<p>One fixed thing a day is plenty: a ferry, a booking, a hike. Leave the rest open, and make it normal to split up. Track shared spending from the first day with our <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
+<p>One fixed thing a day is plenty: a ferry, a booking, a hike. Leave the rest open, and make it normal to split up. Track shared spending from the first day with our <a href="../split-trip-costs/">trip cost splitter</a>.</p>
+<h2>Free files to download</h2>
+<p>No sign-up and no email. Put one in Google Drive and share it with the group, or print it.</p>''' + FILE_LIST,
  [('How many people do you need for a group discount?', 'Ten, for most airlines, hotels and long-distance trains. Some trains start much lower: Amtrak’s Share Fares and Britain’s GroupSave both start at three people, and Deutsche Bahn’s group fare starts at six.'),
   ('How do I find people to join my trip?', 'Write a specific post with dates, route, cost per person and the kind of trip it is, then share it with friends of friends, clubs and travel apps where people are looking for trips.'),
   ('Is it cheaper to book flights as a group?', 'Not always. Airlines treat ten or more people as a group, and a small group can be quoted a higher fare if only a few cheap seats are left. Search for one person first and compare.'),
@@ -248,7 +260,8 @@ PAGES = [
 <p>What matters is that it’s written down the same day. People don’t argue about money nearly as much as they argue about who remembers what.</p>
 <h2>Tracking a whole trip</h2>
 <p>You can send the list back and forth as a link, but everyone who opens it gets their own copy, so let one person keep the real one. In <a href="../">Roamsquad</a>, each trip has a shared costs tab where everyone adds what they paid to the same list, chooses who it was for and sees the balance.</p>''',
- [('How do you split costs fairly on a group trip?', 'Agree what is shared before you go, record each shared cost when it happens, divide it between the people who used it, and settle up at least once before the last day.'),
+ [('Is there a free trip expense spreadsheet?', 'Yes. Ours opens in Excel and Google Sheets with no sign-up. Type in who paid for what, leave people out of costs they weren’t part of, and a second page works out who pays whom. It’s set up for eight people and 40 costs.'),
+  ('How do you split costs fairly on a group trip?', 'Agree what is shared before you go, record each shared cost when it happens, divide it between the people who used it, and settle up at least once before the last day.'),
   ('Is there a free Splitwise alternative with no sign-up?', 'Yes. This page splits a whole trip’s costs without an account, an app or a daily limit. It suits one person keeping the list. If everyone needs to add costs from their own phone, use an app such as Tricount.'),
   ('How do you split a cost only some people shared?', 'Divide it only between the people who took part, then add it to everything else before you settle up. In the calculator on this page, untick anyone who wasn’t part of that cost.'),
   ('What is the cheapest way to pay a friend back after a trip?', 'In the US, Venmo and Cash App charge nothing to send from your balance or a debit card, and Zelle is usually free. Sending by credit card costs 3% on Venmo and Cash App. Moving the money to a bank right away can cost extra, and waiting one to three business days is free.'),
@@ -498,7 +511,7 @@ q.oninput=()=>{const w=words(q.value).map(x=>x.length>4?x.replace(/(ing|ed|es|s)
 if(q.value)q.oninput();
 }
 </script>'''.replace('MORE_WORDS', json.dumps({p[0]: p[1].split(' | ')[0] + ' ' + p[4] for p in PAGES}, ensure_ascii=False))
-    lists = ''.join(f'<section class="more" id="g{i}"><h2>{h}</h2><div class="gs">{"".join(card(x, "../") for x in g)}</div></section>' for i, (h, g) in enumerate(GROUPS))
+    lists = ''.join(f'<section class="more" id="g{i}"><h2>{h}</h2><div class="gs">{"".join(card(x, "../") for x in g)}</div></section>' + (f'<section class="more" id="files"><h2>Free templates to download</h2>{FILE_LIST}</section>' if h.startswith('Free tools') else '') for i, (h, g) in enumerate(GROUPS))
     s = page(PAGES[0])
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': SITE + 'guides/', 'hasPart': [{'@type': 'Article', 'headline': p[2], 'url': f'{SITE}{p[0]}/'} for p in PAGES]}, ensure_ascii=False)
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: f'<script type="application/ld+json">{ld}</script>', s, flags=re.S)
