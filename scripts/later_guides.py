@@ -7,6 +7,7 @@ import json
 from plates import PLATES
 from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
 from draw import DRAW
+from where_quiz import WHERE_QUIZ, PLACE_COUNT
 from arrivals import ARRIVALS
 from schengen import SCHENGEN, COUNTRIES
 from book_at_18 import TOOL as AGE_TOOL, table as ages
@@ -1190,6 +1191,31 @@ LATER = [
   ('Should the couple get the master bedroom?', 'Only if they pay for it or everybody agrees. Two people do need a double bed, but that doesn’t have to be the best room.'),
   ('Is the draw really random?', 'Yes. It uses your browser’s secure random numbers, and every room is equally likely. If you draw again, it says so in the message you copy.')],
  ('There’s still a bed free in the bunk room.', 'Find someone to fill it'))),
+
+ dict(day='2027-02-05', group='For the car and the group chat',
+  next=['random-trip-picker', 'find-a-date-that-works-for-everyone', 'travel-compatibility-quiz', 'group-trip-ideas'],
+  mention={
+   'group-trip-ideas': 'Everyone wants something different? Take the <a href="../where-should-we-go-quiz/">where should we go quiz</a> together.',
+   'organize-a-group-trip': 'Stuck on the place? Send round the <a href="../where-should-we-go-quiz/">where should we go quiz</a>.',
+   'travel-compatibility-quiz': 'You match. Now pick the place with the <a href="../where-should-we-go-quiz/">where should we go quiz</a>.',
+   'group-trip-survey-questions': 'Only need the place? The <a href="../where-should-we-go-quiz/">where should we go quiz</a> adds up everyone’s answers.'},
+  guide=('where-should-we-go-quiz', 'Where Should We Go? A Trip Quiz for Friends and Couples', 'Where should we go?',
+ 'Everyone answers. It finds the place that leaves nobody out.',
+ f'A free quiz for friends and couples. Everyone says what they want, what they can spend and what would spoil it. It picks from {PLACE_COUNT} places, so nobody is left out.',
+ 'canal', f'''
+<p class="lead">One wants a beach. One wants a museum. One says “I’m easy” and then turns down everything. Most quizzes ask one person. This one asks all of you, and picks the place where everybody gets something.</p>''' + WHERE_QUIZ + f'''
+<p>It works for one person too. Add your answers and stop there.</p>
+<h2>How it chooses</h2>
+<ol><li><strong>It throws out what can’t work.</strong> Wrong month, too few days, more than the person with the least can spend, or something one of you said would spoil it.</li><li><strong>It looks at whoever gets the least.</strong> A place where everybody gets one wish beats a place where two people get three and one gets none.</li><li><strong>Then it adds up the rest.</strong></li></ol>
+<p>There are {PLACE_COUNT} places in it, and we chose the months by weather and season. “Spend” means once you’re there. Flights depend on where you live, so look those up before you fall in love.</p>
+<h2>If somebody hates the answer</h2>
+<p>Good, now you know something. Ask what’s wrong with it, and change one answer. Nobody gets to say “not that” without saying what instead. Still stuck? Give everyone one veto and use the <a href="../random-trip-picker/">random trip picker</a>.</p>
+<h2>Once you’ve got a place</h2>
+<ol><li>Find the week with the <a href="../find-a-date-that-works-for-everyone/">date finder</a>.</li><li>Agree on a number with the <a href="../group-trip-budget-template/">budget calculator</a>.</li><li>Check the entry rules and your government’s travel advice.</li><li>Book one thing today, even a small one. It’s a plan now.</li></ol>''',
+ [('How do you choose a destination with a group?', 'Ask everybody the same few things: what they want most, what they can spend and what would spoil it. Remove the places that break someone’s rule, then pick the one where the person who gets the least still gets something. The quiz on this page does that for up to twelve people.'),
+  ('Do my friends need to sign up?', 'No. You send a link, they add their answers and send it on. The answers are inside the link, and we don’t keep a copy.'),
+  ('Can two people use it?', 'Yes, it works well for couples. You each answer, and it finds the place that suits you both.')],
+ ('Got the place, and a seat to fill?', 'Find a travel buddy free'))),
 
  dict(day='2027-01-21', group='Free tools for planning together',
   next=['road-trip-games', 'road-trip-questions', 'road-trip-gas-split-calculator', 'road-trip-buddy'],
