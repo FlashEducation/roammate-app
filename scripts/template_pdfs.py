@@ -1,7 +1,8 @@
 """Makes the one-page PDFs people print, in docs/files/. Run by hand after changing one: python3 scripts/template_pdfs.py
 Needs Google Chrome, which it opens out of sight with an empty profile."""
-import pathlib, random, re, subprocess, sys, tempfile
+import datetime, pathlib, random, re, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from calendars import PERMITS
 from planning_guides import STEPS
 from play_guides import SPOT
 
@@ -46,6 +47,15 @@ def solo():
               ('My own', [gap('2.4in')] * 6)]
     return '<h1>Solo travel packing list</h1><p class="note">When you travel with friends, somebody always has a plug adapter. Alone, you’re that somebody.</p>' + ''.join(f'<h2>{h}</h2><div class="two">' + ''.join(f'<div>{box}{x}</div>' for x in g) + '</div>' for h, g in groups)
 
+def permits():
+    day = datetime.date.fromisoformat; months = {}
+    for name, url, a, b, trip in PERMITS:
+        a, b = day(a), day(b) if b else None; key = max(a, datetime.date(2027, 1, 1)).replace(day=1)
+        when = f'{a:%b} {a.day}' if not b else f'until {b:%b} {b.day}' if a.year < 2027 else f'{a:%b} {a.day} to {b.day}' if a.month == b.month else f'{a:%b} {a.day} to {b:%b} {b.day}'
+        months.setdefault(key, []).append((a, not b, f'<div>{box}<b>{when}{"" if b else ", opens"}:</b> <a href="{url}">{name.replace("Camping in the ", "").replace("Camping on the ", "").replace("Camping in ", "")}{", camping" if name.startswith("Camping") else ""}</a>, for {trip}</div>'))
+    return ('<style>body{font-size:8.8pt;line-height:1.25}h1{font-size:19pt}h2{font-size:11pt;margin:8pt 0 1pt;break-after:avoid}.list{columns:2;column-gap:20pt}.list div{padding:1.3pt 0 1.3pt 17pt;text-indent:-17pt;break-inside:avoid}.list a{color:#0e7490}</style><h1>2027 hiking permit dates</h1><p class="note">When to enter, for 14 places in the US. Two dates are a draw: enter any time between them. “Opens” means first come, first served. The month at the end is when you’d hike. Names link to the official page. Dates as of January 1, 2027, so check before you plan around one.</p><div class="list">'
+            + ''.join(f'<h2>{k:%B}</h2>' + ''.join(x[2] for x in sorted(v)) for k, v in sorted(months.items())) + '</div>')
+
 def bingo():
     pick, cards, seen = random.Random(2027), [], set()
     while len(cards) < 12:
@@ -55,7 +65,7 @@ def bingo():
     one = lambda i: f'<h1 style="font-size:17pt">Road trip bingo <span class="note" style="font-weight:normal">Card {i + 1}. Cross it off when you see it. Four in a row wins. roamsquad.app</span></h1>{grid(cards[i])}'
     return ''.join(f'<div style="height:9.3in{";break-after:page" if i < 10 else ""}"><div style="height:4.65in">{one(i)}</div>{one(i + 1)}</div>' for i in range(0, 12, 2))
 
-ALL = [('solo-travel-packing-list', 'Printable solo travel packing list', solo, 'solo-travel-packing-list'), ('road-trip-bingo', 'Road trip bingo: 12 cards to print', bingo, 'road-trip-games'), ('group-trip-itinerary-template', 'Printable group trip itinerary', itinerary, 'group-trip-itinerary-template'), ('group-trip-packing-list', 'Printable group trip packing list', packing, 'group-trip-packing-list'),
+ALL = [('hiking-permit-dates-2027', '2027 hiking permit dates', permits, 'hiking-permit-lottery-dates'), ('solo-travel-packing-list', 'Printable solo travel packing list', solo, 'solo-travel-packing-list'), ('road-trip-bingo', 'Road trip bingo: 12 cards to print', bingo, 'road-trip-games'), ('group-trip-itinerary-template', 'Printable group trip itinerary', itinerary, 'group-trip-itinerary-template'), ('group-trip-packing-list', 'Printable group trip packing list', packing, 'group-trip-packing-list'),
        ('trip-planning-checklist', 'Printable trip planning checklist', checklist, 'trip-planning-checklist'), ('group-trip-agreement-template', 'Printable group trip agreement', agreement, 'group-trip-agreement')]
 if __name__ == '__main__':
     for name, title, body, page in [a for a in ALL if len(sys.argv) < 2 or a[0] in sys.argv]:

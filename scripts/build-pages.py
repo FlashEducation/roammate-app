@@ -145,6 +145,7 @@ PICTURES = {
     'group-trip-agreement-template': (990, 'Printable group trip agreement with seven rules and gaps to fill in'),
     'solo-travel-packing-list': (1125, 'Printable solo travel packing list with boxes to tick'),
     'road-trip-bingo': (1035, 'Two printable road trip bingo cards on one page'),
+    'hiking-permit-dates-2027': (900, 'Printable list of 2027 US hiking permit dates by month, with boxes to tick'),
     'road-trip-planner': (540, 'Road trip planner spreadsheet with a route, hours of driving, gas cost, drivers and rooms for each day'),
     'group-trip-meal-planner': (558, 'Group trip meal planner template with dinners, cooks and who washes up'),
     'group-trip-payment-tracker': (540, 'Group trip payment tracker showing deposits, payments and what’s still owed'),
@@ -169,6 +170,7 @@ FILES = [('group-trip-itinerary-template', 'Itinerary', 'one line a day, arrival
          ('group-trip-packing-list', 'Packing list', 'who brings what, and a page for your own bag', ['xlsx', 'pdf']),
          ('group-trip-agreement-template', 'Agreement', 'seven friendly rules, with gaps to fill in', ['docx', 'pdf']),
          ('solo-travel-packing-list', 'Solo packing list', 'one page, for when nobody else has a spare', ['pdf']),
+         ('hiking-permit-dates-2027', '2027 hiking permit dates', 'draws and opening days for 14 places, month by month', ['pdf']),
          ('road-trip-bingo', 'Road trip bingo', '12 different cards, two to a page', ['pdf'])]
 FILE_LIST = '<ul>' + ''.join(f'<li><strong>{n}:</strong> {d}. ' + ', '.join(f'<a href="../files/{f}.{x}"{"" if x == "pdf" else " download"}>{dict(xlsx="Excel and Google Sheets", docx="Word and Google Docs", pdf="PDF to print")[x]}</a>' for x in k) + '.</li>' for f, n, d, k in FILES) + '</ul>'
 
