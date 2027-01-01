@@ -17,9 +17,13 @@ select 'W3 nor can a signed-in traveler' as test,
 reset role;
 select 'W4 visits add up' as test, (select n = 2 from public.site_counts where design = 'a') as passed;
 select 'W5 anything unexpected is ignored' as test, (select count(*) = 2 from public.site_counts) as passed;
-select count(public.count_site_event('p' || g, 'a', 'visit')) from generate_series(1, 400) g;
-select 'W6 a day cannot grow without end' as test, (select count(*) = 300 from public.site_counts) as passed;
+select public.count_site_event('home', 'a', 'new');
+select 'W8 a first visit is counted apart from visits' as test,
+       (select n = 1 from public.site_counts where event = 'new')
+       and (select n = 2 from public.site_counts where design = 'a' and event = 'visit') as passed;
+select count(public.count_site_event('p' || g, 'a', 'visit')) from generate_series(1, 700) g;
+select 'W6 a day cannot grow without end' as test, (select count(*) = 600 from public.site_counts) as passed;
 select public.count_site_event('home', 'a', 'visit');
 select 'W7 and known pages still count when it is full' as test,
-       (select n = 3 from public.site_counts where page = 'home' and design = 'a') as passed;
+       (select n = 3 from public.site_counts where page = 'home' and design = 'a' and event = 'visit') as passed;
 delete from public.site_counts;
