@@ -195,9 +195,9 @@ PLAY = [
   ('How do I stop being the one who plans everything?', 'Give each day to a different person. Whoever’s day it is chooses the plan, and everyone else follows without complaining.')],
  ('Your group’s missing a Snack Scout. Go and find one.', 'Meet travelers free')),
 
-('group-trip-agreement', 'Group Trip Agreement Template: Rules Everyone Says Yes To', 'Group trip agreement',
+('group-trip-agreement', 'Group Trip Agreement Template for Friends (Word, Docs, PDF)', 'Group trip agreement',
  'Seven friendly rules about money, lateness and dropping out. Fill in and send.',
- 'A free group trip agreement template. Fill in budget, bills, dropping out and time apart, then send seven friendly rules to the chat, or print the Word version.',
+ 'A free group trip agreement, friendlier than a vacation contract. Fill in budget, bills and dropping out, then send it to the chat or get it in Word or PDF.',
  'lake', '''
 <p class="lead">It sounds a bit much until <a href="../friend-canceled-trip/">the first person cancels</a>. This isn’t a contract. It’s seven sentences that save you from having <a href="../how-to-travel-with-friends/">the same argument</a> in a hotel lobby.</p>''' + DEAL + '''
 <p><strong>Want it on paper?</strong> <a href="../files/group-trip-agreement-template.docx" download>Download it for Word and Google Docs</a>, or <a href="../files/group-trip-agreement-template.pdf">print the PDF</a>. It has gaps to fill in, five extra rules to choose from, and a place for everyone’s name.</p>
