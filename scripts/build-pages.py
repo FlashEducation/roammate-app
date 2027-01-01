@@ -322,7 +322,9 @@ GROUPS = [
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 # Tools other websites may show on their own pages, and how tall each needs to be.
 EMBED = {'solo-spring-break': 1000, 'solo-travel-statistics': 740, 'bachelor-party-cost-calculator': 1100, 'hiking-permit-lottery-dates': 1380, 'vacation-day-planner': 1200, 'amtrak-group-discount-calculator': 730, 'share-a-us-national-park-pass': 790, 'hiking-time-calculator': 920, 'split-rental-by-nights': 1200, 'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 1230, 'group-trip-budget-template': 1180, 'road-trip-gas-split-calculator': 1040, 'room-split-calculator': 1180, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900,
-    'ski-trip-with-friends': 1090, 'bachelorette-trip-planning': 1060, 'friend-canceled-trip': 590, 'single-supplement': 570, 'cruise-buddy': 550, 'flying-alone-first-time': 600}
+    'ski-trip-with-friends': 1090, 'bachelorette-trip-planning': 1060, 'friend-canceled-trip': 590, 'single-supplement': 570, 'cruise-buddy': 550, 'flying-alone-first-time': 600,
+    'state-park-reservation-dates': 900, 'parks-canada-reservation-dates': 900, 'beach-rules-by-town': 880, 'group-trip-meal-planner': 1000, 'split-costs-couples-and-singles': 860, 'family-reunion-trip-planner': 900, 'schengen-90-day-calculator': 1100,
+    'random-trip-picker': 720, 'vacation-house-room-draw': 850, 'airbnb-or-hotel-for-a-group': 1280, 'rental-car-size-calculator': 1020, 'split-taxi-fare': 1140, 'where-should-we-go-quiz': 1340}
 for n, p in enumerate(PAGES):
     if p[0] in STARTERS:
         first, second, rest = p[6].split('<h2>', 2)
