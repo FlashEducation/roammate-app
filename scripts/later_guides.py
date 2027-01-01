@@ -27,6 +27,7 @@ from park_dates import TABLE as PARK_ENTRY, TOOL as PARK_TOOL
 from post import post
 from solo_stats import STATS
 import school_dates as school
+from checkin import H as BEACH_HOTELS
 
 MEALS = '''
 <form class="tool" id="tool" aria-label="Group trip meal planner">
@@ -748,7 +749,7 @@ LATER = [
 <p>Carnival, Royal Caribbean, Celebrity and Norwegian make exceptions for married couples and people in the US or Canadian military, with proof. Your age counts on the day you sail. On most ships that leave from the US, you have to be 21 to drink as well.</p>
 <h2>Can an 18-year-old rent a hotel room or an Airbnb?</h2>
 <p>Often, yes. There’s no single rule for hotels. Many chains let each hotel choose, so two with the same sign outside can want different ages. <a href="https://www.woodspring.com/policies" rel="noopener">WoodSpring Suites</a> tells you to ask the one you want. Beach and party towns are the strictest.</p>''' + ages('Places to stay') + '''
-<p>For any other hotel, search its page for “minimum check-in age” before you book. In a spring break town? We looked up <a href="../solo-spring-break/#checkin">22 hotels by the beach</a>, and four of them take you at 18.</p>
+<p>For any other hotel, search its page for “minimum check-in age” before you book. In a spring break town? We looked up <a href="../solo-spring-break/#checkin">''' + f'{len(BEACH_HOTELS)} hotels by the beach</a>, and {sum(h[2] == 18 for h in BEACH_HOTELS)}' + ''' of them take you at 18.</p>
 <h2>Can you rent a car at 18?</h2>
 <p>In New York and Michigan, yes. In most other states, you’ll wait until 20 or 21. Expect to pay extra each day until you’re 25.</p>''' + ages('Rental cars, US') + '''
 <p>Work out the daily fee for the whole trip before you choose a driver. If one of you is 25, let them drive.</p>
@@ -1145,6 +1146,7 @@ LATER = [
 <p>These are the first and last weekdays off. Add the weekends on each side.</p>
 {school.JUMP}
 {school.LISTS}
+<p>In Washington State but not on the list? The state’s education office has <a href="https://ospi.k12.wa.us/about-ospi/about-school-districts/2026-27-school-breaks" rel="noopener">every district’s breaks in one table</a>.</p>
 <h2>Is spring break always at Easter?</h2>
 <p>No. Easter is March 28 in 2027. Of our {school.US} US districts, {school.S.EASTER} are off in the week before it or the week after. The rest don’t move their break to match, though many still close for Good Friday, March 26.</p>
 <h2>Before you book anything</h2>
@@ -1154,6 +1156,7 @@ LATER = [
 <p>Want to use the list? <a href="../data/spring-break-2027-school-districts.csv" download>Download it as a spreadsheet</a>. Use it anywhere, and please link back here.</p>''',
  [('When is spring break 2027 for schools?', f'There’s no single date. Of the {school.US} US school districts we checked, the weeks of {school.say(school.TOP[0])} and {school.say(school.TOP[1])} are popular in the most states. Breaks run from early March to late April.'),
   school.ask('FL', 'Florida'), school.ask('TX', 'Texas'), school.ask('CA', 'California'),
+  ('When is spring break 2027 in Washington State?', 'Mostly April 5 to 9, in Tacoma, Kent, Bellingham, Vancouver and Yakima, for example. Seattle, Spokane, Lake Washington and Issaquah go a week later, April 12 to 16. The state’s education office lists every district.'),
   ('When is March break 2027 in Canada?', 'Ontario is off March 15 to 19, Nova Scotia March 8 to 12, and New Brunswick and Montreal’s CSSDM schools March 1 to 5. Vancouver is off March 15 to 29, and Manitoba March 26 to April 2.')],
  ('The kids have plans for spring break. Do you?', 'Find a travel buddy'))),
 

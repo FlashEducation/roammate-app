@@ -23,6 +23,17 @@ H = [
     ('Lake Havasu', 'The Nautical', 18, 'https://nauticalbeachfrontresort.com/hotel-policies/', ''),
     ('Las Vegas', 'The STRAT', 21, 'https://thestrat.com/rooms/terms-conditions', ''),
     ('Las Vegas', 'Virgin Hotels', 21, 'https://virginhotelslv.com/faqs/', ''),
+    ('South Padre Island', 'Margaritaville Beach Resort', 21, 'https://www.margaritavilleresorts.com/margaritaville-beach-resort-south-padre-island/faq', ''),
+    ('Port Aransas', 'Sand Castle Condos, studios', 25, 'https://www.sandcastlecondos.com/vacation-rentals/port-aransas-condo-rentals/studio-vacation-rentals-in-port-aransas/', '25 over spring break, 21 the rest of the year. It’s the person booking'),
+    ('Port Aransas', 'Sandpiper', 25, 'https://www.sandpiperportaransas.com/about-sandpiper/rental-policies/', ''),
+    ('Port Aransas', 'La Mirage', 25, 'https://lamirage-portaransas.com/terms-and-conditions/', 'Everyone, unless a parent comes too'),
+    ('Clearwater Beach', 'Sandpearl Resort', 21, 'https://www.opalcollection.com/sandpearl/policies-guidelines/', ''),
+    ('Clearwater Beach', 'Opal Sol', 21, 'https://www.opalcollection.com/opal-sol/policies-guidelines/', ''),
+    ('Fort Myers Beach', 'Margaritaville Beach Resort', 21, 'https://www.margaritavilleresorts.com/margaritaville-beach-resort-fort-myers-beach/faq', 'Wristbands, two to six for each room'),
+    ('Cocoa Beach', 'Westgate Cocoa Beach Resort', 21, 'https://www.westgateresorts.com/hotels/florida/cocoa-beach/westgate-cocoa-beach-resort/existing-reservations-faq', 'Deposit of $50 on a card or $200 in cash'),
+    ('Virginia Beach', 'Coastal Hotel &amp; Suites', 21, 'https://www.coastalhotelvb.com/policies', ''),
+    ('Cancún', 'Sunscape Cancún', 18, 'https://www.resortsbyhyatt.com/sunscape/sunscape-cancun/frequently-asked-questions', ''),
+    ('Cancún', 'Riu Cancún, Riu Caribe and Riu Latino', 21, 'https://www.riu.com/dam/pdf/RIU-Student-Group---Spring-Breaker-Policy-2027-UPD-Aug.pdf', 'For spring break groups, who have to ask first. Read the warning below'),
 ]
 COUNT = len(H)
 TABLE = f'''<h2 id="checkin">Spring break hotels: can you check in at 18?</h2>
@@ -38,6 +49,8 @@ $('agebox').oninput=show;$('agebox').onsubmit=e=>e.preventDefault();show();
 }
 </script>
 <p>Read on each hotel’s own site on January 1, 2027. The big chains set the age hotel by hotel, so look for “minimum age to check in” on that hotel’s page, or call.</p>
+<h3>Cancún: read this before you book a RIU</h3>
+<p>RIU’s <a href="https://www.riu.com/dam/pdf/RIU-Student-Group---Spring-Breaker-Policy-2027-UPD-Aug.pdf" rel="noopener">2027 spring break policy</a> takes student and spring break groups at five hotels only: Riu Cancún, Riu Caribe, Riu Latino, Riu Santa Fé and Riu República. You have to be 21, and the hotel has to agree first. At its other hotels, it says it will turn away anyone of high school or college age who’s there for spring break, with no refund, even if they come alone. Ask any resort for its spring break policy in writing before you pay.</p>
 <h3>House rules by the beach</h3>
 <ul><li><strong>Panama City Beach:</strong> <a href="https://www.visitpanamacitybeach.com/stay-pcb-current/knowbeforeyougo/" rel="noopener">no alcohol on the sand</a> at any hour in March. You have to be 21 to rent a vacation home.</li><li><strong>Gulf Shores, Alabama:</strong> <a href="https://www.gulfshoresal.gov/AgendaCenter/ViewFile/Item/13808?fileID=37603" rel="noopener">no alcohol on the beach during spring break</a>. In 2026 that meant March 1 to April 28. The 2027 dates weren’t out on January 1.</li><li><strong>Port Aransas, Texas:</strong> <a href="https://www.portaransas.org/blog/stories/post/top-10-faqs-of-port-aransas/" rel="noopener">no alcohol after 6 p.m.</a> during spring break, and never any glass.</li><li><strong>Daytona Beach:</strong> <a href="https://www.volusia.org/services/public-protection/beach-safety/beach-rules.stml" rel="noopener">no alcohol or glass</a> on the beach.</li><li><strong>Miami Beach:</strong> <a href="https://www.miamibeachfl.gov/miami-beach-invites-visitors-to-wake-up-to-a-new-march-2/" rel="noopener">no alcohol or smoking</a> on the beach, all year.</li><li><strong>Myrtle Beach:</strong> <a href="https://www.cityofmyrtlebeach.com/i_want_to/learn_about/beach_conditions.php" rel="noopener">no alcohol on the beach</a>.</li></ul>
 <p>We couldn’t find any town’s special orders for spring break 2027 yet. Some come out in January or February, and they can add curfews and closures, so look again the week before you go.</p>
