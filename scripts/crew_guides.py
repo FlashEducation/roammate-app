@@ -1,3 +1,4 @@
+from hens import COUNT as HEN_COUNT, TABLE as HEN_TABLE
 from sports import COUNT as GAME_COUNT, TABLE as GAME_TABLE
 from hop import COUNT as HOP_COUNT, TABLE as HOP_TABLE
 from birthdays import COUNT as GIFT_COUNT, TABLE as GIFT_TABLE
@@ -240,9 +241,9 @@ CREW = [
   ('Is it OK to travel alone on my birthday?', 'Yes, and lots of people love it. Book one thing to look forward to on the day, and plan a call with someone at home.')],
  ('Turning something with a zero in it? Find people to go with.', 'Find travelers free')),
 
-('bachelorette-trip-planning', 'Bachelorette Trip Cost Calculator: Who Pays for the Bride?', 'Planning a bachelorette trip',
+('bachelorette-trip-planning', 'Bachelorette Trip Cost Calculator, and Real 2027 Prices', 'Planning a bachelorette trip',
  'See what each guest pays, with or without covering the bride.',
- 'Who pays for a bachelorette trip? Work out what each guest pays with the bride’s share included or not, then use the timeline and copy the message.',
+ f'Who pays for a bachelorette trip? Work out what each guest pays, with or without the bride’s share, and see what {HEN_COUNT} activities cost in 13 cities.',
  'santorini', '''
 <p class="lead">You’ve been put in charge of one person’s happiness and nine people’s bank accounts. The hard part isn’t the matching shirts. It’s the money, so do that first. The amounts below are only examples, in any currency.</p>''' + BRIDE + '''
 <h2>Start with the bride</h2>
@@ -253,8 +254,8 @@ CREW = [
 <ul><li>Everyone treats her to one dinner, and she pays for the rest herself.</li><li>Those who can put more in do it quietly, through you.</li><li>Choose a cheaper trip. This one fixes most problems.</li></ul>
 <h2>Say the whole number</h2>
 <p>Before you book, send one total for each person: room, activities, group dinners, decorations, the bride’s share. Leave flights as a separate line. The calculator above does the sum. If you want every cost in a spreadsheet, use the <a href="../group-trip-budget-template/">budget template</a>, and settle up afterward with the <a href="../split-trip-costs/">cost splitter</a>.</p>
-<h2>What do people usually spend?</h2>
-<p>Zola, a wedding website, <a href="https://www.zola.com/expert-advice/bachelorette-party-checklist" rel="noopener">asked 1,500 couples</a> in September 2024. The average was $745 a person. But the most common answer was $375, so half the average is completely normal. Don’t treat either as a target.</p>
+''' + HEN_TABLE + '''<h2>What do people usually spend?</h2>
+<p>Zola, a wedding website, <a href="https://www.zola.com/expert-advice/bachelorette-party-checklist" rel="noopener">asked 1,500 couples</a> in September 2024. The most common answer was $375 a person. Zola puts the average at $745, though the answers it lists work out at nearer $620. Don’t treat any of them as a target.</p>
 <p><strong>How long?</strong> Two nights is plenty if people can drive. If most are flying, a third night makes the fare worth it.</p>
 <h2>A message you can copy</h2>
 <ul><li>“Hi everyone! We’re planning a weekend for Ana, 14 to 16 May. It’ll be about 380 each plus travel, including her share. If that’s not doable, no explanation needed: message me, and come to the dinner at home on the 22nd instead. Can you tell me by Friday?”</li></ul>
@@ -265,7 +266,7 @@ CREW = [
 <ul><li>One plan per half day. People will be tired, and one of them will be crying happily in the bathroom.</li><li>Introduce people who don’t know each other before the first drink.</li><li>Sort out rides home before you go out. Nobody walks back alone.</li><li>Keep a quiet hour each day, for the bride most of all.</li></ul>
 <p>Many people hold this two or three weeks before a wedding, or earlier. Not the night before.</p>''',
  [('Who pays for a bachelorette trip?', 'There’s no fixed rule. Commonly in the US, each guest pays their own way and the group splits the bride’s share of the room and activities, while she often covers her own flight. Agree on it before booking.'),
-  ('How much should a bachelorette trip cost?', 'Whatever the guest with the least to spend can manage. In a 2024 survey of 1,500 couples by Zola, the average was $745 a person, and answers ran from $50 to several thousand. Ask privately, set the total per person before you book, and offer a cheaper event at home for anyone who can’t come.')],
+  ('How much should a bachelorette trip cost?', 'Whatever the guest with the least to spend can manage. In a 2024 survey by Zola, a wedding website, the most common answer was $375 a person, and answers ran from $50 to several thousand. Ask privately, set the total per person before you book, and offer a cheaper event at home for anyone who can’t come.')],
  ('Planning a trip of your own after this one?', 'Find travelers free')),
 
 ('vacation-with-another-family', 'Vacation With Another Family: Split Costs, and Where Kids Go Free', 'Going on vacation with another family',
