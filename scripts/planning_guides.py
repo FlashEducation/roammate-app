@@ -408,7 +408,7 @@ PLANNING = [
   ('How many days do you need in Bali?', 'Seven to ten days is comfortable for two areas and a small island. With less time, stay in one area.')],
  ('Canggu or Ubud? Say which, and find someone who agrees.', 'Find a buddy for Bali')),
 
-('travel-buddy-for-iceland', 'Find a Travel Buddy for Iceland and Split the Car', 'Find a travel buddy for Iceland',
+('travel-buddy-for-iceland', 'Find a Travel Buddy for Iceland, and When F-Roads Open', 'Find a travel buddy for Iceland',
  'The country where an empty seat costs the most. How to fill it and share the drive.',
  'Looking for a travel buddy for Iceland? Why sharing a car matters so much there, a one-week plan, winter or summer, and what to agree on first.',
  'waterfall', '''
@@ -422,6 +422,10 @@ PLANNING = [
 ''' + SHARE('iceland') + '''<h2>Summer or winter?</h2>
 <ul><li><strong>June to August:</strong> very long days, open roads, highest prices.</li><li><strong>September to March:</strong> a chance of northern lights, short days in midwinter, and roads that can close with little warning.</li></ul>
 <p>Highland roads, marked with an F, are for four-wheel drives only and open for just part of the summer. In any season, check <a href="https://umferdin.is/en" rel="noopener">Iceland’s official road conditions</a> every morning before you set off, and be willing to stay put.</p>
+<h2>When do the highland roads open?</h2>
+<p>Nobody can give you a 2027 date yet. It depends on the snow, and on how wet the ground is. But Iceland’s road agency publishes <a href="https://www.vegagerdin.is/en/the-transportation-system/the-road-system/roads/opening-of-mountain-roads" rel="noopener">when each one opened from 2021 to 2025</a>, and that’s the best guide there is.</p>
+<table><thead><tr><th>Road</th><th>Earliest</th><th>Latest</th></tr></thead><tbody><tr><td>Landmannalaugar, from Sigalda (F208)</td><td>May 23</td><td>June 23</td></tr><tr><td>Kjölur, Gullfoss to the north (35)</td><td>May 30</td><td>June 14</td></tr><tr><td>Landmannaleið (F225)</td><td>June 9</td><td>June 24</td></tr><tr><td>Lakagígar craters (F206)</td><td>June 12</td><td>July 1</td></tr><tr><td>Landmannalaugar to Eldgjá (F208)</td><td>June 16</td><td>July 6</td></tr><tr><td>Sprengisandur (F26)</td><td>June 21</td><td>July 13</td></tr><tr><td>Keldur to Hvanngil (F210)</td><td>June 23</td><td>July 15</td></tr></tbody></table>
+<ul><li><strong>Want to be nearly sure?</strong> Go after mid-July. In those five years, every road here was open by July 15.</li><li><strong>Going in June?</strong> Plan a trip along the coast, and treat the highlands as a bonus.</li><li><strong>Check the car before you book.</strong> You need a four-wheel drive, and your rental contract has to allow F-roads. Ask what the insurance says about rivers.</li><li><strong>This is the place to share.</strong> A bigger car costs more, and two people are safer than one if it gets stuck.</li></ul>
 <h2>Pick your month together</h2>
 <ul><li><strong>February and March:</strong> snow, ice caves and northern lights, with more daylight than in December. Drive only if one of you is used to ice. If not, take day tours from Reykjavik.</li><li><strong>May and September:</strong> the sensible months. Open roads, lower prices and fewer buses at the waterfalls. In September you might get the lights as well.</li><li><strong>June and July:</strong> it hardly gets dark. You can walk to a waterfall at eleven at night and have it to yourselves. Bring an eye mask.</li></ul>
 <p>Northern lights need darkness, a clear sky and luck. Don’t let anyone plan a week around one evening. Go for the rest of it, and be pleased if the sky joins in.</p>
@@ -435,6 +439,7 @@ PLANNING = [
 <h2>Meet before you share a car</h2>
 <p>You can’t easily walk away from a car in the middle of nowhere. Have a video call, spend a first night or two in Reykjavik in separate rooms, and go through the <a href="../travel-buddy-safety/">safety checklist</a> before you drive off together.</p>''',
  [('Is Iceland expensive for solo travelers?', 'Yes, mostly because cars and rooms cost nearly the same for one as for two. Sharing a car and cooking some meals makes the biggest difference.'),
+  ('When do F-roads open in Iceland?', 'Between late May and mid-July, depending on the road and the snow. From 2021 to 2025 the road to Landmannalaugar from Sigalda opened between May 23 and June 23, and Sprengisandur between June 21 and July 13. Check umferdin.is before you drive.'),
   ('Do you need a car in Iceland?', 'Not for Reykjavik, where day tours leave daily. For the south coast at your own pace or the ring road, a car is much easier, and cheaper when shared.')],
  ('Got a car booked for Iceland? Or need a seat in one?', 'Find a buddy for Iceland')),
 ]
