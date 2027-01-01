@@ -61,7 +61,7 @@ const $=i=>document.getElementById(i),rows=[...document.querySelectorAll('#fests
 const show=()=>{let n=0;rows.forEach(t=>{const on=(!$('place').value||t.dataset.r===$('place').value)&&(!$('month').value||t.cells[0].textContent.includes($('month').value))&&(!$('camp').checked||'c' in t.dataset);t.hidden=!on;n+=on});$('count').textContent=n?n+(n===1?' festival':' festivals')+', in date order.':'None on our list. Try another month or place.'};
 $('pick').oninput=show;$('pick').onsubmit=e=>e.preventDefault();show();
 }
-</script>
+</script><p><strong>Keep these in your own calendar.</strong> If a date changes, yours does too. <a href="webcal://roamsquad.app/calendars/festivals-2027.ics">iPhone, Mac or Outlook</a>, or <a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Froamsquad.app%2Fcalendars%2Ffestivals-2027.ics" rel="noopener">Google Calendar</a> on a computer.</p>
 <p>Dates are from the festivals’ own sites on January 1, 2027. If you can’t camp, or we don’t say, plan on a room.</p>
 <ul><li><strong>Taking 2027 off:</strong> <a href="https://www.bonnaroo.com/" rel="noopener">Bonnaroo</a> and <a href="https://www.bostoncalling.com/" rel="noopener">Boston Calling</a>, which both say so on their sites. <a href="https://www.envisionfestival.com/" rel="noopener">Envision</a> in Costa Rica doesn’t expect to run either.</li><li><strong>No dates yet on January 1:</strong> Lollapalooza in Chicago, and Exit in Serbia, which says July. Be careful with sites that already list dates for those.</li></ul>
 <h2>Ticket dates still to come</h2>

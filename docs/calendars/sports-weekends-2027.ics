@@ -1,0 +1,576 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Roamsquad//Calendars//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Big sports weekends 2027
+X-WR-CALDESC:Dates from each event’s own page. By Roamsquad.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:six-nations-rugby-0205@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270314
+SUMMARY:Six Nations rugby
+LOCATION:Dublin\, Edinburgh\, Cardiff\, London\, Paris and Rome
+DESCRIPTION:No games the weekend of February 27\nOfficial page: https://w
+ ww.sixnationsrugby.com/en/news/1206461/2027-guinness-mens-six-nations-fi
+ xtures-schedule-confirmed\nAll the weekends: https://roamsquad.app/guys-
+ trip-ideas/
+URL:https://www.sixnationsrugby.com/en/news/1206461/2027-guinness-mens-si
+ x-nations-fixtures-schedule-confirmed
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:phoenix-open-golf-0208@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270215
+SUMMARY:Phoenix Open golf
+LOCATION:Scottsdale
+DESCRIPTION:Free on Monday and Tuesday. Then $75\, or $125 on Friday and 
+ Saturday\, plus fees\nOfficial page: https://wmphoenixopen.com/featured/
+ 2027-general-admission-tickets-now-on-sale/\nAll the weekends: https://r
+ oamsquad.app/guys-trip-ideas/
+URL:https://wmphoenixopen.com/featured/2027-general-admission-tickets-now
+ -on-sale/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:super-bowl-0214@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Super Bowl
+LOCATION:Los Angeles
+DESCRIPTION:Official packages start at $7\,350 each. A house and a big TV
+  are cheaper\nOfficial page: https://onlocationexp.com/nfl/super-bowl-ti
+ ckets\nAll the weekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://onlocationexp.com/nfl/super-bowl-tickets
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nba-all-star-weekend-0219@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270222
+SUMMARY:NBA All-Star weekend
+LOCATION:Phoenix
+DESCRIPTION:Tickets for the fan events are on sale\nOfficial page: https:
+ //www.nba.com/news/2027-nba-all-star-tickets-sale\nAll the weekends: htt
+ ps://roamsquad.app/guys-trip-ideas/
+URL:https://www.nba.com/news/2027-nba-all-star-tickets-sale
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spring-training-0219@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270324
+SUMMARY:Spring training
+LOCATION:Phoenix area and Florida
+DESCRIPTION:Baseball’s lockout could change this. Don’t book what you
+  can’t cancel\nOfficial page: https://cactusleague.com/schedule.php\nA
+ ll the weekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://cactusleague.com/schedule.php
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:outdoor-hockey-stars-and-golden-knights-0220@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Outdoor hockey\, Stars and Golden Knights
+LOCATION:Arlington\, Texas
+DESCRIPTION:First come\, first served\nOfficial page: https://www.nhl.com
+ /events/nhl-stadium-series/2026-27/faq\nAll the weekends: https://roamsq
+ uad.app/guys-trip-ideas/
+URL:https://www.nhl.com/events/nhl-stadium-series/2026-27/faq
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daytona-500-0221@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Daytona 500
+LOCATION:Daytona Beach
+DESCRIPTION:You can camp from February 13\nOfficial page: https://www.day
+ tonainternationalspeedway.com/camping/\nAll the weekends: https://roamsq
+ uad.app/guys-trip-ideas/
+URL:https://www.daytonainternationalspeedway.com/camping/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cheltenham-festival-0316@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270320
+SUMMARY:Cheltenham Festival
+LOCATION:Cheltenham\, England
+DESCRIPTION:Horse racing\, midweek. Six or more of you save 10%\nOfficial
+  page: https://www.thejockeyclub.co.uk/cheltenham-festival/book-now/\nAl
+ l the weekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://www.thejockeyclub.co.uk/cheltenham-festival/book-now/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:march-madness-first-weekend-0318@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270322
+SUMMARY:March Madness\, first weekend
+LOCATION:Pittsburgh\, Omaha\, Fort Worth and Spokane\, then Charlotte\, M
+ inneapolis\, Louisville and Sacramento
+DESCRIPTION:The first four play Thursday and Saturday\, the others Friday
+  and Sunday\nOfficial page: https://www.ncaa.com/news/basketball-men/art
+ icle/2026-05-07/2027-march-madness-mens-ncaa-tournament-schedule-dates\n
+ All the weekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://www.ncaa.com/news/basketball-men/article/2026-05-07/2027-marc
+ h-madness-mens-ncaa-tournament-schedule-dates
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:final-four-0403@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:Final Four
+LOCATION:Detroit
+DESCRIPTION:Some of the fan events are free\nOfficial page: https://www.n
+ caa.com/mens-final-four/events\nAll the weekends: https://roamsquad.app/
+ guys-trip-ideas/
+URL:https://www.ncaa.com/mens-final-four/events
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:final-four-0405@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:Final Four
+LOCATION:Detroit
+DESCRIPTION:Some of the fan events are free\nOfficial page: https://www.n
+ caa.com/mens-final-four/events\nAll the weekends: https://roamsquad.app/
+ guys-trip-ideas/
+URL:https://www.ncaa.com/mens-final-four/events
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:the-masters-0405@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270412
+SUMMARY:The Masters
+LOCATION:Augusta
+DESCRIPTION:Sold out. Enter the 2028 draw from June 1 to 20\nOfficial pag
+ e: https://www.masters.com/ticketing\nAll the weekends: https://roamsqua
+ d.app/guys-trip-ideas/
+URL:https://www.masters.com/ticketing
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:motogp-0423@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270426
+SUMMARY:MotoGP
+LOCATION:Austin
+DESCRIPTION:Camping is planned\, and sold apart from race tickets\nOffici
+ al page: https://circuitoftheamericas.com/event/motogp/\nAll the weekend
+ s: https://roamsquad.app/guys-trip-ideas/
+URL:https://circuitoftheamericas.com/event/motogp/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:talladega-0424@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Talladega
+LOCATION:Alabama
+DESCRIPTION:Back again October 29 to 31\nOfficial page: https://www.talla
+ degasuperspeedway.com/schedule/\nAll the weekends: https://roamsquad.app
+ /guys-trip-ideas/
+URL:https://www.talladegasuperspeedway.com/schedule/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:talladega-0425@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Talladega
+LOCATION:Alabama
+DESCRIPTION:Back again October 29 to 31\nOfficial page: https://www.talla
+ degasuperspeedway.com/schedule/\nAll the weekends: https://roamsquad.app
+ /guys-trip-ideas/
+URL:https://www.talladegasuperspeedway.com/schedule/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nfl-draft-0429@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270502
+SUMMARY:NFL Draft
+LOCATION:Washington\, DC
+DESCRIPTION:Free\, on the National Mall\nOfficial page: https://www.nfl.c
+ om/news/nfl-announces-dates-for-2027-draft-in-washington-d-c\nAll the we
+ ekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://www.nfl.com/news/nfl-announces-dates-for-2027-draft-in-washin
+ gton-d-c
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:formula-1-0430@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270503
+SUMMARY:Formula 1
+LOCATION:Miami
+DESCRIPTION:The same weekend as the Derby and the draft\nOfficial page: h
+ ttps://f1miamigp.com/tickets/\nAll the weekends: https://roamsquad.app/g
+ uys-trip-ideas/
+URL:https://f1miamigp.com/tickets/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kentucky-derby-0430@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Kentucky Derby
+LOCATION:Louisville
+DESCRIPTION:From $166 for both days\, standing. Seats cost a lot more\nOf
+ ficial page: https://www.kentuckyderby.com/tickets/\nAll the weekends: h
+ ttps://roamsquad.app/guys-trip-ideas/
+URL:https://www.kentuckyderby.com/tickets/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kentucky-derby-0501@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Kentucky Derby
+LOCATION:Louisville
+DESCRIPTION:From $166 for both days\, standing. Seats cost a lot more\nOf
+ ficial page: https://www.kentuckyderby.com/tickets/\nAll the weekends: h
+ ttps://roamsquad.app/guys-trip-ideas/
+URL:https://www.kentuckyderby.com/tickets/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:preakness-stakes-0522@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:Preakness Stakes
+LOCATION:Baltimore
+DESCRIPTION:The race is on Sunday this year. From $148 for both days\nOff
+ icial page: https://www.preakness.com/tickets\nAll the weekends: https:/
+ /roamsquad.app/guys-trip-ideas/
+URL:https://www.preakness.com/tickets
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:preakness-stakes-0523@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Preakness Stakes
+LOCATION:Baltimore
+DESCRIPTION:The race is on Sunday this year. From $148 for both days\nOff
+ icial page: https://www.preakness.com/tickets\nAll the weekends: https:/
+ /roamsquad.app/guys-trip-ideas/
+URL:https://www.preakness.com/tickets
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:coca-cola-600-0530@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:Coca-Cola 600
+LOCATION:Charlotte
+DESCRIPTION:Group packages\, and tent sites on sale\nOfficial page: https
+ ://www.charlottemotorspeedway.com/events/groups/\nAll the weekends: http
+ s://roamsquad.app/guys-trip-ideas/
+URL:https://www.charlottemotorspeedway.com/events/groups/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:indy-500-0530@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:Indy 500
+LOCATION:Indianapolis
+DESCRIPTION:$55 without a seat\, $70 on the day. Most camping has sold ou
+ t\nOfficial page: https://www.indianapolismotorspeedway.com/events/indy5
+ 00/buy-tickets/ticket-prices-general-admission\nAll the weekends: https:
+ //roamsquad.app/guys-trip-ideas/
+URL:https://www.indianapolismotorspeedway.com/events/indy500/buy-tickets/
+ ticket-prices-general-admission
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:isle-of-man-tt-0531@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270613
+SUMMARY:Isle of Man TT
+LOCATION:Isle of Man
+DESCRIPTION:Free from the roadside. Book the boat 9 to 12 months ahead\nO
+ fficial page: https://www.iomttraces.com/racing/how-the-tt-works/complet
+ e-beginners-guide/\nAll the weekends: https://roamsquad.app/guys-trip-id
+ eas/
+URL:https://www.iomttraces.com/racing/how-the-tt-works/complete-beginners
+ -guide/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:belmont-stakes-0605@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+SUMMARY:Belmont Stakes
+LOCATION:Belmont Park\, New York
+DESCRIPTION:From $50 plus fees\, in the infield\nOfficial page: https://w
+ ww.nyra.com/belmont-stakes/tickets/general-admission/\nAll the weekends:
+  https://roamsquad.app/guys-trip-ideas/
+URL:https://www.nyra.com/belmont-stakes/tickets/general-admission/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:le-mans-24-hours-0612@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:Le Mans\, 24 hours
+LOCATION:Le Mans\, France
+DESCRIPTION:€112 for the race. Tent pitches from €88\, June 7 to 13\n
+ Official page: https://www.24h-lemans.com/en/tickets\nAll the weekends: 
+ https://roamsquad.app/guys-trip-ideas/
+URL:https://www.24h-lemans.com/en/tickets
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:le-mans-24-hours-0613@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:Le Mans\, 24 hours
+LOCATION:Le Mans\, France
+DESCRIPTION:€112 for the race. Tent pitches from €88\, June 7 to 13\n
+ Official page: https://www.24h-lemans.com/en/tickets\nAll the weekends: 
+ https://roamsquad.app/guys-trip-ideas/
+URL:https://www.24h-lemans.com/en/tickets
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:us-open-golf-0617@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270621
+SUMMARY:US Open golf
+LOCATION:Pebble Beach
+DESCRIPTION:There’s a form for groups\nOfficial page: https://www.usope
+ n.com/2027/tickets.html\nAll the weekends: https://roamsquad.app/guys-tr
+ ip-ideas/
+URL:https://www.usopen.com/2027/tickets.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:college-world-series-0618@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270629
+SUMMARY:College World Series
+LOCATION:Omaha
+DESCRIPTION:Single games go on sale April 20 at 10 am Central. No group t
+ ickets this year\nOfficial page: https://cwsomaha.com/sports/2023/3/13/s
+ ingle-game-tickets.aspx\nAll the weekends: https://roamsquad.app/guys-tr
+ ip-ideas/
+URL:https://cwsomaha.com/sports/2023/3/13/single-game-tickets.aspx
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:the-open-golf-0711@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270719
+SUMMARY:The Open golf
+LOCATION:St Andrews\, Scotland
+DESCRIPTION:The draw has closed. Packages with a campsite are left\nOffic
+ ial page: https://www.theopen.com/tickets-and-hospitality/2027\nAll the 
+ weekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://www.theopen.com/tickets-and-hospitality/2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:football-hall-of-fame-weekend-0805@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270809
+SUMMARY:Football Hall of Fame weekend
+LOCATION:Canton\, Ohio
+DESCRIPTION:The game is Thursday\, the ceremony Saturday. Separate ticket
+ s\nOfficial page: https://www.profootballhof.com/enshrinement\nAll the w
+ eekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://www.profootballhof.com/enshrinement
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sturgis-motorcycle-rally-0806@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270816
+SUMMARY:Sturgis motorcycle rally
+LOCATION:South Dakota
+DESCRIPTION:Campgrounds sell their own passes\nOfficial page: https://stu
+ rgismotorcyclerally.com/dates/\nAll the weekends: https://roamsquad.app/
+ guys-trip-ideas/
+URL:https://sturgismotorcyclerally.com/dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bristol-night-race-0814@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+SUMMARY:Bristol Night Race
+LOCATION:Bristol\, Tennessee
+DESCRIPTION:It’s in August this year\nOfficial page: https://www.bristo
+ lmotorspeedway.com/events/bass-pro-shops-night-race/\nAll the weekends: 
+ https://roamsquad.app/guys-trip-ideas/
+URL:https://www.bristolmotorspeedway.com/events/bass-pro-shops-night-race
+ /
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ryder-cup-0913@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270920
+SUMMARY:Ryder Cup
+LOCATION:Limerick\, Ireland
+DESCRIPTION:Normal tickets have sold out. Only packages are left\nOfficia
+ l page: https://www.rydercup.com/news-media/general-admission-tickets-so
+ ld-out-for-the-2027-ryder-cup\nAll the weekends: https://roamsquad.app/g
+ uys-trip-ideas/
+URL:https://www.rydercup.com/news-media/general-admission-tickets-sold-ou
+ t-for-the-2027-ryder-cup
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:oktoberfest-0918@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20271004
+SUMMARY:Oktoberfest
+LOCATION:Munich
+DESCRIPTION:Not a sport\, we know. Free to get in. Tables seat 8 to 10\, 
+ and booking opens by April or May\nOfficial page: https://www.oktoberfes
+ t.de/en/tents/reservations-oktoberfest/booking-oktoberfest-book-table-ok
+ toberfest\nAll the weekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://www.oktoberfest.de/en/tents/reservations-oktoberfest/booking-
+ oktoberfest-book-table-oktoberfest
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rugby-world-cup-1001@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271114
+SUMMARY:Rugby World Cup
+LOCATION:Seven cities in Australia
+DESCRIPTION:From A$40\nOfficial page: https://www.rugbyworldcup.com/2027/
+ en/news/1046885/purchasing-tickets-for-mens-rugby-world-cup-2027-visa-sa
+ le\nAll the weekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://www.rugbyworldcup.com/2027/en/news/1046885/purchasing-tickets
+ -for-mens-rugby-world-cup-2027-visa-sale
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:texas-and-oklahoma-red-river-1009@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:Texas and Oklahoma\, Red River
+LOCATION:Dallas
+DESCRIPTION:At the Cotton Bowl. No start time yet\nOfficial page: https:/
+ /texaslonghorns.com/news/2026/12/16/footballs-2027-schedule-announced\nA
+ ll the weekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://texaslonghorns.com/news/2026/12/16/footballs-2027-schedule-an
+ nounced
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:formula-1-1022@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271022
+DTEND;VALUE=DATE:20271025
+SUMMARY:Formula 1
+LOCATION:Austin
+DESCRIPTION:Camping is planned\, and sold apart from race tickets\nOffici
+ al page: https://circuitoftheamericas.com/event/f1/tickets/\nAll the wee
+ kends: https://roamsquad.app/guys-trip-ideas/
+URL:https://circuitoftheamericas.com/event/f1/tickets/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:breeders-cup-1029@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Breeders’ Cup
+LOCATION:Belmont Park\, New York
+DESCRIPTION:Not on sale yet\nOfficial page: https://www.nyra.com/belmont/
+ bc27/\nAll the weekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://www.nyra.com/belmont/bc27/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:breeders-cup-1030@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+SUMMARY:Breeders’ Cup
+LOCATION:Belmont Park\, New York
+DESCRIPTION:Not on sale yet\nOfficial page: https://www.nyra.com/belmont/
+ bc27/\nAll the weekends: https://roamsquad.app/guys-trip-ideas/
+URL:https://www.nyra.com/belmont/bc27/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:formula-1-1118@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271118
+DTEND;VALUE=DATE:20271121
+SUMMARY:Formula 1
+LOCATION:Las Vegas
+DESCRIPTION:Check room prices before you buy a ticket\nOfficial page: htt
+ ps://www.formula1.com/en/racing/2027\nAll the weekends: https://roamsqua
+ d.app/guys-trip-ideas/
+URL:https://www.formula1.com/en/racing/2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:army-navy-game-1204@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271205
+SUMMARY:Army-Navy game
+LOCATION:Philadelphia
+DESCRIPTION:Moved from December 11\, so older lists are wrong\nOfficial p
+ age: https://navysports.com/news/2026/11/9/football-2027-army-navy-game-
+ presented-by-usaa-moved-to-dec-4.aspx\nAll the weekends: https://roamsqu
+ ad.app/guys-trip-ideas/
+URL:https://navysports.com/news/2026/11/9/football-2027-army-navy-game-pr
+ esented-by-usaa-moved-to-dec-4.aspx
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

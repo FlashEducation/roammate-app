@@ -1,0 +1,727 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Roamsquad//Calendars//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Festivals 2027
+X-WR-CALDESC:Festival dates from their own sites. By Roamsquad.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:mobile-mardi-gras-0122@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270210
+SUMMARY:Mobile Mardi Gras
+LOCATION:Mobile\, Alabama
+DESCRIPTION:Since 1703\, and good with kids\nOfficial page: https://mobil
+ ecarnivalmuseum.com/parade-schedule/\nNobody to go with? https://roamsqu
+ ad.app/festival-buddy/
+URL:https://mobilecarnivalmuseum.com/parade-schedule/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:venice-carnival-0123@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270210
+SUMMARY:Venice Carnival
+LOCATION:Venice\, Italy
+DESCRIPTION:Masks. The water parade is January 24\nOfficial page: https:/
+ /carnevale.venezia.it/en/\nNobody to go with? https://roamsquad.app/fest
+ ival-buddy/
+URL:https://carnevale.venezia.it/en/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mardi-gras-galveston-0129@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270210
+SUMMARY:Mardi Gras Galveston
+LOCATION:Galveston\, Texas
+DESCRIPTION:On the beach\nOfficial page: https://www.visitgalveston.com/e
+ vents/annual-events/mardi-gras/\nNobody to go with? https://roamsquad.ap
+ p/festival-buddy/
+URL:https://www.visitgalveston.com/events/annual-events/mardi-gras/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:new-orleans-mardi-gras-0203@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270210
+SUMMARY:New Orleans Mardi Gras
+LOCATION:New Orleans\, Louisiana
+DESCRIPTION:Parades every night that week. The street parades are free\nO
+ fficial page: https://www.neworleans.com/events/holidays-seasonal/mardi-
+ gras/the-ultimate-mardi-gras-guide/\nNobody to go with? https://roamsqua
+ d.app/festival-buddy/
+URL:https://www.neworleans.com/events/holidays-seasonal/mardi-gras/the-ul
+ timate-mardi-gras-guide/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rio-carnival-0207@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270210
+SUMMARY:Rio Carnival
+LOCATION:Rio de Janeiro\, Brazil
+DESCRIPTION:The main samba parades. The champions’ parade is February 1
+ 3\nOfficial page: https://liesa.org.br/\nNobody to go with? https://roam
+ squad.app/festival-buddy/
+URL:https://liesa.org.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:south-by-southwest-0315@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270322
+SUMMARY:South by Southwest
+LOCATION:Austin\, Texas
+DESCRIPTION:\nOfficial page: https://www.sxsw.com/\nNobody to go with? ht
+ tps://roamsquad.app/festival-buddy/
+URL:https://www.sxsw.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:national-cherry-blossom-festival-0320@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270412
+SUMMARY:National Cherry Blossom Festival
+LOCATION:Washington\, DC
+DESCRIPTION:The festival’s 100-year party. The parade is April 10\nOffi
+ cial page: https://nationalcherryblossomfestival.org/\nNobody to go with
+ ? https://roamsquad.app/festival-buddy/
+URL:https://nationalcherryblossomfestival.org/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ultra-0326@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270329
+SUMMARY:Ultra
+LOCATION:Miami\, Florida
+DESCRIPTION:\nOfficial page: https://ultramusicfestival.com/\nNobody to g
+ o with? https://roamsquad.app/festival-buddy/
+URL:https://ultramusicfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:country-thunder-arizona-0408@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270412
+SUMMARY:Country Thunder Arizona
+LOCATION:Florence\, Arizona
+DESCRIPTION:Country. You can camp\nOfficial page: https://www.countrythun
+ der.com/az\nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.countrythunder.com/az
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:coachella-0409@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+SUMMARY:Coachella
+LOCATION:Indio\, California
+DESCRIPTION:You can camp\nOfficial page: https://www.coachella.com/\nNobo
+ dy to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.coachella.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:coachella-0416@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270419
+SUMMARY:Coachella
+LOCATION:Indio\, California
+DESCRIPTION:You can camp\nOfficial page: https://www.coachella.com/\nNobo
+ dy to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.coachella.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:new-orleans-jazz-fest-0422@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270503
+SUMMARY:New Orleans Jazz Fest
+LOCATION:New Orleans\, Louisiana
+DESCRIPTION:Two long weekends\nOfficial page: https://www.nojazzfest.com/
+ \nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.nojazzfest.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:stagecoach-0423@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270426
+SUMMARY:Stagecoach
+LOCATION:Indio\, California
+DESCRIPTION:Country. You can camp\nOfficial page: https://www.stagecoachf
+ estival.com/\nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.stagecoachfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rolling-loud-florida-0507@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270510
+SUMMARY:Rolling Loud Florida
+LOCATION:Orlando\, Florida
+DESCRIPTION:Hip-hop\nOfficial page: https://florida.rollingloud.com/\nNob
+ ody to go with? https://roamsquad.app/festival-buddy/
+URL:https://florida.rollingloud.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:edc-las-vegas-0514@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270517
+SUMMARY:EDC Las Vegas
+LOCATION:Las Vegas\, Nevada
+DESCRIPTION:Dance. Agree which weekend before anybody books. You can camp
+ \nOfficial page: https://lasvegas.edc.com/\nNobody to go with? https://r
+ oamsquad.app/festival-buddy/
+URL:https://lasvegas.edc.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:edc-las-vegas-0521@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270524
+SUMMARY:EDC Las Vegas
+LOCATION:Las Vegas\, Nevada
+DESCRIPTION:Dance. Agree which weekend before anybody books. You can camp
+ \nOfficial page: https://lasvegas.edc.com/\nNobody to go with? https://r
+ oamsquad.app/festival-buddy/
+URL:https://lasvegas.edc.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sand-in-my-boots-0521@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270524
+SUMMARY:Sand In My Boots
+LOCATION:Gulf Shores\, Alabama
+DESCRIPTION:Country\nOfficial page: https://www.sandinmybootsfest.com/\nN
+ obody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.sandinmybootsfest.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lightning-in-a-bottle-0526@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270526
+DTEND;VALUE=DATE:20270531
+SUMMARY:Lightning in a Bottle
+LOCATION:Buena Vista Lake\, California
+DESCRIPTION:You can camp\nOfficial page: https://www.libfestival.org/\nNo
+ body to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.libfestival.org/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bottlerock-0528@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270531
+SUMMARY:BottleRock
+LOCATION:Napa\, California
+DESCRIPTION:\nOfficial page: https://www.bottlerocknapavalley.com/\nNobod
+ y to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.bottlerocknapavalley.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:movement-0529@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270601
+SUMMARY:Movement
+LOCATION:Detroit\, Michigan
+DESCRIPTION:Techno\nOfficial page: https://movementfestival.com/\nNobody 
+ to go with? https://roamsquad.app/festival-buddy/
+URL:https://movementfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:primavera-sound-0602@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270607
+SUMMARY:Primavera Sound
+LOCATION:Barcelona\, Spain
+DESCRIPTION:\nOfficial page: https://www.primaverasound.com/en/barcelona/
+ tickets\nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.primaverasound.com/en/barcelona/tickets
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:download-0609@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270614
+SUMMARY:Download
+LOCATION:Donington Park\, England
+DESCRIPTION:Rock and metal. Most camping tickets are sold out. You can ca
+ mp\nOfficial page: https://downloadfestival.co.uk/\nNobody to go with? h
+ ttps://roamsquad.app/festival-buddy/
+URL:https://downloadfestival.co.uk/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cma-fest-0610@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270614
+SUMMARY:CMA Fest
+LOCATION:Nashville\, Tennessee
+DESCRIPTION:Country\nOfficial page: https://cmafest.com/\nNobody to go wi
+ th? https://roamsquad.app/festival-buddy/
+URL:https://cmafest.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:governors-ball-0611@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270614
+SUMMARY:Governors Ball
+LOCATION:New York City
+DESCRIPTION:\nOfficial page: https://www.governorsballmusicfestival.com/\
+ nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.governorsballmusicfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:isle-of-wight-festival-0617@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270621
+SUMMARY:Isle of Wight Festival
+LOCATION:Isle of Wight\, England
+DESCRIPTION:You can camp\nOfficial page: https://isleofwightfestival.com/
+ \nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://isleofwightfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:telluride-bluegrass-0617@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270621
+SUMMARY:Telluride Bluegrass
+LOCATION:Telluride\, Colorado
+DESCRIPTION:You can camp\nOfficial page: https://bluegrass.com/telluride\
+ nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://bluegrass.com/telluride
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:glastonbury-0623@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270623
+DTEND;VALUE=DATE:20270628
+SUMMARY:Glastonbury
+LOCATION:Somerset\, England
+DESCRIPTION:Sold out\, with a resale in spring. Tickets carry your photo\
+ , so you can’t use a stranger’s. You can camp\nOfficial page: https:
+ //www.glastonburyfestivals.co.uk/info/\nNobody to go with? https://roams
+ quad.app/festival-buddy/
+URL:https://www.glastonburyfestivals.co.uk/info/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:electric-forest-0624@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270628
+SUMMARY:Electric Forest
+LOCATION:Rothbury\, Michigan
+DESCRIPTION:You can camp\nOfficial page: https://www.electricforest.com/\
+ nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.electricforest.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:high-sierra-0701@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270705
+SUMMARY:High Sierra
+LOCATION:Grass Valley\, California
+DESCRIPTION:In a new place. You can camp\nOfficial page: https://www.high
+ sierramusic.com/\nNobody to go with? https://roamsquad.app/festival-budd
+ y/
+URL:https://www.highsierramusic.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rock-werchter-0701@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270705
+SUMMARY:Rock Werchter
+LOCATION:Werchter\, Belgium
+DESCRIPTION:You can camp\nOfficial page: https://www.rockwerchter.be/en/\
+ nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.rockwerchter.be/en/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mad-cool-0707@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270707
+DTEND;VALUE=DATE:20270711
+SUMMARY:Mad Cool
+LOCATION:Madrid\, Spain
+DESCRIPTION:\nOfficial page: https://madcoolfestival.es/noticia/line-up-m
+ ad-cool-by-zurich-2027\nNobody to go with? https://roamsquad.app/festiva
+ l-buddy/
+URL:https://madcoolfestival.es/noticia/line-up-mad-cool-by-zurich-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:country-thunder-saskatchewan-0708@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270712
+SUMMARY:Country Thunder Saskatchewan
+LOCATION:Craven\, Canada
+DESCRIPTION:Country. You can camp\nOfficial page: https://www.countrythun
+ der.com/sk\nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.countrythunder.com/sk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nos-alive-0708@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270711
+SUMMARY:NOS Alive
+LOCATION:Lisbon\, Portugal
+DESCRIPTION:\nOfficial page: https://nosalive.com/en/\nNobody to go with?
+  https://roamsquad.app/festival-buddy/
+URL:https://nosalive.com/en/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calgary-stampede-0709@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270719
+SUMMARY:Calgary Stampede
+LOCATION:Calgary\, Canada
+DESCRIPTION:Rodeo and concerts\nOfficial page: https://www.calgarystamped
+ e.com/\nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.calgarystampede.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:country-thunder-wisconsin-0715@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270719
+SUMMARY:Country Thunder Wisconsin
+LOCATION:Twin Lakes\, Wisconsin
+DESCRIPTION:Country. You can camp\nOfficial page: https://www.countrythun
+ der.com/wi\nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.countrythunder.com/wi
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tomorrowland-0716@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270719
+SUMMARY:Tomorrowland
+LOCATION:Boom\, Belgium
+DESCRIPTION:Dance. Main ticket sale is February 13. You can camp\nOfficia
+ l page: https://www.tomorrowland.com/\nNobody to go with? https://roamsq
+ uad.app/festival-buddy/
+URL:https://www.tomorrowland.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:latitude-0722@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270722
+DTEND;VALUE=DATE:20270726
+SUMMARY:Latitude
+LOCATION:Suffolk\, England
+DESCRIPTION:You can camp\nOfficial page: https://www.latitudefestival.com
+ /\nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.latitudefestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fuji-rock-0723@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270726
+SUMMARY:Fuji Rock
+LOCATION:Naeba\, Japan
+DESCRIPTION:\nOfficial page: https://en.fujirockfestival.com/\nNobody to 
+ go with? https://roamsquad.app/festival-buddy/
+URL:https://en.fujirockfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:newport-folk-0723@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270726
+SUMMARY:Newport Folk
+LOCATION:Newport\, Rhode Island
+DESCRIPTION:\nOfficial page: https://newportfolk.org/\nNobody to go with?
+  https://roamsquad.app/festival-buddy/
+URL:https://newportfolk.org/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tomorrowland-0723@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270726
+SUMMARY:Tomorrowland
+LOCATION:Boom\, Belgium
+DESCRIPTION:Dance. Main ticket sale is February 13. You can camp\nOfficia
+ l page: https://www.tomorrowland.com/\nNobody to go with? https://roamsq
+ uad.app/festival-buddy/
+URL:https://www.tomorrowland.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:osheaga-0730@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270802
+SUMMARY:Osheaga
+LOCATION:Montreal\, Canada
+DESCRIPTION:\nOfficial page: https://osheaga.com/en\nNobody to go with? h
+ ttps://roamsquad.app/festival-buddy/
+URL:https://osheaga.com/en
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:untold-0805@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270809
+SUMMARY:Untold
+LOCATION:Cluj-Napoca\, Romania
+DESCRIPTION:Dance\nOfficial page: https://untold.com/\nNobody to go with?
+  https://roamsquad.app/festival-buddy/
+URL:https://untold.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:edinburgh-fringe-0806@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270831
+SUMMARY:Edinburgh Fringe
+LOCATION:Edinburgh\, Scotland
+DESCRIPTION:Comedy and theater. Book a bed first\nOfficial page: https://
+ www.edfringe.com/\nNobody to go with? https://roamsquad.app/festival-bud
+ dy/
+URL:https://www.edfringe.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:outside-lands-0806@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270809
+SUMMARY:Outside Lands
+LOCATION:San Francisco\, California
+DESCRIPTION:\nOfficial page: https://sfoutsidelands.com/\nNobody to go wi
+ th? https://roamsquad.app/festival-buddy/
+URL:https://sfoutsidelands.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sziget-0810@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270815
+SUMMARY:Sziget
+LOCATION:Budapest\, Hungary
+DESCRIPTION:You can camp\nOfficial page: https://szigetfestival.com/en/\n
+ Nobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://szigetfestival.com/en/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:boomtown-0811@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270816
+SUMMARY:Boomtown
+LOCATION:Hampshire\, England
+DESCRIPTION:You can camp\nOfficial page: https://www.boomtownfair.co.uk/\
+ nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.boomtownfair.co.uk/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:green-man-0819@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270823
+SUMMARY:Green Man
+LOCATION:Bannau Brycheiniog\, Wales
+DESCRIPTION:Sold out\, with an official resale. You can camp\nOfficial pa
+ ge: https://www.greenman.net/tickets/\nNobody to go with? https://roamsq
+ uad.app/festival-buddy/
+URL:https://www.greenman.net/tickets/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pukkelpop-0819@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270823
+SUMMARY:Pukkelpop
+LOCATION:Hasselt\, Belgium
+DESCRIPTION:You can camp\nOfficial page: https://www.pukkelpop.be/en/info
+ \nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.pukkelpop.be/en/info
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:creamfields-0826@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270830
+SUMMARY:Creamfields
+LOCATION:Cheshire\, England
+DESCRIPTION:Dance. You can camp\nOfficial page: https://creamfields.com/\
+ nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://creamfields.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:leeds-0826@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270830
+SUMMARY:Leeds
+LOCATION:Bramham Park\, England
+DESCRIPTION:\nOfficial page: https://www.leedsfestival.com/\nNobody to go
+  with? https://roamsquad.app/festival-buddy/
+URL:https://www.leedsfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:reading-0826@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270830
+SUMMARY:Reading
+LOCATION:Reading\, England
+DESCRIPTION:You can camp\nOfficial page: https://www.readingfestival.com/
+ \nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.readingfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:burning-man-0829@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270829
+DTEND;VALUE=DATE:20270907
+SUMMARY:Burning Man
+LOCATION:Black Rock Desert\, Nevada
+DESCRIPTION:You bring everything\, water included. You can camp\nOfficial
+  page: https://burningman.org/black-rock-city/black-rock-city-2027/\nNob
+ ody to go with? https://roamsquad.app/festival-buddy/
+URL:https://burningman.org/black-rock-city/black-rock-city-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:end-of-the-road-0902@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270902
+DTEND;VALUE=DATE:20270906
+SUMMARY:End of the Road
+LOCATION:Dorset and Wiltshire\, England
+DESCRIPTION:You can camp\nOfficial page: https://endoftheroadfestival.com
+ /faqs/\nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://endoftheroadfestival.com/faqs/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:oktoberfest-0918@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20271004
+SUMMARY:Oktoberfest
+LOCATION:Munich\, Germany
+DESCRIPTION:Beer\, and beds that sell out\nOfficial page: https://www.okt
+ oberfest.de/en\nNobody to go with? https://roamsquad.app/festival-buddy/
+URL:https://www.oktoberfest.de/en
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austin-city-limits-1001@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271004
+SUMMARY:Austin City Limits
+LOCATION:Austin\, Texas
+DESCRIPTION:\nOfficial page: https://www.aclfestival.com/\nNobody to go w
+ ith? https://roamsquad.app/festival-buddy/
+URL:https://www.aclfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:albuquerque-balloon-fiesta-1002@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271011
+SUMMARY:Albuquerque Balloon Fiesta
+LOCATION:Albuquerque\, New Mexico
+DESCRIPTION:Hot air balloons\, very early in the morning\nOfficial page: 
+ https://www.balloonfiesta.com/plan-your-visit/faqs/\nNobody to go with? 
+ https://roamsquad.app/festival-buddy/
+URL:https://www.balloonfiesta.com/plan-your-visit/faqs/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:austin-city-limits-1008@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271011
+SUMMARY:Austin City Limits
+LOCATION:Austin\, Texas
+DESCRIPTION:\nOfficial page: https://www.aclfestival.com/\nNobody to go w
+ ith? https://roamsquad.app/festival-buddy/
+URL:https://www.aclfestival.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rolling-loud-california-1210@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271213
+SUMMARY:Rolling Loud California
+LOCATION:San Bernardino\, California
+DESCRIPTION:Hip-hop\nOfficial page: https://cali.rollingloud.com/\nNobody
+  to go with? https://roamsquad.app/festival-buddy/
+URL:https://cali.rollingloud.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

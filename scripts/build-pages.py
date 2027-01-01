@@ -4,6 +4,7 @@ import datetime, hashlib, html, json, os, pathlib, re
 from shares import saved as SAVED
 from urllib.parse import quote
 
+import calendars
 from company_guides import COMPANY
 from country_guides import COUNTRY
 from crew_guides import CREW
@@ -560,6 +561,8 @@ def item(p):
     return f'<item><title>{html.escape(p[2])}</title><link>{SITE}{p[0]}/</link><guid>{SITE}{p[0]}/</guid><pubDate>{day:%a, %d %b %Y %H:%M:%S} +0000</pubDate><description>{html.escape(p[4])}</description></item>\n'
 newest = sorted(reversed(PAGES), key=lambda p: seen[p[0]]['published'], reverse=True)[:30]
 (DOCS / 'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Roamsquad travel guides</title><link>{SITE}guides/</link><atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/><description>Guides and free tools for solo travelers and group trips</description><language>en-us</language>\n' + ''.join(map(item, newest)) + '</channel></rss>\n')
+
+calendars.build(DOCS, SITE)
 
 print(len(PAGES), 'guides written')
 

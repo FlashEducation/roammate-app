@@ -1,0 +1,982 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Roamsquad//Calendars//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hiking permit dates 2027
+X-WR-CALDESC:When each US hiking permit draw opens and closes. By Roamsqu
+ ad.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:draw-opens-camping-in-the-grand-canyon-1216@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Draw opens: Camping in the Grand Canyon
+DESCRIPTION:You can enter until January 1. For hikes in May 2027. Officia
+ l page: https://www.recreation.gov/permits/4675337\nAll the dates: https
+ ://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-camping-in-paria-canyon-utah-and-arizona-0101@roamsquad
+ .app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Booking opens: Camping in Paria Canyon\, Utah and Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ April 2027. Official page: https://www.recreation.gov/permits/74984\nAll
+  the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/74984
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-coyote-buttes-south-arizona-0101@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Booking opens: Coyote Buttes South\, Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ April 2027. Official page: https://www.recreation.gov/permits/16851\nAll
+  the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/16851
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-angels-landing-zion-0101@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Draw opens: Angels Landing\, Zion
+DESCRIPTION:You can enter until January 20. For hikes in March to May 202
+ 7. Official page: https://www.nps.gov/zion/planyourvisit/angels-landing-
+ hiking-permits.htm\nAll the dates: https://roamsquad.app/hiking-permit-l
+ ottery-dates/
+URL:https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.
+ htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-the-wave-arizona-0101@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Draw opens: The Wave\, Arizona
+DESCRIPTION:You can enter until January 31. For hikes in May 2027. Offici
+ al page: https://www.recreation.gov/permits/274309\nAll the dates: https
+ ://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-in-the-grand-canyon-0101@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Last day to enter: Camping in the Grand Canyon
+DESCRIPTION:Check the time it closes. For hikes in May 2027. Official pag
+ e: https://www.recreation.gov/permits/4675337\nAll the dates: https://ro
+ amsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-camping-in-grand-teton-and-the-teton-crest-trail-0111@r
+ oamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Booking opens: Camping in Grand Teton\, and the Teton Crest Trail
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ May to October 2027. Official page: https://www.recreation.gov/permits/4
+ 675342\nAll the dates: https://roamsquad.app/hiking-permit-lottery-dates
+ /
+URL:https://www.recreation.gov/permits/4675342
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-camping-in-the-grand-canyon-0116@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Draw opens: Camping in the Grand Canyon
+DESCRIPTION:You can enter until February 1. For hikes in June 2027. Offic
+ ial page: https://www.recreation.gov/permits/4675337\nAll the dates: htt
+ ps://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-angels-landing-zion-0120@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Last day to enter: Angels Landing\, Zion
+DESCRIPTION:Check the time it closes. For hikes in March to May 2027. Off
+ icial page: https://www.nps.gov/zion/planyourvisit/angels-landing-hiking
+ -permits.htm\nAll the dates: https://roamsquad.app/hiking-permit-lottery
+ -dates/
+URL:https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.
+ htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-the-wave-arizona-0131@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Last day to enter: The Wave\, Arizona
+DESCRIPTION:Check the time it closes. For hikes in May 2027. Official pag
+ e: https://www.recreation.gov/permits/274309\nAll the dates: https://roa
+ msquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-camping-in-paria-canyon-utah-and-arizona-0201@roamsquad
+ .app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Booking opens: Camping in Paria Canyon\, Utah and Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ May 2027. Official page: https://www.recreation.gov/permits/74984\nAll t
+ he dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/74984
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-coyote-buttes-south-arizona-0201@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Booking opens: Coyote Buttes South\, Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ May 2027. Official page: https://www.recreation.gov/permits/16851\nAll t
+ he dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/16851
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-mount-whitney-california-0201@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Draw opens: Mount Whitney\, California
+DESCRIPTION:You can enter until March 1. For hikes in May to October 2027
+ . Official page: https://www.recreation.gov/permits/445860\nAll the date
+ s: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/445860
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-the-subway-zion-0201@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Draw opens: The Subway\, Zion
+DESCRIPTION:You can enter until February 25. For hikes in April to June 2
+ 027. Official page: https://www.nps.gov/zion/planyourvisit/thesubway.htm
+ \nAll the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.nps.gov/zion/planyourvisit/thesubway.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-the-wave-arizona-0201@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Draw opens: The Wave\, Arizona
+DESCRIPTION:You can enter until February 28. For hikes in June 2027. Offi
+ cial page: https://www.recreation.gov/permits/274309\nAll the dates: htt
+ ps://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-in-the-grand-canyon-0201@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Last day to enter: Camping in the Grand Canyon
+DESCRIPTION:Check the time it closes. For hikes in June 2027. Official pa
+ ge: https://www.recreation.gov/permits/4675337\nAll the dates: https://r
+ oamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-camping-on-the-wonderland-trail-mount-rainier-0210@roamsqu
+ ad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:Draw opens: Camping on the Wonderland Trail\, Mount Rainier
+DESCRIPTION:You can enter until March 3. For hikes in June to September 2
+ 027. Official page: https://www.recreation.gov/permits/4675317\nAll the 
+ dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675317
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-camping-in-the-enchantments-washington-0215@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Draw opens: Camping in the Enchantments\, Washington
+DESCRIPTION:You can enter until March 1. For hikes in May to October 2027
+ . Official page: https://www.recreation.gov/permits/233273\nAll the date
+ s: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/233273
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-camping-in-the-grand-canyon-0215@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Draw opens: Camping in the Grand Canyon
+DESCRIPTION:You can enter until February 28. For hikes in July 2027. Offi
+ cial page: https://www.recreation.gov/permits/4675337\nAll the dates: ht
+ tps://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-the-subway-zion-0225@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Last day to enter: The Subway\, Zion
+DESCRIPTION:Check the time it closes. For hikes in April to June 2027. Of
+ ficial page: https://www.nps.gov/zion/planyourvisit/thesubway.htm\nAll t
+ he dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.nps.gov/zion/planyourvisit/thesubway.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-in-the-grand-canyon-0228@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Last day to enter: Camping in the Grand Canyon
+DESCRIPTION:Check the time it closes. For hikes in July 2027. Official pa
+ ge: https://www.recreation.gov/permits/4675337\nAll the dates: https://r
+ oamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-the-wave-arizona-0228@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Last day to enter: The Wave\, Arizona
+DESCRIPTION:Check the time it closes. For hikes in June 2027. Official pa
+ ge: https://www.recreation.gov/permits/274309\nAll the dates: https://ro
+ amsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-camping-in-paria-canyon-utah-and-arizona-0301@roamsquad
+ .app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Booking opens: Camping in Paria Canyon\, Utah and Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ June 2027. Official page: https://www.recreation.gov/permits/74984\nAll 
+ the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/74984
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-camping-in-rocky-mountain-0301@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Booking opens: Camping in Rocky Mountain
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ May to October 2027. Official page: https://www.nps.gov/romo/planyourvis
+ it/wild_guide.htm\nAll the dates: https://roamsquad.app/hiking-permit-lo
+ ttery-dates/
+URL:https://www.nps.gov/romo/planyourvisit/wild_guide.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-coyote-buttes-south-arizona-0301@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Booking opens: Coyote Buttes South\, Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ June 2027. Official page: https://www.recreation.gov/permits/16851\nAll 
+ the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/16851
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-camping-in-yellowstone-s-backcountry-0301@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Draw opens: Camping in Yellowstone’s backcountry
+DESCRIPTION:You can enter until March 20. For hikes in May to October 202
+ 7. Official page: https://www.recreation.gov/permits/4675323\nAll the da
+ tes: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675323
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-camping-in-the-north-cascades-washington-0301@roamsquad.ap
+ p
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Draw opens: Camping in the North Cascades\, Washington
+DESCRIPTION:You can enter until March 12. For hikes in May to October 202
+ 7. Official page: https://www.recreation.gov/permits/4675322\nAll the da
+ tes: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675322
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-half-dome-yosemite-0301@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Draw opens: Half Dome\, Yosemite
+DESCRIPTION:You can enter until March 31. For hikes in June to October 20
+ 27. Official page: https://www.nps.gov/yose/planyourvisit/hdpermits.htm\
+ nAll the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.nps.gov/yose/planyourvisit/hdpermits.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-the-wave-arizona-0301@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Draw opens: The Wave\, Arizona
+DESCRIPTION:You can enter until March 31. For hikes in July 2027. Officia
+ l page: https://www.recreation.gov/permits/274309\nAll the dates: https:
+ //roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-in-the-enchantments-washington-0301@roamsqu
+ ad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Last day to enter: Camping in the Enchantments\, Washington
+DESCRIPTION:Check the time it closes. For hikes in May to October 2027. O
+ fficial page: https://www.recreation.gov/permits/233273\nAll the dates: 
+ https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/233273
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-mount-whitney-california-0301@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Last day to enter: Mount Whitney\, California
+DESCRIPTION:Check the time it closes. For hikes in May to October 2027. O
+ fficial page: https://www.recreation.gov/permits/445860\nAll the dates: 
+ https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/445860
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-on-the-wonderland-trail-mount-rainier-0303@
+ roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:Last day to enter: Camping on the Wonderland Trail\, Mount Rainie
+ r
+DESCRIPTION:Check the time it closes. For hikes in June to September 2027
+ . Official page: https://www.recreation.gov/permits/4675317\nAll the dat
+ es: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675317
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-in-the-north-cascades-washington-0312@roams
+ quad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Last day to enter: Camping in the North Cascades\, Washington
+DESCRIPTION:Check the time it closes. For hikes in May to October 2027. O
+ fficial page: https://www.recreation.gov/permits/4675322\nAll the dates:
+  https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675322
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-camping-in-the-grand-canyon-0316@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:Draw opens: Camping in the Grand Canyon
+DESCRIPTION:You can enter until April 1. For hikes in August 2027. Offici
+ al page: https://www.recreation.gov/permits/4675337\nAll the dates: http
+ s://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-in-yellowstone-s-backcountry-0320@roamsquad
+ .app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Last day to enter: Camping in Yellowstone’s backcountry
+DESCRIPTION:Check the time it closes. For hikes in May to October 2027. O
+ fficial page: https://www.recreation.gov/permits/4675323\nAll the dates:
+  https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675323
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-half-dome-yosemite-0331@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Last day to enter: Half Dome\, Yosemite
+DESCRIPTION:Check the time it closes. For hikes in June to October 2027. 
+ Official page: https://www.nps.gov/yose/planyourvisit/hdpermits.htm\nAll
+  the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.nps.gov/yose/planyourvisit/hdpermits.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-the-wave-arizona-0331@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Last day to enter: The Wave\, Arizona
+DESCRIPTION:Check the time it closes. For hikes in July 2027. Official pa
+ ge: https://www.recreation.gov/permits/274309\nAll the dates: https://ro
+ amsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-camping-in-paria-canyon-utah-and-arizona-0401@roamsquad
+ .app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Booking opens: Camping in Paria Canyon\, Utah and Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ July 2027. Official page: https://www.recreation.gov/permits/74984\nAll 
+ the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/74984
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-coyote-buttes-south-arizona-0401@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Booking opens: Coyote Buttes South\, Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ July 2027. Official page: https://www.recreation.gov/permits/16851\nAll 
+ the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/16851
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-angels-landing-zion-0401@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Draw opens: Angels Landing\, Zion
+DESCRIPTION:You can enter until April 20. For hikes in June to August 202
+ 7. Official page: https://www.nps.gov/zion/planyourvisit/angels-landing-
+ hiking-permits.htm\nAll the dates: https://roamsquad.app/hiking-permit-l
+ ottery-dates/
+URL:https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.
+ htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-the-wave-arizona-0401@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Draw opens: The Wave\, Arizona
+DESCRIPTION:You can enter until April 30. For hikes in August 2027. Offic
+ ial page: https://www.recreation.gov/permits/274309\nAll the dates: http
+ s://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-in-the-grand-canyon-0401@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Last day to enter: Camping in the Grand Canyon
+DESCRIPTION:Check the time it closes. For hikes in August 2027. Official 
+ page: https://www.recreation.gov/permits/4675337\nAll the dates: https:/
+ /roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-camping-in-the-grand-canyon-0413@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:Draw opens: Camping in the Grand Canyon
+DESCRIPTION:You can enter until May 3. For hikes in September 2027. Offic
+ ial page: https://www.recreation.gov/permits/4675337\nAll the dates: htt
+ ps://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-angels-landing-zion-0420@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Last day to enter: Angels Landing\, Zion
+DESCRIPTION:Check the time it closes. For hikes in June to August 2027. O
+ fficial page: https://www.nps.gov/zion/planyourvisit/angels-landing-hiki
+ ng-permits.htm\nAll the dates: https://roamsquad.app/hiking-permit-lotte
+ ry-dates/
+URL:https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.
+ htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-the-wave-arizona-0430@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Last day to enter: The Wave\, Arizona
+DESCRIPTION:Check the time it closes. For hikes in August 2027. Official 
+ page: https://www.recreation.gov/permits/274309\nAll the dates: https://
+ roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-camping-in-paria-canyon-utah-and-arizona-0501@roamsquad
+ .app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Booking opens: Camping in Paria Canyon\, Utah and Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ August 2027. Official page: https://www.recreation.gov/permits/74984\nAl
+ l the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/74984
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-coyote-buttes-south-arizona-0501@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Booking opens: Coyote Buttes South\, Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ August 2027. Official page: https://www.recreation.gov/permits/16851\nAl
+ l the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/16851
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-the-subway-zion-0501@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Draw opens: The Subway\, Zion
+DESCRIPTION:You can enter until May 25. For hikes in July to September 20
+ 27. Official page: https://www.nps.gov/zion/planyourvisit/thesubway.htm\
+ nAll the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.nps.gov/zion/planyourvisit/thesubway.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-the-wave-arizona-0501@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Draw opens: The Wave\, Arizona
+DESCRIPTION:You can enter until May 31. For hikes in September 2027. Offi
+ cial page: https://www.recreation.gov/permits/274309\nAll the dates: htt
+ ps://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-in-the-grand-canyon-0503@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Last day to enter: Camping in the Grand Canyon
+DESCRIPTION:Check the time it closes. For hikes in September 2027. Offici
+ al page: https://www.recreation.gov/permits/4675337\nAll the dates: http
+ s://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-camping-in-the-grand-canyon-0512@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:Draw opens: Camping in the Grand Canyon
+DESCRIPTION:You can enter until June 1. For hikes in October 2027. Offici
+ al page: https://www.recreation.gov/permits/4675337\nAll the dates: http
+ s://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-the-subway-zion-0525@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270526
+SUMMARY:Last day to enter: The Subway\, Zion
+DESCRIPTION:Check the time it closes. For hikes in July to September 2027
+ . Official page: https://www.nps.gov/zion/planyourvisit/thesubway.htm\nA
+ ll the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.nps.gov/zion/planyourvisit/thesubway.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-the-wave-arizona-0531@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:Last day to enter: The Wave\, Arizona
+DESCRIPTION:Check the time it closes. For hikes in September 2027. Offici
+ al page: https://www.recreation.gov/permits/274309\nAll the dates: https
+ ://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-camping-in-paria-canyon-utah-and-arizona-0601@roamsquad
+ .app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Booking opens: Camping in Paria Canyon\, Utah and Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ September 2027. Official page: https://www.recreation.gov/permits/74984\
+ nAll the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/74984
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-coyote-buttes-south-arizona-0601@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Booking opens: Coyote Buttes South\, Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ September 2027. Official page: https://www.recreation.gov/permits/16851\
+ nAll the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/16851
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-the-wave-arizona-0601@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Draw opens: The Wave\, Arizona
+DESCRIPTION:You can enter until June 30. For hikes in October 2027. Offic
+ ial page: https://www.recreation.gov/permits/274309\nAll the dates: http
+ s://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-in-the-grand-canyon-0601@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Last day to enter: Camping in the Grand Canyon
+DESCRIPTION:Check the time it closes. For hikes in October 2027. Official
+  page: https://www.recreation.gov/permits/4675337\nAll the dates: https:
+ //roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-camping-in-the-grand-canyon-0615@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Draw opens: Camping in the Grand Canyon
+DESCRIPTION:You can enter until July 1. For hikes in November 2027. Offic
+ ial page: https://www.recreation.gov/permits/4675337\nAll the dates: htt
+ ps://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-the-wave-arizona-0630@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Last day to enter: The Wave\, Arizona
+DESCRIPTION:Check the time it closes. For hikes in October 2027. Official
+  page: https://www.recreation.gov/permits/274309\nAll the dates: https:/
+ /roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-camping-in-paria-canyon-utah-and-arizona-0701@roamsquad
+ .app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Booking opens: Camping in Paria Canyon\, Utah and Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ October 2027. Official page: https://www.recreation.gov/permits/74984\nA
+ ll the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/74984
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-coyote-buttes-south-arizona-0701@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Booking opens: Coyote Buttes South\, Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ October 2027. Official page: https://www.recreation.gov/permits/16851\nA
+ ll the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/16851
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-angels-landing-zion-0701@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Draw opens: Angels Landing\, Zion
+DESCRIPTION:You can enter until July 20. For hikes in September to Novemb
+ er 2027. Official page: https://www.nps.gov/zion/planyourvisit/angels-la
+ nding-hiking-permits.htm\nAll the dates: https://roamsquad.app/hiking-pe
+ rmit-lottery-dates/
+URL:https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.
+ htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-the-wave-arizona-0701@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Draw opens: The Wave\, Arizona
+DESCRIPTION:You can enter until July 31. For hikes in November 2027. Offi
+ cial page: https://www.recreation.gov/permits/274309\nAll the dates: htt
+ ps://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-in-the-grand-canyon-0701@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Last day to enter: Camping in the Grand Canyon
+DESCRIPTION:Check the time it closes. For hikes in November 2027. Officia
+ l page: https://www.recreation.gov/permits/4675337\nAll the dates: https
+ ://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-camping-in-the-grand-canyon-0714@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270714
+DTEND;VALUE=DATE:20270715
+SUMMARY:Draw opens: Camping in the Grand Canyon
+DESCRIPTION:You can enter until August 2. For hikes in December 2027. Off
+ icial page: https://www.recreation.gov/permits/4675337\nAll the dates: h
+ ttps://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-angels-landing-zion-0720@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:Last day to enter: Angels Landing\, Zion
+DESCRIPTION:Check the time it closes. For hikes in September to November 
+ 2027. Official page: https://www.nps.gov/zion/planyourvisit/angels-landi
+ ng-hiking-permits.htm\nAll the dates: https://roamsquad.app/hiking-permi
+ t-lottery-dates/
+URL:https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.
+ htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-the-wave-arizona-0731@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:Last day to enter: The Wave\, Arizona
+DESCRIPTION:Check the time it closes. For hikes in November 2027. Officia
+ l page: https://www.recreation.gov/permits/274309\nAll the dates: https:
+ //roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-camping-in-paria-canyon-utah-and-arizona-0801@roamsquad
+ .app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Booking opens: Camping in Paria Canyon\, Utah and Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ November 2027. Official page: https://www.recreation.gov/permits/74984\n
+ All the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/74984
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-coyote-buttes-south-arizona-0801@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Booking opens: Coyote Buttes South\, Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ November 2027. Official page: https://www.recreation.gov/permits/16851\n
+ All the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/16851
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-the-subway-zion-0801@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Draw opens: The Subway\, Zion
+DESCRIPTION:You can enter until August 25. For hikes in October to Decemb
+ er 2027. Official page: https://www.nps.gov/zion/planyourvisit/thesubway
+ .htm\nAll the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.nps.gov/zion/planyourvisit/thesubway.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-the-wave-arizona-0801@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Draw opens: The Wave\, Arizona
+DESCRIPTION:You can enter until August 31. For hikes in December 2027. Of
+ ficial page: https://www.recreation.gov/permits/274309\nAll the dates: h
+ ttps://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-camping-in-the-grand-canyon-0802@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:Last day to enter: Camping in the Grand Canyon
+DESCRIPTION:Check the time it closes. For hikes in December 2027. Officia
+ l page: https://www.recreation.gov/permits/4675337\nAll the dates: https
+ ://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/4675337
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-the-subway-zion-0825@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270826
+SUMMARY:Last day to enter: The Subway\, Zion
+DESCRIPTION:Check the time it closes. For hikes in October to December 20
+ 27. Official page: https://www.nps.gov/zion/planyourvisit/thesubway.htm\
+ nAll the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.nps.gov/zion/planyourvisit/thesubway.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-the-wave-arizona-0831@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:Last day to enter: The Wave\, Arizona
+DESCRIPTION:Check the time it closes. For hikes in December 2027. Officia
+ l page: https://www.recreation.gov/permits/274309\nAll the dates: https:
+ //roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/274309
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-camping-in-paria-canyon-utah-and-arizona-0901@roamsquad
+ .app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:Booking opens: Camping in Paria Canyon\, Utah and Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ December 2027. Official page: https://www.recreation.gov/permits/74984\n
+ All the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/74984
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:booking-opens-coyote-buttes-south-arizona-0901@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:Booking opens: Coyote Buttes South\, Arizona
+DESCRIPTION:There’s no draw. Whoever books first gets it. For hikes in 
+ December 2027. Official page: https://www.recreation.gov/permits/16851\n
+ All the dates: https://roamsquad.app/hiking-permit-lottery-dates/
+URL:https://www.recreation.gov/permits/16851
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:draw-opens-angels-landing-zion-1001@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:Draw opens: Angels Landing\, Zion
+DESCRIPTION:You can enter until October 20. For hikes in December 2027. O
+ fficial page: https://www.nps.gov/zion/planyourvisit/angels-landing-hiki
+ ng-permits.htm\nAll the dates: https://roamsquad.app/hiking-permit-lotte
+ ry-dates/
+URL:https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.
+ htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:last-day-to-enter-angels-landing-zion-1020@roamsquad.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:Last day to enter: Angels Landing\, Zion
+DESCRIPTION:Check the time it closes. For hikes in December 2027. Officia
+ l page: https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-per
+ mits.htm\nAll the dates: https://roamsquad.app/hiking-permit-lottery-dat
+ es/
+URL:https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.
+ htm
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

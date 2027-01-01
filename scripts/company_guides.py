@@ -8,6 +8,7 @@ from hostels import COUNT as CHAIN_COUNT, TABLE as CHAIN_TABLE
 """A sixth set of guides: finding company for one kind of trip, and going alone. Same shape as more_guides.py."""
 from say import DORM_TOOL
 from more_guides import checks
+from calendars import links as calendar_links
 from festivals import FESTIVALS, LIST as FESTIVAL_LIST
 from spring_break import LISTS as SPRING_LISTS, TOOL as SPRING_TOOL, BUSY as SPRING_BUSY, BY_STATE as SPRING_STATES, COUNT as OFF, TOTAL
 
@@ -81,7 +82,7 @@ COMPANY = [
 <p class="lead">Your friends like the band. They don’t like the band enough to sleep in a field. Thousands of other people have the same problem and the same ticket.</p>
 <h2>Where to find someone with the same ticket</h2>
 <ul><li><strong>The festival’s own community.</strong> Many have official groups or forums, often with a thread for people going alone. Start there.</li><li><strong>The artist’s fans.</strong> A fan group will have twenty people going to your exact date.</li><li><strong><a href="https://apps.apple.com/us/app/radiate-festivals-edm-events/id939284774" rel="noopener">Radiate</a>.</strong> A free app, mostly for dance music, that shows who’s going to your festival and has a chat for it.</li><li><strong>Ride-share threads.</strong> People with a car and a spare seat want company and gas money.</li><li><strong>Volunteering.</strong> Many festivals swap shifts for a ticket, and you get a team on day one.</li><li><strong>A travel buddy app.</strong> Post the festival name, the days and what you need: a ride, a camp or a friend for one act.</li></ul>
-<h2>2027 festival dates</h2>''' + FESTIVAL_LIST + '''
+<h2>2027 festival dates</h2>''' + FESTIVAL_LIST + calendar_links('festivals-2027') + '''
 <p>Dates are from the festivals’ own sites on January 1, 2027. If you can’t camp, or we don’t say, plan on a room.</p>
 <ul><li><strong>Taking 2027 off:</strong> <a href="https://www.bonnaroo.com/" rel="noopener">Bonnaroo</a> and <a href="https://www.bostoncalling.com/" rel="noopener">Boston Calling</a>, which both say so on their sites. <a href="https://www.envisionfestival.com/" rel="noopener">Envision</a> in Costa Rica doesn’t expect to run either.</li><li><strong>No dates yet on January 1:</strong> Lollapalooza in Chicago, and Exit in Serbia, which says July. Be careful with sites that already list dates for those.</li></ul>
 <h2>Ticket dates still to come</h2>

@@ -1,4 +1,5 @@
 from hens import COUNT as HEN_COUNT, TABLE as HEN_TABLE
+from calendars import links as calendar_links
 from sports import COUNT as GAME_COUNT, TABLE as GAME_TABLE
 from hop import COUNT as HOP_COUNT, TABLE as HOP_TABLE
 from birthdays import COUNT as GIFT_COUNT, TABLE as GIFT_TABLE
@@ -217,7 +218,7 @@ CREW = [
  f'Guys trip ideas beyond the same old bar: ten places to vote on, {GAME_COUNT} sports weekends with 2027 dates and ticket prices, and how to get everyone to commit.',
  'camp', '''
 <p class="lead">You’ve said “we should do something” at two weddings and a funeral. Most men will happily go on a trip. Almost none of them will organize it. That’s you now. Sorry. Tick a few places and make them vote.</p>''' + vote('guys-trip-ideas', 'Guys trip places to vote on', GUYS) + '''
-''' + GAME_TABLE + '''<h2>Cheap and easy</h2>
+''' + GAME_TABLE + calendar_links('sports-weekends-2027') + '''<h2>Cheap and easy</h2>
 <ul><li><strong>Camping with one good meal.</strong> Forget the gear. Bring a grill and one person who can cook.</li><li><strong>A house and a tournament.</strong> Cards, darts, video games, a terrible trophy. Works in any weather.</li><li><strong>Somebody’s home town.</strong> A tour of where he went wrong, by the man himself.</li></ul>
 <h2>Outdoors</h2>
 <ul><li><strong>Fishing.</strong> Hire a boat with a guide for a day. Check who needs a license.</li><li><strong>Two-day hike with a hut or cabin.</strong> Big enough to feel earned, short enough for bad knees. <a href="../group-trip-ideas/#bighouse">These lodges and huts</a> take the whole group. Want a famous one? <a href="../hiking-permit-lottery-dates/">Enter the 2027 permit draws</a> together.</li><li><strong>Ski or bike weekend.</strong> Best when people can split up by level. Here’s <a href="../ski-trip-with-friends/">how to plan the ski version</a>.</li><li><strong>Rafting.</strong> A guide, a helmet and a reason to shout.</li></ul>

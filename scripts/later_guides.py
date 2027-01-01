@@ -4,6 +4,7 @@ group: heading in GROUPS. next: its four cards. mention: a line added to the end
 
 import json
 
+from calendars import links as calendar_links
 from plates import PLATES
 from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
 from draw import DRAW
@@ -389,6 +390,7 @@ PERMITS = '''
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),M=['January','February','March','April','May','June','July','August','September','October','November','December'],DAY=864e5,on=(m,d)=>Date.UTC(2027,m-1,d),md=t=>M[new Date(t).getUTCMonth()]+' '+new Date(t).getUTCDate();
+/* Changed a date here? Run permit-windows.mjs and update calendars.py too. */
 /* name, page, first and last day to enter for a hiking month, what to know, what to do if it has closed */
 const L=[
 ['Angels Landing, Zion','https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm',m=>m<3?0:m<6?[on(1,1),on(1,20)]:m<9?[on(4,1),on(4,20)]:m<12?[on(7,1),on(7,20)]:[on(10,1),on(10,20)],m=>'Up to 6 people on one entry, and up to seven choices of day.'+(m===4?' No permits for April 19 to 22.':''),'There’s another draw every day, for the next day.'],
@@ -1651,7 +1653,7 @@ LATER = [
  'Pick your month. See which draws to enter, when they close, and who’s in.',
  'When to enter the 2027 permit lotteries for Angels Landing, The Wave, Half Dome, Mount Whitney, the Wonderland Trail, Yosemite and Yellowstone. Plus your odds.',
  'mountains', '''
-<p class="lead">Some of the best trails in America start with a form, months before you lace a boot. Pick when you want to go, and see what to enter and when it closes.</p>''' + PERMITS + '''
+<p class="lead">Some of the best trails in America start with a form, months before you lace a boot. Pick when you want to go, and see what to enter and when it closes.</p>''' + PERMITS + calendar_links('hiking-permits-2027') + '''
 <p>Dates come from the National Park Service, the Forest Service, Montana State Parks and Recreation.gov, checked between December 30, 2026 and January 1, 2027. They can change, so open the link before you count on one.</p>
 <h2>The dates by month</h2>
 <ul><li><strong>January 1 to 20:</strong> Angels Landing, for hikes from March to May.</li><li><strong>January 1 to 31:</strong> The Wave, for May. After that it’s always four months ahead: enter in February for June, in March for July.</li><li><strong>January 16 to February 1:</strong> camping in the Grand Canyon, for trips that start in June. There’s a new draw every month, and the days shift a little. For July it’s February 15 to 28.</li><li><strong>February 1 to 25:</strong> the Subway in Zion, for April to June.</li><li><strong>February 1 to March 1:</strong> Mount Whitney, for the whole season.</li><li><strong>February 15 to March 1:</strong> camping in the Enchantments in Washington, from May 15 to October 31.</li><li><strong>February 10 to March 3:</strong> the early draw for Mount Rainier and the Wonderland Trail, for June to September.</li><li><strong>March 1 to 12:</strong> the early draw for the North Cascades in Washington, from May 14 to October 9.</li><li><strong>March 1 to 20:</strong> the early draw for camping in Yellowstone’s backcountry, from May 15 to October 31.</li><li><strong>March 1 to 31:</strong> Half Dome, for the whole season.</li><li><strong>April 1 to 20:</strong> Angels Landing, for June to August.</li></ul>
