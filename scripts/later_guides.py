@@ -7,6 +7,7 @@ import json
 from plates import PLATES
 from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
 from draw import DRAW
+from beach_fires import FIRE_TOOL, FIRE_TABLE, FIRE_COUNT, FIRE_NO
 from beach_drinks import DRINK_TOOL, DRINK_TABLE, DRINK_COUNT, DRINK_NO
 from beach_shade import SHADE_TOOL, SHADE_TABLE, BEACH_COUNT, STATE_COUNT, BANNED
 from hotel_or_house import HOUSE_OR_HOTEL
@@ -860,7 +861,35 @@ LATER = [
   ('Should someone who stays one night pay the cleaning fee?', 'Usually yes, an equal part, because the place needs the same cleaning. Many groups let a one-night guest off. Decide before the trip.')],
  ('Someone left early? There’s a bed going spare.', 'Post your trip free'))),
 
- dict(day='2027-01-29', group='For the car and the group chat',
+ dict(day='2027-01-29', group='Free tools for planning together',
+  next=['can-you-drink-on-the-beach', 'beach-canopy-rules', 'group-trip-packing-list', 'vacation-with-another-family'],
+  mention={
+   'can-you-drink-on-the-beach': 'Want a fire as well? See <a href="../beach-bonfire-rules/">which beaches allow a bonfire</a>.',
+   'beach-canopy-rules': 'Staying for the evening? Check <a href="../beach-bonfire-rules/">whether you can light a fire</a>.',
+   'vacation-with-another-family': 'Marshmallows on the beach? <a href="../beach-bonfire-rules/">Look up the bonfire rules</a> first.',
+   'girls-trip-ideas': 'For one good evening, here’s <a href="../beach-bonfire-rules/">where you can have a beach bonfire</a>.'},
+  guide=('beach-bonfire-rules', f'Can You Have a Bonfire on the Beach? Rules for {FIRE_COUNT} US Beaches', 'Can you have a bonfire on the beach?',
+ f'{FIRE_COUNT} beaches: where you can just light one, where you need a permit, and where it’s banned.',
+ f'Beach bonfire rules for {FIRE_COUNT} places in the US: where you can light a fire without a permit, what permits cost, and where it’s banned. With sources.',
+ 'camp', f'''
+<p class="lead">It’s the evening everybody remembers, and it takes some planning. Some beaches let you light a small fire and that’s it. Others want a permit, their own fire ring, or $150. At {FIRE_NO} of the {FIRE_COUNT} we checked, the answer’s no.</p>''' + FIRE_TOOL + f'''
+<h2>Bonfire rules, beach by beach</h2>
+<p>We used each place’s own website or its official visitor site, on January 1, 2027. Prices and dates move, and dry weather can ban every fire in the county overnight. Look at the link again on the day.</p>''' + FIRE_TABLE + '''
+<h2>How to get one organized with a group</h2>
+<ol><li><strong>Pick the night early, and keep a spare.</strong> Wind can cancel a beach fire as easily as rain can. Put both nights in the group chat.</li><li><strong>One person gets the permit.</strong> They usually have to be there all evening, so don’t pick the one who goes to bed at nine.</li><li><strong>Buy the wood near the beach.</strong> Dry, plain firewood. Pallets are banned nearly everywhere because of the nails, and carrying wood between states can spread pests.</li><li><strong>Bring two big buckets.</strong> One for water, one for the ashes. It’s the thing everyone forgets.</li><li><strong>Get there before sunset.</strong> The rings go first, and it’s easier to dig when you can see.</li></ol>
+<h2>Put it out with water, not sand</h2>
+<p>Sand looks tidy and keeps the coals hot for hours. Somebody’s kid walks over it barefoot the next morning. Pour water, stir, pour again, and feel it with the back of your hand. Then take everything with you, including the burned bits.</p>
+<h2>On the turtle coast</h2>
+<p>From North Carolina round to Texas, sea turtles nest in the warm months, and light confuses them. That’s why many southern beaches ban fires in summer, or set an early finish. If you see a marked nest, move well away.</p>
+<h2>If fires are banned where you’re staying</h2>
+<ul><li><strong>Look for a rental with a fire pit.</strong> Search for it before you book, and read the house rules for quiet hours.</li><li><strong>Ask about propane.</strong> Some places ban wood and allow a small gas fire pit. Others count it as the same thing.</li><li><strong>Hire it.</strong> In South Walton and Panama City Beach, companies bring the fire, the chairs and the permit. Split between eight people it can be reasonable, so <a href="../split-trip-costs/">work out each share</a> first.</li></ul>''',
+ [('Do you need a permit for a bonfire on the beach?', 'Often. Cape Cod National Seashore and Cape Hatteras give them out free, Truro charges $10, Fenwick Island $100 and South Walton $150 for wood. Oregon’s and Washington’s ocean beaches, Port Aransas and Corpus Christi let you light a small one without a permit.'),
+  ('Can you have a bonfire on the beach in the Outer Banks?', 'In Nags Head, with a permit you ask for that evening, and on the Cape Hatteras National Seashore, with a free permit. Duck and the Corolla beaches don’t allow fires.'),
+  ('Can you have a bonfire on the beach in Florida?', 'In some places. Volusia County, which includes Daytona Beach, has fire rings you can book from November 1 to April 23, and none in turtle season. South Walton and Panama City Beach need a permit. Destin and Pensacola Beach don’t allow bonfires.'),
+  ('Which California beaches allow bonfires?', 'Of the ones we checked, Huntington Beach, Dockweiler Beach, Coronado, San Diego’s city beaches and San Francisco’s Ocean Beach have fire rings. You can’t build a fire outside the rings.')],
+ ('Got a fire and nobody to sit round it with?', 'Find a travel buddy free'))),
+
+ dict(day='2027-02-09', group='For the car and the group chat',
   next=['travel-bucket-list', 'group-trip-ideas', 'trip-countdown', 'no-one-to-travel-with'],
   mention={
    'travel-bucket-list': 'Can’t choose? Let the <a href="../random-trip-picker/">random trip picker</a> do it.',
