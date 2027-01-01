@@ -5,6 +5,7 @@ group: heading in GROUPS. next: its four cards. mention: a line added to the end
 import json
 
 from plates import PLATES
+from schengen import SCHENGEN, COUNTRIES
 from book_at_18 import TOOL as AGE_TOOL, table as ages
 from crew_guides import BRIDE
 from park_dates import TABLE as PARK_ENTRY, TOOL as PARK_TOOL
@@ -792,6 +793,38 @@ LATER = [
   ('Can I go to the Women’s World Cup alone?', 'Yes, and supporters’ groups make it easy to meet people. A travel buddy helps most with the cost of rooms and with getting home after night games.')],
  ('Same team, same city, one spare bed.', 'Find a World Cup buddy free'))),
 
+ dict(day='2027-01-16', group='Free tools for planning together',
+  next=['travel-buddy-for-europe', 'find-a-backpacking-buddy', 'travel-buddy-for-greece', 'travel-buddy-for-portugal'],
+  mention={
+   'travel-buddy-for-europe': 'Staying a while, or going back soon? The <a href="../schengen-90-day-calculator/">90-day calculator</a> shows how long you can stay.',
+   'find-a-backpacking-buddy': 'A long loop around Europe? Check your <a href="../schengen-90-day-calculator/">90 days in 180</a> first.',
+   'travel-buddy-for-greece': 'Been elsewhere in Europe this year? See <a href="../schengen-90-day-calculator/">how many of your 90 days are left</a>.',
+   'travel-buddy-for-portugal': 'Here for a few months? The <a href="../schengen-90-day-calculator/">90-day calculator</a> gives you your last day.'},
+  guide=('schengen-90-day-calculator', 'Schengen 90/180 Day Calculator: How Long Can You Stay in Europe?', 'Schengen 90/180 day calculator',
+ 'Put in your past trips and the day you’d like to arrive. See your last day.',
+ 'A free Schengen calculator for the 90/180-day rule. Add your past trips and your next arrival, and see how long you can stay, your last day and when you can go back.',
+ 'canal', '''
+<p class="lead">Most visitors from outside the EU can spend 90 days in any 180 in the Schengen area. It’s one total for 29 countries, and it moves every day, which is why nobody can do it in their head. Put in your trips and this does it for you.</p>''' + SCHENGEN + '''
+<p>Your dates stay on this device. We don’t see them. This is a guide and not legal advice, so before you book, check your answer with the <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en" rel="noopener">EU’s own calculator</a>.</p>
+<h2>How the 90/180-day rule works</h2>
+<ol><li>Pick any day you’re there.</li><li>Count back 180 days, with that day as the first.</li><li>Add up the days you were in the Schengen area. The total can’t be more than 90.</li><li>It has to be true for every single day of your stay, not only the first.</li></ol>
+<p>The day you arrive and the day you leave both count, even if you land at 11:50 at night.</p>
+<h2>Three examples</h2>
+<ul><li><strong>You’ve never been, and arrive on June 1, 2027.</strong> You can stay until August 29. That’s 90 days.</li><li><strong>You spent all 90 days there, and left on August 29.</strong> You can go back on November 28, for another 90 if you like.</li><li><strong>You were there for 30 days in April, and want to come back on July 1.</strong> You can stay 60 days, until August 29.</li></ul>
+<h2>Which countries count?</h2>
+<p>There are <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en" rel="noopener">29 in the Schengen area</a>: ''' + ', '.join(COUNTRIES[:-1]) + ' and ' + COUNTRIES[-1] + '''.</p>
+<p><strong>These don’t count toward it:</strong> the United Kingdom, Ireland, Albania, Bosnia and Herzegovina, Montenegro, North Macedonia, Serbia and Turkey. Each has its own limit, so look it up before you plan a long stop there. Cyprus is in the EU but wasn’t in the Schengen area when we checked on January 1, 2027. The European Commission <a href="https://home-affairs.ec.europa.eu/document/communication-full-application-schengen-acquis-cyprus_en" rel="noopener">has asked for it to join</a>, so look again before you go.</p>
+<h2>What people get wrong</h2>
+<ul><li><strong>“I’ll leave for a weekend and it starts again.”</strong> It doesn’t. Old days only drop off 180 days later.</li><li><strong>“It’s 90 days for each country.”</strong> It’s one total for all of them.</li><li><strong>“It’s three months.”</strong> July 1 to September 30 is 92 days. That’s two too many.</li><li><strong>“Nobody checks.”</strong> The EU’s Entry/Exit System now keeps a digital record of when you come and go.</li></ul>
+<h2>When this isn’t for you</h2>
+<ul><li><strong>You have an EU passport.</strong> The rule is for visitors from outside.</li><li><strong>Your visa says fewer days.</strong> Go by the number printed on it.</li><li><strong>You have a residence permit or a long-stay visa.</strong> The EU says days spent on one don’t count, so leave them out.</li></ul>
+<h2>Traveling with other people?</h2>
+<p>Work it out for each person. Your friend who spent March in Spain has fewer days left than you, and it’s better to find out now than at the airport. If somebody has to leave early, plan the last stretch in a country that doesn’t count, or <a href="../find-a-travel-buddy/">find someone else for the rest</a>.</p>''',
+ [('How many days can I stay in Europe without a visa?', 'If your passport lets you visit without one, up to 90 days in any 180 across the whole Schengen area. That’s 29 countries with one total. The UK, Ireland and some others have their own limits.'),
+  ('Do arrival and departure days count toward the 90 days?', 'Yes, both do. A trip from Friday to Sunday uses three days.'),
+  ('When does my 90 days reset?', 'There’s no reset date. Each day you spent there stops counting once it’s more than 180 days back. If you used all 90 in one go, you can return 91 days after you left.')],
+ ('Three months in Europe, and nobody to split a room with?', 'Find a travel buddy free'))),
+
  dict(day='2027-01-17', group='Free tools for planning together',
   next=['room-split-calculator', 'split-costs-couples-and-singles', 'split-trip-costs', 'group-trip-meal-planner'],
   mention={
@@ -923,7 +956,7 @@ LATER = [
   ('How do I find someone to travel to Spain with?', 'Post your dates, your cities and what time you like to eat. Then have a video call, agree on a budget, and book the named tickets together.')],
  ('Late dinner in Seville is better with company.', 'Find a buddy for Spain'))),
 
- dict(day='2027-01-16', group='Company for one kind of trip',
+ dict(day='2027-02-01', group='Company for one kind of trip',
   next=['womens-world-cup-2027-travel-buddy', 'travel-buddy-for-new-zealand', 'festival-buddy', 'find-a-travel-buddy'],
   mention={
    'travel-buddy-for-new-zealand': 'Coming for the rugby in October 2027? See <a href="../rugby-world-cup-2027-travel-buddy/">finding a Rugby World Cup buddy</a>.',
