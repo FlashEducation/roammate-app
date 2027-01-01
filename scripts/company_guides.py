@@ -1,3 +1,4 @@
+from divers import COUNT as DIVE_COUNT, TABLE as DIVE_TABLE
 from drivers import DRIVERS
 from nofly import NOFLY
 from bags import COUNT as BAG_COUNT, TABLE as BAG_TABLE
@@ -123,14 +124,14 @@ COMPANY = [
   ('Can you go on a cruise by yourself?', 'Yes. Norwegian has solo cabins on every ship, and Royal Caribbean, Celebrity, Holland America and Virgin have them on some or all of theirs. Check the total fare, because a normal cabin to yourself can cost the price for two.')],
  ('Name your ship and your date. Someone wants the other bed.', 'Find a cruise buddy free')),
 
-('find-a-dive-buddy', 'How to Find a Dive Buddy, and When to Stop Before You Fly', 'How to find a dive buddy',
- 'Where divers find each other, what to ask, and when to stop before you fly.',
- 'How to find a dive buddy, what to ask someone new, and what to agree on before you get in. Plus a tool for your last dive: how long to wait before you fly.',
+('find-a-dive-buddy', f'How to Find a Dive Buddy: {DIVE_COUNT} Clubs, Boats and Trips', 'How to find a dive buddy',
+ f'{DIVE_COUNT} clubs, boats and trips, what to ask, and when to stop before you fly.',
+ f'{DIVE_COUNT} dive clubs, boats and trips you can join alone, and which ones find you a buddy or roommate. Plus how long to wait before you fly.',
  'reef', '''
 <p class="lead">You’re certified, you’ve got the logbook, and your partner gets seasick. Diving alone isn’t the answer, and you don’t need to put up with whoever’s left over on the boat, either.</p>
 <h2>Where divers find each other</h2>
 <ul><li><strong>Your local club or dive center.</strong> Pool nights and quarry weekends are where regular buddies come from, even if your nearest sea is hours away.</li><li><strong>The center at your destination.</strong> Write before you go. Tell them your certification, number of dives and last dive, and ask to be paired with someone similar.</li><li><strong>Liveaboards.</strong> Plenty of people come alone, and you’ll have a boat full of divers for a week. Ask how they pair solo divers.</li><li><strong>A course.</strong> The next certification comes with classmates at exactly your level.</li><li><strong>Travel buddy apps.</strong> Say where, when, your level and what you like: wrecks, reefs or photographing one shrimp for forty minutes.</li></ul>
-<h2>Ask before you agree</h2>
+''' + DIVE_TABLE + '''<h2>Ask before you agree</h2>
 <ol><li>What’s your certification, and how many dives have you done?</li><li>When was your last one, and in what conditions?</li><li>Do you take photos? (You’ll be waiting. Decide if you mind.)</li><li>How’s your air?</li><li>When did you last call off a dive?</li></ol>
 <p>Be just as honest about yourself. “It’s been two years” is useful information, not a confession.</p>
 <h2>Before you get in the water</h2>
@@ -138,10 +139,10 @@ COMPANY = [
 <p>Start with an easy, shallow dive with a guide. Stay within your training, follow your center’s advice, and see a doctor about anything medical. This page isn’t dive training.</p>
 <h2>When to stop diving before you fly</h2>''' + NOFLY + '''
 <p>You can’t dive in the morning and fly home at lunch. <a href="https://dan.org/health-medicine/health-resource/health-safety-guidelines/guidelines-for-flying-after-diving/" rel="noopener">Divers Alert Network’s guidelines</a> suggest waiting at least 12 hours after a single no-stop dive, and at least 18 hours after several dives or several days of diving. Dives with decompression stops need longer. Waiting a full 24 hours is an easy rule for a group to agree on, and no wait removes the risk completely.</p>
-<ul><li>Compare flight times before you agree on the last boat. One buddy may have to stop a day earlier.</li><li>Keep the final day for the town, the beach and drying your gear.</li><li>Ask your center about driving over high mountains too, since going up by road can matter as well.</li></ul>
+<ul><li>If you feel unwell after diving, don’t fly. Get medical help first.</li><li>Some boats want a full 24 hours. Ask yours.</li><li>Compare flight times before you agree on the last boat. One buddy may have to stop a day earlier.</li><li>Keep the final day for the town, the beach and drying your gear.</li><li>Ask your center about driving over high mountains too, since going up by road can matter as well.</li></ul>
 <h2>Sharing the trip as well</h2>
 <p>Dive trips are easy to split: rooms, car, boat days. Meet above water first, and take the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a> for the hours when you’re dry.</p>''',
- [('Can I go on a dive trip alone?', 'Yes. Dive centers and liveaboards pair solo divers all the time. Contact them first with your certification, number of dives and most recent dive, so they can match you well.'),
+ [('Can I go on a dive trip alone?', 'Yes. Many dive centers and boats will find you a buddy, but not all do, and some leave pairs to dive without a guide. Contact them first with your certification, number of dives and most recent dive, and ask how they match people.'),
   ('How long after diving can you fly?', 'Divers Alert Network suggests at least 12 hours after a single no-stop dive, and at least 18 hours after several dives or several days of diving. After dives with decompression stops, wait much longer than 18 hours. Many divers keep to 24 hours or more.'),
   ('How do I know if a dive buddy is any good?', 'Listen for honesty about recent experience and when they last called off a dive. Then do an easy, guided dive together before anything deeper.')],
  ('Your dates, your level, your reef. Find someone to go down with.', 'Find a dive buddy free')),
