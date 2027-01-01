@@ -1,3 +1,4 @@
+from sports import COUNT as GAME_COUNT, TABLE as GAME_TABLE
 from hop import COUNT as HOP_COUNT, TABLE as HOP_TABLE
 from birthdays import COUNT as GIFT_COUNT, TABLE as GIFT_TABLE
 from kids import COUNT as KID_COUNT, TABLE as KID_TABLE
@@ -126,7 +127,7 @@ GUYS = [
     ('Food and beer', 'Milwaukee', 'Breweries, a big lake and a ballpark, for less than Chicago.'),
     ('Food and beer', 'Austin and Lockhart', 'Music in town, then half an hour or so out for brisket on butcher paper.'),
     ('Outdoors', 'Moab, Utah', 'Bikes, rafts and two national parks. Skip midsummer. It’s an oven.'),
-    ('Outdoors', 'Boundary Waters, Minnesota', 'Canoes, fishing and no phone signal. You need a permit, and summer ones go on sale on the last Wednesday of January.'),
+    ('Outdoors', 'Boundary Waters, Minnesota', 'Canoes, fishing and no phone signal. You need a permit, and the ones for summer 2027 go on sale on January 27.'),
     ('Outdoors', 'Bend, Oregon', 'Mountain biking, river floating, skiing, and a brewery at the end of each.'),
     ('Outdoors', 'Florida Keys', 'Charter a fishing boat for the day and eat what you catch.'),
     ('Games and noise', 'Chicago', 'Several big teams, great food, and trains so nobody drives.'),
@@ -195,17 +196,17 @@ CREW = [
   ('How do you plan a girls trip on a budget?', 'Share a house, cook most meals, travel outside school holidays and pay for one good thing together. Ask everyone’s top budget privately and plan to the lowest.')],
  ('Half the group chat gone quiet? Find women who mean it.', 'Find travelers free')),
 
-('guys-trip-ideas', 'Guys Trip Ideas: Where to Go and What to Do (Not Just a Bar)', 'Guys trip ideas',
- 'Ten places to vote on, twelve things to do, and how to get a date picked.',
- 'Guys trip ideas beyond the same old bar: ten places from Moab to Kansas City, twelve things to do, and how to get everyone to vote, commit and pay.',
+('guys-trip-ideas', f'Guys Trip Ideas, and {GAME_COUNT} Big Sports Weekends in 2027', 'Guys trip ideas',
+ f'Ten places to vote on, {GAME_COUNT} sports weekends, and how to get a date picked.',
+ f'Guys trip ideas beyond the same old bar: ten places to vote on, {GAME_COUNT} sports weekends with 2027 dates and ticket prices, and how to get everyone to commit.',
  'camp', '''
 <p class="lead">You’ve said “we should do something” at two weddings and a funeral. Most men will happily go on a trip. Almost none of them will organize it. That’s you now. Sorry. Tick a few places and make them vote.</p>''' + vote('guys-trip-ideas', 'Guys trip places to vote on', GUYS) + '''
-<h2>Cheap and easy</h2>
+''' + GAME_TABLE + '''<h2>Cheap and easy</h2>
 <ul><li><strong>Camping with one good meal.</strong> Forget the gear. Bring a grill and one person who can cook.</li><li><strong>A house and a tournament.</strong> Cards, darts, video games, a terrible trophy. Works in any weather.</li><li><strong>Somebody’s home town.</strong> A tour of where he went wrong, by the man himself.</li></ul>
 <h2>Outdoors</h2>
 <ul><li><strong>Fishing.</strong> Hire a boat with a guide for a day. Check who needs a license.</li><li><strong>Two-day hike with a hut or cabin.</strong> Big enough to feel earned, short enough for bad knees. <a href="../group-trip-ideas/#bighouse">These lodges and huts</a> take the whole group.</li><li><strong>Ski or bike weekend.</strong> Best when people can split up by level. Here’s <a href="../ski-trip-with-friends/">how to plan the ski version</a>.</li><li><strong>Rafting.</strong> A guide, a helmet and a reason to shout.</li></ul>
 <h2>Something to talk about</h2>
-<ul><li><strong>An away game.</strong> Tickets first, then rooms you can walk back to.</li><li><strong>A food route.</strong> Texas barbecue, Kansas City, or four towns and one dish.</li><li><strong>The Bourbon Trail, Kentucky.</strong> Book the distilleries first. Many <a href="https://kybourbontrail.com/know-before-you-go/" rel="noopener">open their tours 6 to 12 weeks ahead</a>. Do three a day at most, and hire a driver.</li><li><strong>A race.</strong> Watch one, or enter a 10K together and regret it.</li><li><strong>A track or karting day.</strong> Settles arguments that began in 2009.</li><li><strong>The big one.</strong> <a href="../travel-buddy-for-japan/">Japan</a> by train, or a road trip in a country none of you has driven in. Say a year ahead, and let people save.</li></ul>
+<ul><li><strong>An away game.</strong> Here are <a href="#gamebox">the big weekends of 2027</a>. Tickets first, then rooms you can walk back to.</li><li><strong>A food route.</strong> Texas barbecue, Kansas City, or four towns and one dish.</li><li><strong>The Bourbon Trail, Kentucky.</strong> Book the distilleries first. Many <a href="https://kybourbontrail.com/know-before-you-go/" rel="noopener">open their tours 6 to 12 weeks ahead</a>. Do three a day at most, and hire a driver.</li><li><strong>A race.</strong> Watch one, or enter a 10K together and regret it.</li><li><strong>A track or karting day.</strong> Settles arguments that began in 2009.</li><li><strong>The big one.</strong> <a href="../travel-buddy-for-japan/">Japan</a> by train, or a road trip in a country none of you has driven in. Say a year ahead, and let people save.</li></ul>
 <h2>How to make it happen</h2>
 <ol><li>Pick two ideas and three weekends yourself. Don’t ask an open question.</li><li>Send the <a href="../find-a-date-that-works-for-everyone/">date finder</a>, and say you’re booking on Sunday.</li><li>Ask for a deposit. It’s amazing how free people become once they’ve paid.</li><li>Put one name beside each job: car, food, tickets. The <a href="../group-trip-role-quiz/">role quiz</a> will tell you who should never hold the tickets.</li></ol>
 <h2>Leave room for the point of it</h2>
