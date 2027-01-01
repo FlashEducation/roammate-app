@@ -1,5 +1,6 @@
 from drivers import DRIVERS
 from nofly import NOFLY
+from bags import COUNT as BAG_COUNT, TABLE as BAG_TABLE
 from fly_ages import COUNT as AIR_COUNT, TABLE as AGE_LIMITS
 from hostels import COUNT as CHAIN_COUNT, TABLE as CHAIN_TABLE
 """A sixth set of guides: finding company for one kind of trip, and going alone. Same shape as more_guides.py."""
@@ -200,9 +201,9 @@ COMPANY = [
   ('Do people change clothes in hostel dorms?', 'Mostly in the bathroom, or quickly under a towel. In shared rooms, be discreet and give others the same privacy.')],
  ('Meet the people before the dorm does.', 'Meet travelers free')),
 
-('solo-travel-packing-list', 'Solo Travel Packing List: What You Need When It’s Just You', 'Solo travel packing list',
- 'When nobody else has a spare charger. Tick it off or print it.',
- 'A printable solo travel packing list: the backups you need when nobody else has a spare, what to carry, what to leave behind, and what to save on your phone.',
+('solo-travel-packing-list', f'Solo Travel Packing List, and Does Your Bag Fit {BAG_COUNT} Airlines?', 'Solo travel packing list',
+ f'What to bring, and whether your bag fits {BAG_COUNT} airlines.',
+ f'A printable solo travel packing list: what to carry when nobody else has a spare. Plus a cabin bag checker for {BAG_COUNT} airlines, and the new power bank rules.',
  'plane', '''
 <p class="lead">When you travel with friends, somebody always has a plug adapter. Alone, you’re that somebody. So bring fewer clothes and more backups.</p>''' + SOLO_PACK + '''
 <h2>The test: can you carry it up the stairs?</h2>
@@ -218,8 +219,8 @@ COMPANY = [
 <ul><li>Jewelry you’d cry over.</li><li>“Just in case” shoes.</li><li>Full-size bottles. They sell shampoo there.</li><li>A towel, if you’ve checked that your place has them.</li><li>Clothes you don’t wear at home. You won’t wear them there either.</li></ul>
 <h2>Women, men, anyone</h2>
 <p>The list is the same, plus your own basics. Pack enough period products or contact lenses for the first week, because your brand may not be there. Check how people dress where you’re going, and bring one thing that covers shoulders and knees for religious places.</p>
-<h2>Check the rules</h2>
-<p>Airlines differ on bag sizes, power banks and liquids, and some countries restrict ordinary medicines. Check your airline and the official advice for your destination before you zip up.</p>
+''' + BAG_TABLE + '''<h2>Check your medicine</h2>
+<p>Some countries restrict ordinary medicines. Look at the official advice for your destination before you zip up.</p>
 <p>Going with others? Use the <a href="../group-trip-packing-list/">group packing list</a>, so you don’t bring six first aid kits.</p>''',
  [('What should I pack for my first solo trip?', 'One bag you can carry easily, about five days of clothes, a second bank card kept separately, a power bank, your medicine, and your first address saved offline.'),
   ('Is one bag enough for solo travel?', 'For most trips, yes. Pack for five days and do laundry. A bag you can lift on your own makes stairs, trains and small rooms much easier.')],
@@ -231,7 +232,7 @@ COMPANY = [
  'plane', '''
 <p class="lead">An airport is just a series of queues in a fixed order. Nobody can tell it’s your first time, and staff answer the same questions all day. First, when to leave the house. Then, the order. Under 18? <a href="#young">See how old each airline wants you to be</a>.</p>''' + LEAVE + '''
 <h2>The day before</h2>
-<ul><li>Check in on the airline’s app or website, and save your boarding pass offline.</li><li>Check the bag sizes on <strong>your</strong> ticket. Cheap fares often don’t include a big cabin bag, and paying at the gate costs more.</li><li>Put liquids, chargers, medicine and documents where you can reach them.</li><li>Check which terminal, and how long it takes to get there.</li></ul>
+<ul><li>Check in on the airline’s app or website, and save your boarding pass offline.</li><li>Check the bag sizes on <strong>your</strong> ticket. Cheap fares often don’t include a big cabin bag, and paying at the gate costs more. <a href="../solo-travel-packing-list/#bagbox">See if your bag fits</a>.</li><li>Put liquids, chargers, medicine and documents where you can reach them.</li><li>Check which terminal, and how long it takes to get there.</li></ul>
 <h2>What to have on you in the US</h2>
 <ul><li><strong>ID.</strong> Adults need a REAL ID license or another accepted ID, such as a passport, even for a flight inside the country. The <a href="https://www.tsa.gov/realid" rel="noopener">TSA says</a> anyone without one must pay a $45 fee to have their identity checked. It takes extra time, and <a href="https://www.tsa.gov/tsaconfirmid" rel="noopener">it might not work</a>, so bring the right ID.</li><li><strong>Liquids.</strong> Containers of 3.4 ounces (100 ml) or less, all in one quart-sized bag. Anything bigger goes in a checked bag. That’s the <a href="https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule" rel="noopener">TSA’s rule</a>, and toothpaste counts.</li><li><strong>Power banks.</strong> They go in the bag you carry on, never in a checked one. If staff take your cabin bag at the gate because the plane’s full, <a href="https://www.faa.gov/hazmat/packsafe/lithium-batteries" rel="noopener">take the power bank out first</a> and keep it with you. On international flights <a href="https://www.icao.int/news/new-power-bank-restrictions-will-safeguard-international-aviation" rel="noopener">the limit is two each</a>, and you can’t recharge them on board. Some airlines are stricter, so check yours.</li></ul>
 <p>Leaving from another country? Check that airport’s own page, because the rules differ. Checked in December 2026.</p>
