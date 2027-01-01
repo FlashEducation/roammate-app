@@ -324,6 +324,11 @@ DATES.write_text(json.dumps(seen, indent=1, sort_keys=True) + '\n')
 LATEST = max(v['changed'] for v in seen.values())
 assert sorted(BY_SLUG) == sorted(x for _, g in GROUPS for x in g), 'every guide belongs to one group'
 
+# Links people need at this time of year: guide, short name, last day worth showing. Shown once the guide is out.
+SEASON = [('vacation-day-planner', 'Plan your 2027 days off', '2027-02-28'), ('hiking-permit-lottery-dates', 'Hiking permit draws', '2027-04-20'), ('solo-spring-break', 'Spring break dates', '2027-03-28'), ('share-a-us-national-park-pass', 'Share a park pass', '2027-09-30'), ('find-an-eclipse-buddy', 'The August eclipse', '2027-08-01')]
+def season(up):
+    return ''.join(f'<a href="{up}{slug}/">{name}</a>' for slug, name, last in SEASON if slug in BY_SLUG and TODAY <= last)
+
 def card(slug, up):
     p = BY_SLUG[slug]
     return f'<a class="g" href="{up}{slug}/"><img src="{up}img/small/{p[5]}.jpg" alt="" loading="lazy" width="400" height="260"><b>{p[2]}</b><span>{p[3]}</span></a>'
@@ -417,7 +422,9 @@ def hub():
     title, desc = 'Travel Guides for Solo Travelers and Groups', 'Free guides and planning tools for solo travelers and group trips: find a travel buddy, build an itinerary, set a budget, split costs and travel safely.'
     e = html.escape
     jump = ''.join(f'<a href="#g{i}">{h}</a>' for i, (h, _) in enumerate(GROUPS))
-    find = f'''<section class="more find"><label for="q">What are you looking for?</label><input type="search" id="q" placeholder="Split costs, Japan, first solo trip" autocomplete="off"><div class="chips">{jump}</div><p id="none" role="status" hidden></p></section>'''
+    now = season('../')
+    now = f'<p style="margin:22px 0 0"><strong>Useful right now</strong></p><div class="chips">{now}</div>' if now else ''
+    find = f'''<section class="more find"><label for="q">What are you looking for?</label><input type="search" id="q" placeholder="Split costs, Japan, first solo trip" autocomplete="off"><div class="chips">{jump}</div>{now}<p id="none" role="status" hidden></p></section>'''
     script = '''<script>
 {
 const q=document.getElementById('q'),none=document.getElementById('none'),cards=[...document.querySelectorAll('.hub .g')],groups=[...document.querySelectorAll('.hub .more')];
@@ -473,6 +480,9 @@ home = DOCS / 'index.html'
 s = home.read_text()
 s, n = re.subn(r'(<!--guides-->).*?(<!--/guides-->)', lambda m: m[1] + cards + m[2], s, flags=re.S)
 assert n == 1, 'home page has no guides marker'
+now = season('')
+s, n = re.subn(r'(<!--season-->).*?(<!--/season-->)', lambda m: m[1] + (f'<h3 style="margin-top:28px">Useful right now</h3><div class="tools">{now}</div>' if now else '') + m[2], s, flags=re.S)
+assert n == 1, 'home page has no season marker'
 home.write_text(re.sub(r'© \d{4}', f'© {TODAY[:4]}', s))
 
 urls = [('', LATEST), ('guides/', LATEST)] + [(p[0] + '/', seen[p[0]]['changed']) for p in PAGES] + [('about/', DATE), ('privacy.html', DATE), ('terms.html', '2026-12-13')]
