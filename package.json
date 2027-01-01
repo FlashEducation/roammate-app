@@ -1,7 +1,7 @@
 {
   "name": "roammate",
   "version": "1.0.0",
-  "description": "RoamMate \u2014 Travel Better, Together. Swipe-and-match travel app for solo travelers joining group trips.",
+  "description": "Roamsquad \u2014 Travel Better, Together. Swipe-and-match travel app for solo travelers joining group trips.",
   "main": "index.ts",
   "private": true,
   "scripts": {
