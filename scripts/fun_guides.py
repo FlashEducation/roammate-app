@@ -11,7 +11,9 @@ COUNTDOWN = '''
 <form class="tool" id="tool" aria-label="Trip countdown">
  <div id="out" role="status"></div>
  <div class="pair" style="margin-top:22px"><div><label for="where">Where to?</label><input id="where" maxlength="40" autocomplete="off" value="Lisbon"></div><div><label for="when">When do you leave?</label><input type="date" id="when"></div></div>
- <p class="acts"><a class="btn dark" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Send to the group</a><button type="button" class="btn plain" id="copy">Copy the link</button></p><p id="said" role="status"></p>
+ <p class="acts"><a class="btn dark" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Send to the group</a><button type="button" class="btn plain" id="copy">Copy the link</button><button type="button" class="btn plain" id="chart">Print a chart for kids</button></p><p id="said" role="status"></p>
+ <style>#grid{display:none}@media print{#tool .pair,#jobs,#said{display:none!important}#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:20px}#grid div{border:2px solid #0f172a;border-radius:10px;height:20mm;padding:4px 8px;break-inside:avoid;font-size:12px}#grid div:last-child{grid-column:1/-1}#out strong,#out p{display:none!important}#out span{font-size:40px;font-weight:800}#grid b{display:block;font-size:26px;line-height:1.2}}</style>
+ <div id="grid"></div>
  <div id="jobs"><h3>Your dates</h3><ul id="dates"></ul><p class="acts"><button type="button" class="btn plain" id="cal">Add them to my calendar</button></p></div>
 </form>
 <script>
@@ -34,6 +36,10 @@ function show(){const out=$('out'),[y,m,x]=$('when').value.split('-').map(Number
  const big=days>1?days+' days':days===1?'1 day':days===0?'Today!':'You’ve left',job=days>0?JOB.find(j=>days>=j[0]):null;
  out.replaceChildren(el('span',{textContent:place}),el('strong',{className:'count',textContent:big}),el('p',{textContent:days>0?(days>13?'That’s '+Math.floor(days/7)+' weeks'+(days%7?' and '+days%7+(days%7===1?' day':' days'):'')+'. ':'')+(job?job[1]:''):days===0?'Passport, phone, card. Go.':'Hope it was a good one. Where next?'}));
  $('wa').href='https://wa.me/?text='+encodeURIComponent((days>0?(days===1?'1 day':days+' days')+' until '+place+'! ':place+'! ')+link())}
+const chart=()=>{const [y,m,x]=$('when').value.split('-').map(Number),now=new Date(),days=y>1900?Math.round((Date.UTC(y,m-1,x)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5):0,n=Math.min(days,30);
+ $('grid').replaceChildren(...(n>0?Array.from({length:n+1},(_,i)=>{const c=el('div');c.append(el('b',{textContent:i===n?'GO!':n-i}),new Date(y,m-1,x-n+i).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}));return c}):[]));return [n,days,new Date(y,m-1,x-n)]};
+addEventListener('beforeprint',chart);
+$('chart').onclick=()=>{const [n,days,from]=chart();if(n<1){$('said').textContent='Choose a day that’s still to come first.';return}$('said').textContent=days>30?'The chart covers the last 30 days, so start crossing off on '+from.toLocaleDateString('en-US',{month:'long',day:'numeric'})+'.':'';print()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link());$('said').textContent='Copied. Anyone who opens it sees your countdown.'}catch{$('said').textContent=link()}};
 $('where').oninput=$('when').onchange=show;$('tool').onsubmit=e=>e.preventDefault();addEventListener('hashchange',()=>{read();show()});read();show();
 }
@@ -51,6 +57,7 @@ RATHER = {
     'Places': ['live a year by the sea|live a year in the mountains', 'visit every country once|visit one country a hundred times', 'see the northern lights|swim over a coral reef', 'have a week in a tiny village|have a week in the biggest city on earth', 'travel only in summer|travel only in winter', 'sleep in the desert|sleep in a treehouse', 'wake up to the sound of waves|wake up to complete silence', 'go back to your favorite place|go somewhere you’ve never heard of', 'stay in a castle with no heating|stay in a dull hotel with a perfect shower', 'have a great view and a bad bed|have a great bed and a view of a wall', 'spend a rainy week in Scotland|spend a boiling week in the desert', 'live out of a van for a year|live on a boat for a year', 'see a famous place with a crowd|see a lesser one completely alone', 'have a city to yourself for a day|have a beach to yourself for a week'],
     'On the way': ['take a 12-hour bus|take three flights with long waits', 'always have the middle seat|always have the last boarding group', 'lose your suitcase|lose your phone', 'arrive five hours early|arrive with five minutes to spare', 'drive the whole way|never touch the map or the music', 'have no wifi for two weeks|have no hot showers for two weeks', 'take the scenic road and arrive in the dark|take the highway and arrive for dinner', 'sit beside a crying baby|sit beside someone who wants to talk all the way', 'sleep in an airport|sleep on an overnight bus', 'carry everyone’s bags|carry everyone’s passports', 'miss your flight there|miss your flight home', 'walk an hour to dinner|pay too much for a taxi', 'go through security ten times|go through passport control once with no pen', 'have a window that won’t open|have a seat that won’t recline'],
     'With people': ['travel with someone who’s always late|travel with someone who plans every minute', 'share a room with a snorer|share a room with someone who sets six alarms', 'go with your best friend|go with five interesting strangers', 'eat every meal together|meet only for dinner', 'be the one who plans|be the one who follows', 'get lost with someone calm|find the way with someone cross', 'tell a friend they snore|say nothing and never sleep', 'travel with your boss|travel with your ex', 'share a tent with a stranger|share a bathroom with nine friends', 'be in every photo|be in none of them', 'go with one person for a month|go with ten people for a weekend', 'be the only one who speaks the language|be the only one who doesn’t', 'travel with someone who photographs everything|travel with someone who’s always on their phone', 'split every bill evenly|work it out to the cent'],
+    'With kids': ['have a pool with a giant slide|have a beach with no one else on it', 'travel by submarine|travel by hot-air balloon', 'share a bed with a penguin|share a bed with a very small horse', 'eat ice cream for breakfast all week|stay up late all week', 'visit the dinosaurs|visit the moon', 'have a window seat next to a wizard|have an aisle seat next to a pirate', 'let your parents pick everything|have to pick everything yourself', 'sleep in a tent in the rain|sleep in a castle with a friendly ghost', 'ride an elephant-sized dog|ride a dog-sized elephant', 'swim with sea turtles|feed a giraffe', 'build the biggest sandcastle ever|find real treasure', 'forget your toothbrush|forget your pajamas', 'go to a theme park on the hottest day|go on the rainiest day with no lines', 'have a suitcase that follows you|have shoes that never get tired', 'only whisper all day|only sing all day', 'bring home a rock that talks|bring home a shell that sings', 'be the pilot|be the person who hands out the snacks', 'go on vacation with ten cousins|go with one best friend'],
     'Food': ['eat only street food|eat only in restaurants', 'try everything once|find one favorite and stick to it', 'give up coffee for the trip|give up dessert for the trip', 'cook together every night|never cook at all', 'eat the spiciest dish on the menu|eat the one nobody can translate', 'eat breakfast food all week|eat dessert first all week', 'have lunch with a view|have lunch that’s twice as good', 'eat one huge meal a day|eat six tiny ones', 'know what’s in it|find out afterward', 'queue an hour for the famous place|walk into the empty one next door', 'drink warm water all trip|eat cold food all trip'],
     'Money and time': ['have twice the money|have twice the days', 'fly first class to a hostel|fly economy to a palace', 'have one perfect day|have five good ones', 'get a free trip chosen by a friend|pay for one you chose yourself', 'leave tomorrow with no plan|leave in a year with a perfect one', 'spend it all on food|spend it all on the room', 'win a trip you must take alone|win one you must take with your whole family'],
 }
@@ -205,14 +212,17 @@ ROOMS.sort(key=lambda x: x[0].lower())
 ROOM_TABLE = '<table><thead><tr><th scope="col">Company</th><th scope="col">Will they put you with someone?</th><th scope="col">Your own room</th></tr></thead><tbody>' + ''.join(f'<tr><th scope="row"><a href="{u}" rel="noopener">{n}</a></th><td>{a}</td><td>{b}</td></tr>' for n, u, a, b in ROOMS) + '</tbody></table>'
 
 FUN = [
-('trip-countdown', 'Trip Countdown: How Many Days Until We Go?', 'Trip countdown',
+('trip-countdown', 'Vacation Countdown: Days Until Your Trip, to Share or Print', 'Trip countdown',
  'Count the days, then send the countdown to everyone who’s coming.',
- 'A free trip countdown. Enter where you’re going and when, see how many days are left, and send the live countdown to your whole group. No app needed.',
+ 'A free vacation countdown. See how many days are left until your trip, send the live countdown to your group, or print a chart for kids to cross off.',
  'sunset', '''
 <p class="lead">Type in the place and the day. Send the link, and everyone who opens it sees the same trip counting down.</p>''' + COUNTDOWN + '''
 <h2>Keep it where you’ll see it</h2>
 <ul><li><strong>iPhone:</strong> copy your link, open it in Safari, tap Share, then Add to Home Screen.</li><li><strong>Android:</strong> open your link in Chrome, tap the menu, then Add to Home screen.</li><li><strong>Group chat:</strong> pin the message with the link in it.</li></ul>
 <p>The place and date are inside the link itself. We don’t store them.</p>
+<h2>A countdown chart for kids</h2>
+<p>Going to Disney, the beach or Grandma’s? Type it in and press “Print a chart for kids”. You get a sheet with a box for each of the last 30 days, and GO! in the last one.</p>
+<ul><li>Stick it on the fridge, low enough for the smallest person to reach.</li><li>One sticker or one big X a day. If you’ve got two children, agree now who gets the odd days.</li><li>Give a few boxes a job: choose a toy for the plane, try on the swimsuits, pack your own bag.</li><li>Is the trip a surprise? Type “Something good” instead of the place.</li></ul>
 <h2>What to send the group, and when</h2>
 <ul><li><strong>100 days:</strong> “100 days. Whoever hasn’t booked a flight is buying the first round.”</li><li><strong>50 days:</strong> “Halfway. Everybody check your passport and send a thumbs up.”</li><li><strong>30 days:</strong> “A month. One thing each that you really want to do. One.”</li><li><strong>14 days:</strong> “Two weeks. Who’s bringing the speaker, and who’s bringing the first aid kit?”</li><li><strong>7 days:</strong> “A week. I’m sending the address and the plan tonight. Save them offline.”</li><li><strong>1 day:</strong> “Tomorrow. Charge everything. See you at the gate.”</li></ul>
 <p>Each one gets a small job done while people are excited, which is the only time they’ll do it.</p>
@@ -221,6 +231,7 @@ FUN = [
 <h2>What to do while you wait</h2>
 <ul><li>More than three months: use the <a href="../trip-planning-checklist/">trip planning checklist</a> to put a date on every job.</li><li>About a month: agree on the days with the <a href="../group-trip-itinerary-template/">itinerary template</a>.</li><li>Two weeks: divide up the <a href="../group-trip-packing-list/">packing list</a>.</li><li>In the car: have some <a href="../road-trip-questions/">road trip questions</a> ready.</li></ul>''',
  [('How do I share a trip countdown with friends?', 'Enter the place and date, then press Send to the group or Copy the link. Anyone who opens the link sees the same countdown, with no app or account.'),
+  ('Is there a printable vacation countdown?', 'Yes, and it’s free. Enter the day you leave and press Print a chart for kids. It has a box for each of the last 30 days, with the date in it, ready to cross off or cover with stickers.'),
   ('Can I add the countdown to my calendar?', 'Yes. Press Add them to my calendar and open the file. It adds the day you leave and the jobs before it, such as checking passports and packing.'),
   ('Does the countdown include today?', 'It counts the days from today until the day you leave, so tomorrow shows as 1 day.')],
  ('Counting down alone? Someone else is going that week too.', 'See who’s going free')),
@@ -239,9 +250,9 @@ FUN = [
   ('How do you keep a long drive fun?', 'Switch the front seat, the music and the game every couple of hours, stop before people need to, and let someone sleep without teasing them.')],
  ('Good questions need good company. Fill the back seat.', 'Post your road trip free')),
 
-('would-you-rather-travel-questions', f'Would You Rather: Travel Edition ({RATHER_N} Questions)', 'Would you rather: travel edition',
+('would-you-rather-travel-questions', f'{RATHER_N} Would You Rather Travel Questions, With a Set for Kids', 'Would you rather: travel edition',
  'Quick questions that tell you who you’re really going on holiday with.',
- f'{RATHER_N} would you rather travel questions about places, journeys, food, money and the people you go with. Deal one at a time, send one to a friend, or read them all.',
+ f'{RATHER_N} would you rather travel questions about places, journeys, food, money and the people you go with, plus 18 for kids. Deal one at a time or read them all.',
  'santorini', '''
 <p class="lead">It’s a silly game that tells you a lot. Someone who’d rather lose their phone than their suitcase is a different travel companion from someone who wouldn’t.</p>''' + deck(RATHER, 'Would you rather travel cards', 'Send this one') + '''
 <h2>All the questions</h2>''' + RATHER_LISTS + '''
@@ -250,6 +261,7 @@ FUN = [
 <h2>Now the useful version</h2>
 <p>If you’re planning a trip with these people, the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a> asks the eight that matter and tells you what to talk about before you book.</p>''',
  [('What is a good would you rather question about travel?', 'One where both sides cost you something: travel with someone who’s always late, or with someone who plans every minute?'),
+  ('What are good would you rather questions for kids on a trip?', 'Silly ones they can picture: would you rather visit the dinosaurs or visit the moon? Choose “With kids” to get only those, with nothing in them you’d have to explain.'),
   ('Can you play this with people you just met?', 'Yes. The questions are light, so it works well on a first evening or a long drive.')],
  ('Rather go with five interesting strangers? You can.', 'Meet travelers free')),
 

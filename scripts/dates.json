@@ -85,8 +85,8 @@
   "published": "2026-12-30"
  },
  "group-trip-names": {
-  "changed": "2026-12-30",
-  "mark": "8c018af7878333b2",
+  "changed": "2027-01-01",
+  "mark": "aa0bccef11634376",
   "published": "2026-12-30"
  },
  "group-trip-packing-list": {
@@ -156,7 +156,7 @@
  },
  "road-trip-games": {
   "changed": "2027-01-01",
-  "mark": "4dc373cd44486eb9",
+  "mark": "971c5fd50601424a",
   "published": "2026-12-30"
  },
  "road-trip-gas-split-calculator": {
@@ -306,7 +306,7 @@
  },
  "trip-countdown": {
   "changed": "2027-01-01",
-  "mark": "7581ef4c95a7aa23",
+  "mark": "3bba41aa3ece492b",
   "published": "2026-12-30"
  },
  "trip-planning-checklist": {
@@ -325,8 +325,8 @@
   "published": "2026-12-30"
  },
  "would-you-rather-travel-questions": {
-  "changed": "2026-12-30",
-  "mark": "fcd213b7a4000a3e",
+  "changed": "2027-01-01",
+  "mark": "93e0e8340ee23035",
   "published": "2026-12-30"
  }
 }

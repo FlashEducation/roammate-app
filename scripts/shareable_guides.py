@@ -97,6 +97,12 @@ NAMES = {
     'Girls’ trip': ['Main Characters Only', 'No Boys, One Itinerary', 'Getting Ready for Two Hours', 'The Outfit Meeting', 'Brunch Then Decisions', 'What Happens in the Chat', 'Matching Hats Optional', 'She Has the Passports'],
     'Guys’ trip': ['One Bag, Three Shirts', 'Nobody Booked Dinner', 'Grill Seekers', 'The Bad Knees Tour', 'Dads on the Loose', 'We Don’t Need a Map', 'Back by Sunday, Probably', 'Fishing for Compliments'],
     'Family': ['Are You All Packed?', 'Three Generations, One Bath', 'Mom Has the Snacks', 'Dad’s Shortcut', 'Cousins at Large', 'The Loud Table', 'Who’s Got Grandma?', 'Related, Unfortunately'],
+    'Sisters and cousins': ['Mom Likes Me Best', 'First Cousins, Last Call', 'Cousin Nobody Mentions', 'Sister Act, No Singing', 'Same Nose Tour', 'We Share a Grandma', 'The Kids’ Table, Grown Up', 'Don’t Tell Your Mother'],
+    'Family reunion': ['How Are We Related?', 'Aunt Linda’s Itinerary', 'Forty People, One Grill', 'The Whole Tree', 'Name Tags Required', 'Nobody Mention 2019', 'Roots and Potato Salad', 'Which Kid Is Yours?'],
+    'Couples’ trip': ['Plus Ones', 'Four Tickets, Two Snorers', 'Double Date, Long Haul', 'Two Kings and a Sofa', 'His, Hers and the Map', 'Better Halves Abroad', 'Split It Two Ways', 'Dinner for Eight Again'],
+    'Las Vegas': ['Up Forty, Down Four Hundred', 'Buffet of Bad Ideas', 'Let It Ride Home', 'The House Always Wins', 'Sunrise Was an Accident', 'Bets and Regrets', 'Meet at the Fountain', 'One Last Hand, 3 A.M.'],
+    'Lake house': ['Lake It Easy', 'Dock Around the Clock', 'Who Has the Key?', 'Nine People, One Canoe', 'Pontoon Tycoons', 'Cannonball Committee', 'S’more Problems', 'Get Off the Wi-Fi'],
+    'Spring break': ['Syllabus? Never Met Her', 'Extra Credit in Sunburn', 'Six to a Room', 'Professor, I Can Explain', 'Broke by Wednesday', 'GPA on Airplane Mode', 'Spring, Broke', 'Due Sunday, 11:59'],
     'Birthday': ['Older, Not Wiser', 'Cake by the Ocean View', 'Aging on Location', 'Thirty, Flirty, Tired', 'Forty and Fully Booked', 'Candles and Carry-Ons', 'Another Lap of the Sun', 'We Came for the Cake'],
     'Bachelorette': ['Last Fling, Good Shoes', 'Bride and Seek', 'The Veil Dwellers', 'She Said Yes, We Said Go', 'Maids of Dishonor', 'Something Borrowed: Money', 'Till Brunch Do Us Part', 'Vows and Views'],
     'Cruise': ['Ship Happens', 'Buffet Before Bed', 'Deck of Friends', 'Which Way Is Our Cabin?', 'Knot Working', 'Seas the Buffet', 'Overboard, Under Budget', 'Port and Starboard Only'],
@@ -218,7 +224,7 @@ SHAREABLE = [
 
 ('group-trip-names', f'{NAME_COUNT} Funny Group Trip Names for Your Travel Group Chat', 'Group trip names',
  'Funny names for the group chat, by kind of trip, with a generator.',
- 'Funny group trip names for your travel group chat: beach, road trip, cruise, family, birthday, girls’ and guys’ trips, plus a generator that uses your destination.',
+ 'Funny group trip names for your chat: family, cousins, couples, girls’ and guys’ trips, beach, lake, Vegas, cruise, plus a generator that uses your destination.',
  'sunset', '''
 <p class="lead">A trip isn’t real until the group chat has a name. Type in where you’re going and keep pressing until somebody laughs.</p>''' + NAMER + '''
 <h2>Every name, by kind of trip</h2>''' + NAME_LISTS + '''
@@ -227,6 +233,7 @@ SHAREABLE = [
 <h2>Now give the chat something to do</h2>
 <p>Named chats still die if nobody picks a date. Post a plan with the <a href="../group-trip-itinerary-template/">itinerary template</a>, or find out who should share a room with the <a href="../travel-compatibility-quiz/">compatibility quiz</a>. When you’re home, there are <a href="../travel-captions/">captions for the photos</a>.</p>''',
  [('What’s a good name for a travel group chat?', 'Something short that only your group finds funny: an in-joke, your destination, or the person who’s always late. Under about 25 letters fits on most phone screens.'),
+  ('What’s a good name for a family vacation group chat?', 'Something everyone from eight to eighty can say out loud: Three Generations, One Bath, Which Kid Is Yours? or your surname and “on the loose”. There are separate lists here for cousins and family reunions.'),
   ('How do I name a trip for a WhatsApp group?', 'Open the group’s info, tap the name and type the new one. Depending on the group’s settings, only admins may be able to change it.')],
  ('Great name. Still need people? Post the trip and choose who joins.', 'Post your trip free')),
 
