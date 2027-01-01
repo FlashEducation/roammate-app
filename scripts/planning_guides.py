@@ -223,11 +223,11 @@ PLANNING = [
   ('Do Americans need an online permit to travel in 2027?', 'For the UK, Australia and New Zealand, yes. For Canada, no. South Korea has waived its K-ETA for Americans until December 31, 2027. Europe’s ETIAS hadn’t started on January 1, 2027. Apply only on the government’s own site.')],
  ('Jobs sorted. Is anyone coming with you?', 'Find travelers free')),
 
-('room-split-calculator', 'Room Split Calculator: Divide a Vacation Rental Fairly', 'Room split calculator',
+('room-split-calculator', 'Airbnb Split Calculator: Share the Cost by Room or Person', 'Room split calculator',
  'Best room, small room, sofa bed. See what each person should pay.',
- 'Split the cost of a vacation rental or hotel fairly. Add your rooms, who’s in each and how good they are, and see what each person should pay.',
+ 'Split an Airbnb, vacation rental or hotel fairly between couples and singles. Add your rooms and who’s in each, and see what each person should pay.',
  'lake', '''
-<p class="lead">Two people get the balcony, one gets the sofa next to the fridge, and somebody suggests splitting it evenly. Put the rooms in here instead.</p>''' + ROOMS + '''
+<p class="lead">Two people get the balcony, one gets the sofa next to the fridge, and somebody suggests splitting the Airbnb evenly. Put the rooms in here instead.</p>''' + ROOMS + '''
 <h2>By person or by room?</h2>
 <ul><li><strong>By person</strong> suits a house you all share. Everyone pays for the kitchen, pool and living room, and pays a bit more or less for where they sleep.</li><li><strong>By room</strong> suits a hotel. A person alone in a double pays for the whole room, as they would at the front desk.</li></ul>
 <h2>How the sum works</h2>

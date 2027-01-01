@@ -186,7 +186,7 @@ MORE = [
   ('Is it cheaper to travel in a group?', 'Often, because rooms, cars and fuel are divided. Flights, food and tickets cost the same per person however many of you go.')],
  ('An empty seat costs everyone more. Fill it with someone who wants the same trip.', 'Post your trip free')),
 
-('group-trip-packing-list', 'Packing List for a Cabin, Lake House, Beach House or Ski Trip', 'Group trip packing list',
+('group-trip-packing-list', 'Printable Packing List for a Cabin, Lake House or Ski Trip', 'Group trip packing list',
  'What the group needs one of, what everyone needs, and what to save offline.',
  'A free packing list for a cabin, lake house, beach house, Airbnb or ski trip with friends. See who brings what, print it, or download it for Excel and Google Sheets.',
  'lake', '''
