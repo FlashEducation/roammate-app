@@ -2,6 +2,7 @@ from hens import COUNT as HEN_COUNT, TABLE as HEN_TABLE
 from sports import COUNT as GAME_COUNT, TABLE as GAME_TABLE
 from hop import COUNT as HOP_COUNT, TABLE as HOP_TABLE
 from birthdays import COUNT as GIFT_COUNT, TABLE as GIFT_TABLE
+from districts import TABLE as SCHOOL_TABLE, COUNT as SCHOOL_COUNT, EASTER as SCHOOL_EASTER, US as SCHOOL_US
 from kids import COUNT as KID_COUNT, TABLE as KID_TABLE
 """A seventh set of guides: trips for a particular crew, and finding a date. Same shape as more_guides.py."""
 
@@ -269,12 +270,12 @@ CREW = [
   ('How much should a bachelorette trip cost?', 'Whatever the guest with the least to spend can manage. In a 2024 survey by Zola, a wedding website, the most common answer was $375 a person, and answers ran from $50 to several thousand. Ask privately, set the total per person before you book, and offer a cheaper event at home for anyone who can’t come.')],
  ('Planning a trip of your own after this one?', 'Find travelers free')),
 
-('vacation-with-another-family', 'Vacation With Another Family: Split Costs, and Where Kids Go Free', 'Going on vacation with another family',
- 'Three fair ways to split the bill, and where the children go free.',
- f'How to go on vacation with another family: split the house and food fairly, agree the rules, and see where children go free at {KID_COUNT} hotels, parks and trains.',
+('vacation-with-another-family', 'Vacation With Another Family: Split Costs, Match School Breaks', 'Going on vacation with another family',
+ 'Split the bill fairly, see if your school breaks match, and where kids go free.',
+ f'How to go on vacation with another family: split costs fairly, check if your 2027 school breaks match, and see {KID_COUNT} places where children go free.',
  'lake', '''
 <p class="lead">The dream is that the children entertain each other while the adults finish a sentence. It really can be like that. It takes one slightly awkward conversation before you book. Here’s the money part of it. The amounts are only examples.</p>''' + FAMILIES + '''
-<h2>Try a weekend first</h2>
+''' + SCHOOL_TABLE + '''<h2>Try a weekend first</h2>
 <p>You know them from school pickup. You don’t know what happens at bedtime. Two nights somewhere close will tell you more than a year of barbecues.</p>
 <h2>Eight things to ask before you book</h2>
 <ol><li>What do you want to spend, all in?</li><li>What time do your children sleep and wake up?</li><li>Screens: when and how much?</li><li>Sweets, sodas, snacks?</li><li>Can I tell your child to stop, and can you tell mine?</li><li>Naps: do we plan around them, or split up?</li><li>How do you feel about us doing separate days?</li><li>Allergies, pets, fear of water?</li></ol>
@@ -292,6 +293,7 @@ CREW = [
 <h2>If your child is going without you</h2>
 <p>Give the other parents a signed letter of permission, a copy of the insurance and any medical details, and your numbers. For travel abroad, border officers may ask for the letter. The US government suggests <a href="https://www.usa.gov/travel-documents-children" rel="noopener">a letter in English, and notarized</a>, saying that you know your child is traveling with that adult and that you give permission. If there are two parents, both should sign it. Some countries have stricter rules, so ask the embassy of the place you’re visiting, and the airline, a few weeks ahead.</p>''',
  [('How do you split costs when two families vacation together?', 'Families of a similar size usually halve the house and shared groceries, and pay their own way at restaurants. If sizes differ, split by bedroom or count each child as half a person.'),
+  ('When is spring break 2027 for schools?', f'Each district decides. Of the {len(SCHOOL_US)} US districts we checked, {SCHOOL_EASTER} are off in the week before or after Easter, which is March 28. Texas mostly goes March 8 to 19, and Cobb County, near Atlanta, waits until April 5 to 9.'),
   ('How do you vacation with another family without falling out?', 'Agree on budget, bedtimes and house rules before you book, get a bathroom for each family, and plan at least one day apart.')],
  ('A trip without the children for once? Find people to go with.', 'Find travelers free')),
 

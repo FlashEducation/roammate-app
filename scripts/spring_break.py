@@ -1,6 +1,9 @@
 """2027 spring break weeks. One table makes both the tool and the lists, so they can't disagree.
 Each date is as printed on the college's own calendar, checked December 31, 2026, or January 1, 2027. week: the Monday, in March."""
 
+import districts
+from spring_more import MORE
+
 COLLEGES = [
     # name, week, dates as printed, page
     ('Arizona', 8, '6 to 14', 'https://studentaffairs.arizona.edu/important-dates'),
@@ -186,6 +189,7 @@ COLLEGES = [
     ('Stanford', 22, 'exams end on the 19th, classes start on the 29th', 'https://studentservices.stanford.edu/calendar-events/academic-calendars/stanford-academic-calendar-2026-2027'),
     ('Portland State', 22, 'finals end on the 20th, classes start on the 29th', 'https://www.pdx.edu/registration/sites/registration.web.wdt.pdx.edu/files/2026-09/Academic_Calendar_2026-27.pdf'),
 ]
+COLLEGES += [(n, w, d, u) for n, _, w, d, u in MORE]
 assert len({c[0] for c in COLLEGES}) == len(COLLEGES)
 TOTAL = len(COLLEGES)
 COUNT = {w: sum(c[1] == w for c in COLLEGES) for w in (1, 8, 15, 22, 29)}
@@ -207,6 +211,13 @@ STATES = {
     'Texas': 'Houston|North Texas|SMU|TCU|Texas A&amp;M|Texas State|Texas Tech|Texas at Austin|UT Arlington|UT San Antonio',
     'Virginia': 'George Mason|James Madison|Old Dominion|VCU|Virginia (UVA)|Virginia Tech|William &amp; Mary',
 }
+for k, v in {'Alabama': 'Alabama|Auburn|Troy|UAB', 'Arizona': 'Arizona|Arizona State|Northern Arizona', 'Colorado': 'Colorado (Boulder)|Colorado State|Denver', 'Connecticut': 'Connecticut (UConn)|Quinnipiac', 'Indiana': 'Ball State|Indiana (Bloomington)|Notre Dame|Purdue', 'Kentucky': 'Kentucky|Louisville', 'Louisiana': 'LSU|Tulane', 'Maryland and Washington, DC': 'George Washington|Georgetown|Howard|Johns Hopkins|Maryland (College Park)|Towson', 'Minnesota': 'Minnesota (Twin Cities)', 'Missouri': 'Missouri|Missouri State|Saint Louis', 'New Jersey': 'Montclair State|Princeton|Rowan|Rutgers', 'Oregon and Washington': 'Oregon|Oregon State|Portland State|Washington (Seattle)|Washington State', 'Utah': 'Utah|Utah State', 'Wisconsin': 'Marquette|Wisconsin–Madison|Wisconsin–Milwaukee'}.items():
+    STATES[k] = v
+CODES = {'AL': 'Alabama', 'AZ': 'Arizona', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut', 'DC': 'Maryland and Washington, DC', 'FL': 'Florida', 'GA': 'Georgia', 'IL': 'Illinois', 'IN': 'Indiana', 'KY': 'Kentucky', 'LA': 'Louisiana', 'MA': 'Massachusetts', 'MD': 'Maryland and Washington, DC', 'MI': 'Michigan', 'MN': 'Minnesota', 'MO': 'Missouri', 'NC': 'North Carolina', 'NJ': 'New Jersey', 'NY': 'New York', 'OH': 'Ohio', 'OR': 'Oregon and Washington', 'PA': 'Pennsylvania', 'SC': 'South Carolina', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VA': 'Virginia', 'WA': 'Oregon and Washington', 'WI': 'Wisconsin'}
+for n, s, *_ in MORE:
+    if s in CODES:
+        STATES[CODES[s]] += '|' + n
+STATES = {k: v for k, v in sorted(STATES.items()) if v.count('|') >= 2}
 WEEK_OF = {c[0]: c[1] for c in COLLEGES}
 def state(names):
     names = names.split('|')
@@ -244,3 +255,13 @@ $('weeks').oninput=show;
 $('weeks').onsubmit=e=>{{e.preventDefault();const w=$('when');w.value='the week of '+day(+$('mine').value);w.dispatchEvent(new Event('input',{{bubbles:true}}));$('tool').scrollIntoView();w.focus({{preventScroll:true}})}};addEventListener('DOMContentLoaded',show);show();
 }}
 </script>'''
+
+# How busy each week is: colleges here, school districts from districts.py.
+def busy():
+    top = max(COUNT.values())
+    rows = ''
+    for w, t in WEEKS:
+        schools = districts.WEEKLY[districts.D.date(2027, 3, 1) + districts.D.timedelta(w - 1)]
+        rows += f'<tr><th scope="row">{t.replace("Week of ", "")}</th><td>{COUNT[w]}<br><span aria-hidden="true" style="display:block;height:8px;border-radius:4px;background:var(--teal);width:{max(3, round(100 * COUNT[w] / top))}%"></span></td><td>{schools}</td></tr>'
+    return f'<table><thead><tr><th scope="col">Week of</th><th scope="col">Colleges off, of {TOTAL}</th><th scope="col">School districts off, of {len(districts.US)}</th></tr></thead><tbody>{rows}</tbody></table>'
+BUSY = busy()

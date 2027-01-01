@@ -1,0 +1,44 @@
+"""How old you have to be to check in, in spring break towns. Each hotel's own page, January 1, 2027. Left out: the big chains, because their pages wouldn't open for us."""
+H = [
+    # town, hotel, age, page, good to know
+    ('Panama City Beach', 'The Reef', 18, 'https://seahavenbeach.com/panama-city/hotels/the-reef/', 'In March, everyone under 25 pays a refundable $50'),
+    ('Panama City Beach', 'Boardwalk Beach Hotel', 18, 'https://boardwalkbeachhotel.com/policies/', ''),
+    ('Panama City Beach', 'Beachside Resort', 21, 'https://beachsideresortpanamacitybeach.com/faqs/', 'Their rule is about who books'),
+    ('Daytona Beach', 'Tropical Winds', 18, 'https://www.tropicalwindshotel.com/hotel-policy/', '$200 in cash from under 23s in March. Everyone in the room shows ID'),
+    ('Daytona Beach', 'Hard Rock Hotel', 21, 'https://www.hardrock.com/daytona-beach/hotel-policies', ''),
+    ('Fort Lauderdale', 'Pelican Grand', 21, 'https://www.pelicanbeach.com/faq/', ''),
+    ('Destin', 'Hilton Sandestin', 25, 'https://www.hiltonsandestinbeach.com/destin-resort-policies', ''),
+    ('St. Pete Beach', 'The Beachcomber', 21, 'https://www.beachcomberflorida.com/faqs/', ''),
+    ('St. Pete Beach', 'Plaza Beach Resorts', 25, 'https://www.plazabeachresorts.com/hotel-customer-policies', ''),
+    ('Key West', 'Southernmost Beach Resort', 21, 'https://www.southernmostbeachresort.com/hotel-policy', '25 for the La Mer and Dewey houses'),
+    ('Key West', 'Margaritaville Beach House', 21, 'https://www.margaritavilleresorts.com/margaritaville-beach-house-key-west/resort-policies', ''),
+    ('Gulf Shores and Orange Beach', 'The Lodge at Gulf State Park', 25, 'https://lodgeatgulfstatepark.com/faq/', ''),
+    ('Gulf Shores and Orange Beach', 'Brett/Robinson condos', 25, 'https://www.brett-robinson.com/terms-and-conditions/', 'Younger if you’re married. Wristbands in some buildings'),
+    ('Myrtle Beach', 'The Breakers', 21, 'https://www.breakers.com/policies', 'Everyone, unless a parent comes too. $100 deposit'),
+    ('Myrtle Beach', 'Ocean Reef', 21, 'https://www.oceanreefmyrtlebeach.com/policies/', 'Everyone, unless a parent comes too. $100 deposit'),
+    ('Myrtle Beach', 'Coral Beach', 21, 'https://www.coralbeachmyrtlebeachresort.com/frequently-asked-questions/', ''),
+    ('Myrtle Beach', 'hotel BLUE', 21, 'https://www.hotelbluemb.com/info/', '$250 held on your card'),
+    ('Myrtle Beach', 'The Caravelle', 21, 'https://www.thecaravelle.com/info/', '25 in two of its towers'),
+    ('Myrtle Beach', 'Sea Watch', 25, 'https://www.vacationmyrtlebeach.com/resort/sea-watch-resort/', '$250 held on your card'),
+    ('Lake Havasu', 'The Nautical', 18, 'https://nauticalbeachfrontresort.com/hotel-policies/', ''),
+    ('Las Vegas', 'The STRAT', 21, 'https://thestrat.com/rooms/terms-conditions', ''),
+    ('Las Vegas', 'Virgin Hotels', 21, 'https://virginhotelslv.com/faqs/', ''),
+]
+COUNT = len(H)
+TABLE = f'''<h2 id="checkin">Spring break hotels: can you check in at 18?</h2>
+<p>At some, yes. Of the {COUNT} beach and party-town hotels we looked at, {sum(h[2] == 18 for h in H)} take you at 18, {sum(h[2] == 21 for h in H)} want someone who’s 21, and {sum(h[2] == 25 for h in H)} say 25. Find out before you pay. The desk won’t care how far you drove.</p>
+''' + '''<form class="tool" id="agebox" aria-label="Hotels by check-in age"><label for="myage">How old is your oldest friend?</label><select id="myage"><option value="99">Show them all</option><option value="18">18 to 20</option><option value="21">21 to 24</option></select><p id="agesaid" role="status" style="margin:12px 0 0"></p></form>
+<table id="aget"><thead><tr><th scope="col">Hotel</th><th scope="col">Age</th><th scope="col">Good to know</th></tr></thead><tbody>''' + ''.join(
+    f'<tr data-a="{a}"><th scope="row"><a href="{u}" rel="noopener">{n}</a><br><span style="font-weight:400">{t}</span></th><td>{a}</td><td>{g + "." if g else ""}</td></tr>' for t, n, a, u, g in H) + '''</tbody></table>
+<script>
+{
+const $=i=>document.getElementById(i),R=[...document.querySelectorAll('#aget tbody tr')];
+const show=()=>{const a=+$('myage').value;let n=0;R.forEach(r=>{r.hidden=+r.dataset.a>a;n+=!r.hidden});$('agesaid').textContent=a===99?'':n+' of these would take you. Call to check, because March can have its own rules.'};
+$('agebox').oninput=show;$('agebox').onsubmit=e=>e.preventDefault();show();
+}
+</script>
+<p>Read on each hotel’s own site on January 1, 2027. The big chains set the age hotel by hotel, so look for “minimum age to check in” on that hotel’s page, or call.</p>
+<h3>House rules by the beach</h3>
+<ul><li><strong>Panama City Beach:</strong> <a href="https://www.visitpanamacitybeach.com/stay-pcb-current/knowbeforeyougo/" rel="noopener">no alcohol on the sand</a> at any hour in March. You have to be 21 to rent a vacation home.</li><li><strong>Daytona Beach:</strong> <a href="https://www.volusia.org/services/public-protection/beach-safety/beach-rules.stml" rel="noopener">no alcohol or glass</a> on the beach.</li><li><strong>Miami Beach:</strong> <a href="https://www.miamibeachfl.gov/miami-beach-invites-visitors-to-wake-up-to-a-new-march-2/" rel="noopener">no alcohol or smoking</a> on the beach, all year.</li><li><strong>Myrtle Beach:</strong> <a href="https://www.cityofmyrtlebeach.com/i_want_to/learn_about/beach_conditions.php" rel="noopener">no alcohol on the beach</a>.</li></ul>
+<p>We couldn’t find any town’s special orders for spring break 2027 yet. Some come out in January or February, and they can add curfews and closures, so look again the week before you go.</p>
+'''
