@@ -179,6 +179,11 @@ export function VerificationScreen() {
     const tab = isWeb ? window.open('', '_blank') : null;
     try {
       const url = await startVerification(registry);
+      // Agreed to for this check alone. Another one has to ask again.
+      if (mounted.current) {
+        setAgreedIdentity(false);
+        setAgreedRegistry(false);
+      }
       if (isWeb) {
         away.current = true;
         if (tab) tab.location.href = url;
