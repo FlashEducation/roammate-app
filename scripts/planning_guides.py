@@ -156,10 +156,10 @@ $('far').onchange=$('kind').onchange=show;$('tool').onsubmit=e=>e.preventDefault
 
 PLANNING = [
 ('travel-buddy-apps', 'Best Travel Buddy Apps in 2027, Compared Honestly', 'Travel buddy apps compared',
- 'Sixteen places to find company, what each is for, and how to choose. We make one of them.',
- 'Sixteen travel buddy apps and sites compared by one of them: GAFFL, Nomadtable, Tourlina, NomadHer, TripBFF, Roamsquad and more. Two questions to find yours.',
+ 'Eighteen places to find company, what each is for, and how to choose. We make one of them.',
+ 'Eighteen travel buddy apps and sites compared by one of them: GAFFL, Workaway, Nomadtable, Tourlina, NomadHer, Roamsquad and more. Two questions to find yours.',
  'sunset', '''
-<p class="lead">We make Roamsquad, so we’re not neutral. We’ve put what each service says about itself, linked to it, and told you when another one is the better choice. Checked on their own websites in December 2026.</p>
+<p class="lead">We make Roamsquad, so we’re not neutral. We’ve put what each service says about itself, linked to it, and told you when another one is the better choice. Checked on their own websites in December 2026 and on January 1, 2027.</p>
 <h2>Which one is for you?</h2>''' + APPS_TOOL + '''
 <h2>The short version</h2>
 <ul><li><strong>You want a women-only space:</strong> NomadHer or Travel Ladies.</li><li><strong>You’re already there and want plans tonight:</strong> Nomadtable, or Hostelworld if you’re in a hostel.</li><li><strong>You want someone else to run the trip:</strong> WeRoad or JoinMyTrip. Here are <a href="../group-trips-in-your-30s-and-40s/">19 tour companies by age</a> and <a href="../solo-travel-groups-for-women/">15 with women-only trips</a>.</li><li><strong>You want company in your own city:</strong> Meetup.</li><li><strong>You want a buddy or a small group where both sides choose:</strong> Roamsquad, Tourlina or Mirotrip.</li><li><strong>You want the biggest crowd today:</strong> not us. Roamsquad is new, and the older ones have more people.</li></ul>
@@ -169,6 +169,8 @@ PLANNING = [
 <h3><a href="https://nomadher.com/" rel="noopener">NomadHer</a></h3><p>Women only, with a camera check before anyone can send a message. It has travel buddy posts, meetups and paid experiences led by local women.</p>
 <h3><a href="https://travelladies.app/" rel="noopener">Travel Ladies</a></h3><p>Women only. City chats for the places you’re going, travel buddies, and free stays with women who host.</p>
 <h3><a href="https://nomadtable.app/" rel="noopener">Nomadtable</a></h3><p>Best for plans on the spot. Travelers near you post a dinner, a hike or a night out, and you tap join. You can also see who’ll be in a city on your dates and join its chat before you land. Women can make women-only plans. It says it has over two million users, which matters a lot for this kind of app.</p>
+<h3><a href="https://www.workaway.info/en/community/travelbuddy" rel="noopener">Workaway</a></h3><p>Best for long, cheap trips. Members swap a few hours’ help for a bed, and thousands of them are also looking for a travel partner, which you can search by place. You need a membership to use it: $69 a year for one person.</p>
+<h3><a href="https://us.trip.com/blog/travel-buddy/" rel="noopener">Trip.com Travel Buddies</a></h3><p>A free notice board inside the Trip.com booking app. Post a place, dates, budget and group size, or ask to join somebody’s plan. Everyone checks in with a phone number, and to post you need a flight booked with them. Good if you book there anyway.</p>
 <h3><a href="https://www.hostelworld.com/blog/app-features/" rel="noopener">Hostelworld</a></h3><p>Best if you’re staying in hostels. Book a bed, and in the app you can join chats for your hostel and the whole city, free, from 14 days before you check in. Without a booking, you can pay for a Social Pass.</p>
 <h3><a href="https://www.mirotrip.com/" rel="noopener">Mirotrip</a></h3><p>Post a trip with your dates, budget and pace, or see who’s going where. It says it’s free. You approve each person who asks to join, and people can show a badge for a checked ID. In December 2026 it said an Android app was still to come.</p>
 <h3><a href="https://trespot.com/" rel="noopener">Trespot</a></h3><p>A travel dating and solo travel app, with city chats, meetups and an AI trip planner. Dating is for over-18s and stays off until you turn it on, so you can also use it to look for a travel buddy. You add a ticket or booking to get full access. Joining and matching are free.</p>
