@@ -175,11 +175,11 @@ def expenses():
     b.lists.append(('A4:B33', 'Costs!$E$4:$L$4'))
     book(OUT / 'trip-expense-spreadsheet.xlsx', 'Trip expense spreadsheet', [s, u, b])
 
-def bachelorette():
+def party(kind, who, cap, page, file, extra, calm):
     s = Sheet('Budget', [34, 14, 20, 20, 16, 16])
-    top(s, 'Bachelorette trip budget', 'Change the yellow cells. Blue cells work themselves out. The amounts are only examples, in any currency.')
-    guests = 8; s.add(('label', 'Guests, without the bride'), ('input', guests)); s.add()
-    s.add(*[('head', x) for x in ('What', 'Amount', 'Is that price for', 'Guests cover the bride?', 'Each guest pays', 'The bride pays')], high=34)
+    top(s, f'{kind} budget', 'Change the yellow cells. Blue cells work themselves out. The amounts are only examples, in any currency.')
+    guests = 8; s.add(('label', f'Guests, without {who}'), ('input', guests)); s.add()
+    s.add(*[('head', x) for x in ('What', 'Amount', 'Is that price for', f'Guests cover {who}?', 'Each guest pays', f'{cap} pays')], high=34)
     a, tg, tb = len(s.rows) + 1, 0, 0
     for what, amount, per, cover in [('House or rooms', 1800, 'The group', 'Yes'), ('Party boat, tour or class', 110, 'Each person', 'Yes'), ('Spa or second activity', 60, 'Each person', 'No'), ('Saturday dinner', 65, 'Each person', 'Yes'), ('Groceries and drinks', 240, 'The group', 'Yes'), ('Decorations and extras', 120, 'The group', 'Yes'), ('Rides', 160, 'The group', 'No')] + [('', 0, 'The group', 'Yes')] * 4:
         r, yes, each = len(s.rows) + 1, cover == 'Yes', per == 'Each person'
@@ -187,8 +187,8 @@ def bachelorette():
         s.add(('input', what), ('money', amount), ('input', per), ('input', cover), ('sumcents', f'=IF($B$3<1,0,IF(C{r}="Each person",B{r}+IF(D{r}="Yes",B{r}/$B$3,0),IF(D{r}="Yes",B{r}/$B$3,B{r}/($B$3+1))))', g), ('sumcents', f'=IF(D{r}="Yes",0,IF(C{r}="Each person",B{r},B{r}/($B$3+1)))', b), high=22)
     z = len(s.rows); s.lists += [(f'C{a}:C{z}', ['The group', 'Each person']), (f'D{a}:D{z}', ['Yes', 'No'])]
     t = s.add(('bold', 'Total for each'), None, None, None, ('sumcents', f'=SUM(E{a}:E{z})', tg), ('sumcents', f'=SUM(F{a}:F{z})', tb), high=26)
-    s.add(); s.add(('note', 'Flights and the bride’s own travel aren’t in here. Say so when you send the total.'))
-    s.add(('note', f'Free template from {SITE}/bachelorette-trip-planning/, with prices for 25 activities in 13 cities.'))
+    s.add(); s.add(('note', f'Flights and {who}’s own travel aren’t in here. Say so when you send the total.'))
+    s.add(('note', f'Free template from {SITE}/{page}/{extra}'))
     p = Sheet('Guests', [24, 14, 14, 14, 14, 34], freeze=3)
     top(p, 'Guests', 'Ask about money one to one. This page is for you, so don’t share it with the group.')
     p.add(*[('head', x) for x in ('Name', 'Coming?', 'Owes', 'Has paid', 'Still to pay', 'Allergies, no alcohol, room, arrival')], high=34)
@@ -198,10 +198,51 @@ def bachelorette():
     z = len(p.rows); p.lists.append((f'B5:B{z}', ['Yes', 'No', 'Waiting']))
     p.add(('bold', 'Total'), ('bold', f'=COUNTIF(B5:B{z},"Yes")', 0), *[('sumcents', f'=SUM({c}5:{c}{z})', 0) for c in 'CDE'], high=24)
     w = Sheet('The weekend', [16, 30, 14, 30, 24], freeze=3)
-    top(w, 'The weekend', 'One plan for each half day is plenty. Keep a quiet hour for the bride.')
+    top(w, 'The weekend', calm)
     w.add(*[('head', x) for x in ('When', 'Plan', 'Time', 'Where, and how we get there', 'Who’s in charge')], high=26)
     for x, y in (('Friday evening', 'Arrive, easy dinner at the house'), ('Saturday morning', 'Slow breakfast'), ('Saturday day', 'The big activity'), ('Saturday night', 'Dinner out'), ('Sunday morning', 'Brunch, photos, clean up'), ('', ''), ('', ''), ('', '')): w.add(('input', x), ('input', y), *[('input', '')] * 3, high=34)
-    book(OUT / 'bachelorette-trip-budget.xlsx', 'Bachelorette trip budget', [s, p, w])
+    book(OUT / file, f'{kind} budget', [s, p, w])
+
+def payments():
+    s = Sheet('Payments', [26, 16, 16, 16, 16, 16, 16], freeze=8)
+    top(s, 'Group trip payment tracker', 'Fill in the yellow cells. When someone pays, type the amount beside their name. The names and amounts are examples.')
+    s.add(('label', 'Total from each person'), ('money', 750)); s.add(('label', 'Deposit'), ('money', 150)); s.add()
+    s.add(*[('head', x) for x in ('', 'Deposit', 'Payment 2', 'Payment 3', 'Last payment', 'Paid so far', 'Still to pay')], high=26)
+    s.add(('label', 'Pay by'), *[('inputdate', datetime.date(2027, m, 15)) for m in (2, 3, 4, 5)], high=22)
+    s.add(('label', 'Amount'), ('sumcents', '=$B$4', 150), ('sumcents', '=ROUND(($B$3-$B$4)/3,2)', 200), ('sumcents', '=ROUND(($B$3-$B$4)/3,2)', 200), ('sumcents', '=$B$3-B8-C8-D8', 200), high=22)
+    had = 0
+    for i in range(20):
+        r = i + 9; n, got = [('Ana', [150, 200]), ('Ben', [150]), ('Chloe', [150]), ('Dev', [])][i] if i < 4 else ('', []); had += sum(got)
+        s.add(('input', n), *[('cents', got[k] if k < len(got) else '') for k in range(4)], ('sumcents', f'=SUM(B{r}:E{r})', sum(got)), ('sumcents', f'=IF(A{r}="",0,$B$3-F{r})', 750 - sum(got) if n else 0), high=22)
+    s.add(('bold', 'Total'), *[('sumcents', f'=SUM({c}9:{c}28)', v) for c, v in zip('BCDEFG', (450, 200, 0, 0, had, 3000 - had))], high=24)
+    s.add(); s.add(('note', 'No deposit, no place. Make your last date at least a week before the one on your booking.')); s.add(('note', f'Free template from {SITE}/collect-money-for-a-group-trip/'))
+    book(OUT / 'group-trip-payment-tracker.xlsx', 'Group trip payment tracker', [s])
+
+def reunion():
+    s = Sheet('Costs', [34, 14, 14, 16, 16, 16])
+    top(s, 'Family reunion costs by household', 'Change the yellow cells. Blue cells work themselves out. The names and amounts are only examples.')
+    s.add(*[('head', x) for x in ('Shared costs', 'Total')], high=26)
+    costs = [('House or cabins', 3600), ('Groceries', 700), ('One big dinner', 400), ('T-shirts, games, photos', 100), ('', 0), ('', 0)]
+    for n, v in costs: s.add(('input', n), ('money', v), high=22)
+    whole = sum(v for _, v in costs); s.add(('bold', 'All together'), ('sumbold', '=SUM(B4:B9)', whole), high=24); s.add()
+    s.add(('label', 'A child counts as'), ('input', .5), ('note', '0.5 is half an adult. Put 1 for the same as an adult, or 0 for free.'), high=22)
+    s.add(*[('head', x) for x in ('Household', 'Adults', 'Children', 'Their share', 'Has paid', 'Still to pay')], high=26)
+    homes = [('Grandma and Grandpa', 2, 0), ('The Riveras', 2, 2), ('Aunt June', 1, 0)]; parts = sum(a + k / 2 for _, a, k in homes)
+    for i in range(14):
+        r = i + 14; n, a, k = homes[i] if i < 3 else ('', '', ''); v = whole * (a + k / 2) / parts if n else 0
+        s.add(('input', n), ('check', a), ('check', k), ('sumcents', f'=IF(SUM($B$14:$B$27)+SUM($C$14:$C$27)*$B$12>0,$B$10*(B{r}+C{r}*$B$12)/(SUM($B$14:$B$27)+SUM($C$14:$C$27)*$B$12),0)', v), ('cents', ''), ('sumcents', f'=D{r}-E{r}', v), high=22)
+    s.add(('bold', 'Everyone'), *[('sum', f'=SUM({c}14:{c}27)', v) for c, v in (('B', 5), ('C', 2))], *[('sumcents', f'=SUM({c}14:{c}27)', v) for c, v in (('D', whole), ('E', 0), ('F', whole))], high=24)
+    s.add(); s.add(('note', f'Free template from {SITE}/family-reunion-trip-planner/'))
+    j = Sheet('Who does what', [24, 56, 24, 12], freeze=3)
+    top(j, 'Who does what', 'Give each job to one person, not to “the cousins”.')
+    j.add(*[('head', x) for x in ('When', 'Job', 'Who', 'Done?')], high=26)
+    for a, b in (('A year before', 'Offer two or three weekends and pick one'), ('Nine months before', 'Choose the place and set a price limit'), ('Six months before', 'Collect deposits, then book'), ('Three months before', 'Ask about food, stairs, wheelchairs, cots and medicine'), ('One month before', 'Share the plan, the rooms and the cooking turns'), ('Two weeks before', 'Order the big dinner and the T-shirts'), ('The week before', 'Send the address, arrival times and one phone number'), ('On the day', 'Take the big photo before anyone leaves'), *[('', '')] * 8): j.add(('input', a), ('input', b), ('input', ''), ('check', ''), high=24)
+    j.lists.append((f'D4:D{len(j.rows)}', ['Yes', 'Not yet']))
+    c = Sheet('Who’s coming', [26, 12, 22, 22, 40], freeze=3)
+    top(c, 'Who’s coming', 'One line for each person, so nobody’s forgotten.')
+    c.add(*[('head', x) for x in ('Name', 'Age', 'Arrives', 'Leaves', 'Food, stairs, medicine, a ride')], high=26)
+    for _ in range(40): c.add(*[('input', '')] * 5, high=20)
+    book(OUT / 'family-reunion-budget.xlsx', 'Family reunion budget', [s, j, c])
 
 def ski():
     s = Sheet('Ski trip', [30, 13, 14, 13, 13, 15, 13, 15])
@@ -343,4 +384,5 @@ def word():
     foot(d, f'A plain-language template for friends, and not legal advice. From {SITE}/group-trip-agreement/'); d.save(OUT / 'group-trip-agreement-template.docx')
 
 if __name__ == '__main__':
-    OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); packing(); meals(); expenses(); checklist(); bachelorette(); ski(); word(); print(sorted(p.name for p in OUT.iterdir()))
+    OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); packing(); meals(); expenses(); checklist(); party('Bachelorette trip', 'the bride', 'The bride', 'bachelorette-trip-planning', 'bachelorette-trip-budget.xlsx', ', with prices for 25 activities in 13 cities.', 'One plan for each half day is plenty. Keep a quiet hour for the bride.'); party('Bachelor party', 'the groom', 'The groom', 'bachelor-party-cost-calculator', 'bachelor-party-budget.xlsx', '', 'One plan for each half day is plenty. Everyone needs a slow Sunday.')
+    ski(); payments(); reunion(); word(); print(sorted(p.name for p in OUT.iterdir()))

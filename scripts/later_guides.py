@@ -801,6 +801,7 @@ LATER = [
  'Collect money for a group trip without chasing friends: a free payment schedule with dates, a tracker for who has paid, and a kind reminder you can copy.',
  'plane', '''
 <p class="lead">The person who books is the person who’s out of pocket. Don’t be a bank for your friends. Agree on dates and amounts first, collect the deposit, and only then press “book”.</p>''' + COLLECT + '''
+<p><strong>Rather use a spreadsheet?</strong> <a href="../files/group-trip-payment-tracker.xlsx" download>Get the payment tracker for Excel and Google Sheets</a>. Type in what each person sends, and it shows who still owes what.</p>
 <h2>Three rules that save you</h2>
 <ol><li><strong>No deposit, no place.</strong> “I’m definitely in” isn’t a payment. A small deposit tells you who’s really coming before you book for that number.</li><li><strong>Your last date comes before theirs.</strong> If the house wants its final payment on the 30th, ask your friends for the 20th.</li><li><strong>Say the refund rule at the start.</strong> The simplest one: if you drop out, you get back whatever can be recovered, or whatever your replacement pays.</li></ol>
 <h2>Where to keep the money</h2>
@@ -824,6 +825,7 @@ LATER = [
  'Plan a family reunion trip: a free calculator that splits shared costs by household, with children counted your way, plus a timeline and how to share the jobs.',
  'lake', '''
 <p class="lead">Your aunt wants a cruise, your brother has three kids and no money, and Grandma only wants everybody in one room. You can do this. Start with what it costs each household.</p>''' + REUNION + '''
+<p><strong>Rather use a spreadsheet?</strong> <a href="../files/family-reunion-budget.xlsx" download>Get the reunion budget for Excel and Google Sheets</a>. It splits the costs by household and keeps track of who’s paid, with a page for jobs and one for who’s coming.</p>
 <h2>A fair way to split it</h2>
 <p>Splitting by household sounds simple, but then Aunt June pays the same as a family of five. Splitting by person charges a baby like a grown-up. Counting children as half is a good place to start. If some relatives earn far more than others, someone may want to put in extra. Let them offer, quietly.</p>
 <h2>When to do what</h2>
@@ -1783,6 +1785,7 @@ LATER = [
  'Work out what a bachelor party costs each person, with the groom’s share covered or not. Then copy the message, collect deposits, and plan the weekend.',
  'sunset', '''
 <p class="lead">Being best man is one speech and forty text messages about money. Do the number first, send it once, and enjoy the rest. The amounts below are only examples, in any currency.</p>''' + GROOM + '''
+<p><strong>Rather use a spreadsheet?</strong> <a href="../files/bachelor-party-budget.xlsx" download>Get the bachelor party budget for Excel and Google Sheets</a>. It splits the groom’s share, keeps track of who’s paid, and has a page for the weekend.</p>
 <h2>Who pays for the groom?</h2>
 <p>There’s no law. In the US, the group usually covers his room and his share of the big activity, and he pays for his own travel. Three other ways that nobody minds:</p>
 <ul><li><strong>Just the night out.</strong> He pays for his bed, and doesn’t open his wallet on Saturday.</li><li><strong>One round each.</strong> Works for a local night with no hotel.</li><li><strong>He pays his way.</strong> Normal if he’s picked somewhere expensive. Then the group buys him one good dinner.</li></ul>
