@@ -148,7 +148,7 @@ SHAREABLE = [
 
 ('road-trip-gas-split-calculator', 'Gas Split Calculator for Road Trips and Carpools', 'Road trip gas split calculator',
  'Distance, fuel and people in. What each person owes out.',
- 'Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays, and what 13 hiking and walking clubs suggest.',
+ 'Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays, and what 16 hiking and walking clubs suggest.',
  'canal', '''
 <p class="lead">Put in the drive and the car, and get what each person owes. It works in miles or kilometers. The prices are only examples, so use what your pump says.</p>''' + GAS + '''
 <h2>How to split gas fairly</h2>
@@ -156,7 +156,7 @@ SHAREABLE = [
 <h2>How much for wear on the car?</h2>
 <p>Outdoor clubs have been working this out for years, because they carpool every weekend. The <a href="https://www.wasatchmountainclub.org/carpool-rates-and-guidelines" rel="noopener">Wasatch Mountain Club</a> in Utah suggests 15 to 20 cents a mile on the highway, plus the fuel, split by everyone in the car. On rougher roads it suggests more. To use that, put 0.15 in the wear box.</p>
 <p>The driver’s own share of it isn’t money anyone hands over. It’s what the drive costs them. Whatever you choose, say it before you leave, not at the last gas stop.</p>
-<h2>What 13 outdoor clubs suggest</h2>
+<h2>What 16 outdoor clubs suggest</h2>
 <p>There are two ways to do it. Some clubs set a rate for the car and everyone in it splits the total, the driver too. Others have each passenger pay a small amount per mile, so the driver gets more when the car is full.</p>
 <h3>US and Canada</h3>
 <table><thead><tr><th scope="col">Club</th><th scope="col">What it suggests</th></tr></thead><tbody>
@@ -175,9 +175,13 @@ SHAREABLE = [
 <tr><th scope="row"><a href="https://severnside-ramblers.org.uk/walks/car-share.html" rel="noopener">Severnside Ramblers</a></th><td>10p a mile from each passenger, plus parking and tolls</td></tr>
 <tr><th scope="row"><a href="https://www.stainesramblers.org.uk/information/19-car-sharing.html" rel="noopener">Staines Ramblers</a></th><td>10p a mile, for the whole journey</td></tr>
 <tr><th scope="row"><a href="https://www.eastwood-ramblers.org.uk/about-eastwood/car-sharing.html" rel="noopener">Eastwood Ramblers</a></th><td>40p a mile for each car, and the total is split by everyone on the walk</td></tr>
+<tr><th scope="row"><a href="https://next.ramblers-oxon.org.uk/patrick/walks-guidance/105-car-sharing.html" rel="noopener">Oxfordshire Ramblers</a></th><td>10p a mile from anyone getting a lift</td></tr>
+<tr><th scope="row"><a href="https://www.plymouthramblers.org.uk/about-our-walks/car-share.html" rel="noopener">Plymouth Ramblers</a></th><td>35p a mile for the car, plus parking, ferries and tolls, split by everyone in it</td></tr>
+<tr><th scope="row"><a href="https://richmondshireramblers.org.uk/about-us/frequently-asked-questions.html" rel="noopener">Richmondshire Ramblers</a></th><td>25p a mile for the car, plus parking, split by everyone in it</td></tr>
 <tr><th scope="row"><a href="https://harrogateramblingclub.org.uk/walk-information/" rel="noopener">Harrogate Rambling Club</a></th><td>30p a mile for the car, split by everyone in it</td></tr>
 </tbody></table>
 <p>From their own pages, December 31, 2026. Most of them say it’s voluntary. The calculator does both kinds: choose “One rate for the car” or “A rate each passenger pays”.</p>
+<p>In the UK, share the cost and no more. <a href="https://liftshare.com/uk/trust-and-safety" rel="noopener">Liftshare</a> says normal car insurance isn’t affected as long as the driver makes no profit and carries no more than eight people. Check your own policy if you’re not sure.</p>
 <h2>Run a club? Put your rate in it</h2>
 <p>Add your rate to the link and the calculator opens with it filled in. Members need no account.</p>
 <ul><li><strong>A rate for the car:</strong> <a href="?rate=0.50">roamsquad.app/road-trip-gas-split-calculator/?rate=0.50</a></li><li><strong>A rate from each passenger:</strong> <a href="?each=0.20">roamsquad.app/road-trip-gas-split-calculator/?each=0.20</a></li><li><strong>In kilometers:</strong> put <a href="?unit=km&amp;rate=0.33">unit=km&amp;</a> before the rate.</li></ul>
