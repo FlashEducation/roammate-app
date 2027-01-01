@@ -9,12 +9,15 @@ T = [
  ('California', 'Huntington Beach', 'Huntington Beach, city beach', 'Huntington Beach', 'Huntington Beach, city beach', 'Huntington Beach, city beach'),
  ('California', 'Newport Beach', 'Newport Beach', 'Newport Beach', 'Newport Beach', 'Newport Beach'),
  ('California', 'San Diego', 'San Diego, city beaches', 'San Diego and Mission Bay', 'San Diego, city beaches', 'San Diego, city beaches'),
+ ('California', 'Santa Monica', None, 'Santa Monica', 'Santa Monica', 'Santa Monica'),
  ('Delaware', 'Bethany Beach', 'Bethany Beach', 'Bethany Beach', 'Bethany Beach', 'Bethany Beach'),
  ('Delaware', 'Fenwick Island', 'Fenwick Island', 'Fenwick Island', 'Fenwick Island', 'Fenwick Island'),
  ('Delaware', 'Rehoboth Beach', 'Rehoboth Beach', 'Rehoboth Beach', 'Rehoboth Beach', 'Rehoboth Beach'),
  ('Florida', '30A and South Walton', 'Walton County and 30A, public beaches', 'South Walton and 30A', 'South Walton and 30A', 'South Walton and 30A'),
  ('Florida', 'Clearwater Beach', 'Clearwater Beach', 'Clearwater Beach', 'Clearwater Beach', 'Clearwater Beach'),
+ ('Florida', 'Cocoa Beach', 'Cocoa Beach', None, 'Cocoa Beach', 'Cocoa Beach'),
  ('Florida', 'Daytona Beach and New Smyrna Beach', None, 'Daytona, New Smyrna and the rest of Volusia County', 'Daytona, New Smyrna and the rest of Volusia County', 'Daytona, New Smyrna and the rest of Volusia County'),
+ ('Florida', 'Destin', 'Destin, city beaches', None, 'Destin', 'Destin'),
  ('Florida', 'Fort Lauderdale', 'Fort Lauderdale', 'Fort Lauderdale', None, 'Fort Lauderdale'),
  ('Florida', 'Miami Beach', 'Miami Beach', 'Miami Beach', None, 'Miami Beach'),
  ('Florida', 'Panama City Beach', 'Panama City Beach', 'Panama City Beach', 'Panama City Beach', 'Panama City Beach'),
@@ -22,10 +25,12 @@ T = [
  ('Georgia', 'Tybee Island', 'Tybee Island', None, 'Tybee Island', 'Tybee Island'),
  ('Maryland', 'Assateague Island', 'Assateague Island National Seashore', 'Assateague Island, Maryland side', 'Assateague Island, Maryland side', 'Assateague Island, Maryland side'),
  ('Maryland', 'Ocean City, Maryland', 'Ocean City', 'Ocean City', 'Ocean City', 'Ocean City'),
+ ('New Jersey', 'Cape May', '?The city’s own pages disagree about tents in summer, so ask first.', 'Cape May', 'Cape May', 'Cape May'),
  ('New Jersey', 'Ocean City, New Jersey', 'Ocean City', 'Ocean City', 'Ocean City', 'Ocean City'),
  ('North Carolina', 'Cape Hatteras National Seashore', 'Cape Hatteras National Seashore', 'Cape Hatteras National Seashore', 'Cape Hatteras National Seashore', 'Cape Hatteras National Seashore'),
  ('North Carolina', 'Carolina Beach', None, 'Carolina Beach', 'Carolina Beach', 'Carolina Beach'),
  ('North Carolina', 'Duck', 'Duck', None, 'Duck', 'Duck'),
+ ('North Carolina', 'Emerald Isle', 'Emerald Isle', 'Emerald Isle', 'Emerald Isle', 'Emerald Isle'),
  ('North Carolina', 'Nags Head', 'Nags Head', None, 'Nags Head', 'Nags Head'),
  ('North Carolina', 'Oak Island', 'Oak Island', None, 'Oak Island', 'Oak Island'),
  ('North Carolina', 'Wrightsville Beach', 'Wrightsville Beach', 'Wrightsville Beach', 'Wrightsville Beach', 'Wrightsville Beach'),
@@ -47,7 +52,8 @@ def one(rows, state, name): return next(r for r in rows if r[0] == state and r[1
 
 def lines(st, c, a, f, d):
     out = []
-    if c: r = one(sh.B, st, c); out.append(('Canopy', r[5], sh.rule(r[2], r[3]), r[4]))
+    if c and c[0] == '?': out.append(('Canopy', None, '', c[1:]))
+    elif c: r = one(sh.B, st, c); out.append(('Canopy', r[5], sh.rule(r[2], r[3]), r[4]))
     else: out.append(('Canopy', None, '', ''))
     if a: r = one(dr.D, st, a); out.append(('Alcohol', r[4], dr.W[r[2]], r[3]))
     else: out.append(('Alcohol', None, '', ''))
@@ -58,7 +64,7 @@ def lines(st, c, a, f, d):
 
 
 def li(label, url, answer, note):
-    if not url: return f'<li><strong>{label}:</strong> We couldn’t find an official rule. Ask the beach patrol.</li>'
+    if not url: return f'<li><strong>{label}:</strong> {note or "We couldn’t find an official rule. Ask the beach patrol."}</li>'
     return f'<li><strong><a href="{html.escape(url)}" rel="noopener">{label}</a>:</strong> {answer.rstrip(".")}. {note}</li>'
 
 
