@@ -623,8 +623,12 @@ LATER = [
 <h2>Breakfast and lunch</h2>
 <p>Don’t organize them. Buy bread, eggs, fruit, coffee and something for sandwiches, and let people get up when they like. One shared meal a day is plenty.</p>
 <h2>Eat out on the last night</h2>
-<p>That’s why the plan above puts it there. The fridge is empty, the kitchen’s clean, and you don’t leave a sink full of pans on the morning you check out.</p>''',
- [('How do you split cooking on a group trip?', 'Give each dinner to two people and the washing up to two others, then move along the list each night. Agree on it before you arrive, and let people swap.'),
+<p>That’s why the plan above puts it there. The fridge is empty, the kitchen’s clean, and you don’t leave a sink full of pans on the morning you check out.</p>
+<h2 id="women">Is Peru safe for solo female travelers?</h2>
+<p>Many women do the trek and the train alone. <a href="https://www.gov.uk/foreign-travel-advice/peru/safety-and-security" rel="noopener">The British government</a> says sexual assaults are infrequent but do happen, mostly around Cusco and Arequipa, and that dishonest tour agents in Cusco have targeted young women traveling alone.</p>
+<ul><li><strong>Book tours from an office, and not from someone in the square.</strong> The free iPeru offices can tell you who’s registered.</li><li><strong>Don’t hail taxis on the street.</strong> Use an app, or have your hotel call one. At Lima airport, use the desks just outside the baggage hall.</li><li><strong>Keep your drink in sight,</strong> and think hard about ayahuasca ceremonies. They’re far from help, people have died, and assaults have been reported.</li></ul>''',
+ [('Is Peru safe for solo female travelers?', 'Many women travel there alone. The British government says sexual assaults are infrequent but do happen, mostly around Cusco and Arequipa. Book tours from a proper office, don’t hail taxis on the street and keep your drink in sight.'),
+  ('How do you split cooking on a group trip?', 'Give each dinner to two people and the washing up to two others, then move along the list each night. Agree on it before you arrive, and let people swap.'),
   ('What are easy meals for a big group on vacation?', 'Things people finish themselves: tacos, baked potatoes, pizza, burgers, or a big pot of chili or curry with rice. They cope with fussy eaters and late arrivals.')],
  ('There’s a spare chair at dinner. Find someone who’d like it.', 'Post your trip free'))),
 
@@ -1241,7 +1245,8 @@ LATER = [
 <h2>What to agree on</h2>
 <ul><li>How many temples in a day. Two is plenty.</li><li>Haggling. One of you will love it and one will want to pay and leave.</li><li>Tips. They’re part of daily life, so keep a shared envelope of small notes.</li><li>Your own rooms at the start, if you haven’t met before.</li></ul>
 <p>Have a video call first, and go through the <a href="../travel-buddy-safety/">safety checklist</a> together.</p>''',
- [('Is Egypt good for solo travelers?', 'Yes, if you plan it. Many people visit Cairo, Luxor and Aswan without trouble, but sellers can be tiring, and women are advised not to take taxis alone. A buddy or a local guide makes it easier.'),
+ [('Is Egypt safe for solo female travelers?', 'Many women visit, but it takes planning. The British government tells women to be careful when traveling alone, above all at night and in taxis, and says most reported assaults were in Red Sea resorts, often by someone the person had already met, such as hotel or tour staff. Don’t let staff into your room when you’re alone.'),
+  ('Is Egypt good for solo travelers?', 'Yes, if you plan it. Many people visit Cairo, Luxor and Aswan without trouble, but sellers can be tiring, and women are advised not to take taxis alone. A buddy or a local guide makes it easier.'),
   ('How many days do you need in Egypt?', 'Eight days is enough for Cairo, Luxor and Aswan. Add three or four for the Red Sea.'),
   ('Do I need a visa for Egypt?', 'Most visitors do. Many can buy one on arrival for $30 or apply online before they fly. Check the rule for your own passport.')],
  ('One guide, one car, one empty seat.', 'Find a buddy for Egypt'))),
@@ -1301,8 +1306,12 @@ LATER = [
 <p>Americans, Canadians and most Europeans don’t need a visa for a vacation. <a href="https://www.gov.uk/foreign-travel-advice/mexico/entry-requirements" rel="noopener">Your stamp shows how many days you can stay</a>, so look at it before you walk away, and don’t assume you both got the same. If you go through an e-gate, keep the printed ticket, because you’ll need it to leave. Cancún, Tulum and Playa del Carmen are in Quintana Roo, which charges visitors an entry tax. Keep the proof that you paid, for the airport. Flying through the US? You may each need an ESTA or a visa for that as well.</p>
 <h2>What to agree on</h2>
 <ul><li>Street food from day one, or not until day three.</li><li>Ruins at eight in the morning. It’s cooler, and it’s quiet.</li><li>How late, how often, and how you’ll both get back.</li><li>Cash. Keep a shared purse for buses, tips and snacks, and use the <a href="../split-trip-costs/">cost splitter</a> for the rest.</li></ul>
-<p>Never met? Have a video call, book your own rooms for the first nights, and read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
- [('Is Mexico safe to visit with someone you met online?', 'Treat them as two questions. Check your government’s advice for each state you’ll visit, and check the person with a video call, a public first meeting and your own room.'),
+<p>Never met? Have a video call, book your own rooms for the first nights, and read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>
+<h2 id="women">Is Mexico safe for solo female travelers?</h2>
+<p>It depends a lot on where, and on how you get around. Check your government’s map of states first. <a href="https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security" rel="noopener">The British government</a> says sexual offenses have been reported in tourist areas, even close to hotels, and that women alone have been harassed and robbed on public transport.</p>
+<ul><li><strong>Get taxis from an official rank (a “sitio”)</strong> or have the hotel call one. At the airport, use the prepaid desk.</li><li><strong>For long distances, take a first-class bus</strong> on the toll road, by day.</li><li><strong>Take care after dark,</strong> even on the short walk back to the hotel.</li></ul>''',
+ [('Is Mexico safe for solo female travelers?', 'It depends on the area, so start with your government’s advice for each state. The British government says offenses have been reported in tourist areas, and warns women alone about public transport. Use official taxi ranks, first-class buses by day, and take care after dark.'),
+  ('Is Mexico safe to visit with someone you met online?', 'Treat them as two questions. Check your government’s advice for each state you’ll visit, and check the person with a video call, a public first meeting and your own room.'),
   ('When is Day of the Dead in 2027?', 'November 1 and 2, a Monday and a Tuesday. Many places have events in the days before as well. Book Oaxaca and Mexico City months ahead.'),
   ('How many days do you need in Mexico?', 'Eight or nine for one area, such as Mexico City and Oaxaca, or the Yucatán. Give yourself two weeks or more to join them up.')],
  ('Two people can order four things.', 'Find a buddy for Mexico'))),

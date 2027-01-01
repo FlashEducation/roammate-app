@@ -323,9 +323,9 @@ CREW = [
   ('How do you vacation with another family without falling out?', 'Agree on budget, bedtimes and house rules before you book, get a bathroom for each family, and plan at least one day apart.')],
  ('A trip without the children for once? Find people to go with.', 'Find travelers free')),
 
-('solo-travel-tips', 'Solo Travel Tips for Beginners and Introverts', 'Solo travel tips',
+('solo-travel-tips', 'Solo Travel Tips for Introverts, Beginners and Women', 'Solo travel tips',
  'Twenty small things that make going alone easier, from people-shy to pro.',
- 'Twenty solo travel tips for beginners and introverts, plus a card to fill in for your first hour: getting to your room, eating alone, staying safe, saving money.',
+ 'Twenty solo travel tips, the best places for introverts, safety advice for women country by country, and a card to fill in for your first hour. No “just go!”',
  'mountains', '''
 <p class="lead">Most solo travel advice is “just go!”, usually from somebody who’d talk to a lamp post. These are for everyone else.</p>
 <h2>Before you leave</h2>
@@ -334,10 +334,18 @@ CREW = [
 <p>Fill in what you know. The gaps are what to look up tonight.</p>''' + ARRIVE_TOOL + '''
 <h2>If you’re an introvert</h2>
 <ol start="6"><li><strong>Choose things with a task.</strong> A cooking class gives you something to do with your hands and a reason to talk.</li><li><strong>Go early.</strong> You can always leave a hostel dinner after forty minutes. Nobody’s counting.</li><li><strong>Get a private room in a sociable place.</strong> People when you want them, a door when you don’t.</li><li><strong>One social thing a day is enough.</strong> Zero is fine too.</li><li><strong>Carry a book or a sketchpad.</strong> It’s a shield, and also what people ask about.</li></ol>
+<h2>Good places to go alone if you’re an introvert</h2>
+<p>You don’t need an empty place. You need one where being alone looks normal and you can stop talking whenever you like.</p>
+<ul><li><strong>Japan.</strong> Counter seats made for one, quiet trains, and ramen places where you order from a machine. Here’s <a href="../travel-buddy-for-japan/">how to plan it</a>.</li><li><strong>Iceland.</strong> Join a day tour and you’ll spend most of it looking out of a window. In the evening, sit in a hot pool with your eyes shut. Nobody minds.</li><li><strong>Switzerland by train.</strong> A window seat, a mountain and a sandwich. It’s expensive, so go for a few days.</li><li><strong>A small town beside a national park,</strong> like Bar Harbor in Maine. You walk all day, nod at people, and that’s the talking done.</li><li><strong>A walking route where a company moves your bag.</strong> You have a path to follow, a room each night, and the same few faces at breakfast. <a href="../find-a-hiking-buddy/">Walking clubs</a> are good for practice at home.</li><li><strong>A museum city in winter.</strong> Edinburgh, Copenhagen or Chicago in February. Warm rooms, short lines, and a reason to be quiet.</li></ul>
+<p>What to skip the first time: party islands, hostels with a bar crawl, and anywhere you’d need to haggle before coffee.</p>
 <h2>Eating alone</h2>
 <ol start="11"><li><strong>Make lunch the big meal.</strong> It’s cheaper, and full of people on their own.</li><li><strong>Ask for the bar or the window.</strong></li><li><strong>Markets and food halls</strong> solve it completely.</li></ol>
 <h2>Staying safe</h2>
 <ol start="14"><li><strong>Keep a second card and some cash apart</strong> from your wallet.</li><li><strong>Look up directions indoors,</strong> then walk as if you live there.</li><li><strong>Don’t tell strangers where you’re staying</strong> or that you’re alone.</li><li><strong>Trust the uncomfortable feeling.</strong> You can be rude. You’ll never see them again.</li></ol>
+<h2>Traveling alone as a woman</h2>
+<p>Most trips are fine, and some places take more care than others. We read the British government’s current advice for women and wrote down what it says, with what to do about it:</p>
+<ul><li><a href="../travel-buddy-for-japan/#women">Japan</a>: rare trouble, apart from packed commuter trains.</li><li><a href="../travel-buddy-for-thailand/#women">Thailand</a>: take care at full moon parties and late-night bars.</li><li><a href="../travel-buddy-for-vietnam/#women">Vietnam</a>: book every ride in an app.</li><li><a href="../travel-buddy-for-bali/#women">Bali</a>: easy days, more care at night, and a real warning about spirits.</li><li><a href="../travel-buddy-for-costa-rica/#women">Costa Rica</a>: official taxis, and back before dark.</li><li><a href="../travel-buddy-for-morocco/#women">Morocco</a>: a lot of unwanted attention, mostly in the medinas.</li></ul>
+<p>Three habits work anywhere. Book the ride home before you go out. Ask for a room that isn’t on the ground floor. And tell one person where you are each evening. Rather not go alone the first time? These <a href="../solo-travel-groups-for-women/">companies run trips just for women</a>.</p>
 <h2>What to say when people ask</h2>
 <ul><li><strong>“Just the one?”</strong> “Yes, by the window, please.”</li><li><strong>“Are you here on your own?”</strong> from someone nice: “For today, yes. How about you?”</li><li><strong>“Are you here on your own?”</strong> from someone who isn’t: “No, I’m meeting a friend.” You don’t owe anybody the truth about that.</li><li><strong>“Aren’t you scared?”</strong> from your aunt: “A bit. I’ll send you a photo when I get there.”</li></ul>
 <h2>Small things nobody tells you</h2>
@@ -347,7 +355,8 @@ CREW = [
 <h2>When you feel lonely</h2>
 <p>You probably will, for an hour or so, around the second evening. It doesn’t mean you’ve made a mistake. Eat something warm, go where there are lights and people, and message a friend. By morning you’ll wonder what that was about.</p>
 <p>Nervous about the airport? Read <a href="../flying-alone-first-time/">flying alone for the first time</a>.</p>''',
- [('How do I start traveling alone?', 'Pick a walkable place that’s easy to reach, go for three to five nights, arrive in daylight, and book your room and one activity with other people.'),
+ [('Where should an introvert travel alone?', 'Somewhere being alone looks normal and you can stop talking when you like. Japan, Iceland, Switzerland by train, a small town beside a national park, or a museum city in winter all work well.'),
+  ('How do I start traveling alone?', 'Pick a walkable place that’s easy to reach, go for three to five nights, arrive in daylight, and book your room and one activity with other people.'),
   ('Is solo travel good for introverts?', 'Often it’s ideal. You choose when to be with people and when to stop. A private room in a sociable guesthouse gives you both.')],
  ('Company when you want it, and none when you don’t.', 'Meet travelers free')),
 
