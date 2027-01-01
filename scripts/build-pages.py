@@ -7,6 +7,7 @@ from company_guides import COMPANY
 from country_guides import COUNTRY
 from crew_guides import CREW
 from fun_guides import FUN
+from group_sizes import ROWS as GROUP_SIZES, TABLE as GROUP_SIZE_TABLE
 from later_guides import LATER
 from more_guides import MORE
 from planning_guides import PLANNING
@@ -187,9 +188,9 @@ PAGES = [
  [('Can I join a group trip alone?', 'Yes. Many people on group trips come by themselves. Check the group size, the dates, the cost and who is already going before you commit.'),
   ('Are group trips cheaper than traveling solo?', 'They can be, because rooms, cars and taxis are shared. Organized tours can cost more than doing it yourself, since you also pay for the planning and a guide.')]),
 
-('organize-a-group-trip', 'How to Plan a Group Trip, Step by Step (Free Invitation)', 'How to plan and organize a group trip',
+('organize-a-group-trip', 'How to Plan a Group Trip, and Who Gives Group Discounts', 'How to plan and organize a group trip',
  'Fill the spare seats, choose who comes, and keep everyone on the same plan.',
- 'Have a trip and spare spots? How to plan a group trip step by step: when to start, setting dates, finding people to join, choosing who comes and handling money.',
+ f'How to plan a group trip step by step: dates, people, money. Plus how many people count as a group at {len(GROUP_SIZES)} airlines, trains, hotels and sights.',
  'mountains', '''
 <p class="lead">Most group trips die in the group chat, somewhere between “we should totally do this” and picking a date. The fix is simple: one person decides the basics, then invites people into a plan that already exists. Fill this in and you’ve started.</p>''' + INVITE + '''
 <h2>When to start</h2>
@@ -209,9 +210,12 @@ PAGES = [
 <ul><li>Set a date by which people are in or out.</li><li>Book things that can be canceled for as long as you can.</li><li>Have each person buy their own flight. It’s the clearest yes there is.</li><li>Agree now what happens to someone’s share <a href="../friend-canceled-trip/">if they drop out</a>.</li></ul>
 <h2>6. Book as a group only when it’s cheaper</h2>
 <ul><li><strong>Flights for a few people.</strong> Check the price for one seat before you search for six. An airline may have only two seats left at the lowest fare, and then quote everybody the higher one. In a <a href="https://www.consumerreports.org/air-travel/get-cheapest-airfares-when-booking-flights-for-several-people" rel="noopener">Consumer Reports test</a>, the price per person was higher for the group in nine of 16 searches. Sometimes one is dearer, so look at both.</li><li><strong>Flights for ten or more.</strong> That’s when airlines count you as a group. <a href="https://www.delta.com/us/en/special-circumstances/group-travel" rel="noopener">Delta</a> takes a fee and a deposit, and you lose the deposit if you drop below ten. Only do this when ten people have paid you.</li><li><strong>Trains in the US.</strong> Amtrak’s <a href="https://www.amtrak.com/sharefares" rel="noopener">Share Fares</a> cut the price for three to eight people on one booking: about 15% off in total for three, 25% for four, 37% for five and up to 60% for eight. Some routes and sleeper rooms aren’t included, and you book a couple of days ahead.</li><li><strong>Hotels.</strong> Ten rooms is usually where a group rate starts. For fewer, call the hotel and ask anyway.</li></ul>
+<h3>How many people count as a group?</h3>
+<p>Put in your number and see who’ll treat you as one.</p>''' + GROUP_SIZE_TABLE + '''
 <h2>7. Plan less than you want to</h2>
 <p>One fixed thing a day is plenty: a ferry, a booking, a hike. Leave the rest open, and make it normal to split up. Track shared spending from the first day with our <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
- [('How do I find people to join my trip?', 'Write a specific post with dates, route, cost per person and the kind of trip it is, then share it with friends of friends, clubs and travel apps where people are looking for trips.'),
+ [('How many people do you need for a group discount?', 'Ten, for most airlines, hotels and long-distance trains. Some trains start much lower: Amtrak’s Share Fares and Britain’s GroupSave both start at three people, and Deutsche Bahn’s group fare starts at six.'),
+  ('How do I find people to join my trip?', 'Write a specific post with dates, route, cost per person and the kind of trip it is, then share it with friends of friends, clubs and travel apps where people are looking for trips.'),
   ('Is it cheaper to book flights as a group?', 'Not always. Airlines treat ten or more people as a group, and a small group can be quoted a higher fare if only a few cheap seats are left. Search for one person first and compare.'),
   ('What is a good size for a group trip?', 'Four to six people works well for most trips. They fit in one car and one rental, and can still agree on dinner.')]),
 

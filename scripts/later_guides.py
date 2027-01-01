@@ -1151,7 +1151,7 @@ LATER = [
  'When to enter the 2027 permit lotteries for Angels Landing, The Wave, Mount Whitney, Half Dome, Yosemite and the Enchantments. Pick a month, get reminders.',
  'mountains', '''
 <p class="lead">Some of the best trails in America start with a form, months before you lace a boot. Pick when you want to go, and see what to enter and when it closes.</p>''' + PERMITS + '''
-<p>Dates come from the National Park Service, the Forest Service and Recreation.gov, checked on December 30 and 31, 2026. They can change, so open the link before you count on one.</p>
+<p>Dates come from the National Park Service, the Forest Service and Recreation.gov, checked between December 30, 2026 and January 1, 2027. They can change, so open the link before you count on one.</p>
 <h2>The dates by month</h2>
 <ul><li><strong>January 1 to 20:</strong> Angels Landing, for hikes from March to May.</li><li><strong>January 1 to 31:</strong> The Wave, for May. After that it’s always four months ahead: enter in February for June, in March for July.</li><li><strong>January 16 to February 1:</strong> camping in the Grand Canyon, for trips that start in June. There’s a new draw every month, and the days shift a little. For July it’s February 15 to 28.</li><li><strong>February 1 to 25:</strong> the Subway in Zion, for April to June.</li><li><strong>February 1 to March 1:</strong> Mount Whitney, for the whole season.</li><li><strong>February 15 to March 1:</strong> camping in the Enchantments in Washington, from May 15 to October 31.</li><li><strong>March 1 to 31:</strong> Half Dome, for the whole season.</li><li><strong>April 1 to 20:</strong> Angels Landing, for June to August.</li></ul>
 <h2>Yosemite overnight permits, week by week</h2>
