@@ -7,6 +7,7 @@ import json
 from plates import PLATES
 from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
 from draw import DRAW
+from beach_dogs import DOG_TOOL, DOG_TABLE, DOG_COUNT, DOG_NEVER, DOG_ALWAYS
 from beach_fires import FIRE_TOOL, FIRE_TABLE, FIRE_COUNT, FIRE_NO
 from beach_drinks import DRINK_TOOL, DRINK_TABLE, DRINK_COUNT, DRINK_NO
 from beach_shade import SHADE_TOOL, SHADE_TABLE, BEACH_COUNT, STATE_COUNT, BANNED
@@ -1223,6 +1224,32 @@ LATER = [
   ('Should the couple get the master bedroom?', 'Only if they pay for it or everybody agrees. Two people do need a double bed, but that doesn’t have to be the best room.'),
   ('Is the draw really random?', 'Yes. It uses your browser’s secure random numbers, and every room is equally likely. If you draw again, it says so in the message you copy.')],
  ('There’s still a bed free in the bunk room.', 'Find someone to fill it'))),
+
+ dict(day='2027-02-10', group='Free tools for planning together',
+  next=['beach-canopy-rules', 'can-you-drink-on-the-beach', 'beach-bonfire-rules', 'vacation-with-another-family'],
+  mention={
+   'beach-canopy-rules': 'Bringing the dog? Check <a href="../dogs-on-the-beach/">whether dogs are allowed that day</a>.',
+   'can-you-drink-on-the-beach': 'Coming with a dog? Here’s <a href="../dogs-on-the-beach/">which beaches allow dogs, and when</a>.',
+   'beach-bonfire-rules': 'Is the dog coming too? See <a href="../dogs-on-the-beach/">the dog rules for each beach</a>.',
+   'vacation-with-another-family': 'If one family’s bringing a dog, look up <a href="../dogs-on-the-beach/">the beach’s dog rules</a> before you book.'},
+  guide=('dogs-on-the-beach', f'Are Dogs Allowed on the Beach? Rules for {DOG_COUNT} US Beaches', 'Are dogs allowed on the beach?',
+ f'Pick your day and see which of {DOG_COUNT} beaches will let your dog in, and at what time.',
+ f'Dog rules for {DOG_COUNT} US beaches. Pick your date to see where dogs are allowed that day, at what hours, and where they’re never allowed. With official sources.',
+ 'beach', f'''
+<p class="lead">In January your dog can run along most of these beaches. In July the same sand can mean a fine. Nearly every town changes its rules for summer, and no two pick the same dates. Put in your day.</p>''' + DOG_TOOL + f'''
+<h2>Dog rules, beach by beach</h2>
+<p>We used each place’s own website or its official visitor site, on January 1, 2027. Of these {DOG_COUNT}, {DOG_ALWAYS} take dogs all year and {DOG_NEVER} never do. Towns often change the dates in spring, so open the link before you drive. Service dogs have their own rules and are allowed in many places where pets aren’t.</p>''' + DOG_TABLE + '''
+<h2>If one of you is bringing a dog</h2>
+<ul><li><strong>Check the beach before you book the house.</strong> “Dog friendly” in a rental listing is about the house. The beach across the road may ban dogs until October.</li><li><strong>Ask everyone first.</strong> Somebody may be allergic, or scared and too polite to say so.</li><li><strong>The pet fee belongs to the owner.</strong> So does the extra cleaning. Leave both out when you <a href="../split-trip-costs/">split the costs</a>.</li><li><strong>Decide who stays behind.</strong> If dogs are banned from nine to five, somebody’s going home at nine. Take turns, or plan a cool room and a long nap.</li></ul>
+<h2>Before nine is better anyway</h2>
+<p>Dry sand in the middle of a summer day can burn a dog’s feet. Put the back of your hand on it. If you can’t hold it there for a few seconds, walk on the wet part or come back later. Bring fresh water and a bowl, because a dog that drinks the sea will be sick, usually in the car.</p>
+<h2>Why so many beaches say no</h2>
+<p>It isn’t only about mess. Small birds such as plovers nest right on the sand in spring and early summer, and to them every dog is a fox. Sea turtles use the same beaches in the South. When you see string or signs around a patch of sand, go well round it with the leash on.</p>''',
+ [('Are dogs allowed on the beach in summer?', f'Often only early and late. Myrtle Beach, for example, allows them before 10 a.m. and after 5 p.m. from May 1 to Labor Day. Some towns ban them all day, such as Rehoboth Beach from May 15 to September 15.'),
+  ('Which beaches allow dogs all year?', 'Carmel in California, Duck and Nags Head in North Carolina, Isle of Palms in South Carolina, Port Aransas in Texas and the ocean beaches in Washington are among those that do. Most want a leash.'),
+  ('Are dogs allowed on beaches in Florida?', 'On few of the ones we checked, and mostly in marked places. Volusia County, Miami Beach and Pensacola Beach have dog beaches. On 30A, only people who live or own a home in the county can get a permit.'),
+  ('Are dogs allowed on the beach in the Outer Banks?', 'Yes, with different rules in each town. Duck lets them off the leash, Nags Head wants a leash, and Southern Shores and Kill Devil Hills only allow them before 9 a.m. and after 6 p.m. in summer.')],
+ ('Want company for the trip, with or without a tail?', 'Find a travel buddy free'))),
 
  dict(day='2027-02-09', group='For the car and the group chat',
   next=['random-trip-picker', 'find-a-date-that-works-for-everyone', 'travel-compatibility-quiz', 'group-trip-ideas'],
