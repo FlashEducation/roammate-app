@@ -3,7 +3,7 @@ COUNTRIES = 'Austria,Belgium,Bulgaria,Croatia,Czechia,Denmark,Estonia,Finland,Fr
 assert len(COUNTRIES) == 29
 SCHENGEN = r'''<form class="tool" id="tool" aria-label="Schengen 90/180 day calculator">
 <h3 style="margin-top:0">Your trips to the Schengen area</h3><p>Add each trip from the last six months. Skip this if you haven’t been.</p>
-<div id="trips"></div><p class="acts" style="margin-top:8px"><button type="button" class="btn plain" id="add">Add a trip</button></p>
+<style>@media(max-width:420px){.trip{grid-template-columns:1fr!important}}@media(min-width:421px){.trip{grid-template-columns:1fr 1fr!important}}.trip{gap:10px!important;margin-top:14px}.trip input{padding-left:7px;padding-right:5px}</style><div id="trips"></div><p class="acts" style="margin-top:8px"><button type="button" class="btn plain" id="add">Add a trip</button></p>
 <label for="go">When do you want to arrive next?</label><input type="date" id="go">
 <div id="out" role="status"></div>
 <p class="acts"><button type="submit" class="btn dark">Copy the answer</button><button type="button" class="btn plain" id="new">Clear it all</button></p><p id="said" role="status"></p></form>

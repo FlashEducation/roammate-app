@@ -5,6 +5,7 @@ group: heading in GROUPS. next: its four cards. mention: a line added to the end
 import json
 
 from plates import PLATES
+from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
 from schengen import SCHENGEN, COUNTRIES
 from book_at_18 import TOOL as AGE_TOOL, table as ages
 from crew_guides import BRIDE
@@ -956,7 +957,7 @@ LATER = [
   ('How do I find someone to travel to Spain with?', 'Post your dates, your cities and what time you like to eat. Then have a video call, agree on a budget, and book the named tickets together.')],
  ('Late dinner in Seville is better with company.', 'Find a buddy for Spain'))),
 
- dict(day='2027-02-01', group='Company for one kind of trip',
+ dict(day='2027-01-19', group='Company for one kind of trip',
   next=['womens-world-cup-2027-travel-buddy', 'travel-buddy-for-new-zealand', 'festival-buddy', 'find-a-travel-buddy'],
   mention={
    'travel-buddy-for-new-zealand': 'Coming for the rugby in October 2027? See <a href="../rugby-world-cup-2027-travel-buddy/">finding a Rugby World Cup buddy</a>.',
@@ -1045,7 +1046,7 @@ LATER = [
   ('How long do you need in the USA?', 'Eight to ten days is enough for one region, such as the southwest parks or the northeast cities. Leave a coast-to-coast trip for when you have a month.')],
  ('One car, three empty seats, eleven big parks.', 'Find a buddy for the USA'))),
 
- dict(day='2027-01-19', group='Where to go',
+ dict(day='2027-02-01', group='Where to go',
   next=['travel-buddy-for-japan', 'travel-buddy-for-vietnam', 'solo-travel-tips', 'make-friends-while-traveling'],
   mention={
    'travel-buddy-for-japan': 'Adding Seoul? It’s a short flight. See <a href="../travel-buddy-for-south-korea/">a travel buddy for South Korea</a>.',
@@ -1158,7 +1159,7 @@ LATER = [
   ('Can you play the license plate game online?', 'Yes. Tap each state when you see it. Your list is saved on your phone, so you can close the page and come back to it.')],
  ('Four hours of highway and an empty seat.', 'Find someone to ride with'))),
 
- dict(day='2027-01-22', group='Where to go',
+ dict(day='2027-02-02', group='Where to go',
   next=['find-an-eclipse-buddy', 'travel-buddy-for-morocco', 'travel-buddy-safety', 'find-a-dive-buddy'],
   mention={
    'travel-buddy-for-morocco': 'Drawn to pyramids as well as dunes? See <a href="../travel-buddy-for-egypt/">a travel buddy for Egypt</a>.',
@@ -1189,6 +1190,34 @@ LATER = [
   ('How many days do you need in Egypt?', 'Eight days is enough for Cairo, Luxor and Aswan. Add three or four for the Red Sea.'),
   ('Do I need a visa for Egypt?', 'Most visitors do. Many can buy one on arrival for $30 or apply online before they fly. Check the rule for your own passport.')],
  ('One guide, one car, one empty seat.', 'Find a buddy for Egypt'))),
+
+ dict(day='2027-01-22', group='Free tools for planning together',
+  next=['road-trip-gas-split-calculator', 'group-trip-packing-list', 'road-trip-buddy', 'split-trip-costs'],
+  mention={
+   'road-trip-gas-split-calculator': 'Still choosing the car? See <a href="../rental-car-size-calculator/">what size you need for your people and bags</a>.',
+   'group-trip-packing-list': 'Will it all fit? Check <a href="../rental-car-size-calculator/">which rental car holds your bags</a>.',
+   'road-trip-buddy': 'Renting together? Work out <a href="../rental-car-size-calculator/">what size car you need</a>.',
+   'vacation-with-another-family': 'One minivan or two cars? <a href="../rental-car-size-calculator/">Check the bags before you book</a>.'},
+  guide=('rental-car-size-calculator', 'What Size Rental Car for 5, 6, 7 or 8 People? Count Bags Too', 'What size rental car do you need?',
+ 'A 7-seat minivan is listed for two large bags. See what fits your group.',
+ 'What size rental car do you need for 5, 6, 7 or 8 people and their bags? Put in your numbers, see what fits, and compare one big car with two smaller ones.',
+ 'road', '''
+<p class="lead">A minivan has seven seats. Avis and Budget both list it for two large bags and three small ones. So seven people fit, and then somebody’s holding a suitcase. Put in your people and your bags before you book.</p>''' + CAR_TOOL + '''
+<p>This uses the numbers <a href="https://www.avis.com/en/cars/vehicles/us" rel="noopener">Avis</a> and <a href="https://www.budget.com/en/cars/vehicles/us" rel="noopener">Budget</a> give for their US cars, read on January 1, 2027. They’re the same at both. You book a class and not a model, so you may get a different car. If it’s tight, ask the desk before you pay.</p>
+<h2>The quick answer</h2>''' + GLANCE + '''
+<p>A small bag is a carry-on or a soft weekend bag. That one change, from large to small, is often the difference between one car and two.</p>
+<h2>Every size, with its bags</h2>''' + CAR_TABLE + '''
+<h2>What the numbers don’t tell you</h2>
+<ul><li><strong>Empty seats are space.</strong> The companies don’t say if their bag numbers are with every seat taken. With four people in a seven-seater, fold the back row down and you’ll get more in.</li><li><strong>A bigger van isn’t a bigger trunk.</strong> The 15-seat van is listed for one large bag and one small one. It’s all seats.</li><li><strong>Soft bags squash.</strong> Hard suitcases don’t, and two of them can waste a whole trunk.</li><li><strong>The back row is small.</strong> Put the shortest people there, and swap at every stop.</li></ul>
+<h2>One big car or two smaller ones?</h2>
+<ul><li><strong>One is better</strong> when you’re all going to the same place, parking costs money, or only one or two of you want to drive.</li><li><strong>Two is better</strong> when people arrive on different flights, when half of you will want to go home early, or when everybody packed like it’s a month.</li><li><strong>Two cars means at least two drivers,</strong> and nobody gets a day off from it. Agree on who before you pay.</li><li><strong>Count the gas as well.</strong> Budget lists its minivan at 16 to 21 miles a gallon and its Camry at 22 to 30. The <a href="../road-trip-gas-split-calculator/">gas calculator</a> does the rest.</li></ul>
+<h2>Before you book</h2>
+<ol><li>Ask everyone how many bags they’re bringing, and how big. Don’t guess.</li><li>Choose the class that fits the bags, then check it has the seats.</li><li>Look up the company’s rules on age, extra drivers and child seats. Big vans often have rules of their own.</li><li>Put the cost in the <a href="../split-trip-costs/">cost splitter</a>, so the person with the credit card isn’t left with the bill.</li></ol>''',
+ [('What size rental car do I need for 6 people?', 'You need seven seats: a seven-seat SUV or a minivan. Avis and Budget list the minivan for two large bags and three small ones. With a small bag each, go for a premium SUV, or take two cars.'),
+  ('Can 7 people and luggage fit in a minivan?', 'Seven people, yes. Seven suitcases, no. Avis and Budget list a minivan for two large bags and three small ones, so for a small bag each you need a premium SUV or a second car.'),
+  ('What size rental car do I need for 5 people?', 'A full-size car has five seats and is listed for two large bags and two small ones. If all five of you have a bag, take a minivan.'),
+  ('Is it cheaper to rent one minivan or two cars?', 'It depends on the week and the place, so get both prices. Two cars can cost less to rent, but you pay for parking and gas twice. Put your quotes in the calculator above to see the price for each person.')],
+ ('Got a spare seat? Somebody’s going your way.', 'Find a road trip buddy free'))),
 
  dict(day='2027-01-23', group='Where to go',
   next=['travel-buddy-for-costa-rica', 'travel-buddy-for-peru', 'travel-buddy-safety', 'girls-trip-ideas'],
