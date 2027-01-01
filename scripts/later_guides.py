@@ -6,6 +6,8 @@ import json
 
 from plates import PLATES
 from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
+from draw import DRAW
+from arrivals import ARRIVALS
 from schengen import SCHENGEN, COUNTRIES
 from book_at_18 import TOOL as AGE_TOOL, table as ages
 from crew_guides import BRIDE
@@ -1131,6 +1133,59 @@ LATER = [
   ('Do two people get a group discount on Amtrak?', 'No. Share Fares start with three people. With two, look at the student, senior or child discounts, or find one more friend.'),
   ('What if there are more than eight of us?', 'One Share Fares booking takes up to eight, and Amtrak asks groups of nine to 14 to call 1-800-USA-RAIL. Ask whether two smaller bookings would cost less. With 15 or more, ask for a group price.')],
  ('Three seats booked, five to fill?', 'Find people to come free'))),
+
+ dict(day='2027-02-03', group='Free tools for planning together',
+  next=['organize-a-group-trip', 'split-trip-costs', 'group-trip-itinerary-template', 'rental-car-size-calculator'],
+  mention={
+   'organize-a-group-trip': 'Everybody on different flights? The <a href="../airport-meetup-planner/">airport meet-up planner</a> works out who shares a ride.',
+   'group-trip-itinerary-template': 'For day one, see <a href="../airport-meetup-planner/">who should wait for whom at the airport</a>.',
+   'bachelorette-trip-planning': 'Six friends, five flights? <a href="../airport-meetup-planner/">Plan the airport rides</a> before you get there.',
+   'travel-with-strangers': 'Landing at different times? <a href="../airport-meetup-planner/">See if it’s worth sharing a ride</a>.'},
+  guide=('airport-meetup-planner', 'Friends Landing at Different Times? Plan the Airport Rides', 'Airport meet-up planner',
+ 'Put in everyone’s flights. See who shares a ride, and who waits how long.',
+ 'Friends on different flights? Put in each landing time and see who should share a ride from the airport, how long anyone waits, and what it costs each.',
+ 'canal', '''
+<p class="lead">Five friends, four flights, one group chat asking “so are we waiting for Dee?” Type in when everyone lands and how long you’re willing to wait. This sorts people into rides and tells you the price.</p>''' + ARRIVALS + '''
+<p>It makes as few groups as it can without anyone waiting longer than you said. If a flight is late, change the time and it works it out again.</p>
+<h2>Wait or go ahead?</h2>
+<ul><li><strong>Under an hour:</strong> wait. By the time you’ve found a bathroom and a coffee, they’re there.</li><li><strong>An hour or two:</strong> look at the price. If a second ride costs each of you less than lunch at the airport, go.</li><li><strong>More than two hours:</strong> go ahead, buy food for the house and get the beds sorted. That’s worth more than company at a baggage belt.</li><li><strong>Somebody’s nervous, or it’s the middle of the night:</strong> wait, whatever the math says.</li></ul>
+<h2>How long from landing to the door?</h2>
+<p>The time on a ticket is when the plane lands, and not when your friend walks out. We start at 45 minutes. Make it shorter for a small airport and a carry-on. Make it longer if they’ve got a checked bag, a passport line or a very big airport. If in doubt, ask the person who’s been there.</p>
+<h2>Pick a meeting place that works</h2>
+<ul><li><strong>Say which terminal.</strong> Some airports have several, and walking between them can take longer than the wait.</li><li><strong>Choose something outside security.</strong> Once you’ve walked out, you can’t go back in to meet someone.</li><li><strong>Name a thing, not an area.</strong> “The coffee place by door 4” beats “arrivals”.</li><li><strong>Have a plan for no signal.</strong> “If you can’t reach us by 4, go to the house. Here’s the address.”</li></ul>
+<h2>Before anyone flies</h2>
+<ol><li>Get every flight number in one message, and not only the time.</li><li>Decide who books the ride and how you’ll split it. The <a href="../split-trip-costs/">cost splitter</a> keeps track.</li><li>Count bags as well as people. Six people with six suitcases don’t fit in most <a href="../rental-car-size-calculator/">seven-seat cars</a>.</li><li>Send the door code to everyone, and not only to the first to arrive.</li></ol>
+<p>Meeting someone for the first time? Meet in the arrivals hall, in daylight if you can, and have a look at the <a href="../travel-buddy-safety/">safety checklist</a> first.</p>''',
+ [('How do you coordinate a group arriving on different flights?', 'List every landing time, agree on the longest anyone should wait, and group the flights that fit inside it. Each group leaves when its last person is out. The planner above does this for you and gives the cost for each person.'),
+  ('Should we wait at the airport for everyone to arrive?', 'For up to about an hour, usually yes. After that, compare the price of a second ride with the time you’d spend waiting. Going ahead also gets the shopping done and the beds sorted.'),
+  ('How long does it take to get out of an airport after landing?', 'It depends on the airport, the line for passports and whether you checked a bag. We start at 45 minutes, and you can change it.')],
+ ('Same flight, same week, nobody to share the ride?', 'Find a travel buddy free'))),
+
+ dict(day='2027-02-04', group='Free tools for planning together',
+  next=['room-split-calculator', 'how-to-travel-with-friends', 'group-trip-agreement', 'vacation-with-another-family'],
+  mention={
+   'room-split-calculator': 'All paying the same? Then do it by luck, with a <a href="../vacation-house-room-draw/">bedroom draw</a>.',
+   'how-to-travel-with-friends': 'Nobody wants to fight over the good room. Let the <a href="../vacation-house-room-draw/">bedroom draw</a> decide.',
+   'girls-trip-ideas': 'Everyone wants the room with the bath? <a href="../vacation-house-room-draw/">Draw for it</a>.',
+   'vacation-with-another-family': 'Still arguing about the big bedroom? <a href="../vacation-house-room-draw/">Draw for it</a> before you go.'},
+  guide=('vacation-house-room-draw', 'Who Gets Which Bedroom? A Free Room Draw for Group Trips', 'Who gets which bedroom?',
+ 'Put in the people and the rooms, and draw. Nobody can say it was fixed.',
+ 'Who gets which bedroom in the vacation house? Put in the people and the rooms and draw at random, or draw who picks first. Free, with a result to send the group.',
+ 'lake', '''
+<p class="lead">Every shared house has one good bedroom and one with a boiler in it. If you’re all paying the same, the fairest way to choose is luck. Draw before you go, send the result, and nobody has to run up the stairs with a suitcase.</p>''' + DRAW + '''
+<p>Each room is as likely as any other for each line of people. The names stay on this device.</p>
+<h2>Sort this out before you draw</h2>
+<ol><li><strong>Who needs a certain room?</strong> Bad knees get the ground floor. A baby gets the quiet one. Give those out first and leave them off the list.</li><li><strong>Who’s sharing?</strong> Put couples, and friends who’ve agreed to share, on one line.</li><li><strong>Which rooms have the right beds?</strong> Two friends and one double bed is a conversation to have now.</li><li><strong>Are swaps allowed?</strong> Say yes. Two people who both want to swap is the best thing that can happen.</li></ol>
+<h2>Draw rooms, or draw who picks first?</h2>
+<ul><li><strong>Draw rooms</strong> when you want it over in ten seconds.</li><li><strong>Draw who picks first</strong> when people like different things. One wants the view, another wants to be far from the kitchen. More people end up happy, and it takes a bit longer.</li><li><strong>Going again next year?</strong> Turn the order round. Whoever picked last picks first.</li></ul>
+<h2>When luck isn’t the fair way</h2>
+<p>If one room has a bath and a balcony and another is a sofa bed in a hallway, a draw only decides who’s annoyed. Charge more for the good one. The <a href="../room-split-calculator/">room split calculator</a> gives a price for each room. Then people choose by what they’d like to pay, and the sofa bed starts looking pretty good.</p>
+<h2>Other ways people do it</h2>
+<ul><li><strong>First to arrive chooses.</strong> Simple, and unfair to whoever’s working on Friday.</li><li><strong>The person who booked chooses.</strong> Quite right too. They’ve done all the work.</li><li><strong>The birthday person, or the couple with the baby, gets the big one.</strong> If everybody agrees, you’re done.</li><li><strong>Whoever needs the least gets the bunk room.</strong> In practice, this is the same nice person every year. Don’t do that to them.</li></ul>''',
+ [('How do you decide who gets which bedroom in a vacation rental?', 'If you’re paying equal shares, draw at random or draw who picks first. If the rooms are very different, put a price on each one instead. Give out any room someone needs, such as the ground floor for bad knees, before you start.'),
+  ('Should the couple get the master bedroom?', 'Only if they pay for it or everybody agrees. Two people do need a double bed, but that doesn’t have to be the best room.'),
+  ('Is the draw really random?', 'Yes. It uses your browser’s secure random numbers, and every room is equally likely. If you draw again, it says so in the message you copy.')],
+ ('There’s still a bed free in the bunk room.', 'Find someone to fill it'))),
 
  dict(day='2027-01-21', group='Free tools for planning together',
   next=['road-trip-games', 'road-trip-questions', 'road-trip-gas-split-calculator', 'road-trip-buddy'],
