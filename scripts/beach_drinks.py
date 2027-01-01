@@ -2,7 +2,7 @@
 import html, json
 W = {'yes': 'Yes', 'bw': 'Beer and wine only', 'part': 'Sometimes', 'no': 'No'}
 D = [
- ('Alabama', 'Gulf Shores', 'no', '', 'https://www.gulfshoresal.gov/1138/Beach-Rules-Regulations'),
+ ('Alabama', 'Gulf Shores', 'part', 'Banned for spring break. In 2026 that was March 1 to April 28, and the city sets new dates each winter.', 'https://www.gulfshoresal.gov/AgendaCenter/ViewFile/Item/13808?fileID=37603'),
  ('Alabama', 'Orange Beach', 'yes', 'No glass.', 'https://www.orangebeachal.gov/FAQ.aspx?QID=143'),
  ('California', 'Coronado', 'no', 'Nor on the paths and in the parking lots next to it.', 'https://www.coronado.ca.us/244/Coronado-Beach'),
  ('California', 'Huntington Beach', 'no', 'Having it with you counts too.', 'https://www.huntingtonbeachca.gov/departments/parks_recreation/beach_information/index.php'),

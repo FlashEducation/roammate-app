@@ -1288,7 +1288,7 @@ LATER = [
  f'{DRINK_COUNT} beaches, which ones allow a drink, and the ones that fine you for it.',
  f'Can you drink alcohol on the beach? Rules for {DRINK_COUNT} US beaches, from Panama City Beach to Myrtle Beach, San Diego and the Jersey Shore, each with its source.',
  'sunset', f'''
-<p class="lead">Usually not. Of the {DRINK_COUNT} beaches and stretches of coast we checked, {DRINK_NO} ban it all year. A few say yes, one says yes except in March, and nearly all of them hate glass. Look before somebody fills the cooler.</p>''' + DRINK_TOOL + f'''
+<p class="lead">Usually not. Of the {DRINK_COUNT} beaches and stretches of coast we checked, {DRINK_NO} ban it all year. A few say yes, a few say yes except around spring break, and nearly all of them hate glass. Look before somebody fills the cooler.</p>''' + DRINK_TOOL + f'''
 <h2>Alcohol rules, beach by beach</h2>
 <p>These come from each place’s own website, or its official visitor site, read on January 1, 2027. Towns often add rules for spring break and holiday weekends, so open the link the week you go. “No” in the table means all year.</p>''' + DRINK_TABLE + '''
 <h2>Two we couldn’t settle</h2>
