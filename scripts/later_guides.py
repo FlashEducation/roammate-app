@@ -20,6 +20,7 @@ from arrivals import ARRIVALS
 from schengen import SCHENGEN, COUNTRIES
 from book_at_18 import TOOL as AGE_TOOL, table as ages
 from crew_guides import BRIDE
+from canada_parks import TOOL as CANADA_TOOL, TABLE as CANADA_TABLE, COUNT as CANADA_COUNT
 from park_dates import TABLE as PARK_ENTRY, TOOL as PARK_TOOL
 from post import post
 from solo_stats import STATS
@@ -541,6 +542,41 @@ LATER = [
   ('Is 2027 a Holy Year on the Camino?', 'Yes. July 25, the feast of St. James, is a Sunday in 2027. More people than usual are expected, so book beds early for Easter and July.')],
  ('Starting the same week? Find out before you fly.', 'Find a Camino buddy free'))),
 
+ dict(day='2027-01-05', group='Free tools for planning together',
+  next=['national-park-reservation-dates', 'hiking-permit-lottery-dates', 'find-a-hiking-buddy', 'road-trip-buddy'],
+  mention={
+   'hiking-permit-lottery-dates': 'Camping in Canada? See <a href="../parks-canada-reservation-dates/">every Parks Canada booking morning, on your clock</a>.',
+   'national-park-reservation-dates': 'Going north? Here are the <a href="../parks-canada-reservation-dates/">2027 booking dates for Canada’s parks</a>.',
+   'find-a-backpacking-buddy': 'Banff or the West Coast Trail? Check <a href="../parks-canada-reservation-dates/">the morning its permits open</a>.',
+   'road-trip-buddy': 'Driving the Rockies? See <a href="../parks-canada-reservation-dates/">when Banff and Jasper campsites open</a>.'},
+  guide=('parks-canada-reservation-dates', 'Parks Canada Reservation Dates 2027: Banff, Jasper and More', 'Parks Canada reservation dates for 2027',
+ 'Pick your park and your city. Get the exact hour booking opens on your clock.',
+ 'When Parks Canada bookings open for 2027: Banff January 22, Jasper January 26, West Coast Trail January 18, and the rest. See the right hour where you live.',
+ 'mountains', '''
+<p class="lead">Each of Canada’s parks opens its whole 2027 season on one morning. Banff’s campsites are on January 22, and Jasper’s on January 26. And this year there’s a trap: 8 a.m. there may not be 8 a.m. where you are, even if it always was before.</p>''' + CANADA_TOOL + '''
+<p>The dates come from <a href="https://parks.canada.ca/voyage-travel/reserve" rel="noopener">Parks Canada’s own list</a>, read on January 1, 2027. Check it again the day before.</p>
+<h2>The clock trap in 2027</h2>
+<p>In 2026, <a href="https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time" rel="noopener">British Columbia</a>, <a href="https://www.alberta.ca/albertas-new-time-system-abt" rel="noopener">Alberta</a> and <a href="https://gov.mb.ca/timechange/index.html" rel="noopener">Manitoba</a> stopped turning their clocks back. So this winter they’re an hour ahead of the US states below them. If you’re in Seattle and you sign in at 8, you’re an hour late.</p>
+<table><thead><tr><th scope="col">When it’s 8 a.m. in</th><th scope="col">Seattle</th><th scope="col">Denver</th><th scope="col">Chicago</th><th scope="col">New York</th></tr></thead><tbody><tr><th scope="row">BC</th><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope="row">Alberta</th><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><th scope="row">Manitoba</th><td>5</td><td>6</td><td>7</td><td>8</td></tr></tbody></table>
+<p>All of those are in the morning, in January and February. Some older phones and calendars haven’t caught up with the change, so don’t count on them to work it out. Kootenay and Yoho are in BC, but they open on Alberta’s clock.</p>
+<h2>Every 2027 opening date</h2>''' + CANADA_TABLE + '''
+<h2>How the waiting line works</h2>
+<p>The busiest parks use one: Banff, Jasper, Yoho, Kootenay, Waterton Lakes, Elk Island, Wood Buffalo and Pacific Rim, with the West Coast Trail. <a href="https://parks.canada.ca/voyage-travel/reserve/instructions" rel="noopener">Parks Canada explains it</a> like this:</p>
+<ol><li><strong>Half an hour before,</strong> anyone on the booking site is moved to a waiting page.</li><li><strong>At exactly 8 a.m.,</strong> everyone there gets a random place in line. Coming at 7:31 is no better than 7:59.</li><li><strong>After 8,</strong> you join at the back.</li><li><strong>When it’s your turn,</strong> you have 30 minutes to go in.</li></ol>
+<p>Make your account a few days before. If you haven’t booked since March 2023, you need a new one.</p>
+<h2>Do it with friends</h2>
+<ul><li><strong>Get everybody’s yes first.</strong> Dates, number of tents, and who pays. Nobody can think about it at 8 a.m.</li><li><strong>All of you join the line.</strong> Places are random, so four of you have four chances at a good one. Agree that whoever gets in first does the booking, and says so at once.</li><li><strong>Bring three choices.</strong> Same dates at another campground, or the same campground from Sunday to Wednesday.</li><li><strong>Split it the same day.</strong> Put it in the <a href="../split-trip-costs/">trip cost splitter</a> while people are still happy.</li></ul>
+<h2>Lake O’Hara is different</h2>
+<p>The campground opens on January 21 like the others. The day bus is a draw: you can enter until March 22. One Parks Canada page says it starts on March 1, and <a href="https://parks.canada.ca/pn-np/bc/yoho/activ/randonnee-hike/ohara" rel="noopener">another says March 2</a>. In a draw, there’s nothing to gain from being first.</p>
+<h2>If you miss out</h2>
+<p>Save a search on the booking site, and it’ll email you when a place comes free. People cancel all spring. And if you’d rather sleep in a town and drive in, all you’d book here is the Moraine Lake shuttle. It opens on April 15. In 2026, 60% of the seats were kept back until two days before, so it’s worth a second try.</p>''',
+ [('When do Banff campsites open for 2027?', 'On Friday, January 22, 2027, at 8 a.m. Alberta time. That’s 7 a.m. in Denver, 9 a.m. in New York and 7 a.m. in Vancouver. Backcountry camping opens on Monday, January 25.'),
+  ('When do Jasper campsites open for 2027?', 'Campsites open on Tuesday, January 26, and backcountry camping on Wednesday, January 27, both at 8 a.m. Alberta time.'),
+  ('When do West Coast Trail reservations open for 2027?', 'On Monday, January 18, at 8 a.m. British Columbia time. That’s 7 a.m. in Seattle and 10 a.m. in New York.'),
+  ('When can I book the Moraine Lake shuttle for 2027?', 'From Thursday, April 15, at 8 a.m. Alberta time. By then Denver’s clocks have changed too, so it’s 8 a.m. there as well.'),
+  ('When does Bruce Peninsula open for 2027 bookings?', 'On Wednesday, February 3, at 8 a.m. Eastern. That covers Cyprus Lake, the backcountry sites, and parking for the Grotto.')],
+ ('Got the site, short one tent-mate?', 'Find a hiking buddy free'))),
+
  dict(day='2027-01-04', group='Free tools for planning together',
   next=['hiking-permit-lottery-dates', 'road-trip-buddy', 'find-a-hiking-buddy', 'share-a-us-national-park-pass'],
   mention={
@@ -641,7 +677,7 @@ LATER = [
   ('What are easy meals for a big group on vacation?', 'Things people finish themselves: tacos, baked potatoes, pizza, burgers, or a big pot of chili or curry with rice. They cope with fussy eaters and late arrivals.')],
  ('There’s a spare chair at dinner. Find someone who’d like it.', 'Post your trip free'))),
 
- dict(day='2027-01-05', group='Free tools for planning together',
+ dict(day='2027-02-14', group='Free tools for planning together',
   next=['solo-spring-break', 'first-solo-trip', 'group-trips-for-solo-travelers', 'hostel-etiquette'],
   mention={
    'solo-spring-break': 'Under 21? See <a href="../what-can-you-book-at-18/">which cruises, hotels and rental cars you can book</a>.',
@@ -1510,7 +1546,7 @@ LATER = [
 <ul><li><strong>One adult:</strong> 12.25 Canadian dollars a day, or 83.50 for a yearly Discovery Pass.</li><li><strong>A group of up to seven in one vehicle:</strong> 24.50 a day, or 167.50 for the pass.</li></ul>
 <p>So two people pay the same either way, and from the third person on it’s free. If you’re staying seven days or more in the parks, the yearly pass costs less than paying by the day.</p>
 <h2>You can’t drive to Moraine Lake</h2>
-<p>It’s the lake on every poster, and <a href="https://parks.canada.ca/pn-np/ab/banff/visit/parkbus/louise" rel="noopener">its road is closed to private cars</a> all year. You take a Parks Canada shuttle, the local bus or a licensed tour. Shuttle seats have to be reserved, and in 2026, 40% of them went on sale on April 15 for the whole season. The other 60% came out at 8 a.m. two days before each date. Put one of you in charge of that.</p>
+<p>It’s the lake on every poster, and <a href="https://parks.canada.ca/pn-np/ab/banff/visit/parkbus/louise" rel="noopener">its road is closed to private cars</a> all year. You take a Parks Canada shuttle, the local bus or a licensed tour. Shuttle seats have to be reserved. For 2027 they open on April 15 at 8 a.m. Alberta time. In 2026, 40% went on sale that morning for the whole season, and the other 60% came out at 8 a.m. two days before each date. Campsites open earlier: see the <a href="../parks-canada-reservation-dates/">2027 booking mornings</a>. Put one of you in charge of that.</p>
 <h2>When to go</h2>
 <ul><li><strong>Late June to August:</strong> the trails are open and the rooms are full. Book months ahead.</li><li><strong>September:</strong> cooler, golden and a bit quieter. The best month to share.</li><li><strong>October to May:</strong> winter, more or less. Lovely if you ski, hard work if you wanted turquoise lakes, which stay frozen into about June.</li></ul>
 <h2>Bears, honestly</h2>
@@ -1569,6 +1605,10 @@ LATER = [
 <p>Dates come from the National Park Service, the Forest Service, Montana State Parks and Recreation.gov, checked between December 30, 2026 and January 1, 2027. They can change, so open the link before you count on one.</p>
 <h2>The dates by month</h2>
 <ul><li><strong>January 1 to 20:</strong> Angels Landing, for hikes from March to May.</li><li><strong>January 1 to 31:</strong> The Wave, for May. After that it’s always four months ahead: enter in February for June, in March for July.</li><li><strong>January 16 to February 1:</strong> camping in the Grand Canyon, for trips that start in June. There’s a new draw every month, and the days shift a little. For July it’s February 15 to 28.</li><li><strong>February 1 to 25:</strong> the Subway in Zion, for April to June.</li><li><strong>February 1 to March 1:</strong> Mount Whitney, for the whole season.</li><li><strong>February 15 to March 1:</strong> camping in the Enchantments in Washington, from May 15 to October 31.</li><li><strong>February 10 to March 3:</strong> the early draw for Mount Rainier and the Wonderland Trail, for June to September.</li><li><strong>March 1 to 12:</strong> the early draw for the North Cascades in Washington, from May 14 to October 9.</li><li><strong>March 1 to 20:</strong> the early draw for camping in Yellowstone’s backcountry, from May 15 to October 31.</li><li><strong>March 1 to 31:</strong> Half Dome, for the whole season.</li><li><strong>April 1 to 20:</strong> Angels Landing, for June to August.</li></ul>
+<h2>Canada: the mornings to set an alarm for</h2>
+<p>Parks Canada’s bookings mostly go to whoever gets through first. Each of these opens at 8 a.m. at the park, and has an <a href="https://parks.canada.ca/voyage-travel/reserve" rel="noopener">official waiting line</a>:</p>
+<ul><li><strong>January 18: the West Coast Trail,</strong> for the whole season. That’s 7 a.m. in Seattle.</li><li><strong>January 25: backcountry camping in Banff, Kootenay and Yoho.</strong> 7 a.m. in Denver.</li><li><strong>January 27: backcountry camping in Jasper.</strong> 7 a.m. in Denver.</li><li><strong>March 1 to 22: the Lake O’Hara day bus.</strong> This one is a draw. Another Parks Canada page says it starts on March 2.</li></ul>
+<p><strong>Watch the clock.</strong> <a href="https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time" rel="noopener">British Columbia</a> and <a href="https://www.alberta.ca/albertas-new-time-system-abt" rel="noopener">Alberta</a> stopped changing theirs in 2026, so this winter they’re an hour ahead of the US states below them. Be on the site half an hour early. At opening, everyone who’s waiting gets a random place, and anyone later goes to the back.</p>
 <h2>Yosemite overnight permits, week by week</h2>
 <p>To camp in Yosemite’s backcountry, or start the John Muir Trail there, you need a wilderness permit. There’s a new draw every week, so look for the week you’d start walking. Each one opens on a Sunday at 12:01 a.m. and closes on the Saturday at 11:59 p.m.</p>
 <table><thead><tr><th>Start walking</th><th>Enter</th><th>You hear</th></tr></thead><tbody><tr><td>Jun 20 to 26</td><td>Dec 27 to Jan 2</td><td>Jan 4</td></tr><tr><td>Jun 27 to Jul 3</td><td>Jan 3 to 9</td><td>Jan 11</td></tr><tr><td>Jul 4 to 10</td><td>Jan 10 to 16</td><td>Jan 18</td></tr><tr><td>Jul 11 to 17</td><td>Jan 17 to 23</td><td>Jan 25</td></tr><tr><td>Jul 18 to 24</td><td>Jan 24 to 30</td><td>Feb 1</td></tr><tr><td>Jul 25 to 31</td><td>Jan 31 to Feb 6</td><td>Feb 8</td></tr><tr><td>Aug 1 to 7</td><td>Feb 7 to 13</td><td>Feb 15</td></tr><tr><td>Aug 8 to 14</td><td>Feb 14 to 20</td><td>Feb 22</td></tr><tr><td>Aug 15 to 21</td><td>Feb 21 to 27</td><td>Mar 1</td></tr><tr><td>Aug 22 to 28</td><td>Feb 28 to Mar 6</td><td>Mar 8</td></tr><tr><td>Aug 29 to Sep 4</td><td>Mar 7 to 13</td><td>Mar 15</td></tr><tr><td>Sep 5 to 11</td><td>Mar 14 to 20</td><td>Mar 22</td></tr><tr><td>Sep 12 to 18</td><td>Mar 21 to 27</td><td>Mar 29</td></tr><tr><td>Sep 19 to 25</td><td>Mar 28 to Apr 3</td><td>Apr 5</td></tr><tr><td>Sep 26 to Oct 2</td><td>Apr 4 to 10</td><td>Apr 12</td></tr><tr><td>Oct 3 to 9</td><td>Apr 11 to 17</td><td>Apr 19</td></tr><tr><td>Oct 10 to 16</td><td>Apr 18 to 24</td><td>Apr 26</td></tr><tr><td>Oct 17 to 24</td><td>Apr 25 to May 1</td><td>May 3</td></tr></tbody></table>
@@ -1596,6 +1636,7 @@ LATER = [
 <p>Look for someone who’s done something like it before, and do an easier walk together first. Check that the permit allows a change to your group. The Wave lets you swap a friend up to 30 days before, but never the people who hold the permit. Here’s <a href="../find-a-hiking-buddy/">how to find a hiking buddy</a>, with five questions to ask.</p>''',
  [('When can you get Wonderland Trail permits for 2027?', 'Mount Rainier’s early draw runs from February 10 at 7 a.m. to March 3 at 7 p.m., Pacific Time. Winners book from March 21. What’s left goes on sale on April 25 at 7 a.m.'),
   ('When do Teton Crest Trail permits open for 2027?', 'On January 11 at 8 a.m. Mountain Time, on Recreation.gov, for nights from May 1 to October 31. There’s no draw. Whoever books first gets the site.'),
+  ('When do West Coast Trail reservations open for 2027?', 'On Monday, January 18, at 8 a.m. British Columbia time. That’s 7 a.m. in Seattle and 10 a.m. in New York, because BC no longer changes its clocks.'),
   ('What are the odds of winning the Half Dome lottery?', 'In 2024, 22% of entries in the main draw won, and 19% in the daily draw. Weekdays were better than weekends.'),
   ('When does the Angels Landing lottery open for 2027?', 'For hikes from March 1 to May 31, it opens on January 1 at 8 a.m. Mountain Time and closes on January 20. Later seasons open on April 1, July 1 and October 1.'),
   ('When is the Mount Whitney lottery?', 'You can enter from February 1 to March 1. Results are posted on March 15, and dates nobody claimed open on April 22.'),
