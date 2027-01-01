@@ -7,6 +7,7 @@ import json
 from plates import PLATES
 from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
 from draw import DRAW
+from beach_shade import SHADE_TOOL, SHADE_TABLE, BEACH_COUNT, STATE_COUNT, BANNED
 from hotel_or_house import HOUSE_OR_HOTEL
 from where_quiz import WHERE_QUIZ, PLACE_COUNT
 from arrivals import ARRIVALS
@@ -908,7 +909,7 @@ LATER = [
   ('What is a turn-around time in hiking?', 'The time you’ll head back even if you haven’t reached the top. Take the time it gets dark, leave an hour spare, and subtract how long the way back takes.')],
  ('Got the route, but nobody to walk it with?', 'Find a hiking buddy free'))),
 
- dict(day='2027-01-14', group='Trips for your kind of group',
+ dict(day='2027-02-07', group='Trips for your kind of group',
   next=['travel-buddy-for-europe', 'find-a-date-that-works-for-everyone', 'hostel-etiquette', 'solo-spring-break'],
   mention={
    'travel-buddy-for-europe': 'Studying there this semester? See <a href="../study-abroad-weekend-trips/">weekend trips while you study abroad</a>.',
@@ -1245,6 +1246,33 @@ LATER = [
   ('Does Airbnb still charge guests a service fee?', 'Mostly not as a separate line. During 2026 Airbnb moved almost all home hosts to a single fee that the host pays, usually 15.5%. Hosts may have put their prices up to cover it. Compare the total on the last screen.'),
   ('How many hotel rooms does a group of six need?', 'Three if you sleep two to a room, which is how we count it here. Two can work if each has two double beds and everybody’s happy to share one.')],
  ('One bed short of a good price? Fill it.', 'Post your trip free'))),
+
+ dict(day='2027-01-14', group='Free tools for planning together',
+  next=['group-trip-packing-list', 'solo-spring-break', 'vacation-with-another-family', 'room-split-calculator'],
+  mention={
+   'group-trip-packing-list': 'Check before you pack shade: <a href="../beach-canopy-rules/">which beaches allow a canopy</a>.',
+   'solo-spring-break': 'Bringing a pop-up canopy? <a href="../beach-canopy-rules/">Some beaches ban them</a>.',
+   'vacation-with-another-family': 'Beach week? See <a href="../beach-canopy-rules/">where canopies are allowed</a> before you buy one.',
+   'girls-trip-ideas': 'Going to the beach? <a href="../beach-canopy-rules/">Check the canopy rules</a> first.'},
+  guide=('beach-canopy-rules', f'Are Canopies Allowed on the Beach? Rules for {BEACH_COUNT} US Beaches', 'Are canopies allowed on the beach?',
+ f'{BEACH_COUNT} beaches, what size each allows, and where you’ll be told to take it down.',
+ f'Beach canopy and tent rules for {BEACH_COUNT} US beaches: where a 10x10 or 12x12 is allowed, where only umbrellas are, and when it has to come down. With sources.',
+ 'beach', f'''
+<p class="lead">Somebody in the group owns a canopy and is very proud of it. At {BANNED} of these {BEACH_COUNT} beaches, they’d be told to take it down in summer. Two towns next to each other can have opposite rules, so check before it goes in the car.</p>''' + SHADE_TOOL + f'''
+<h2>Canopy and tent rules, beach by beach</h2>
+<p>We used each town’s, county’s or park’s own website or ordinance, on January 1, 2027. Most were written for summer 2026, and towns often change them in spring, so open the link before you go. “Yes” without a size means we found no size limit there.</p>''' + SHADE_TABLE + '''
+<h2>Rules that are nearly the same everywhere</h2>
+<ul><li><strong>Take it down every evening.</strong> A canopy left overnight gets in the way of beach patrols and, in the South, nesting sea turtles. Many towns throw it away.</li><li><strong>Don’t block the lifeguards.</strong> Set up behind the stands, never between a guard and the water.</li><li><strong>Keep your ropes inside your own roof.</strong> Several towns count ropes and sandbags as part of the size.</li><li><strong>Leave room for a truck.</strong> The bare strip near the dunes is often the emergency lane.</li><li><strong>If it’s windy, take it down.</strong> A flying canopy can really hurt someone.</li></ul>
+<h2>What to bring if canopies are banned</h2>
+<ul><li><strong>Umbrellas, one for two people.</strong> The limit is often 7½ or 8 feet across, and only 6 in Belmar. A big 9-foot patio umbrella can be too wide.</li><li><strong>A proper sand anchor.</strong> Pushing the pole in isn’t enough.</li><li><strong>A baby tent, if you’ve got a baby.</strong> Nearly every town that bans canopies allows one, usually about 3 feet each way.</li><li><strong>Rent there.</strong> The people renting umbrellas know the rule, and you don’t have to carry anything.</li></ul>
+<h2>“But it isn’t a tent, it’s a…”</h2>
+<p>Towns have thought of that. Rehoboth’s ban also covers tarps, cabanas, pavilions and sports umbrellas. Those floaty shades on one pole that need wind get their own rules: Ocean Isle Beach bans canopies but allows them near the dunes. If yours has an unusual shape, ring the beach patrol and ask.</p>
+<p>Packing for the whole group? The <a href="../group-trip-packing-list/">packing list</a> has a beach house version, so you bring one wagon and not five.</p>''',
+ [('Are canopies allowed on Myrtle Beach?', 'Not in summer. From Memorial Day until the day after Labor Day, the city allows only umbrellas up to 7½ feet across, plus small baby tents. The rest of the year, canopies smaller than 12 by 12 feet are fine. Horry County’s beaches nearby ban them all year.'),
+  ('Can you use a canopy on the Outer Banks?', 'Yes, in the towns we checked. Duck, Kill Devil Hills and Nags Head allow up to 12 by 12 feet. We found no size limit for Kitty Hawk. Take it down every evening.'),
+  ('Does Ocean City allow beach canopies?', 'Both do. Ocean City, Maryland allows canopies that are open on every side, up to 15 by 15 feet on its ordinance page, and bans tents with walls. Ocean City, New Jersey allows tents and canopies up to 10 by 10 feet.'),
+  ('Which beaches only allow umbrellas?', 'Of the ones we checked: Rehoboth Beach and Bethany Beach in Delaware, Manasquan and Beach Haven in New Jersey, Ocean Isle Beach in North Carolina, and Horry County in South Carolina, all year. Belmar, Myrtle Beach and North Myrtle Beach do the same in summer.')],
+ ('Room under the umbrella for one more?', 'Find a travel buddy free'))),
 
  dict(day='2027-01-21', group='Free tools for planning together',
   next=['road-trip-games', 'road-trip-questions', 'road-trip-gas-split-calculator', 'road-trip-buddy'],

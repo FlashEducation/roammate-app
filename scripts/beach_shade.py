@@ -1,0 +1,67 @@
+"""Which beaches let you put up a canopy, and how big. Each rule comes from the town's, county's or park's own site or ordinance, January 1, 2027."""
+import html, json
+ANY = 99  # allowed, and no size limit found
+# state, beach, biggest side in feet from Memorial Day to Labor Day, and the rest of the year (0 = no), what to know, source
+B = [
+ ('Alabama', 'Gulf Shores', 7, 7, 'Anything over 7 by 7 feet, or taller than 4 feet, only in the marked area at Gulf Place.', 'https://www.gulfshoresal.gov/1138/Beach-Rules-Regulations'),
+ ('Alabama', 'Orange Beach', 12, 12, 'If it’s over 7 feet wide or 4 feet high, it goes behind the marker flags. Take it down within an hour of sunset.', 'https://www.orangebeachal.gov/233/Leave-Only-Footprints-Campaign'),
+ ('Delaware', 'Bethany Beach', 0, 0, 'Upright umbrellas, and baby tents up to 3 by 4 by 5 feet.', 'https://www.townofbethanybeach.com/explore/beach/beach_boardwalk_regulations.php'),
+ ('Delaware', 'Fenwick Island', 10, 10, 'Open on at least three sides, 8 feet high at most, 10 feet from the next one, 7 a.m. to 9 p.m.', 'https://fenwickisland.delaware.gov/beach-rules-regulations/'),
+ ('Delaware', 'Rehoboth Beach', 0, 0, 'Umbrellas up to 8 feet across. Baby tents up to 3 by 3 by 4 feet.', 'https://www.rehobothbeachde.gov/164/Beach-Boardwalk-Rules'),
+ ('Florida', 'Cocoa Beach', 10, 10, 'Keep away from the dunes, turtle nests and paths.', 'https://www.cityofcocoabeach.com/192/Beach-Guidelines'),
+ ('Florida', 'Destin, city beaches', ANY, ANY, 'The city doesn’t ban them. Don’t leave one out overnight.', 'https://www.cityofdestin.com/FAQ.aspx?QID=85'),
+ ('Florida', 'Okaloosa Island and the county beach parks', 10, 10, 'The whole thing has to fit in 10 by 10 feet, ropes included.', 'https://www.myokaloosa.com/ps/park-ranger'),
+ ('Florida', 'Panama City Beach', ANY, ANY, 'Anything left alone between 7 p.m. and 7 a.m. can be taken away.', 'https://www.visitpanamacitybeach.com/plan-your-trip/faqs/'),
+ ('Florida', 'Walton County and 30A, public beaches', 10, 10, 'The 10 by 10 feet includes straps, bags and legs. Keep to the upper half of the beach, with 4 feet between tents.', 'https://www.mywaltonfl.gov/DocumentCenter/View/44641/Ordinance-2025-22-Waterways--Beach-Activities-Ordinance'),
+ ('Maryland', 'Assateague Island National Seashore', ANY, ANY, 'Sunrise to sunset.', 'https://www.nps.gov/asis/learn/management/upload/2026-ASIS-Superintendents-Compendium-02Mar26.pdf'),
+ ('Maryland', 'Ocean City', 15, 15, 'Open on every side. Anything with walls is banned. The council raised it from 10 by 10 feet. Don’t leave one alone before 10 a.m.', 'https://oceancitymd.gov/oc/city-hall/ocean-city-ordinances/'),
+ ('New Jersey', 'Beach Haven', 0, 0, 'Umbrellas up to 7 feet, with an anchor, and baby pop-ups up to 4 by 4 feet.', 'https://beachhaven-nj.gov/wp-content/uploads/2026/03/Letter-to-Renters.pdf'),
+ ('New Jersey', 'Belmar', 0, ANY, 'Banned from the Friday of Memorial Day weekend to Labor Day. Umbrellas up to 6 feet.', 'https://www.belmar.com/government/meeting-documents/2025-mayor-council-meeting-documents/2025-ordinances-mayor-council/748-ord-2025-14-amend-chapter-18-beach-tent-ordinance/file'),
+ ('New Jersey', 'Lavallette', 10, 10, '15 feet from the next one. Umbrellas up to 8 feet.', 'https://www.lavallette.org/forms/BeachFlyer.pdf'),
+ ('New Jersey', 'Manasquan', 0, 0, 'Umbrellas up to 8 feet across, and baby tents up to 50 inches each way.', 'https://www.manasquan-nj.gov/beach-faq'),
+ ('New Jersey', 'Ocean City', 10, 10, 'Near the dunes when it’s busy, please.', 'https://www.ocnj.us/beach-faqs'),
+ ('New Jersey', 'Seaside Heights', 12, 12, 'No walls. Behind the lifeguard stands, and 15 feet from the next one.', 'https://www.nj.gov/dep/cmp/access/docs/finalmpaps/seaside-heights-borugh.pdf'),
+ ('New York', 'Fire Island National Seashore', 6, 6, 'A small sun tent that fits in 6 by 6 feet, in daylight.', 'https://home.nps.gov/fiis/learn/management/upload/FIIS-Compendium-2026-Website-PDF-2.pdf'),
+ ('North Carolina', 'Duck', 12, 12, '9 feet high at most, 10 feet from the next one. Not before 6:30 a.m., and not left alone after 6:30 p.m.', 'https://ducknc.gov/beach-tents/'),
+ ('North Carolina', 'Emerald Isle', ANY, ANY, 'By day. Don’t leave it alone after 7 p.m.', 'https://www.emeraldisle-nc.org/FAQ.aspx?QID=92'),
+ ('North Carolina', 'Holden Beach', ANY, ANY, 'Take it home at night. Anything left is thrown away.', 'https://hbtownhall.com/renters-information'),
+ ('North Carolina', 'Kill Devil Hills', 12, 12, '10 feet high at most. Take it away by 8 p.m.', 'https://www.kdhnc.com/1165/Beach-Concierge-Services'),
+ ('North Carolina', 'Kitty Hawk', ANY, ANY, 'Never overnight.', 'https://www.kittyhawknc.gov/kitty-hawk-beach/'),
+ ('North Carolina', 'Nags Head', 12, 12, '10 feet from the next one, and not tied together. Not left alone from 8 p.m. to 7 a.m.', 'https://nagsheadnc.gov/m/faq?cat=20#question-152'),
+ ('North Carolina', 'Ocean Isle Beach', 0, 0, 'Umbrellas on one pole are fine. Wind-blown shades are allowed close to the dunes.', 'https://www.oibgov.com/20859/Beach-Shade-Info-Page'),
+ ('North Carolina', 'Sunset Beach', 12, 12, 'But not from 3rd to 29th Street, where only shades on one pole are allowed. From 7 a.m. to sunset.', 'https://sunsetbeachnc.gov/index.asp?SEC=08F4DFC6-AA7D-46BA-B54B-0E546F9EBBC6'),
+ ('Rhode Island', 'Narragansett Town Beach', ANY, ANY, 'Small and open-sided only, no walls. Bigger ones go behind the lifeguard chairs.', 'https://www.narragansettri.gov/DocumentCenter/View/20090/2026-Updated-Beach-Activity-Policy'),
+ ('South Carolina', 'Folly Beach', ANY, ANY, 'Gone by sunset, or the city takes it.', 'https://cityoffollybeach.com/visitors/beach_access.php'),
+ ('South Carolina', 'Horry County beaches, outside the towns', 0, 0, 'All year. Some have a “Myrtle Beach” address. Umbrellas up to 7½ feet.', 'https://horrycountysc.gov/about-our-beaches'),
+ ('South Carolina', 'Isle of Palms', ANY, ANY, 'Not overnight.', 'https://www.iop.net/beach-rules'),
+ ('South Carolina', 'Myrtle Beach', 0, 11, 'Umbrellas only from Memorial Day to the day after Labor Day, up to 7½ feet. Other months, smaller than 12 by 12 feet.', 'https://cityofmyrtlebeach.com/i_want_to/learn_about/tents_and_umbrellas.php'),
+ ('South Carolina', 'North Myrtle Beach', 0, ANY, 'Umbrellas only from May 15. Newer city pages say until Labor Day, older ones September 15.', 'https://www.nmb.us/179/Beach-Ordinances'),
+ ('South Carolina', 'Surfside Beach', 10, 10, 'Beside the emergency lane, and 10 feet from the next one. Cleared from 9 p.m. to 7:30 a.m.', 'https://www.surfsidebeach.org/201/Beach-Shading-Devices'),
+]
+BEACH_COUNT = len(B)
+STATES = list(dict.fromkeys(b[0] for b in B))
+STATE_COUNT = len(STATES)
+BANNED = sum(b[2] == 0 for b in B)
+assert all(b[5].startswith('https://') for b in B)
+
+
+def rule(s, o):
+    one = lambda x: 'No' if x == 0 else 'Yes' if x == ANY else 'Under 12 × 12 ft' if x == 11 else f'Up to {x} × {x} ft'
+    return one(s) if s == o else f'{one(s)} in summer. {one(o)} the rest of the year'
+
+
+SHADE_TABLE = '<table><thead><tr><th scope="col">Beach</th><th scope="col">Canopy?</th><th scope="col">What to know</th></tr></thead><tbody>' + ''.join(
+    (f'<tr><th colspan="3" scope="colgroup">{s}</th></tr>' + ''.join(f'<tr><td><a href="{html.escape(u)}" rel="noopener">{n}</a></td><td>{rule(a, b)}</td><td>{w}</td></tr>' for st, n, a, b, w, u in B if st == s)) for s in STATES) + '</tbody></table>'
+SHADE_TOOL = '''<form class="tool" id="tool" aria-label="Beach canopy checker">
+<label for="st">Which state?</label><select id="st"><option value="">All of them</option>''' + ''.join(f'<option>{s}</option>' for s in STATES) + '''</select>
+<label for="sz">Your canopy</label><select id="sz"><option value="10">10 by 10 feet</option><option value="12">12 by 12 feet</option><option value="7">7 by 7 feet</option></select><label for="wh">When?</label><select id="wh"><option value="2">Memorial Day to Labor Day</option><option value="3">The rest of the year</option></select>
+<div id="out" role="status"></div><p class="acts"><button type="submit" class="btn dark">Copy for the group</button></p><p id="said" role="status"></p></form>
+<script>
+{
+const B=''' + json.dumps([b[:5] for b in B], ensure_ascii=False, separators=(',', ':')) + ''',$=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p);let text='';
+function show(){const s=$('st').value,z=+$('sz').value,w=+$('wh').value,L=B.filter(b=>!s||b[0]===s),yes=L.filter(b=>b[w]>=z),no=L.filter(b=>b[w]<z),o=$('out'),name=b=>b[1]+(s?'':', '+b[0]);o.replaceChildren(el('strong',{className:'big',textContent:!no.length?'Yes, at '+(L.length===1?'the one we checked.':'all '+L.length+' we checked.'):!yes.length?'No, not at '+(L.length===1?'the one we checked.':'any of the '+L.length+' we checked.'):'Yes at '+yes.length+', no at '+no.length+'.'}));
+ [['You can put it up at',yes],['Leave it in the car at',no]].forEach(([h,a])=>{if(!a.length)return;o.append(el('h3',{textContent:h}));const u=el('ul');a.forEach(b=>{const l=el('li');l.append(el('strong',{textContent:name(b)+'. '}),b[4]);u.append(l)});o.append(u)});
+ text='A '+(z===7?'small canopy, 7 by 7 feet':'canopy, '+z+' by '+z+' feet')+', '+(w===2?'in summer':'outside summer')+(s?', in '+s:'')+':\\n'+(yes.length?'Yes: '+yes.map(name).join('; ')+'\\n':'')+(no.length?'No: '+no.map(name).join('; ')+'\\n':'')+'Rules and sources: https://roamsquad.app/beach-canopy-rules/'}
+$('tool').addEventListener('input',()=>{$('said').textContent='';show()});$('tool').onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText(text);$('said').textContent='Copied. Send it before somebody buys a canopy.'}catch{$('said').textContent=text}};show();
+}
+</script>'''
