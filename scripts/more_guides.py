@@ -1,3 +1,4 @@
+from meetups import COUNT as JOIN_COUNT, TABLE as JOIN_TABLE
 from say import CALL_TOOL, LINES_TOOL, tour
 from ages import COUNT as AGE_COUNT, TABLE as AGE_TABLE
 """More guide pages for build-pages.py: planning tools, kinds of traveler, and destinations.
@@ -254,17 +255,17 @@ MORE = [
   ('Is it safe to travel with strangers?', 'It carries real risk. Have a video call first, meet in public, book your own room at the start, keep your own money and documents, and tell someone at home your plans.')],
  ('See who’s going where you want to go. You only talk if you both say yes.', 'Meet travelers free')),
 
-('make-friends-while-traveling', 'How to Make Friends While Traveling Solo (and What to Say)', 'How to make friends while traveling',
- 'Where to meet people, what to say first, and how to keep it going.',
- 'How to make friends while traveling alone: the places that make it easy, 30 things to say first, and how to turn a chat into a day out together.',
+('make-friends-while-traveling', f'How to Make Friends While Traveling Solo: {JOIN_COUNT} Things to Join', 'How to make friends while traveling',
+ f'{JOIN_COUNT} things to join on your own, and what to say first.',
+ f'How to make friends while traveling alone: {JOIN_COUNT} clubs, walks and evenings you can join by yourself, 30 things to say first, and how to make a plan.',
  'sunset', '''
 <p class="lead">You don’t need to be outgoing. You need to be in the same place, with the same people, more than once. Set that up, and most of the work is done.</p>
 <h2>Choose places where talking is normal</h2>
-<ul><li><strong>Hostels with a shared kitchen or a nightly dinner.</strong> Many have private rooms, so you can have company and sleep too. Look for “social” in the reviews, and learn <a href="../hostel-etiquette/">the dorm rules</a> first.</li><li><strong>Anything that takes several days.</strong> <a href="../find-a-dive-buddy/">A dive course</a>, a language class, a multi-day walk. You see the same faces, and that does more than any opening line. A <a href="../festival-buddy/">festival camp</a> works the same way.</li><li><strong>Free walking tours on your first morning.</strong> Everyone is new, and there’s an obvious next question: “Where are you eating?”</li><li><strong>Regular local meetups,</strong> such as running clubs, climbing gyms and language exchanges.</li></ul>
+<ul><li><strong>Hostels with a shared kitchen or a nightly dinner.</strong> Many have private rooms, so you can have company and sleep too. Look for “social” in the reviews, and learn <a href="../hostel-etiquette/">the dorm rules</a> first.</li><li><strong>Anything that takes several days.</strong> <a href="../find-a-dive-buddy/">A dive course</a>, a language class, a multi-day walk. You see the same faces, and that does more than any opening line. A <a href="../festival-buddy/">festival camp</a> works the same way.</li><li><strong>Free walking tours on your first morning.</strong> Everyone is new, and there’s an obvious next question: “Where are you eating?”</li><li><strong>Regular local meetups,</strong> such as running clubs, climbing gyms and language exchanges. <a href="#joinbox">Here’s a list</a>.</li></ul>
 <h2>What to say first</h2>
 <p>Ask for a small opinion, not a life story. Choose where you are, and borrow a line:</p>''' + LINES_TOOL + '''
 <p>The ones that invite someone along work best: “I’m going to find dinner in twenty minutes. Want to come?” It’s specific, it’s soon, and it’s easy to say no to. If you get one-word answers, smile and leave it there.</p>
-<h2>If the first try goes nowhere</h2>
+''' + JOIN_TABLE + '''<h2>If the first try goes nowhere</h2>
 <p>It’s usually timing, not you. People are tired, on the phone to home, or half packed. Try again at a better moment: breakfast, while a pot boils, or in any line that isn’t moving. If one place feels quiet, change the place before you decide it’s you.</p>
 <h2>Turn a chat into a plan</h2>
 <p>“We should hang out” disappears. “I’m taking the 9:40 to the falls tomorrow, there’s room for you” doesn’t. Swap numbers while you’re still talking.</p>
