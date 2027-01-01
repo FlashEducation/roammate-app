@@ -437,11 +437,14 @@ for p in PAGES:
     d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(page(p))
 
+# Straight to the tables inside guides, for people who only want one fact.
+LOOKUPS = [('solo-travel-packing-list/#bagbox', 'Does my bag fit this airline?'), ('flying-alone-first-time/#young', 'How old do you have to be to fly alone?'), ('vacation-with-another-family/#kidbox', 'Where do children go free?'), ('organize-a-group-trip/#sizes', 'How many people get a group discount?'), ('single-supplement/', 'What does your own room cost on a tour?'), ('cruise-buddy/', 'Which cruise lines have solo cabins?'), ('group-trips-in-your-30s-and-40s/#agebox', 'Which group tours take my age?'), ('solo-travel-groups-for-women/', 'Who runs trips only for women?'), ('road-trip-buddy/#rental', 'What does a second driver cost?'), ('find-a-hiking-buddy/#clubs', 'Is there a hiking club near me?'), ('festival-buddy/#pick', 'When are the 2027 festivals?'), ('ski-trip-with-friends/#weeks', 'Which ski weeks are quiet?'), ('solo-spring-break/', 'When is my college’s spring break?'), ('hostel-etiquette/', 'Which hostel chain suits me?'), ('find-a-dive-buddy/#nofly', 'How long after diving can I fly?')]
+
 # The page listing every guide, made from a guide page's own frame.
 def hub():
     title, desc = 'Travel Guides for Solo Travelers and Groups', 'Free guides and planning tools for solo travelers and group trips: find a travel buddy, build an itinerary, set a budget, split costs and travel safely.'
     e = html.escape
-    jump = ''.join(f'<a href="#g{i}">{h}</a>' for i, (h, _) in enumerate(GROUPS))
+    jump = ''.join(f'<a href="#g{i}">{h}</a>' for i, (h, _) in enumerate(GROUPS)) + '<a href="#look">Look it up</a>'
     now = season('../')
     now = f'<p style="margin:22px 0 0"><strong>Useful right now</strong></p><div class="chips">{now}</div>' if now else ''
     find = f'''<section class="more find"><label for="q">What are you looking for?</label><input type="search" id="q" placeholder="Split costs, Japan, first solo trip" autocomplete="off"><div class="chips">{jump}</div>{now}<p id="none" role="status" hidden></p></section>'''
@@ -463,7 +466,8 @@ if(q.value)q.oninput();
     s = s.replace(f'{SITE}{PAGES[0][0]}/', SITE + 'guides/').replace(f'img/share/{PAGES[0][0]}.jpg', 'img/share/home.jpg').replace('content="article"', 'content="website"')
     s = re.sub(r'<h1>.*?</h1>', f'<h1>{title}</h1>', s)
     a, b, c = s.index('<article>'), s.index('<section class="cta">'), s.index('<section class="more">')
-    return s[:a] + find + '<div class="hub">' + lists + '</div>' + script + s[b:c] + s[s.index('</main>'):]
+    look = '<section class="more" id="look"><h2>Look it up</h2><div class="chips" style="flex-wrap:wrap">' + ''.join(f'<a href="../{u}">{t}</a>' for u, t in LOOKUPS) + '</div></section>'
+    return s[:a] + find + '<div class="hub">' + lists + '</div>' + look + script + s[b:c] + s[s.index('</main>'):]
 
 ABOUT = '''
 <p class="lead">Roamsquad helps people who want to travel find someone to go with. You make a profile, look through solo travelers and open trips, and you can only talk once both sides say yes.</p>
