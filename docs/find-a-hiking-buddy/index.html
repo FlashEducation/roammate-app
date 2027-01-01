@@ -46,8 +46,8 @@
 <script>
 {
 const $=i=>document.getElementById(i),v=i=>$(i).value.trim().replace(/[.]+$/,'');
-const text=()=>{const plan=[v('long'),v('where')&&'in '+v('where'),v('when')&&(/^\d/.test(v('when'))?'from ':'in ')+v('when')].filter(Boolean).join(' ');
- return `Hi! I’m planning ${plan||'a trip'}${v('like')?': '+v('like'):''}. ${v('money')}, ${v('sleep')}.${v('not')?` Not planning on ${v('not')}.`:''} Looking for ${v('need')} who’d enjoy the same. Want to have a quick call and see if we’d get along?`};
+const text=()=>{const plan=(v('long')||'a trip')+(v('where')?(v('long')?' in ':' to ')+v('where'):'')+(v('when')?', '+v('when'):'');
+ return `Hi! I’m planning ${plan}${v('like')?': '+v('like'):''}. ${v('money')}, ${v('sleep')}.${v('not')?` Not planning on ${v('not')}.`:''} Looking for ${v('need')} who’d enjoy the same. Want to have a quick call and see if we’d get along?`};
 const show=()=>{$('out').textContent=text();$('said').textContent=''};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('said').textContent='Copied.'}catch{getSelection().selectAllChildren($('out'));$('said').textContent='Selected. Copy it from the menu.'}};
 $('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();

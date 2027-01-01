@@ -23,7 +23,7 @@ function show(){const g=Math.min(40,Math.max(1,Math.floor(+$('g').value)||1)),pa
  $('said').textContent='';
  msg='Hi everyone! Here’s the bachelorette trip in one number: about '+f(each)+' each, plus getting there.\\nThat covers the place we’re staying, activities, group dinners and decorations'+(gift?', and our share of treating the bride.':'.')+'\\nIf it’s not doable, no explanation needed. Just message me. Can you tell me by Friday?\\n\\nHow I got the number: https://roamsquad.app/bachelorette-trip-planning/'}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('said').textContent='Copied. Change anything you like before you send it.'}catch{const a=el('textarea',{value:msg,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
-$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+$('g').onchange=()=>{$('g').value=Math.min(40,Math.max(1,Math.floor(+$('g').value)||1));show()};$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 }
 </script>'''
 
@@ -202,7 +202,7 @@ CREW = [
 <h2>Outdoors</h2>
 <ul><li><strong>Fishing.</strong> Hire a boat with a guide for a day. Check who needs a license.</li><li><strong>Two-day hike with a hut or cabin.</strong> Big enough to feel earned, short enough for bad knees.</li><li><strong>Ski or bike weekend.</strong> Best when people can split up by level. Here’s <a href="../ski-trip-with-friends/">how to plan the ski version</a>.</li><li><strong>Rafting.</strong> A guide, a helmet and a reason to shout.</li></ul>
 <h2>Something to talk about</h2>
-<ul><li><strong>An away game.</strong> Tickets first, then rooms you can walk back to.</li><li><strong>A food route.</strong> Texas barbecue, Kansas City, or four towns and one dish.</li><li><strong>A race.</strong> Watch one, or enter a 10K together and regret it.</li><li><strong>A track or karting day.</strong> Settles arguments that began in 2009.</li><li><strong>The big one.</strong> <a href="../travel-buddy-for-japan/">Japan</a> by train, or a road trip in a country none of you has driven in. Say a year ahead, and let people save.</li></ul>
+<ul><li><strong>An away game.</strong> Tickets first, then rooms you can walk back to.</li><li><strong>A food route.</strong> Texas barbecue, Kansas City, or four towns and one dish.</li><li><strong>The Bourbon Trail, Kentucky.</strong> Book the distilleries first. Many <a href="https://kybourbontrail.com/know-before-you-go/" rel="noopener">open their tours 6 to 12 weeks ahead</a>. Do three a day at most, and hire a driver.</li><li><strong>A race.</strong> Watch one, or enter a 10K together and regret it.</li><li><strong>A track or karting day.</strong> Settles arguments that began in 2009.</li><li><strong>The big one.</strong> <a href="../travel-buddy-for-japan/">Japan</a> by train, or a road trip in a country none of you has driven in. Say a year ahead, and let people save.</li></ul>
 <h2>How to make it happen</h2>
 <ol><li>Pick two ideas and three weekends yourself. Don’t ask an open question.</li><li>Send the <a href="../find-a-date-that-works-for-everyone/">date finder</a>, and say you’re booking on Sunday.</li><li>Ask for a deposit. It’s amazing how free people become once they’ve paid.</li><li>Put one name beside each job: car, food, tickets. The <a href="../group-trip-role-quiz/">role quiz</a> will tell you who should never hold the tickets.</li></ol>
 <h2>Leave room for the point of it</h2>
@@ -249,6 +249,9 @@ CREW = [
 <ul><li>Everyone treats her to one dinner, and she pays for the rest herself.</li><li>Those who can put more in do it quietly, through you.</li><li>Choose a cheaper trip. This one fixes most problems.</li></ul>
 <h2>Say the whole number</h2>
 <p>Before you book, send one total for each person: room, activities, group dinners, decorations, the bride’s share. Leave flights as a separate line. The calculator above does the sum. If you want every cost in a spreadsheet, use the <a href="../group-trip-budget-template/">budget template</a>, and settle up afterward with the <a href="../split-trip-costs/">cost splitter</a>.</p>
+<h2>What do people usually spend?</h2>
+<p>Zola, a wedding website, <a href="https://www.zola.com/expert-advice/bachelorette-party-checklist" rel="noopener">asked 1,500 couples</a> in September 2024. The average was $745 a person. But the most common answer was $375, so half the average is completely normal. Don’t treat either as a target.</p>
+<p><strong>How long?</strong> Two nights is plenty if people can drive. If most are flying, a third night makes the fare worth it.</p>
 <h2>A message you can copy</h2>
 <ul><li>“Hi everyone! We’re planning a weekend for Ana, 14 to 16 May. It’ll be about 380 each plus travel, including her share. If that’s not doable, no explanation needed: message me, and come to the dinner at home on the 22nd instead. Can you tell me by Friday?”</li></ul>
 <p>The second plan at home matters. It turns “I can’t afford it” into “see you on the 22nd”.</p>
@@ -258,7 +261,7 @@ CREW = [
 <ul><li>One plan per half day. People will be tired, and one of them will be crying happily in the bathroom.</li><li>Introduce people who don’t know each other before the first drink.</li><li>Sort out rides home before you go out. Nobody walks back alone.</li><li>Keep a quiet hour each day, for the bride most of all.</li></ul>
 <p>Many people hold this two or three weeks before a wedding, or earlier. Not the night before.</p>''',
  [('Who pays for a bachelorette trip?', 'There’s no fixed rule. Commonly in the US, each guest pays their own way and the group splits the bride’s share of the room and activities, while she often covers her own flight. Agree on it before booking.'),
-  ('How much should a bachelorette trip cost?', 'Whatever the guest with the least to spend can manage. Ask privately, set the total per person before you book, and offer a cheaper event at home for anyone who can’t come.')],
+  ('How much should a bachelorette trip cost?', 'Whatever the guest with the least to spend can manage. In a 2024 survey of 1,500 couples by Zola, the average was $745 a person, and answers ran from $50 to several thousand. Ask privately, set the total per person before you book, and offer a cheaper event at home for anyone who can’t come.')],
  ('Planning a trip of your own after this one?', 'Find travelers free')),
 
 ('vacation-with-another-family', 'Vacation With Another Family: Split Costs and Stay Friends', 'Going on vacation with another family',
@@ -311,7 +314,7 @@ CREW = [
 <h2>When you feel lonely</h2>
 <p>You probably will, for an hour or so, around the second evening. It doesn’t mean you’ve made a mistake. Eat something warm, go where there are lights and people, and message a friend. By morning you’ll wonder what that was about.</p>
 <p>Nervous about the airport? Read <a href="../flying-alone-first-time/">flying alone for the first time</a>.</p>''',
- [('How do I start traveling alone?', 'Pick a walkable place that’s easy to reach, go for three to five nights, arrive in daylight, and book your first two nights and one activity with other people.'),
+ [('How do I start traveling alone?', 'Pick a walkable place that’s easy to reach, go for three to five nights, arrive in daylight, and book your room and one activity with other people.'),
   ('Is solo travel good for introverts?', 'Often it’s ideal. You choose when to be with people and when to stop. A private room in a sociable guesthouse gives you both.')],
  ('Company when you want it, and none when you don’t.', 'Meet travelers free')),
 

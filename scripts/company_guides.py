@@ -176,7 +176,7 @@ COMPANY = [
 <h2>Split your money</h2>
 <p>Put one card and some cash in your wallet, and another card and some cash somewhere else completely. If you lose one, it’s a bad morning. If you lose both, it’s a bad trip.</p>
 <h2>Clothes for any length of trip</h2>
-<p>Pack for one week and wash. For mild weather that’s:</p>
+<p>Pack for five days and wash. For mild weather that’s:</p>
 <ul><li>Four tops, two bottoms and one warm layer that all go together.</li><li>Five pairs of underwear and socks. You can wash two in a sink.</li><li>A light rain jacket.</li><li>One pair of shoes you’ve already walked ten miles in, and one pair of sandals.</li><li>One thing you’d wear to a nice dinner, because you might get asked.</li></ul>
 <h2>Six things that earn their place</h2>
 <ul><li>Earplugs and an eye mask.</li><li>A small padlock.</li><li>A long charging cable.</li><li>A cloth bag, for shopping, laundry and the beach.</li><li>A pen. Forms still exist.</li><li>Snacks for the moment when everything’s shut and you’re about to cry.</li></ul>

@@ -3,9 +3,9 @@ from say import APPS_TOOL, SAY_TOOL
 
 STEPS = [
     (120, 'Agree on dates, a place and a daily budget'), (110, 'Check passports: many countries want six months left on them'), (105, 'Check entry rules and visas on official sites'),
-    (90, 'Book flights or trains'), (85, 'Book the first and last nights'), (75, 'Book travel insurance'), (60, 'Ask a doctor or travel clinic about vaccines and medicine'),
-    (45, 'Book the rest of the rooms and the car'), (30, 'Book the one or two things that sell out'), (21, 'Collect everyone’s emergency contact'), (14, 'Share the plan with someone at home'),
-    (10, 'Tell your bank, and check your phone plan abroad'), (7, 'Divide up the shared packing list'), (3, 'Check the weather and pack'), (2, 'Save tickets and maps offline'), (1, 'Check in online and charge everything'), (0, 'Go'),
+    (90, 'Book flights or trains'), (90, 'Book the one or two things that sell out'), (85, 'Book the first and last nights'), (75, 'Book travel insurance'), (60, 'Ask a doctor or travel clinic about vaccines and medicine'),
+    (45, 'Book the rest of the rooms and the car'), (45, 'Driving abroad? Check if you need an International Driving Permit'), (21, 'Collect everyone’s emergency contact'), (14, 'Share the plan with someone at home'), (14, 'Refill prescriptions'),
+    (10, 'Tell your bank, and check your phone plan abroad'), (7, 'Divide up the shared packing list'), (7, 'Copy your passport and bookings, and keep the copies apart'), (3, 'Check the weather and pack'), (3, 'Sort out the house: mail, pets, plants, trash'), (2, 'Save tickets and maps offline'), (1, 'Check in online and charge everything'), (0, 'Go'),
 ]
 CHECKLIST = '''
 <form class="tool" id="tool" aria-label="Trip planning checklist" data-keep>
@@ -23,7 +23,7 @@ const start=new Date();start.setDate(start.getDate()+120);$('go').value=iso(star
 function show(){const now=new Date();now.setHours(0,0,0,0);boxes.forEach(b=>{const d=at(+b.dataset.d),s=b.nextElementSibling;s.replaceChildren(b.dataset.t);if(d)s.append(el('small',{textContent:d<now?'Do this now':d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}))})}
 $('ics').onclick=()=>{if(!at(0)){$('said').textContent='Choose the day you leave first.';return}
  const now=new Date();now.setHours(0,0,0,0);const day=d=>iso(d).split('-').join(''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
- const ev=boxes.filter(b=>!b.checked).map(b=>{let d=at(+b.dataset.d);if(d<now)d=now;const e=new Date(d);e.setDate(e.getDate()+1);return['BEGIN:VEVENT','UID:'+b.dataset.d+'-'+day(at(0))+'@roamsquad.app','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+day(d),'DTEND;VALUE=DATE:'+day(e),'SUMMARY:Trip: '+b.dataset.t.replace(/([,;])/g,'\\\\$1'),'END:VEVENT'].join('\\r\\n')});
+ const ev=boxes.filter(b=>!b.checked).map((b,i)=>{let d=at(+b.dataset.d);if(d<now)d=now;const e=new Date(d);e.setDate(e.getDate()+1);return['BEGIN:VEVENT','UID:'+b.dataset.d+'-'+i+'-'+day(at(0))+'@roamsquad.app','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+day(d),'DTEND;VALUE=DATE:'+day(e),'SUMMARY:Trip: '+b.dataset.t.replace(/([,;])/g,'\\\\$1'),'END:VEVENT'].join('\\r\\n')});
  const a=el('a',{href:URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Roamsquad//Trip checklist//EN',...ev,'END:VCALENDAR',''].join('\\r\\n')],{type:'text/calendar'})),download:'trip-checklist.ics'});document.body.append(a);a.click();a.remove();$('said').textContent='Downloaded. Open the file to add the dates to your calendar.'};
 $('go').onchange=show;$('tool').onsubmit=e=>e.preventDefault();show();
 }
@@ -79,13 +79,16 @@ SURVEY = '<form class="tool" id="tool" aria-label="Group trip survey"><div id="m
 {
 const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.createElement(t),p),f=$('tool'),said=$('said'),boxes=[...f.querySelectorAll('.checks input')],q=b=>b.nextElementSibling.textContent,ask=(i,d)=>i===0?(d?q(boxes[0])+' ('+d+')':'Which dates can you definitely do?'):q(boxes[i]);
 const put=async(t,ok)=>{try{await navigator.clipboard.writeText(t);said.textContent=ok}catch{const a=el('textarea',{value:t,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';said.replaceChildren(a);a.select()}};
+const PICK={1:['Under 50','50 to 100','100 to 200','Over 200','I’d rather tell you privately'],4:['City','Beach','Mountains','A bit of each'],5:['Up to 3 hours','Up to 6 hours','Any distance'],6:['Yes','Only short trips','No'],7:['My own room','A shared room','Anything with a bed'],8:['Early start','Slow morning','Depends on the day'],9:['None','One or two','Most nights'],14:['Yes','No','I’ll check']};
+const days=d=>{const v=d.split(/\\s*(?:,\\s*or|[,;]|\\bor\\b)\\s*/i).map(x=>x.trim()).filter(Boolean);return v.length>1&&v.length<9&&v.every(x=>/[a-z]/i.test(x)&&/\\d/.test(x))?[...v,'None of them']:null};
 const clean=(x,n)=>String(x==null?'':x).replace(/\\s+/g,' ').trim().slice(0,n);
 let form=null;try{const h=new URLSearchParams(location.hash.slice(1)).get('s');if(h){const v=JSON.parse(h);if(Array.isArray(v)&&Array.isArray(v[2]))form={trip:clean(v[0],60),dates:clean(v[1],120),list:[...new Set(v[2])].filter(n=>Number.isInteger(n)&&boxes[n]),own:clean(v[3],120)}}}catch{}
 if(form&&(form.list.length||form.own)){
  $('make').hidden=true;$('reply').hidden=false;$('title').textContent=form.trip?form.trip+': a few quick questions':'A few quick questions before we book';
- const asks=[...form.list.map(n=>ask(n,form.dates)),...(form.own?[form.own]:[])];
- $('qs').append(...asks.flatMap((t,i)=>{const l=el('label',{htmlFor:'a'+i,textContent:t});l.style.marginTop='16px';return[l,el('input',{id:'a'+i,maxLength:300,autocomplete:'off'})]}));
- $('answer').onclick=()=>{const n=clean($('me').value,30);if(!n){said.textContent='Add your name first.';return}const a=asks.map((t,i)=>[t,clean($('a'+i).value,300)]).filter(x=>x[1]);if(!a.length){said.textContent='Answer at least one question.';return}
+ const asks=[...form.list.map(n=>ask(n,form.dates)),...(form.own?[form.own]:[])],picks=form.list.map(n=>n===0?days(form.dates):PICK[n]);
+ $('qs').append(...asks.flatMap((t,i)=>{const l=el('label',{htmlFor:'a'+i,textContent:t});l.style.marginTop='16px';const w=el('input',{id:'a'+i,maxLength:300,autocomplete:'off'}),c=picks[i];if(!c)return[l,w];
+  const many=form.list[i]===0,g=el('div',{id:'g'+i});g.setAttribute('role','group');g.setAttribute('aria-label',t);g.append(...c.map(x=>{const o=el('label',{className:'tick'}),b=el('input',{type:many?'checkbox':'radio',name:'g'+i,value:x});o.append(b,' '+x);return o}));w.placeholder='Anything to add?';return[l,g,w]}));
+ $('answer').onclick=()=>{const n=clean($('me').value,30);if(!n){said.textContent='Add your name first.';return}const a=asks.map((t,i)=>{const on=[...document.querySelectorAll('#g'+i+' input:checked')].map(b=>b.value).join(', '),w=clean($('a'+i).value,300);return[t,on&&w?on+' ('+w+')':on||w]}).filter(x=>x[1]);if(!a.length){said.textContent='Answer at least one question.';return}
   put(n+(form.trip?' on '+form.trip:'')+':\\n'+a.map(([t,x])=>'• '+t+'\\n  '+x).join('\\n'),'Copied. Now send it back.')};
  f.onsubmit=e=>e.preventDefault();
 }else{
@@ -113,17 +116,18 @@ const val=i=>Math.max(0,+$(i).value||0),f=x=>x.toLocaleString('en-US',{minimumFr
 let msg='';
 function show(){const n=Math.min(40,Math.max(2,Math.floor(+$('n').value)||2)),share=val('cost')/n,saved=val('back')+val('new'),owe=r(Math.max(0,share-saved)),more=r(owe/(n-1));
  $('said').textContent='';
+ if(!val('cost')){msg='';$('copy').disabled=true;$('out').textContent='Put in what the shared bookings cost.';return}$('copy').disabled=false;
  $('out').replaceChildren(el('strong',{textContent:owe?'They’d owe '+f(owe):'They’d owe nothing'}),el('p',{textContent:owe?'If they pay it, nobody else pays more. If they don’t, everyone still going pays '+f(more)+' extra.':'The refund or the replacement covers their share, so nobody still going pays more.'}));
  msg=owe?'Sorry you can’t make it! Here are the numbers. The shared bookings are '+f(val('cost'))+', so your share is '+f(r(share))+'.'+(saved?' We’ve been able to recover '+f(saved)+'.':' None of it can be refunded so far.')+'\\nThat leaves '+f(owe)+'. If someone takes your place, or we get a refund, that comes off.':'Sorry you can’t make it! Your share of the bookings is covered, so you don’t owe anything.'}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('said').textContent='Copied. Change anything you like before you send it.'}catch{const a=el('textarea',{value:msg,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
-$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
+$('n').onchange=()=>{$('n').value=Math.min(40,Math.max(2,Math.floor(+$('n').value)||2));show()};$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDefault();show();
 }
 </script>'''
 
 FIRST = [
     ('In the US', 'City', 'Chicago', 'Trains run from both airports into the center, and the lakefront is an easy walk by yourself.', 'an architecture tour on the river'),
     ('In the US', 'City', 'Boston', 'Small, old and walkable, with public transport from the airport.', 'a food walk in the North End'),
-    ('In the US', 'Nature', 'Bar Harbor, Maine', 'Acadia National Park is next door, and a free bus runs from about mid-June to early October, so you can manage without a car then. You need a park pass.', 'a sunset boat trip'),
+    ('In the US', 'Nature', 'Bar Harbor, Maine', 'Acadia National Park is next door, and a free bus runs from about June to mid-October, so you can manage without a car then. Check this year’s dates. You need a park pass.', 'a sunset boat trip'),
     ('In the US', 'Beach', 'San Diego', 'The airport is right by downtown, and there’s a trolley and plenty of beach to pick from.', 'a group surf lesson, or tacos at a counter'),
     ('Short flight', 'City', 'Montreal', 'A metro, long café mornings, and people who switch to English kindly.', 'a food tour in Mile End'),
     ('Short flight', 'City', 'Québec City', 'The old town is compact enough that getting lost takes effort.', 'an evening walking tour inside the walls'),
@@ -150,19 +154,20 @@ $('far').onchange=$('kind').onchange=show;$('tool').onsubmit=e=>e.preventDefault
 
 PLANNING = [
 ('travel-buddy-apps', 'Best Travel Buddy Apps in 2027, Compared Honestly', 'Travel buddy apps compared',
- 'Fifteen places to find company, what each is for, and how to choose. We make one of them.',
- 'Fifteen travel buddy apps and sites compared by one of them: GAFFL, Nomadtable, Tourlina, NomadHer, TripBFF, Roamsquad and more. Two questions to find yours.',
+ 'Sixteen places to find company, what each is for, and how to choose. We make one of them.',
+ 'Sixteen travel buddy apps and sites compared by one of them: GAFFL, Nomadtable, Tourlina, NomadHer, TripBFF, Roamsquad and more. Two questions to find yours.',
  'sunset', '''
 <p class="lead">We make Roamsquad, so we’re not neutral. We’ve put what each service says about itself, linked to it, and told you when another one is the better choice. Checked on their own websites in December 2026.</p>
 <h2>Which one is for you?</h2>''' + APPS_TOOL + '''
 <h2>The short version</h2>
-<ul><li><strong>You want a women-only space:</strong> NomadHer or Travel Ladies.</li><li><strong>You’re already there and want plans tonight:</strong> Nomadtable.</li><li><strong>You want someone else to run the trip:</strong> WeRoad or JoinMyTrip.</li><li><strong>You want company in your own city:</strong> Meetup.</li><li><strong>You want a buddy or a small group where both sides choose:</strong> Roamsquad, Tourlina or Mirotrip.</li><li><strong>You want the biggest crowd today:</strong> not us. Roamsquad is new, and the older ones have more people.</li></ul>
+<ul><li><strong>You want a women-only space:</strong> NomadHer or Travel Ladies.</li><li><strong>You’re already there and want plans tonight:</strong> Nomadtable, or Hostelworld if you’re in a hostel.</li><li><strong>You want someone else to run the trip:</strong> WeRoad or JoinMyTrip.</li><li><strong>You want company in your own city:</strong> Meetup.</li><li><strong>You want a buddy or a small group where both sides choose:</strong> Roamsquad, Tourlina or Mirotrip.</li><li><strong>You want the biggest crowd today:</strong> not us. Roamsquad is new, and the older ones have more people.</li></ul>
 <h2>Apps for finding a person</h2>
 <h3><a href="https://www.gogaffl.com/" rel="noopener">GAFFL</a></h3><p>Search a destination, look through trips, locals and nearby travelers, then connect and chat. It says it has had over 90,000 trips. Good for joining plans that already exist.</p>
 <h3><a href="https://tourlina.com/" rel="noopener">Tourlina</a></h3><p>Enter a country and dates, then swipe. It began as a women-only app and says it has been open to men since 2024. It says its team checks every new user. Free to find a companion, with a paid upgrade.</p>
 <h3><a href="https://nomadher.com/" rel="noopener">NomadHer</a></h3><p>Women only, with a camera check before anyone can send a message. It has travel buddy posts, meetups and paid experiences led by local women.</p>
 <h3><a href="https://travelladies.app/" rel="noopener">Travel Ladies</a></h3><p>Women only. City chats for the places you’re going, travel buddies, and free stays with women who host.</p>
 <h3><a href="https://nomadtable.app/" rel="noopener">Nomadtable</a></h3><p>Best for plans on the spot. Travelers near you post a dinner, a hike or a night out, and you tap join. You can also see who’ll be in a city on your dates and join its chat before you land. Women can make women-only plans. It says it has over two million users, which matters a lot for this kind of app.</p>
+<h3><a href="https://www.hostelworld.com/blog/app-features/" rel="noopener">Hostelworld</a></h3><p>Best if you’re staying in hostels. Book a bed, and in the app you can join chats for your hostel and the whole city, free, from 14 days before you check in. Without a booking, you can pay for a Social Pass.</p>
 <h3><a href="https://www.mirotrip.com/" rel="noopener">Mirotrip</a></h3><p>Post a trip with your dates, budget and pace, or see who’s going where. It says it’s free. You approve each person who asks to join, and people can show a badge for a checked ID. In December 2026 it said an Android app was still to come.</p>
 <h3><a href="https://trespot.com/" rel="noopener">Trespot</a></h3><p>A travel dating and solo travel app, with city chats, meetups and an AI trip planner. Dating is for over-18s and stays off until you turn it on, so you can also use it to look for a travel buddy. You add a ticket or booking to get full access. Joining and matching are free.</p>
 <h3><a href="https://www.fairytrail.app/" rel="noopener">Fairytrail</a></h3><p>A friend-making app for solo travelers and nomads, with a buddy finder and a meetup map. Free to start.</p>
@@ -181,13 +186,13 @@ PLANNING = [
   ('Are travel buddy apps free?', 'Many let you look around and match for free and charge for extras. Group trips and tours charge per trip. Check the price inside the app before you sign up for anything paid.')],
  ('See whether anyone’s going your way. If not, post your trip and be the first.', 'Try Roamsquad free')),
 
-('trip-planning-checklist', 'Trip Planning Checklist: What to Do and When', 'Trip planning checklist',
+('trip-planning-checklist', 'Trip Planning Checklist With Dates (Free, Printable)', 'Trip planning checklist',
  'Enter the day you leave and get a date for every job. Add it to your calendar.',
  'A free trip planning checklist with dates. Enter the day you leave, see what to do and when, tick it off, print it or add it to your calendar.',
  'canal', '''
 <p class="lead">Put in the day you leave. Every job gets a date, and anything you should have done already says so. Add the lot to your calendar and stop thinking about it.</p>''' + CHECKLIST + '''
-<h2>The three that catch people out</h2>
-<ul><li><strong>Passports.</strong> Some countries want six months left after you arrive, and renewing can take weeks. Check everyone’s now, not only yours.</li><li><strong>Entry rules.</strong> A visa, an online form or neither, depending on your passport. Use the government’s own site. Lookalike sites charge for free forms. They change, too: Thailand cut its visa-free stay to 30 days in September 2026.</li><li><strong>Insurance.</strong> Buy it soon after you book, so you’re covered if you have to cancel. Check that it covers what you’ll actually do, scooters included.</li></ul>
+<h2>The four that catch people out</h2>
+<ul><li><strong>Passports.</strong> Some countries want six months left after you arrive, and renewing can take weeks. Check everyone’s now, not only yours.</li><li><strong>Entry rules.</strong> A visa, an online form or neither, depending on your passport. Use the government’s own site. Lookalike sites charge for free forms. They change, too: Thailand cut its visa-free stay to 30 days in September 2026.</li><li><strong>Insurance.</strong> Buy it soon after you book, so you’re covered if you have to cancel. Check that it covers what you’ll actually do, scooters included.</li><li><strong>Driving.</strong> Many countries want an International Driving Permit as well as your license. Americans don’t need one for Canada or Mexico. In the US, <a href="https://www.usa.gov/international-drivers-license" rel="noopener">only AAA and AATA issue them</a>, and many other sites are scams.</li></ul>
 <h2>What to book early, and what can wait</h2>
 <ul><li><strong>As soon as you know:</strong> anything with a limited number of places. Famous trails, small-group treks, a big house in school holidays, tickets for one particular night.</li><li><strong>Two to four months ahead:</strong> flights, the rental car, and the first and last nights.</li><li><strong>A month ahead:</strong> the rest of the rooms, most trains, and one good dinner.</li><li><strong>When you’re there:</strong> day trips, bikes, most museums, and anything that depends on the weather.</li></ul>
 <p>If you’re not sure, book the version you can cancel and put the last free day in your calendar.</p>
@@ -214,10 +219,14 @@ PLANNING = [
 <p>A house costs 1,230. A couple takes the best room, one friend has a normal room, and another has the sofa bed.</p>
 <ul><li><strong>By person:</strong> the couple pays 750 together, which is 375 each. The friend in the normal room pays 300, and the one on the sofa pays 180.</li><li><strong>By room:</strong> the couple pays 539 together, about 270 each. The normal room is 432, and the sofa is 259.</li></ul>
 <p>It’s the same house and the same beds, and the person on the sofa pays 79 more. That’s why you choose the method before anybody sees the numbers.</p>
+<h2>A deposit now, the rest later</h2>
+<p>Split each payment the same way as the total. Say 410 of that 1,230 is due now, by person. That’s a third, so the couple pays 250 now and 500 later. The friend in the normal room pays 100, then 200. The one on the sofa pays 60, then 120. Put in the full price with cleaning, service fees and taxes, and leave out a deposit you’ll get back.</p>
+<h2>If someone drops out</h2>
+<p>Say the person on the sofa cancels and nothing is refunded. The couple goes from 750 to about 879, and the other friend from 300 to about 351. So decide before you book: does whoever leaves still owe their 180, or only if nobody takes the bed? Write it in a <a href="../group-trip-agreement/">group trip agreement</a>.</p>
 <h2>A couple in one room, a friend alone in another</h2>
 <p>This is the one that causes arguments. If you split by room, the friend pays double what each half of the couple does. If you split by person, the couple pays more for one bed. For a shared house, by person is usually kinder. For hotel rooms, by room is usually fairer. Pick before you see the prices.</p>
 <h2>Settle it before you arrive</h2>
-<p>Choose rooms and prices when you book, not in the hallway with your bags. If two people want the best room, let them bid for it. The extra comes off everyone else’s share. For the rest of the trip, use the <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
+<p>Choose rooms and prices when you book, not in the hallway with your bags. If two people want the best room, let them bid for it. The extra comes off everyone else’s share. Four people in a 1,200 house pay 300 each. If one offers 60 more for the best room, they pay 360 and the others pay 280. For the rest of the trip, use the <a href="../split-trip-costs/">trip cost splitter</a>.</p>''',
  [('Should couples pay more for a shared vacation rental?', 'Each person using the house usually pays a share, so a couple pays two shares and may pay a little less each for sharing a bed. Agree on it before you book.'),
   ('How do you split a vacation rental with kids?', 'A common way is to count each child as half an adult, so a family of four counts as three. Babies in a travel crib often go free. Agree on the ages first, because a 16-year-old eats and showers like an adult.'),
   ('What if someone stays fewer nights?', 'Charge by the night: multiply each person’s share by the nights they stay. The people staying longer pay a bit more. If you only took the bigger house because of them, ask for a full share instead.'),
@@ -232,7 +241,7 @@ PLANNING = [
 <h2>Ask for money answers in private</h2>
 <p>Nobody wants to be first to say the hotel is too much. Ask for budgets one to one, then plan to the lowest number without saying whose it was.</p>
 <h2>Give choices, not blank space</h2>
-<p>“Where shall we go?” gets silence. “Porto, Seville or neither?” gets an answer. Offer two or three options, and let people say none of them.</p>
+<p>The form does this for you. Most questions have answers to tap, and the dates you typed become choices. For your own questions, do the same. “Where shall we go?” gets silence. “Porto, Seville or neither?” gets an answer. Offer two or three options, and let people say none of them.</p>
 <h2>Set a day for answers</h2>
 <p>Say when you’ll decide, and then decide. “I’m booking on Sunday with whoever’s replied” works far better than a fourth reminder.</p>
 <h2>Six questions are enough</h2>
@@ -289,7 +298,7 @@ PLANNING = [
 <h2>Change it, don’t scrap it</h2>
 <ul><li>Ask the hotel to switch two beds to one, or to move you to a smaller room.</li><li>Ask the airline about a name change or credit. Many tickets can’t be transferred, but asking is free.</li><li>If your friend is the main driver on the car, call the rental company before you arrive.</li><li>Read the insurance policy. It may cover your friend for illness and not cover you for their change of mind.</li></ul>
 <h2>Booking by booking</h2>
-<ul><li><strong>Their flight.</strong> On the big US airlines you usually can’t give a ticket to somebody else. Your friend may get a credit in their own name, so it’s theirs to sort out. Some low-cost airlines do sell name changes. Compare the fee with a new ticket first.</li><li><strong>The hotel.</strong> Easiest of all. If the room’s in your name, tell them who’s coming instead. If it’s in your friend’s, ask them to add your name before they do anything else, or you could arrive to no room.</li><li><strong>The vacation rental.</strong> Whoever booked it stays responsible, and some hosts say that person has to be there. Write to the host through the site.</li><li><strong>Concert and event tickets.</strong> Many can be sent to someone else in the app. Check whether the name is printed on them.</li><li><strong>A group tour.</strong> Read the terms for “transfer” or “substitute”. Plenty of companies let a new person take the place for a small fee, up to a few weeks before.</li></ul>
+<ul><li><strong>Their flight.</strong> On the big US airlines you usually can’t give a ticket to somebody else. Your friend may get a credit in their own name, so it’s theirs to sort out. Some low-cost airlines do sell name changes. Compare the fee with a new ticket first.</li><li><strong>The hotel.</strong> Easiest of all. If the room’s in your name, tell them who’s coming instead. If it’s in your friend’s, ask them to add your name before they do anything else, or you could arrive to no room.</li><li><strong>The vacation rental.</strong> Usually whoever booked it stays responsible, and some hosts want that person there. Check the site’s rules, and write to the host through it before you change who’s going.</li><li><strong>Concert and event tickets.</strong> Many can be sent to someone else in the app. Check whether the name is printed on them.</li><li><strong>A group tour.</strong> Read the terms for “transfer” or “substitute”. Plenty of companies let a new person take the place for a small fee, up to a few weeks before.</li></ul>
 <h2>Who pays for what?</h2>
 <p>A fair starting point: whoever drops out still covers their share of anything that can’t be refunded or refilled. If you find someone to take the place, that share comes off. If they’re ill or grieving, you may decide not to ask at all, and that’s for the group to agree on. Otherwise send the numbers, not a paragraph:</p>
 <ul><li>“The room’s 240 and can’t be refunded, so your half is 120. If I find someone to take it, you won’t owe me anything.”</li></ul>
@@ -314,6 +323,8 @@ PLANNING = [
 <p>It can be a city two hours from home. That counts. If you’re going by air, here’s <a href="../flying-alone-first-time/">what happens at the airport, in order</a>.</p>
 <h2>Twelve easy first trips from the US</h2>
 <p>We picked these because you can get from the airport and around without driving, and because eating or touring alone is ordinary there. Check seasons, entry rules and prices before you book.</p>''' + FIRST_LIST + '''
+<h2>What you need with a US passport</h2>
+<ul><li><strong>Chicago, Boston, Bar Harbor, San Diego, San Juan:</strong> no passport.</li><li><strong>Montreal, Québec City, Banff:</strong> <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html" rel="noopener">a valid passport</a> if you fly.</li><li><strong>Edinburgh:</strong> a passport and a UK ETA, an online permit. It costs £20. You usually hear within a day, but allow three working days. Use <a href="https://www.gov.uk/eta/apply" rel="noopener">gov.uk</a>, not a lookalike site.</li><li><strong>Lisbon, Cascais, Reykjavik:</strong> a passport. ETIAS, a new European permit, is planned for 2027 and hadn’t started when we checked on January 1. The <a href="../travel-buddy-for-europe/">Europe guide</a> has more.</li></ul>
 <h2>Book four things and leave the rest</h2>
 <ol><li>Transport there and back.</li><li>Every night, in one place, in a busy area with recent reviews.</li><li>How you get from the station or airport to the door.</li><li>One thing with other people on the first evening: a food tour, a class, a hostel dinner.</li></ol>
 <h2>Eating alone</h2>

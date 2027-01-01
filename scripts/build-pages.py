@@ -26,7 +26,7 @@ SPLITTER = '''
  <input id="names" value="Ana, Ben, Chloe" autocomplete="off" aria-describedby="two">
  <p id="two" style="margin:8px 0 0">A couple or family paying together? Put the number after the name: Ana, Dan and Eve (2).</p>
  <div id="rows"></div>
- <button type="button" class="btn dark" id="more" style="margin-top:18px">Add a cost</button>
+ <p class="acts"><button type="button" class="btn dark" id="more">Add a cost</button><button type="button" class="btn plain" id="back">Someone paid back</button></p>
  <div id="out" role="status"></div>
  <p class="acts"><button type="button" class="btn dark" id="copy">Copy for the group chat</button><button type="button" class="btn plain" id="link">Send the list as a link</button><button type="button" class="del" id="clear">Start again</button><span id="said" role="status"></span></p>
 </form>
@@ -36,6 +36,8 @@ const $=i=>document.getElementById(i),el=(t,p={})=>Object.assign(document.create
 let size={};
 const people=()=>{size=Object.create(null);$('names').value.split(',').forEach(s=>{const m=/^(.*?)\s*[(]\s*([0-9]{1,2})\s*[)]\s*$/.exec(s.trim()),n=m?m[1].trim():s.trim();if(n&&!(n in size)&&Object.keys(size).length<40)size[n]=m?Math.min(20,Math.max(1,+m[2])):1});return Object.keys(size)};
 const ONCE=',',heads=(c,n)=>c.not.includes(ONCE)?1:size[n]; // no name can contain a comma
+const TO=',to:',payer=(c,list)=>list.includes(c.who)?c.who:list[0]||''; // a cost marked TO is money one person gave another
+const to=(c,list)=>{const m=c.not.find(x=>x.startsWith(TO));if(m===undefined)return null;const t=m.slice(TO.length),from=payer(c,list);return list.includes(t)&&t!==from?t:list.find(n=>n!==from)||''};
 const first=()=>[{what:'Rental car',who:'Ana',amt:'240',not:[]},{what:'Boat trip',who:'Ben',amt:'150',not:['Chloe']}];
 let costs=first();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.costs)){$('names').value=String(v.names||'');costs=v.costs.slice(0,200).map(c=>({what:String(c.what||''),who:String(c.who||''),amt:String(c.amt||''),not:Array.isArray(c.not)?c.not.map(String):[]}))}}catch{}
@@ -48,6 +50,10 @@ const sharers=(c,list)=>{const s=list.filter(n=>!c.not.includes(n));return s.len
 let said='';
 function rows(){const list=people();$('rows').replaceChildren(...costs.map((c,i)=>{
  const r=el('div',{className:'cost'});
+ const got=to(c,list);
+ if(got!==null){const a=el('select',{ariaLabel:'Who paid someone back'}),b=el('select',{ariaLabel:'Who got the money'}),from=payer(c,list),m=el('input',{type:'number',min:0,step:'0.01',inputMode:'decimal',value:c.amt,ariaLabel:'Amount paid back',placeholder:'0.00'}),x=el('button',{type:'button',textContent:'Remove',className:'del'});
+  list.forEach(n=>{a.append(el('option',{textContent:n+' gave',value:n,selected:n===from}));if(n!==from)b.append(el('option',{textContent:'to '+n,value:n,selected:n===got}))});
+  a.onchange=()=>{c.who=a.value;rows();save()};b.onchange=()=>{c.not=[TO+b.value];sum();save()};m.oninput=()=>{c.amt=m.value;sum();save()};x.onclick=()=>{costs.splice(i,1);rows();save()};r.append(a,b,m,x);return r}
  const what=el('input',{value:c.what,ariaLabel:'What it was for',placeholder:'What for'});what.oninput=()=>{c.what=what.value;sum();save()};
  const who=el('select',{ariaLabel:'Who paid'}),now=list.includes(c.who)?c.who:list[0]||'';
  list.forEach(n=>who.append(el('option',{textContent:n+' paid',value:n,selected:n===now})));who.onchange=()=>{c.who=who.value;sum();save()};
@@ -60,20 +66,20 @@ function rows(){const list=people();$('rows').replaceChildren(...costs.map((c,i)
   r.append(d)}
  return r}));sum()}
 function settle(list){const bal=Object.fromEntries(list.map(n=>[n,0])),used={...bal},pay=[];let total=0;
- costs.forEach((c,i)=>{const x=Math.max(0,Math.round((+c.amt||0)*100)),on=sharers(c,list).flatMap(n=>Array(heads(c,n)).fill(n)),base=Math.floor(x/on.length),extra=x%on.length;total+=x;bal[list.includes(c.who)?c.who:list[0]]+=x;on.forEach((n,k)=>{const y=base+((k-i%on.length+on.length)%on.length<extra?1:0);bal[n]-=y;used[n]+=y})});
+ costs.forEach((c,i)=>{const x=Math.max(0,Math.round((+c.amt||0)*100)),got=to(c,list);if(got!==null){bal[payer(c,list)]+=x;bal[got]-=x;return}const on=sharers(c,list).flatMap(n=>Array(heads(c,n)).fill(n)),base=Math.floor(x/on.length),extra=x%on.length;total+=x;bal[list.includes(c.who)?c.who:list[0]]+=x;on.forEach((n,k)=>{const y=base+((k-i%on.length+on.length)%on.length<extra?1:0);bal[n]-=y;used[n]+=y})});
  const owe=list.filter(n=>bal[n]<0).sort((a,b)=>bal[a]-bal[b]),due=list.filter(n=>bal[n]>0).sort((a,b)=>bal[b]-bal[a]);
  while(owe.length&&due.length){const a=owe[0],b=due[0],x=Math.min(-bal[a],bal[b]);pay.push([a,b,x]);bal[a]+=x;bal[b]-=x;if(!bal[a])owe.shift();if(!bal[b])due.shift()}
  return {total,used,pay}}
-function sum(){const list=people(),out=$('out');$('said').textContent='';$('copy').disabled=list.length<2;
+function sum(){const list=people(),out=$('out');$('said').textContent='';$('copy').disabled=$('back').disabled=list.length<2;
  if(list.length<2){out.textContent='Add at least two people.';return}
- const {total,used,pay}=settle(list),who=pay.length?pay.map(([a,b,x])=>`${a} ${size[a]>1?'pay':'pays'} ${b} ${f(x)}`):['Everyone is even.'],many=list.some(n=>size[n]>1),share=(many?'Each share: ':'Each person’s share: ')+list.map(n=>n+(size[n]>1?' ('+size[n]+' people)':'')+' '+f(used[n])).join(', ')+'.';
- said=['Settling up, total '+f(total)+':',...who.map(w=>'• '+w),share,'Worked out at https://roamsquad.app/split-trip-costs/'].join('\\n');
- out.replaceChildren(el('strong',{textContent:'Total '+f(total)}),...who.map(w=>el('p',{textContent:w})),el('p',{textContent:share}))}
+ const {total,used,pay}=settle(list),who=pay.length?pay.map(([a,b,x])=>`${a} ${size[a]>1?'pay':'pays'} ${b} ${f(x)}`):['Everyone is even.'],many=list.some(n=>size[n]>1),share=(many?'Each share: ':'Each person’s share: ')+list.map(n=>n+(size[n]>1?' ('+size[n]+' people)':'')+' '+f(used[n])).join(', ')+'.',done=costs.filter(c=>to(c,list)&&+c.amt>0).map(c=>payer(c,list)+' to '+to(c,list)+' '+f(Math.round(c.amt*100))),back=done.length?'Already paid back: '+done.join(', ')+'.':'';
+ said=['Settling up, total '+f(total)+':',...who.map(w=>'• '+w),share,...(back?[back]:[]),'Worked out at https://roamsquad.app/split-trip-costs/'].join('\\n');
+ out.replaceChildren(el('strong',{textContent:'Total '+f(total)}),...who.map(w=>el('p',{textContent:w})),el('p',{textContent:share}),...(back?[el('p',{textContent:back})]:[]))}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(said);$('said').textContent='Copied. Paste it into your group chat.'}catch{const a=el('textarea',{value:said,rows:6,readOnly:true,ariaLabel:'Copy this'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
 $('link').onclick=async()=>{const u=address();if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'What everyone paid',text:'Here’s what we’ve paid so far. Add yours and send it back.',url:u});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(u);$('said').textContent='Link copied. Whoever opens it sees this list, and can add their costs and send it back.'}catch{const a=el('textarea',{value:u,rows:4,readOnly:true,ariaLabel:'Copy this link'});a.style.width='100%';$('said').replaceChildren(a);a.select()}};
 let sure=0;$('clear').onclick=()=>{if(!sure){sure=1;$('clear').textContent='Clear everything?';setTimeout(()=>{sure=0;$('clear').textContent='Start again'},4000);return}sure=0;$('clear').textContent='Start again';costs=first();$('names').value='Ana, Ben, Chloe';if(shared)save();else try{localStorage.removeItem(KEY)}catch{}rows()};
-$('names').oninput=()=>{rows();save()};$('more').onclick=()=>{costs.push({what:'',who:people()[0]||'',amt:'',not:[]});rows();save()};$('tool').onsubmit=e=>e.preventDefault();open();rows();if(shared)$('said').textContent='Someone sent you this list. Add what you paid, then send your link back. Your own saved list is untouched.';addEventListener('hashchange',()=>location.reload());
+$('names').oninput=()=>{rows();save()};$('back').onclick=()=>{const list=people();if(list.length<2)return;const p=settle(list).pay[0]||[list[1],list[0]];costs.push({what:'Paid back',who:p[0],amt:'',not:[TO+p[1]]});rows();save()};$('more').onclick=()=>{costs.push({what:'',who:people()[0]||'',amt:'',not:[]});rows();save()};$('tool').onsubmit=e=>e.preventDefault();open();rows();if(shared)$('said').textContent='Someone sent you this list. Add what you paid, then send your link back. Your own saved list is untouched.';addEventListener('hashchange',()=>location.reload());
 }
 </script>'''
 
@@ -141,7 +147,7 @@ PAGES = [
 <ul><li>“I’m free May 8 to 15, and 90 a day suits me. I’d love the coast walk. Which day were you thinking?”</li><li>“Your dates work for me, but I get up early. Would that drive you mad?”</li></ul>
 <p>“Hey, still looking?” can’t be answered with anything except yes.</p>
 <h2>Where to look</h2>
-<ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> <a href="../find-a-hiking-buddy/">Hiking</a>, <a href="../find-a-dive-buddy/">diving</a>, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived. It’s especially easy in <a href="../travel-buddy-for-bali/">Bali</a> and <a href="../travel-buddy-for-costa-rica/">Costa Rica</a>.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> We’ve <a href="../travel-buddy-apps/">compared fifteen of them</a>. On <a href="../">Roamsquad</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
+<ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> <a href="../find-a-hiking-buddy/">Hiking</a>, <a href="../find-a-dive-buddy/">diving</a>, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived. It’s especially easy in <a href="../travel-buddy-for-bali/">Bali</a> and <a href="../travel-buddy-for-costa-rica/">Costa Rica</a>.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> We’ve <a href="../travel-buddy-apps/">compared sixteen of them</a>. On <a href="../">Roamsquad</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
 <h2>Seven questions to ask before you book</h2>
 <ol><li>What does a perfect day on this trip look like?</li><li>What do you expect to spend per day?</li><li>Shared room, separate beds, or separate rooms?</li><li>How do you feel about splitting up for an afternoon?</li><li>Early starts or late nights?</li><li>What annoyed you about the last person you traveled with?</li><li>What happens if one of us has to cancel?</li></ol>
 <p>The sixth tells you the most. Listen for how they talk about someone who isn’t there.</p>
@@ -172,6 +178,7 @@ PAGES = [
 <h2>Companies that find you a roommate</h2>
 <p>These three pair up solo travelers who book alone, so you usually pay the shared price:</p>
 <ul><li><strong><a href="https://www.contiki.com/en-us/travel-styles/solo-travel" rel="noopener">Contiki</a></strong>, for travelers of 18 to 35. It says it’ll match you with a roomie if you want one, or give you your own space for a little extra.</li><li><strong><a href="https://www.intrepidtravel.com/us/solo-travel" rel="noopener">Intrepid</a></strong> pairs solo travelers by the gender marker on their passports. Some nights, such as sleeper trains, homestays and camping, are shared by everyone. On most trips you can pay for your own room.</li><li><strong><a href="https://www.gadventures.com/faqs/" rel="noopener">G Adventures</a></strong> has you share a twin room with someone of the same sex, and offers a room of your own as an extra.</li></ul>
+<p>G Adventures also has <a href="https://www.gadventures.com/solo-ish" rel="noopener">Solo-ish trips</a>, only for solo travelers of 18 and up, usually 12 to 16 people.</p>
 <p>From their own sites, December 2026. We don’t earn anything from these links. Others are in our <a href="../single-supplement/">single supplement table</a>. Ask what happens if there’s nobody to pair you with. If your gender isn’t the one in your passport, write to them before you book.</p>
 <h2>How to be the person everyone’s glad came</h2>
 <ul><li>Say your limits early: money, food, sleep, heights.</li><li>Pay your share the day you owe it.</li><li>Take one job, such as finding dinner or reading the map.</li><li>Take an afternoon alone when you need one. Say so, and go.</li></ul>
@@ -180,11 +187,15 @@ PAGES = [
  [('Can I join a group trip alone?', 'Yes. Many people on group trips come by themselves. Check the group size, the dates, the cost and who is already going before you commit.'),
   ('Are group trips cheaper than traveling solo?', 'They can be, because rooms, cars and taxis are shared. Organized tours can cost more than doing it yourself, since you also pay for the planning and a guide.')]),
 
-('organize-a-group-trip', 'How to Organize a Group Trip (With an Invitation Writer)', 'How to organize a group trip',
+('organize-a-group-trip', 'How to Plan a Group Trip, Step by Step (Free Invitation)', 'How to plan and organize a group trip',
  'Fill the spare seats, choose who comes, and keep everyone on the same plan.',
- 'Have a trip and spare spots? A step-by-step plan for organizing a group trip: setting dates, finding people to join, choosing who comes and handling money.',
+ 'Have a trip and spare spots? How to plan a group trip step by step: when to start, setting dates, finding people to join, choosing who comes and handling money.',
  'mountains', '''
 <p class="lead">Most group trips die in the group chat, somewhere between “we should totally do this” and picking a date. The fix is simple: one person decides the basics, then invites people into a plan that already exists. Fill this in and you’ve started.</p>''' + INVITE + '''
+<h2>When to start</h2>
+<p>For a week away with flights, this is comfortable:</p>
+<ul><li><strong>5 months before:</strong> dates, place and rough cost. Send the invitation.</li><li><strong>4 months:</strong> answers are due. Count only the people who said yes. The same week, collect everyone’s share of the house, then book it.</li><li><strong>3 months:</strong> everyone buys their own flight and posts the details.</li><li><strong>1 month:</strong> book the one big thing and one good dinner.</li><li><strong>1 week:</strong> share arrival times, the room plan and the costs so far.</li></ul>
+<p>A weekend nearby? Do the same steps in six weeks.</p>
 <h2>1. Decide three things yourself</h2>
 <p>Pick the dates, the region and a rough cost per person. Don’t put them to a vote. People can say yes or no to a plan, but few can help you invent one. Stuck for a place? Start with these <a href="../group-trip-ideas/">group trip ideas</a>. If the date is the hard part, offer three weekends with the <a href="../find-a-date-that-works-for-everyone/">date finder</a>.</p>
 <h2>2. Choose a group size</h2>
@@ -213,6 +224,10 @@ PAGES = [
 <h2>When an even split isn’t fair</h2>
 <p>Splitting everything equally is quick, and fine when people spend alike. Change it when they don’t:</p>
 <ul><li><strong>Rooms:</strong> whoever takes the big room or a single pays more.</li><li><strong>Couples and families:</strong> write “Dan and Eve (2)” and they pay two parts of every cost, on one bill. If a cost goes by the room, open “For everyone” under it and tick “Count a couple or family as one”.</li><li><strong>Drinks:</strong> put them on a separate bill, so non-drinkers don’t subsidize the wine.</li><li><strong>Late arrivals:</strong> charge by the night.</li><li><strong>The boat trip two people skipped:</strong> open “For everyone” under that cost and untick them.</li></ul>
+<h2>When someone pays you back during the trip</h2>
+<p>Press “Someone paid back”, choose who gave the money to whom, and put in the amount. It changes who owes whom, and the trip total stays the same. If you got a refund, lower the original cost to what was really paid.</p>
+<h2>Should whoever earns more pay more?</h2>
+<p>Only if everyone agrees before booking. One kind way is to split just the house by income and keep food and tickets equal. On a 1,200 house, people earning 3,000, 2,000 and 1,000 a month would pay 600, 400 and 200.</p>
 <h2>Paying in another currency</h2>
 <p>Record what actually left your bank account in your own currency, fees included. It avoids arguing about which day’s exchange rate to use.</p>
 <h2>A calculator or an app?</h2>
@@ -225,7 +240,7 @@ PAGES = [
   ('How do you split a cost only some people shared?', 'Divide it only between the people who took part, then add it to everything else before you settle up. In the calculator on this page, untick anyone who wasn’t part of that cost.'),
   ('Should couples pay double on a group trip?', 'For food, tickets and transport, count a couple as two people. For accommodation, it is common to charge by the room. In the calculator on this page, write the couple as one name with a 2, such as “Dan and Eve (2)”. Then choose for each cost whether they count as two people or as one.')]),
 
-('travel-buddy-safety', 'Travel Buddy Safety Checklist: Meeting Someone From Online', 'Traveling with someone you met online',
+('travel-buddy-safety', 'Is It Safe to Travel With Someone You Met Online?', 'Traveling with someone you met online',
  'A checklist, reasons to walk away, and a note to leave with someone at home.',
  'Is it safe to travel with someone you met online? A checklist for before you meet and on the trip, warning signs, and a note to leave with someone at home.',
  'lake', '''
@@ -238,7 +253,8 @@ PAGES = [
 <p>The last two are the important ones. A good travel buddy says “of course”, or is relieved that you brought it up. Someone who sulks has told you something for free.</p>
 <h2>When it’s a scam and not a trip</h2>
 <ul><li>They’re charming, and always about to have a working camera.</li><li>They’ve found a great deal, and only need your half today, by bank transfer, gift card or crypto.</li><li>There’s an emergency just before you meet: a stolen wallet, a hospital, a customs fee.</li><li>They want to move to another app in the first few messages.</li><li>They ask you to carry something for them. Never do. Not a gift, not medicine, not a bag.</li></ul>
-<p>Stop answering, keep the messages, and report the profile. If you’ve sent money, call your bank straight away.</p>
+<p>Stop answering, keep the messages, and report the profile. Then:</p>
+<ul><li><strong>Check the photo.</strong> Do a reverse image search. If the same face has another name, that’s your answer.</li><li><strong>If you’ve paid,</strong> call your bank, or the gift card, transfer or crypto company, right away. Say you paid a scammer and ask for the money back.</li><li><strong>Report it.</strong> In the US, that’s ReportFraud.ftc.gov. The <a href="https://consumer.ftc.gov/articles/what-know-about-romance-scams" rel="noopener">Federal Trade Commission</a> explains all of this.</li></ul>
 <h2>The first day</h2>
 <ul><li>Meet somewhere public, in daylight.</li><li>Get there and back on your own.</li><li>Book your own room, at least for the first nights.</li><li>Tell someone at home who you’re meeting, where you’re staying and when you’ll check in. The note below does it in a minute.</li></ul>
 <h2>Leave this with someone at home</h2>''' + HOME_NOTE + '''
