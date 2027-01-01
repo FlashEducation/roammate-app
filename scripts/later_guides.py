@@ -20,6 +20,7 @@ from arrivals import ARRIVALS
 from schengen import SCHENGEN, COUNTRIES
 from book_at_18 import TOOL as AGE_TOOL, table as ages
 from crew_guides import BRIDE
+from state_parks import TOOL as STATE_TOOL, TABLE as STATE_TABLE
 from canada_parks import TOOL as CANADA_TOOL, TABLE as CANADA_TABLE, COUNT as CANADA_COUNT
 from park_dates import TABLE as PARK_ENTRY, TOOL as PARK_TOOL
 from post import post
@@ -542,6 +543,36 @@ LATER = [
   ('Is 2027 a Holy Year on the Camino?', 'Yes. July 25, the feast of St. James, is a Sunday in 2027. More people than usual are expected, so book beds early for Easter and July.')],
  ('Starting the same week? Find out before you fly.', 'Find a Camino buddy free'))),
 
+ dict(day='2027-01-06', group='Free tools for planning together',
+  next=['national-park-reservation-dates', 'hiking-permit-lottery-dates', 'road-trip-buddy', 'group-trip-packing-list'],
+  mention={
+   'national-park-reservation-dates': 'National park full? State parks have their own booking days. See <a href="../state-park-reservation-dates/">when each state opens</a>.',
+   'road-trip-buddy': 'Camping on the way? Look up <a href="../state-park-reservation-dates/">how early each state’s parks open for booking</a>.',
+   'group-trip-ideas': 'A state park campsite is the cheapest group trip there is. Check <a href="../state-park-reservation-dates/">the morning yours goes on sale</a>.',
+   'hiking-permit-lottery-dates': 'No luck in a draw? Try <a href="../state-park-reservation-dates/">a state park campsite</a> nearby.'},
+  guide=('state-park-reservation-dates', 'State Park Camping Reservations: When Each State Opens', 'When state park campsites open for booking',
+ 'Pick a state and your first night. See the morning its campsites go on sale.',
+ 'How far ahead you can book a state park campsite in all 50 states, from 90 days to 14 months. Pick your state and your first night to get the exact day.',
+ 'lake', '''
+<p class="lead">In California, you can book a state park campsite six months ahead. In Texas it’s five months, in Iowa three, and in South Carolina thirteen. Miss the morning and the good sites are gone. Tell it where and when, and it tells you which day to be ready.</p>''' + STATE_TOOL + '''
+<p>We read each state’s own pages on January 1, 2027. We couldn’t find a rule for Arkansas, Mississippi, Oklahoma or West Virginia, and the table says so.</p>
+<h2>Every state’s booking rule</h2>
+<p>The last column is an example, for a group arriving on the first Friday of August.</p>''' + STATE_TABLE + '''
+<h2>Three states to watch this winter</h2>
+<ul><li><strong>Maine</strong> opens its whole summer at once. <a href="https://www.maine.gov/dacf/parks/camping/reservations/reservation_tips.shtml" rel="noopener">Sebago Lake and Lily Bay</a> go first, on Monday, February 1, at 9 a.m. Every other park opens on Thursday, February 4. If you book Sebago in February, you have to stay at least four nights.</li><li><strong>Rhode Island</strong> has <a href="https://riparks.ri.gov/campgrounds" rel="noopener">put 2027 bookings on hold</a> while it changes its booking site. It hadn’t given a date when we looked.</li><li><strong>Alaska</strong> moved to <a href="https://dnr.alaska.gov/parks/" rel="noopener">a new booking site</a> in October 2026. Sign in before you need it, to check your old account came across.</li></ul>
+<h2>How to get two sites next to each other</h2>
+<ol><li><strong>Get the yeses first.</strong> How many people, how many tents, how many cars. Most sites have a limit on all three, and it’s on the park’s page.</li><li><strong>Choose the sites on the map the night before.</strong> Write down three pairs that touch.</li><li><strong>Two of you book at the same time.</strong> One site each, on two accounts. Stay on the phone.</li><li><strong>Look at group sites too.</strong> For ten or more, one group site can be cheaper than three small ones. They often open on a different day.</li><li><strong>Share the cost that morning.</strong> Put it in the <a href="../split-trip-costs/">trip cost splitter</a>, so two people aren’t left out of pocket.</li></ol>
+<h2>Don’t book extra nights to cut later</h2>
+<p>Some people book a long stay on the first morning, then drop the nights they don’t want. States have caught on. In <a href="https://www.vtstateparks.com/reservations" rel="noopener">Vermont</a>, a first-day booking can’t be changed for 22 days. If your stay runs past the edge of the window, it’s locked for 21 days in <a href="https://www.dnr.state.mn.us/reserve-faq/index.html" rel="noopener">Minnesota</a>, 18 in <a href="https://parksandrecreation.idaho.gov/discounts-policies-info/" rel="noopener">Idaho</a> and 12 in <a href="https://fwp.mt.gov/stateparks/fees-and-general-information" rel="noopener">Montana</a>.</p>
+<h2>If it’s already full</h2>
+<ul><li><strong>Go Sunday to Thursday.</strong> Weekends fill first, nearly everywhere.</li><li><strong>Look again about two weeks before.</strong> Plans change, and in Minnesota, say, <a href="https://www.dnr.state.mn.us/reserve-faq/index.html" rel="noopener">canceling is free</a> until then.</li><li><strong>Try the state next door.</strong> If yours opens nine months ahead and theirs opens three, you may still be early.</li><li><strong>Try a national park or forest.</strong> Those have <a href="../national-park-reservation-dates/">their own booking days</a>.</li></ul>''',
+ [('How far ahead can you book a California state park campsite?', 'Six months, to the day. New dates open each morning at 8 a.m. Pacific. So for a first night of August 6, 2027, you book on February 6. A few of the busiest campgrounds use a draw instead.'),
+  ('How far ahead can you book a Texas state park campsite?', 'Up to five months, and the window opens at 8 a.m. Hueco Tanks is different: three months.'),
+  ('How far ahead can you book a Florida state park campsite?', 'Eleven months if you live in Florida, and ten months if you don’t. New dates open at 8 a.m. Eastern.'),
+  ('Which state lets you book campsites the earliest?', 'Georgia, if you live there: 14 months. For everyone else it’s 13 months, in Georgia, South Carolina and Louisiana.'),
+  ('When do Maine state park reservations open for 2027?', 'Sebago Lake and Lily Bay open on Monday, February 1, 2027, at 9 a.m. Eastern. All the other parks open on Thursday, February 4, at 9 a.m.')],
+ ('Got the campsite, and a spare place by the fire?', 'Find a road trip buddy free'))),
+
  dict(day='2027-01-05', group='Free tools for planning together',
   next=['national-park-reservation-dates', 'hiking-permit-lottery-dates', 'find-a-hiking-buddy', 'road-trip-buddy'],
   mention={
@@ -648,7 +679,7 @@ LATER = [
   ('How far ahead should I book the Inca Trail?', 'Several months for the dry season, from May to September. Permits are on sale up to 365 days before the walk, and the trail closes every February.')],
  ('Same week, same operator, same mountain.', 'Find a buddy for Peru'))),
 
- dict(day='2027-01-06', group='Free tools for planning together',
+ dict(day='2027-01-13', group='Free tools for planning together',
   next=['group-trip-packing-list', 'split-trip-costs', 'group-trip-itinerary-template', 'vacation-with-another-family'],
   mention={
    'group-trip-packing-list': 'Cooking at the house? The <a href="../group-trip-meal-planner/">group trip meal planner</a> shares out the dinners and the washing up.',
@@ -714,7 +745,7 @@ LATER = [
  ('Old enough to go. Nobody free to come.', 'Find a travel buddy free'))),
 
  dict(day='2027-01-07', group='Free tools for planning together',
-  next=['room-split-calculator', 'split-trip-costs', 'group-trip-agreement', 'group-trip-meal-planner'],
+  next=['room-split-calculator', 'split-trip-costs', 'group-trip-agreement', 'group-trip-budget-template'],
   mention={
    'room-split-calculator': 'Couples and singles in one house? <a href="../split-costs-couples-and-singles/">Compare three fair ways to split it</a>.',
    'split-trip-costs': 'Is one of you single and the rest in couples? See <a href="../split-costs-couples-and-singles/">how to split the house fairly</a>.',
@@ -953,7 +984,7 @@ LATER = [
   ('How do you decide where to go with friends?', 'Give everyone one veto, then pick at random from places that fit your time and budget. The first place nobody vetoes wins.')],
  ('You’ve got the place. Now find the person.', 'Find a travel buddy free'))),
 
- dict(day='2027-01-13', group='Free tools for planning together',
+ dict(day='2027-02-15', group='Free tools for planning together',
   next=['find-a-hiking-buddy', 'travel-buddy-for-peru', 'find-a-backpacking-buddy', 'trip-planning-checklist'],
   mention={
    'find-a-hiking-buddy': 'Not sure how long it’ll take the two of you? Use the <a href="../hiking-time-calculator/">hiking time calculator</a>.',
@@ -1527,7 +1558,7 @@ LATER = [
  ('Two people can order four things.', 'Find a buddy for Mexico'))),
 
  dict(day='2027-01-24', group='Where to go',
-  next=['find-a-hiking-buddy', 'road-trip-buddy', 'travel-buddy-for-the-usa', 'hiking-time-calculator'],
+  next=['find-a-hiking-buddy', 'road-trip-buddy', 'travel-buddy-for-the-usa', 'parks-canada-reservation-dates'],
   mention={
    'find-a-hiking-buddy': 'Dreaming of the Rockies? See <a href="../travel-buddy-for-canada/">a travel buddy for Canada</a>.',
    'travel-buddy-for-new-zealand': 'Like mountains and lakes? Try <a href="../travel-buddy-for-canada/">Canada</a> too.',
@@ -1554,7 +1585,7 @@ LATER = [
 <h2>Getting in</h2>
 <p>Most people need either a visa or an electronic permit called an eTA to fly to Canada. Americans with a US passport need neither. Apply only on <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html" rel="noopener">the Canadian government’s site</a>, because copies of it charge more. Flying through the US first? Check what each of you needs for that too.</p>
 <h2>What to agree on</h2>
-<ul><li>How far you’ll walk in a day, in hours and not in kilometers. The <a href="../hiking-time-calculator/">hiking time calculator</a> helps.</li><li>Sunrise or breakfast.</li><li>Hotel, hostel or tent. Campsites book up early as well.</li><li>Who drives, and who pays if there’s a chip in the windscreen.</li></ul>
+<ul><li>How far you’ll walk in a day, in hours and not in kilometers.</li><li>Sunrise or breakfast.</li><li>Hotel, hostel or tent. Campsites book up early as well.</li><li>Who drives, and who pays if there’s a chip in the windscreen.</li></ul>
 <p>Not met yet? Have a video call and read the <a href="../travel-buddy-safety/">safety checklist</a> first.</p>''',
  [('Are Canada’s national parks free in 2027?', 'From June 18 to September 6, 2027, for Canadian citizens and permanent residents. Visitors from other countries pay the normal admission. A group of up to seven people in one vehicle shares a single group fee.'),
   ('Do you need a car for Banff?', 'Not for Banff, Lake Louise and Moraine Lake, where buses and shuttles run. For the Icefields Parkway and Jasper a shared car is much easier.'),
