@@ -1,4 +1,4 @@
-# RoamMate
+# Roamsquad
 
 **Travel Better, Together.** A swipe-and-match travel app for solo travelers who
 want to join group trips — or find another solo traveler to split costs with.
@@ -83,7 +83,7 @@ Invitations (migration 27) come in two forms, both expiring and revocable:
   working links. A link can be capped and revoked; redeeming one follows
   the same join rules.
 
-RoamMate+ members can also **rewind** their last swipe (migration 28): the
+Roamsquad+ members can also **rewind** their last swipe (migration 28): the
 swipe is deleted and whatever it caused is undone, including the match and
 the trip seat.
 
@@ -121,7 +121,7 @@ and service role key from Supabase Vault secrets named
 unavailable or the secrets are unset it is a no-op with a notice, so the
 migration chain applies everywhere.
 
-**RoamMate+ purchases.** The paywall sells `roammate_plus_monthly` and
+**Roamsquad+ purchases.** The paywall sells `roammate_plus_monthly` and
 `roammate_plus_yearly` through react-native-iap. Products must exist in App
 Store Connect and Play Console under those ids. Every purchase is verified
 by the `validate-receipt` edge function with the store itself before it

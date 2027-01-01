@@ -3,7 +3,7 @@
 // The only writer of paid entitlement. The app sends a store purchase here;
 // this verifies it with the store itself and upserts the caller's row in
 // public.subscriptions (migration 08), which is service-role writable only,
-// so a patched client cannot grant itself RoamMate+.
+// so a patched client cannot grant itself Roamsquad+.
 //
 // Secrets (environment only, never in the repo or the app bundle):
 //   APPLE_SHARED_SECRET            App Store Connect shared secret, for

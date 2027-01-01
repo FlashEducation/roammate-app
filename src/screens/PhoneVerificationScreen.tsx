@@ -199,7 +199,7 @@ export function PhoneVerificationScreen() {
                 Verify your number
               </Text>
               <Text className="mt-2 text-base leading-6 text-ink-500">
-                Every traveler on RoamMate verifies a phone number. It keeps fake profiles out
+                Every traveler on Roamsquad verifies a phone number. It keeps fake profiles out
                 of the deck — your number is never shown to anyone you match with.
               </Text>
 

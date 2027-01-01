@@ -294,7 +294,7 @@ export function LoginScreen() {
   const pageAtBottom = mixHex(PAGE_TOP, PAGE_MID, (height - heroBottom) / height);
 
   if (desktop) {
-    // The website's sign-in page: what RoamMate is on one side, the way in on the other.
+    // The website's sign-in page: what Roamsquad is on one side, the way in on the other.
     return (
       <View className="flex-1 overflow-hidden" style={{ backgroundColor: PAGE_TOP }}>
         <Image
@@ -362,7 +362,7 @@ export function LoginScreen() {
               <Text className="underline" onPress={() => openLink(PRIVACY_POLICY_URL)}>
                 Privacy Policy
               </Text>
-              . RoamMate is 18+.
+              . Roamsquad is 18+.
             </Text>
           </View>
         </ScrollView>
@@ -462,7 +462,7 @@ export function LoginScreen() {
           </View>
           <View className="ml-4">
             <Text className="text-[34px] font-extrabold leading-[38px] text-white">
-              RoamMate
+              Roamsquad
             </Text>
             <Text className="text-[15px] text-white/85">Travel Better, Together</Text>
           </View>
@@ -571,7 +571,7 @@ export function LoginScreen() {
             >
               Privacy Policy
             </Text>
-            . RoamMate is 18+.
+            . Roamsquad is 18+.
           </Text>
         </View>
       </SafeAreaView>

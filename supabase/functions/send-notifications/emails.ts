@@ -66,7 +66,7 @@ export function sectionsFor(items: Item[]): Section[] {
         return {
           heading: `An update on ${name}`,
           text: quoted(item.body, 200),
-          button: 'Open RoamMate',
+          button: 'Open Roamsquad',
           href: openLink('trips'),
         };
       default:
@@ -95,7 +95,7 @@ export function emailFor(claimed: Claimed): Email {
           .join(' · '),
     title: one ? undefined : 'Here’s what’s new',
     sections,
-    why: 'You’re getting this because you have a RoamMate account.',
+    why: 'You’re getting this because you have a Roamsquad account.',
     token: claimed.token,
   };
 }

@@ -213,7 +213,8 @@ export function HomeScreen() {
       Alert.alert('Swipe rewound', 'That card is back at the top of your deck.');
     } catch (rewindError) {
       const message = swipeMessage(rewindError);
-      if (message.includes('RoamMate+')) {
+      // The database still says it with the app's old name, which released builds look for.
+      if (/(RoamMate|Roamsquad)\+/.test(message)) {
         track(EVENTS.paywallShown, { reason: 'rewind' }, userId);
         navigation.navigate('Paywall', { reason: 'rewind' });
         return;
@@ -397,7 +398,7 @@ export function HomeScreen() {
                 : () =>
                     void Share.share({
                       message:
-                        'I’m on RoamMate, looking for people to travel with. Join me: https://roamsquad.app/',
+                        'I’m on Roamsquad, looking for people to travel with. Join me: https://roamsquad.app/',
                     })
             }
           />

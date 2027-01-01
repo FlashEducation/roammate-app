@@ -164,7 +164,7 @@ Deno.serve(async (req: Request) => {
             href: openLink('trips'),
           },
         ],
-        why: 'The invitation is open for 14 days. You’re getting this because you have a RoamMate account.',
+        why: 'The invitation is open for 14 days. You’re getting this because you have a Roamsquad account.',
         token: preferences.token,
       },
       `invite-${invite.id}`,

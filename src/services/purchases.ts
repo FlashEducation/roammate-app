@@ -4,7 +4,7 @@ import * as RNIap from 'react-native-iap';
 import { supabase } from '@/lib/supabase';
 
 /**
- * RoamMate+ purchases.
+ * Roamsquad+ purchases.
  *
  * react-native-iap is the standard fit for an Expo dev client: it talks to
  * StoreKit and Play Billing directly, unlike the managed-workflow wrappers
@@ -164,7 +164,7 @@ export function purchasePlus(
 }
 
 /**
- * Restore: ask the store what this account owns, verify each RoamMate+
+ * Restore: ask the store what this account owns, verify each Roamsquad+
  * purchase with the server, and finish what validates. Returns how many
  * purchases were restored.
  */

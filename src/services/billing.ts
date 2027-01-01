@@ -2,7 +2,7 @@ import { supabase } from '@/lib/supabase';
 import type { ProfileType } from '@/types/database';
 
 /**
- * RoamMate+ entitlement.
+ * Roamsquad+ entitlement.
  *
  * Whether someone is subscribed is decided by the database from a verified
  * store receipt, never by the app. The client only asks. `subscriptions` is

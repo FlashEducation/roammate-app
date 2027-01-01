@@ -50,7 +50,7 @@ export async function recordSwipe(params: {
 }
 
 /**
- * Takes back the last swipe (migration 28), a RoamMate+ benefit.
+ * Takes back the last swipe (migration 28), a Roamsquad+ benefit.
  *
  * The database deletes the swipe and undoes what it caused: a match it made
  * is removed, a trip seat it took is given back, a vote it opened is

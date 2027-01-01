@@ -16,7 +16,7 @@ const WIDTHS: Record<string, number | undefined> = {
 };
 
 /**
- * On a computer, RoamMate is a website: its header and links across the top,
+ * On a computer, Roamsquad is a website: its header and links across the top,
  * and pages the width of a page. On a phone this draws nothing of its own.
  */
 export function SiteFrame({ gate, children }: { gate: string | null; children: ReactNode }) {
@@ -64,7 +64,7 @@ export function SiteFrame({ gate, children }: { gate: string | null; children: R
           <nav aria-label="Main">
             <a className="site-logo" href="/">
               <LogoMark size={36} />
-              RoamMate
+              Roamsquad
             </a>
             {gate === null ? (
               <>

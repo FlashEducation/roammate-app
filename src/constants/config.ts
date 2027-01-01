@@ -31,15 +31,15 @@ export const GOOGLE_IOS_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID
 
 /** Store-compliance links surfaced in Login and Profile. */
 export const PRIVACY_POLICY_URL =
-  process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL ?? 'https://roammate.app/privacy';
-export const TERMS_URL = process.env.EXPO_PUBLIC_TERMS_URL ?? 'https://roammate.app/terms';
+  process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL ?? 'https://roamsquad.app/privacy.html';
+export const TERMS_URL = process.env.EXPO_PUBLIC_TERMS_URL ?? 'https://roamsquad.app/terms.html';
 /** The page an invite link opens; see docs/invite.html. */
 export const INVITE_PAGE_URL =
   process.env.EXPO_PUBLIC_INVITE_PAGE_URL ?? 'https://roamsquad.app/invite.html';
-export const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'support@roammate.app';
+export const SUPPORT_EMAIL = process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? 'support@roamsquad.app';
 
 /**
- * What RoamMate prices in.
+ * What Roamsquad prices in.
  *
  * Expenses still carry their own currency column, so a ledger can hold a
  * booking paid abroad; this is only what a new expense defaults to and what

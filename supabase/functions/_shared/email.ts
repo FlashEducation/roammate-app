@@ -1,8 +1,8 @@
-// What every RoamMate email shares: how it looks, and how it is sent.
+// What every Roamsquad email shares: how it looks, and how it is sent.
 //
 // deno-lint-ignore-file no-explicit-any
 export const SITE = 'https://roamsquad.app';
-const FROM = 'RoamMate <hello@roamsquad.app>';
+const FROM = 'Roamsquad <hello@roamsquad.app>';
 
 export function esc(value: string): string {
   return value
@@ -70,7 +70,7 @@ ${s.quote ? `<p style="margin:14px 0 0;padding:12px 16px;background:#F1F5F9;bord
 <div style="display:none;max-height:0;overflow:hidden;">${esc(email.preview)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF3F7;"><tr><td align="center" style="padding:28px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;">
-<tr><td style="background:#0A1B2E;border-radius:18px 18px 0 0;padding:18px 28px;font-size:19px;font-weight:800;"><a href="${SITE}" style="color:#ffffff;text-decoration:none;">Roam<span style="color:#22D3EE;">Mate</span></a></td></tr>
+<tr><td style="background:#0A1B2E;border-radius:18px 18px 0 0;padding:18px 28px;font-size:19px;font-weight:800;"><a href="${SITE}" style="color:#ffffff;text-decoration:none;">Roam<span style="color:#22D3EE;">squad</span></a></td></tr>
 <tr><td style="background:#ffffff;border-radius:0 0 18px 18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${email.title ? `<tr><td style="padding:28px 28px 4px;font-size:23px;line-height:1.3;font-weight:700;color:#0B1220;">${esc(email.title)}</td></tr>` : ''}
 ${email.sections.map((s, i) => section(s, i === email.sections.length - 1)).join('')}

@@ -127,7 +127,7 @@ export function TripInviteManager({
           {
             text: 'Share link',
             onPress: () => {
-              void Share.share({ message: `Join my trip on RoamMate: ${url}` });
+              void Share.share({ message: `Join my trip on Roamsquad: ${url}` });
             },
           },
         ],

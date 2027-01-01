@@ -22,7 +22,7 @@ import type {
  * Trips a traveler has joined.
  *
  * A GROUP profile is the trip, and `trip_members` records who joined it. The
- * roster and the thread are the reason a matched group stays in RoamMate
+ * roster and the thread are the reason a matched group stays in Roamsquad
  * instead of moving to WhatsApp the day it forms.
  */
 export async function listMyTrips(): Promise<MyTripRow[]> {

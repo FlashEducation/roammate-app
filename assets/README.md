@@ -1,7 +1,7 @@
 # Assets
 
 `icon.png`, `adaptive-icon.png`, `splash.png` and `favicon.png` are placeholder
-marks in the RoamMate palette (cyan `#22D3EE` on ink `#0B1220`). Replace them
+marks in the Roamsquad palette (cyan `#22D3EE` on ink `#0B1220`). Replace them
 with the final artwork before submitting to the stores:
 
 | File               | Required size | Notes                                    |

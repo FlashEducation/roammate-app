@@ -79,10 +79,10 @@ export function PaywallScreen() {
   const purchase = () => {
     if (products.length === 0) {
       Alert.alert(
-        isWeb ? 'Get RoamMate+ in the iPhone app' : 'Not available yet',
+        isWeb ? 'Get Roamsquad+ in the iPhone app' : 'Not available yet',
         isWeb
           ? 'Subscribe there with this account and it works here too.'
-          : `RoamMate+ is not on sale in the store yet. Questions: ${SUPPORT_EMAIL}`,
+          : `Roamsquad+ is not on sale in the store yet. Questions: ${SUPPORT_EMAIL}`,
       );
       return;
     }
@@ -94,13 +94,13 @@ export function PaywallScreen() {
 
       if (state.kind === 'verified') {
         void refreshProfile();
-        Alert.alert('Welcome to RoamMate+', 'Your subscription is active.', [
+        Alert.alert('Welcome to Roamsquad+', 'Your subscription is active.', [
           { text: 'Start exploring', onPress: () => navigation.goBack() },
         ]);
       } else if (state.kind === 'pending') {
         Alert.alert(
           'Purchase pending',
-          'The store has your purchase but has not confirmed it yet. RoamMate+ turns on as soon as it does.',
+          'The store has your purchase but has not confirmed it yet. Roamsquad+ turns on as soon as it does.',
         );
       } else if (state.kind === 'failed') {
         Alert.alert('Purchase did not go through', state.message);
@@ -116,13 +116,13 @@ export function PaywallScreen() {
         const restored = await restorePurchases();
         if (restored > 0) {
           await refreshProfile();
-          Alert.alert('Subscription restored', 'RoamMate+ is active on this account.', [
+          Alert.alert('Subscription restored', 'Roamsquad+ is active on this account.', [
             { text: 'Done', onPress: () => navigation.goBack() },
           ]);
         } else {
           Alert.alert(
             'Nothing to restore',
-            'No active RoamMate+ subscription was found on this store account.',
+            'No active Roamsquad+ subscription was found on this store account.',
           );
         }
       } catch (error) {
@@ -152,12 +152,12 @@ export function PaywallScreen() {
         </View>
 
         <ScrollView contentContainerStyle={{ paddingHorizontal: 28, paddingBottom: 16 }}>
-          <Text className="mt-2 text-4xl font-extrabold text-white">RoamMate+</Text>
+          <Text className="mt-2 text-4xl font-extrabold text-white">Roamsquad+</Text>
           <Text className="mt-2 text-base leading-6 text-white/70">
             {params?.reason === 'likes'
-              ? "You're out of likes for today. RoamMate+ removes the limit."
+              ? "You're out of likes for today. Roamsquad+ removes the limit."
               : params?.reason === 'rewind'
-                ? 'Rewind is a RoamMate+ benefit. Take back the swipe you regret.'
+                ? 'Rewind is a Roamsquad+ benefit. Take back the swipe you regret.'
                 : 'Travel further, match faster.'}
           </Text>
 
@@ -258,8 +258,8 @@ export function PaywallScreen() {
           {/* Guideline 3.1.2: length, price, renewal and both links, where you buy. */}
           <Text className="mt-1 text-center text-[11px] leading-4 text-white/70">
             {selected
-              ? `RoamMate+ is ${selected.price} per ${plan === 'yearly' ? 'year' : 'month'}. `
-              : 'RoamMate+ is a monthly or yearly subscription. '}
+              ? `Roamsquad+ is ${selected.price} per ${plan === 'yearly' ? 'year' : 'month'}. `
+              : 'Roamsquad+ is a monthly or yearly subscription. '}
             Payment is charged to your Apple Account. It renews automatically unless you cancel at
             least 24 hours before the period ends, in your App Store account settings.
           </Text>

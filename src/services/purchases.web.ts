@@ -1,6 +1,6 @@
 import type { PlusPlan, PlusProduct, PurchaseState } from './purchases';
 
-/** RoamMate+ is sold by the App Store, so the browser has nothing to sell. */
+/** Roamsquad+ is sold by the App Store, so the browser has nothing to sell. */
 export async function getPlusProducts(): Promise<PlusProduct[]> {
   return [];
 }

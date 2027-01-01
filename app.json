@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "RoamMate",
+    "name": "Roamsquad",
     "slug": "roammate",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -20,8 +20,8 @@
       "bundleIdentifier": "com.flasheducation.roammate",
       "usesAppleSignIn": true,
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "RoamMate needs access to your photos so you can set a profile picture for your travel profile.",
-        "NSCameraUsageDescription": "RoamMate needs camera access so you can take a profile picture for your travel profile.",
+        "NSPhotoLibraryUsageDescription": "Roamsquad needs access to your photos so you can set a profile picture for your travel profile.",
+        "NSCameraUsageDescription": "Roamsquad needs camera access so you can take a profile picture for your travel profile.",
         "ITSAppUsesNonExemptEncryption": false,
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
@@ -49,7 +49,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "RoamMate needs access to your photos so you can set a profile picture."
+          "photosPermission": "Roamsquad needs access to your photos so you can set a profile picture."
         }
       ],
       [

@@ -40,15 +40,15 @@ enable_confirmations = false
 # The live project's copies are pasted into its dashboard, because this file is
 # never pushed to it (see below). Keep the two the same.
 [auth.email.template.confirmation]
-subject = "Confirm your email for RoamMate"
+subject = "Confirm your email for Roamsquad"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.recovery]
-subject = "Reset your RoamMate password"
+subject = "Reset your Roamsquad password"
 content_path = "./supabase/templates/recovery.html"
 
 [auth.email.template.email_change]
-subject = "Confirm your new email for RoamMate"
+subject = "Confirm your new email for Roamsquad"
 content_path = "./supabase/templates/email_change.html"
 
 # ===========================================================================

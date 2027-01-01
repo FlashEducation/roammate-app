@@ -4,7 +4,7 @@ import { clearWebUrl, isWeb } from '@/lib/webUrl';
 import type { NotificationTarget } from '@/services/notifications';
 
 /**
- * Links in RoamMate's emails: <app>/#open/chat/<id>, or roammate://open/chat/<id>.
+ * Links in Roamsquad's emails: <app>/#open/chat/<id>, or roammate://open/chat/<id>.
  *
  * They go through docs/open, which offers the iPhone app where there is one.
  * Like an invite link, one opened before anybody is signed in waits until the
