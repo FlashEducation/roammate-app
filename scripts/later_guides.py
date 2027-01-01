@@ -1145,7 +1145,7 @@ LATER = [
   ('How long do you need in Australia?', 'Two weeks is enough for one stretch, such as Sydney to Brisbane plus the reef. For the whole east coast, allow three or four.')],
  ('Pick a side of the country. Someone else did too.', 'Find a buddy for Australia'))),
 
- dict(day='2027-01-31', group='Free tools for planning together',
+ dict(day='2027-02-10', group='Free tools for planning together',
   next=['road-trip-gas-split-calculator', 'group-trip-ideas', 'organize-a-group-trip', 'split-trip-costs'],
   mention={
    'road-trip-gas-split-calculator': 'Could you take the train? Three or more friends <a href="../amtrak-group-discount-calculator/">pay less each on Amtrak</a>.',
@@ -1202,7 +1202,7 @@ LATER = [
   ('How long does it take to get out of an airport after landing?', 'It depends on the airport, the line for passports and whether you checked a bag. We start at 45 minutes, and you can change it.')],
  ('Same flight, same week, nobody to share the ride?', 'Find a travel buddy free'))),
 
- dict(day='2027-02-04', group='Free tools for planning together',
+ dict(day='2027-02-13', group='Free tools for planning together',
   next=['room-split-calculator', 'how-to-travel-with-friends', 'group-trip-agreement', 'vacation-with-another-family'],
   mention={
    'room-split-calculator': 'All paying the same? Then do it by luck, with a <a href="../vacation-house-room-draw/">bedroom draw</a>.',
@@ -1228,7 +1228,7 @@ LATER = [
   ('Is the draw really random?', 'Yes. It uses your browser’s secure random numbers, and every room is equally likely. If you draw again, it says so in the message you copy.')],
  ('There’s still a bed free in the bunk room.', 'Find someone to fill it'))),
 
- dict(day='2027-02-10', group='Free tools for planning together',
+ dict(day='2027-01-31', group='Free tools for planning together',
   next=['beach-canopy-rules', 'can-you-drink-on-the-beach', 'beach-bonfire-rules', 'vacation-with-another-family'],
   mention={
    'beach-canopy-rules': 'Bringing the dog? Check <a href="../dogs-on-the-beach/">whether dogs are allowed that day</a>.',
@@ -1765,7 +1765,7 @@ LATER = [
   ('Can Uber split a fare by distance?', 'No. Uber’s Split Fare divides the cost equally between the riders who accept, and charges each of them 25 cents. To split by distance, one person pays and the others send their share.'),
   ('Who pays the tip in a shared taxi?', 'Everyone. Add it to the fare before you split it, so each person pays a part that matches how far they rode.')],
  ('Same flight, same side of town?', 'Find someone to share with'))),
- dict(day='2027-02-13', group='For the car and the group chat',
+ dict(day='2027-02-04', group='For the car and the group chat',
   next=['beach-canopy-rules', 'can-you-drink-on-the-beach', 'beach-bonfire-rules', 'dogs-on-the-beach'],
   mention={
    'beach-canopy-rules': 'Want every rule for one town? See <a href="../beach-rules-by-town/">beach rules by town</a>.',
