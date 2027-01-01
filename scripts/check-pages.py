@@ -18,6 +18,8 @@ for url in urls:
         to = (DOCS / link.lstrip('/') if link.startswith('/') else f.parent / link).resolve()
         if not to.exists(): bad.append(f'{path}: broken link {link}')
         linked.add(to / 'index.html' if to.is_dir() else to)
+    image = re.search(r'og:image" content="https://roamsquad.app/(.*?)"', s)
+    if not image or not (DOCS / image[1]).exists(): bad.append(f'{path}: no share picture')
     if path.endswith('.html'): continue
     if len(re.findall(r'<h1\b', markup)) != 1: bad.append(f'{path}: needs one h1')
     for name, seen, found, most in (('title', titles, re.search(r'<title>(.*?)</title>', s), 78), ('description', descs, re.search(r'name="description" content="(.*?)"', s), 165)):
@@ -25,8 +27,6 @@ for url in urls:
         if found[1] in seen: bad.append(f'{path}: same {name} as {seen[found[1]]}')
         if len(found[1]) > most: bad.append(f'{path}: {name} is {len(found[1])} letters')
         seen[found[1]] = path or 'home'
-    image = re.search(r'og:image" content="https://roamsquad.app/(.*?)"', s)
-    if not image or not (DOCS / image[1]).exists(): bad.append(f'{path}: no share picture')
     pin = re.search(r'media=\S*?img%2Fpins%2F(.*?)&', s)
     if pin and not (DOCS / 'img' / 'pins' / pin[1]).exists(): bad.append(f'{path}: no Pinterest picture')
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S): json.loads(block)
