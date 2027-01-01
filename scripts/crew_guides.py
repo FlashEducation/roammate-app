@@ -1,3 +1,4 @@
+from hop import COUNT as HOP_COUNT, TABLE as HOP_TABLE
 from birthdays import COUNT as GIFT_COUNT, TABLE as GIFT_TABLE
 from kids import COUNT as KID_COUNT, TABLE as KID_TABLE
 """A seventh set of guides: trips for a particular crew, and finding a date. Same shape as more_guides.py."""
@@ -320,9 +321,9 @@ CREW = [
   ('Is solo travel good for introverts?', 'Often it’s ideal. You choose when to be with people and when to stop. A private room in a sociable guesthouse gives you both.')],
  ('Company when you want it, and none when you don’t.', 'Meet travelers free')),
 
-('find-a-backpacking-buddy', 'Find a Backpacking Buddy: For a Week, a Leg or a Month', 'Find a backpacking buddy',
- 'Someone for one border, one trek or the whole route. Start smaller.',
- 'How to find a backpacking buddy for a leg, a trek or a longer trip: where to look, what to ask, how to handle money, and how to part ways without a fight.',
+('find-a-backpacking-buddy', f'Find a Backpacking Buddy, and {HOP_COUNT} Backpacker Buses and Groups', 'Find a backpacking buddy',
+ f'Company for one leg or the whole route, and {HOP_COUNT} buses and groups.',
+ f'How to find a backpacking buddy for a leg, a trek or a longer trip, and {HOP_COUNT} hop-on buses, groups and travel passes compared by price and age.',
  'dunes', '''
 <p class="lead">You don’t need one person for three months. You need someone for the night bus, someone for the trek and someone for that expensive island. They needn’t be the same someone.</p>
 <h2>Look for a leg, not a life partner</h2>
@@ -331,9 +332,9 @@ CREW = [
 <h2>Where to find people</h2>
 <ul><li><strong>The hostel kitchen, two days before you leave.</strong> Half the people there are going the same way.</li><li><strong>Hostel noticeboards and group chats.</strong> Ask at the desk if there’s one.</li><li><strong>Multi-day treks and boat trips.</strong> You’ll come out of it with a group.</li><li><strong>Travel buddy apps, before you fly.</strong> Useful for the first week, when you know nobody.</li></ul>
 <h2>Routes where you’ll never be short of company</h2>
-<ul><li><strong>Thailand, Laos and Vietnam, one to three months.</strong> The most walked path there is. Drier in most places from November to March. Good first legs to share: the slow boat from the Thai border to Luang Prabang, and <a href="../travel-buddy-for-vietnam/">Vietnam from end to end</a>.</li><li><strong>The Balkans, two to five weeks.</strong> Slovenia down to Albania, by bus. Few trains, cheap rooms, and the same faces in every hostel. May, June and September.</li><li><strong>Central America, one to two months.</strong> Mexico to <a href="../travel-buddy-for-costa-rica/">Costa Rica</a> or the other way. Dry from about December to April. Share the shuttles and the volcano hikes.</li><li><strong>Peru and Bolivia, three to five weeks.</strong> Best from May to September. Go up slowly, with someone who’ll notice if you’re not well.</li><li><strong>Europe by rail, two to six weeks.</strong> Night trains are priced by the bed, and four of you can fill a whole compartment.</li></ul>
-<h2>What you’ll save, and what you won’t</h2>
-<p>Dorm beds, buses and noodles cost the same for two as for one. You save on private rooms, taxis from the bus station at midnight, hired boats, scooters with two helmets, and guides who charge by the day. On a cheap route that’s a few dollars here and there. In Europe or Costa Rica it can be a third of your budget.</p>
+<ul><li><strong>Thailand, Laos and Vietnam, one to three months.</strong> The most walked path there is. Drier in most places from November to March, though central Vietnam stays wet into December. Good first legs to share: the slow boat from the Thai border to Luang Prabang, and <a href="../travel-buddy-for-vietnam/">Vietnam from end to end</a>.</li><li><strong>The Balkans, two to five weeks.</strong> Slovenia down to Albania, by bus. Few trains, cheap rooms, and the same faces in every hostel. May, June and September.</li><li><strong>Central America, one to two months.</strong> Mexico to <a href="../travel-buddy-for-costa-rica/">Costa Rica</a> or the other way. Dry from about December to April. Share the shuttles and the volcano hikes.</li><li><strong>Peru and Bolivia, three to five weeks.</strong> Best from May to September. Go up slowly, with someone who’ll notice if you’re not well.</li><li><strong>Europe by rail, two to six weeks.</strong> Night trains are priced by the bed, and four of you can fill a four-bed compartment.</li></ul>
+''' + HOP_TABLE + '''<h2>What you’ll save, and what you won’t</h2>
+<p>Dorm beds, buses and noodles cost the same for two as for one. You save on private rooms, taxis from the bus station at midnight, hired boats, scooters with two helmets, and guides who charge by the day. On a cheap route that’s a few dollars here and there. In Europe or Costa Rica it’s much more. <a href="../travel-buddy-for-costa-rica/#share">Here are real Costa Rica prices</a> for one, two and four.</p>
 <h2>Five questions for the bus stop</h2>
 <ol><li>What do you spend a day, honestly?</li><li>Dorms, or a room between us?</li><li>Do you book ahead or turn up?</li><li>How often do you drink?</li><li>Where do you need to be, and by when?</li></ol>
 <h2>Money between people who’ve just met</h2>

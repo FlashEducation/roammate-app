@@ -1,3 +1,4 @@
+from shares import table as SHARE
 """More places to find a travel buddy for. Same shape as more_guides.py. Facts checked in December 2026 on the pages linked."""
 
 GOV = 'https://www.gov.uk/foreign-travel-advice/'
@@ -19,7 +20,7 @@ COUNTRY = [
 <p>May, June and September are kinder for walking, prices and rooms. Greek Easter is on May 2 in 2027, later than in most of Europe. It’s the biggest holiday of the year, with candles at midnight and lamb on Sunday, and ferries fill up for days around it. Book those early. July and August are hot and full. The British government’s <a href="{GOV}greece/safety-and-security" rel="noopener">Greece advice</a> says wildfire risk is high from April to October, and to avoid hiking in the hottest part of the day.</p>
 <h2>Landing in Athens</h2>
 <p>If you’re visiting from outside the EU, expect to give fingerprints and a photo at the border. The British government’s <a href="{GOV}greece/entry-requirements" rel="noopener">Greece page</a> says to allow more time for it. So don’t book a ferry for the same afternoon, and don’t plan to meet your buddy at the gate. Pick a café in town.</p>
-<p>Many visitors can stay up to 90 days in any 180, and days in Italy or France count toward the same total. A new online permit, ETIAS, is planned for 2027 but hadn’t started when we checked on December 31, 2026. Our <a href="../travel-buddy-for-europe/">Europe guide</a> explains both.</p>
+<p>Many visitors can stay up to 90 days in any 180, and days in Italy or France count toward the same total. A new online permit, ETIAS, hadn’t started when we checked on January 1, 2027, and the EU hadn’t given a date. Our <a href="../travel-buddy-for-europe/">Europe guide</a> explains both.</p>
 <h2>What’s worth sharing</h2>
 <ul><li><strong>The room on Santorini.</strong> The biggest saving of the trip, by a long way.</li><li><strong>A small car for two days,</strong> on Naxos, Crete or Milos. The best beaches are where the bus doesn’t go.</li><li><strong>A boat for the day.</strong> On some islands you can hire a small one yourselves. Four people makes it reasonable.</li><li><strong>Dinner.</strong> Greek food is built for the middle of the table. Order five things and no main course.</li></ul>
 <p>Ferries cost the same each, however many of you go. The fast ones cost more and are the first to be canceled in wind. Out of season there are fewer, so check that a boat really runs on your day before you book the room at the other end.</p>
@@ -68,7 +69,7 @@ COUNTRY = [
 <p>Roughly December to April is drier on the Pacific side, and it’s busier and costs more. The British government’s <a href="{GOV}costa-rica/safety-and-security" rel="noopener">Costa Rica advice</a> says the wettest stretch is about June to November, with flooding and landslides possible. The Caribbean coast follows its own pattern. In the green season, plan for mornings out and afternoons with a book.</p>
 <h2>2027 dates to plan around</h2>
 <ul><li><strong>Holy Week, March 21 to 28.</strong> Costa Ricans go to the beach, all of them. Rooms on the coast sell out, and many buses and shops stop on Thursday and Friday. Be in the mountains, or be where you want to stay by Wednesday.</li><li><strong>Christmas to the first week of January.</strong> The highest prices of the year. The second half of January has the same sun for less.</li><li><strong>September and October.</strong> The wettest months on the Pacific side, and often the driest on the Caribbean one. That’s when to choose Puerto Viejo.</li></ul>
-<h2>Share the car, and be careful with it</h2>
+''' + SHARE('costa-rica') + '''<h2>Share the car, and be careful with it</h2>
 <ul><li>Ask for the full price with the required insurance. The number online often leaves it out.</li><li>Do you need a four-wheel drive? For rough roads in the wet months, probably. Ask your hotels.</li><li>Don’t drive after dark if you can help it.</li><li>That same page warns about thieves who puncture a tire and then offer to help. If it happens, drive on slowly to somewhere busy before you stop.</li><li>Never leave bags in a parked car, not even for one photo.</li></ul>
 <p>Would neither of you enjoy that? Shared shuttle vans run between the main spots. Two people pay double what one does, but nobody has to drive.</p>
 <h2>In the water</h2>
@@ -89,7 +90,7 @@ COUNTRY = [
 <p>Trains link Marrakech, Casablanca, Rabat, Fes and Tangier. You only need a car or bus for the mountains, the desert and Chefchaouen.</p>
 <h2>The desert is where a buddy pays off</h2>
 <p>A driver and a car cost about the same for one person as for three. Before you pay, ask: how many hours of driving each day, how many people in the car, what sort of tent, what’s included for dinner, and is there a stop at a cousin’s carpet shop? (There is.)</p>
-<h2>Guides</h2>
+''' + SHARE('morocco') + f'''<h2>Guides</h2>
 <p>The British government’s <a href="{GOV}morocco/safety-and-security" rel="noopener">Morocco advice</a> says to check that medina guides have an official badge, and to hire a professional guide for the Atlas Mountains. Agree on the price and the length before you start walking. If a stranger tells you the street’s closed, it probably isn’t.</p>
 <h2>Good to know as a pair</h2>
 <ul><li>That page explains the laws on relationships. It says same-sex relations are illegal, and that the law on unmarried couples doesn’t generally apply to foreign visitors. Read it and decide together what you’re comfortable with.</li><li>Women often get more unwanted attention when alone. Walking as a pair helps, and so does ignoring it.</li><li>Cover shoulders and knees away from the beach towns. Everyone, not only women.</li></ul>

@@ -1,3 +1,4 @@
+from shares import table as SHARE
 from say import APPS_TOOL, SAY_TOOL
 """A third set of guides: planning tools, common situations and more destinations. Same shape as more_guides.py."""
 
@@ -324,7 +325,7 @@ PLANNING = [
 <h2>Twelve easy first trips from the US</h2>
 <p>We picked these because you can get from the airport and around without driving, and because eating or touring alone is ordinary there. Check seasons, entry rules and prices before you book.</p>''' + FIRST_LIST + '''
 <h2>What you need with a US passport</h2>
-<ul><li><strong>Chicago, Boston, Bar Harbor, San Diego, San Juan:</strong> no passport.</li><li><strong>Montreal, Québec City, Banff:</strong> <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html" rel="noopener">a valid passport</a> if you fly.</li><li><strong>Edinburgh:</strong> a passport and a UK ETA, an online permit. It costs £20. You usually hear within a day, but allow three working days. Use <a href="https://www.gov.uk/eta/apply" rel="noopener">gov.uk</a>, not a lookalike site.</li><li><strong><a href="../travel-buddy-for-portugal/">Lisbon</a>, Cascais, <a href="../travel-buddy-for-iceland/">Reykjavik</a>:</strong> a passport. ETIAS, a new European permit, is planned for 2027 and hadn’t started when we checked on January 1. The <a href="../travel-buddy-for-europe/">Europe guide</a> has more.</li></ul>
+<ul><li><strong>Chicago, Boston, Bar Harbor, San Diego, San Juan:</strong> no passport.</li><li><strong>Montreal, Québec City, Banff:</strong> <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html" rel="noopener">a valid passport</a> if you fly.</li><li><strong>Edinburgh:</strong> a passport and a UK ETA, an online permit. It costs £20. You usually hear within a day, but allow three working days. Use <a href="https://www.gov.uk/eta/apply" rel="noopener">gov.uk</a>, not a lookalike site.</li><li><strong><a href="../travel-buddy-for-portugal/">Lisbon</a>, Cascais, <a href="../travel-buddy-for-iceland/">Reykjavik</a>:</strong> a passport. ETIAS, a new European permit, hadn’t started when we checked on January 1, 2027, and has no date yet. The <a href="../travel-buddy-for-europe/">Europe guide</a> has more.</li></ul>
 <h2>Book four things and leave the rest</h2>
 <ol><li>Transport there and back.</li><li>Every night, in one place, in a busy area with recent reviews.</li><li>How you get from the station or airport to the door.</li><li>One thing with other people on the first evening: a food tour, a class, <a href="../hostel-etiquette/">a hostel dinner</a>.</li></ol>
 <h2>Eating alone</h2>
@@ -356,7 +357,7 @@ PLANNING = [
 <p>This is the question that splits groups here. The British government’s <a href="https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security" rel="noopener">travel advice</a> says not to hire one if you’re not an experienced rider, and that driving without third-party insurance is illegal. The license you need depends on where yours is from, so check before you pay for a bike. If one of you doesn’t want to ride, a driver or a day tour covers the same roads.</p>
 <h2>What else to agree on</h2>
 <ul><li>Night trains and sleeper buses: yes, or never again?</li><li>Hostels, homestays or hotels.</li><li>Ha Long Bay: day trip or a night on a boat. Cabins are usually priced for two, so this is where a buddy saves you money.</li><li>How long you’ll stop to have clothes made in Hoi An.</li></ul>
-<h2>What’s worth sharing</h2>
+''' + SHARE('vietnam') + '''<h2>What’s worth sharing</h2>
 <ul><li><strong>A night on a boat</strong> in Ha Long or Lan Ha Bay. The biggest saving, because cabins are sold for two.</li><li><strong>A driver over the Hai Van Pass,</strong> between Hue and Hoi An. You stop where you like, and it’s split by the car.</li><li><strong>The Ha Giang loop on the back of a bike.</strong> You each have your own rider. It’s three days of mountains, and you’ll want someone to talk to about it.</li><li><strong>A room with air conditioning.</strong> For two it’s barely more than two dorm beds.</li><li><strong>Dinner.</strong> Order four things and swap.</li></ul>
 <h2>Before you go</h2>
 <p>Whether you need a visa depends on your passport. Use your own government’s advice, and the official e-visa site it links to, because lookalikes charge more. Flying into Ho Chi Minh City? Vietnam now encourages everyone to fill in a digital arrival card before landing there. The British government’s <a href="https://www.gov.uk/foreign-travel-advice/vietnam/entry-requirements" rel="noopener">Vietnam page</a> said in December 2026 that it wasn’t compulsory yet, but could be. Then go through the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
@@ -374,7 +375,7 @@ PLANNING = [
 <p>Two areas in a week is plenty. Distances look short on the map, and the roads aren’t.</p>
 <h2>Ten days that two people can agree on</h2>
 <ol><li><strong>Ubud, four nights.</strong> Start here, because it’s calmer. A cooking class, a waterfall, a rice-field walk before nine, and one day with a driver.</li><li><strong>Nusa Penida or Lembongan, two nights.</strong> Stay over, and see the cliffs after the day boats leave.</li><li><strong>Uluwatu or Canggu, three nights.</strong> Cliffs and sunsets, or surf lessons and people. This is where the two Balis meet, so toss a coin.</li><li><strong>Near the airport, one night,</strong> if you fly early. The traffic has made better people than you miss a plane.</li></ol>
-<h2>What’s worth sharing</h2>
+''' + SHARE('bali') + '''<h2>What’s worth sharing</h2>
 <ul><li><strong>A driver for the day.</strong> The price is for the car. For three or four people it’s less than a round of cocktails each.</li><li><strong>A villa.</strong> See below.</li><li><strong>The sunrise volcano walk,</strong> and mostly the being awake at two in the morning.</li><li><strong>Not the scooter,</strong> unless you both have the license, the helmet and the insurance.</li></ul>
 <h2>When to go</h2>
 <p>As a rule, it’s drier from about April to September and wetter from about October to March. July and August are the busiest. Bali also stops for one day a year, for Nyepi, the Balinese New Year, usually in March. The airport closes and everyone stays indoors, visitors too. In 2027 it’s on <strong>Monday, March 8</strong>, with <a href="https://bali.com/bali/travel-guide/culture/nyepi-balinese-new-year/" rel="noopener">no flights from 6 a.m. that day to 6 a.m. on March 9</a>. Some calendars list the 9th, so don’t fly in or out on either day. The night before, giant paper monsters are paraded through the streets, and that’s worth arriving early for.</p>
@@ -400,7 +401,7 @@ PLANNING = [
 <h2>The cost people miss: the road tax</h2>
 <p>Iceland charges a <a href="https://island.is/en/kilometer-fee" rel="noopener">fee for every kilometer driven</a>, and rental companies pass it on. It’s 8.05 krónur a kilometer for ordinary cars from January 1, 2027, up from 6.95 in 2026. The ring road is about 1,320 km, so that’s roughly 10,600 krónur before any detours, plus the company’s own handling fee.</p>
 <p>Some companies charge by the kilometer and some a flat amount per day, and it’s often not in the price you see first. Ask before you book, and split it with the fuel.</p>
-<h2>Summer or winter?</h2>
+''' + SHARE('iceland') + '''<h2>Summer or winter?</h2>
 <ul><li><strong>June to August:</strong> very long days, open roads, highest prices.</li><li><strong>September to March:</strong> a chance of northern lights, short days in midwinter, and roads that can close with little warning.</li></ul>
 <p>Highland roads, marked with an F, are for four-wheel drives only and open for just part of the summer. In any season, check <a href="https://umferdin.is/en" rel="noopener">Iceland’s official road conditions</a> every morning before you set off, and be willing to stay put.</p>
 <h2>Pick your month together</h2>
@@ -412,7 +413,7 @@ PLANNING = [
 <ul><li>How long you’ll drive in a day.</li><li>Cooking or eating out. Restaurants are expensive, so a kitchen saves a lot.</li><li>One paid thing each, such as a glacier walk or a hot spring.</li><li>Turning back. If either of you isn’t happy with the weather, you turn round. No vote.</li></ul>
 <h2>At the airport</h2>
 <p>Iceland isn’t in the EU, but it shares the same border rules. Most visitors from outside Europe now give fingerprints and a photo when they arrive, and the British government’s <a href="https://www.gov.uk/foreign-travel-advice/iceland/entry-requirements" rel="noopener">Iceland page</a> says to allow more time. If you land on different flights, don’t have the car waiting for the first one. Pick it up together the next morning, when you’ve both slept.</p>
-<p>ETIAS, a new online permit planned for 2027, will cover Iceland too. It hadn’t started when we checked on December 31, 2026, so don’t pay anyone for one. The <a href="../travel-buddy-for-europe/">Europe guide</a> has the details.</p>
+<p>ETIAS, a new online permit, will cover Iceland too. It hasn’t started and has no date yet, so don’t pay anyone for one. It hadn’t started when we checked on December 31, 2026, so don’t pay anyone for one. The <a href="../travel-buddy-for-europe/">Europe guide</a> has the details.</p>
 <h2>Meet before you share a car</h2>
 <p>You can’t easily walk away from a car in the middle of nowhere. Have a video call, spend a first night or two in Reykjavik in separate rooms, and go through the <a href="../travel-buddy-safety/">safety checklist</a> before you drive off together.</p>''',
  [('Is Iceland expensive for solo travelers?', 'Yes, mostly because cars and rooms cost nearly the same for one as for two. Sharing a car and cooking some meals makes the biggest difference.'),
