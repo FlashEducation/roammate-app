@@ -288,7 +288,7 @@ GROUPS = [
 ]
 FEATURED = ['travel-compatibility-quiz', 'find-a-travel-buddy', 'group-trips-for-solo-travelers', 'group-trip-itinerary-template']
 # Tools other websites may show on their own pages, and how tall each needs to be.
-EMBED = {'solo-spring-break': 820, 'solo-travel-statistics': 740, 'bachelor-party-cost-calculator': 1100, 'hiking-permit-lottery-dates': 1300, 'vacation-day-planner': 1200, 'amtrak-group-discount-calculator': 730, 'share-a-us-national-park-pass': 790, 'hiking-time-calculator': 920, 'split-rental-by-nights': 1200, 'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 1060, 'group-trip-budget-template': 1130, 'road-trip-gas-split-calculator': 960, 'room-split-calculator': 1160, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900,
+EMBED = {'solo-spring-break': 820, 'solo-travel-statistics': 740, 'bachelor-party-cost-calculator': 1100, 'hiking-permit-lottery-dates': 1300, 'vacation-day-planner': 1200, 'amtrak-group-discount-calculator': 730, 'share-a-us-national-park-pass': 790, 'hiking-time-calculator': 920, 'split-rental-by-nights': 1200, 'find-a-date-that-works-for-everyone': 1000, 'split-trip-costs': 1060, 'group-trip-budget-template': 1130, 'road-trip-gas-split-calculator': 1040, 'room-split-calculator': 1160, 'trip-planning-checklist': 900, 'travel-compatibility-quiz': 900,
     'ski-trip-with-friends': 1060, 'bachelorette-trip-planning': 1000, 'friend-canceled-trip': 590, 'single-supplement': 545, 'cruise-buddy': 550, 'flying-alone-first-time': 600}
 for n, p in enumerate(PAGES):
     if p[0] in STARTERS:
