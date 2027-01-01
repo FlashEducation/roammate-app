@@ -33,13 +33,24 @@ if (LIVE) {
   const page = location.pathname.split('/').filter((p) => p && p !== 'index.html')[0] || 'home';
   // Design b of the home page was dropped, so every visit counts as a.
   const design = 'a';
+  // Our own checks are counted under 'ours', apart from real visits. Opening any page once with
+  // ?ours marks that browser, and ?ours=no unmarks it. Claude's built-in browser is always ours.
+  let ours = / (Claude|Electron)\//.test(navigator.userAgent);
+  try {
+    const mark = new URLSearchParams(location.search).get('ours');
+    if (mark === 'no') localStorage.removeItem('rm-ours');
+    else if (mark !== null) localStorage.setItem('rm-ours', '1');
+    if (localStorage.getItem('rm-ours')) ours = true;
+  } catch {
+    // Storage is switched off, so nothing is counted from this browser anyway.
+  }
   const once = (event) => {
     try {
       if (sessionStorage.getItem('rm-' + event)) return;
       sessionStorage.setItem('rm-' + event, '1');
       // The app reads this when a profile is finished, to count a sign-up for the page that led to it.
-      if (event === 'visit') localStorage.setItem('rm-landing', page + '/' + design);
-      const [p_page, p_design] = (localStorage.getItem('rm-landing') || page + '/' + design).split('/');
+      if (event === 'visit') localStorage.setItem('rm-landing', (ours ? 'ours' : page) + '/' + design);
+      const [p_page, p_design] = ours ? ['ours', design] : (localStorage.getItem('rm-landing') || page + '/' + design).split('/');
       // Search engines run the page too, and they are not visitors.
       const robot = navigator.webdriver || /bot|crawl|spider|google-|lighthouse|headless|facebookexternal|preview/i.test(navigator.userAgent);
       if (location.hostname !== 'roamsquad.app' || robot || document.documentElement.className === 'embed') return;
