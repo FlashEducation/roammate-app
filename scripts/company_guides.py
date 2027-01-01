@@ -237,7 +237,7 @@ COMPANY = [
 <h2>Stay in charge of your night</h2>
 <ul><li>Keep your drink with you, and stop before you need to.</li><li>Have your way home sorted before you go out.</li><li>Share your location with one friend, and agree when you’ll check in.</li><li>If a new group wants to go somewhere else, you can say no and see them tomorrow.</li></ul>
 <h2>Find people before you go</h2>
-<p>Ask in your college’s outdoor or travel club, or post your week on a travel buddy app. RoamMate is for people 18 and over, and you can’t be messaged unless you’ve both said yes. Meet in public, book your own bed, and read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
+<p>Ask in your college’s outdoor or travel club, or post your week on a travel buddy app. Roamsquad is for people 18 and over, and you can’t be messaged unless you’ve both said yes. Meet in public, book your own bed, and read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
  [('When is spring break 2027 for colleges?', 'It depends on the college. Of the 56 calendars we checked, 46 have the week of March 8 or March 15 off. Eight are off the week of March 22. Cornell and Missouri run from March 27 to April 4.'),
   ('Where should I go for spring break by myself?', 'Somewhere with a built-in group: a volunteer week, a surf or dive camp, or a sociable hostel in a walkable city. Party resorts are the hardest places to be alone.'),
   ('Is a solo spring break sad?', 'Only if you copy a group trip without the group. Choose something you’d want to do anyway, where other people come alone too.')],

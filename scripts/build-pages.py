@@ -136,7 +136,7 @@ PAGES = [
 <ul><li>“I’m free May 8 to 15, and 90 a day suits me. I’d love the coast walk. Which day were you thinking?”</li><li>“Your dates work for me, but I get up early. Would that drive you mad?”</li></ul>
 <p>“Hey, still looking?” can’t be answered with anything except yes.</p>
 <h2>Where to look</h2>
-<ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> <a href="../find-a-hiking-buddy/">Hiking</a>, <a href="../find-a-dive-buddy/">diving</a>, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived. It’s especially easy in <a href="../travel-buddy-for-bali/">Bali</a> and <a href="../travel-buddy-for-costa-rica/">Costa Rica</a>.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> We’ve <a href="../travel-buddy-apps/">compared fifteen of them</a>. On <a href="../">RoamMate</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
+<ul><li><strong>Friends of friends.</strong> Post your actual dates. Someone usually knows someone.</li><li><strong>Clubs you already belong to.</strong> <a href="../find-a-hiking-buddy/">Hiking</a>, <a href="../find-a-dive-buddy/">diving</a>, climbing and language groups are full of people who travel for the same reason you do.</li><li><strong>Hostels and day tours.</strong> Good for finding company once you’ve arrived. It’s especially easy in <a href="../travel-buddy-for-bali/">Bali</a> and <a href="../travel-buddy-for-costa-rica/">Costa Rica</a>.</li><li><strong>Online travel communities.</strong> Read the rules first, because many limit partner requests to one weekly thread.</li><li><strong>Travel buddy apps.</strong> We’ve <a href="../travel-buddy-apps/">compared fifteen of them</a>. On <a href="../">Roamsquad</a> you look through travelers and open group trips, and you can only talk once both sides say yes.</li></ul>
 <h2>Seven questions to ask before you book</h2>
 <ol><li>What does a perfect day on this trip look like?</li><li>What do you expect to spend per day?</li><li>Shared room, separate beds, or separate rooms?</li><li>How do you feel about splitting up for an afternoon?</li><li>Early starts or late nights?</li><li>What annoyed you about the last person you traveled with?</li><li>What happens if one of us has to cancel?</li></ol>
 <p>The sixth tells you the most. Listen for how they talk about someone who isn’t there.</p>
@@ -170,8 +170,8 @@ PAGES = [
 <p>From their own sites, December 2026. We don’t earn anything from these links. Others are in our <a href="../single-supplement/">single supplement table</a>. Ask what happens if there’s nobody to pair you with. If your gender isn’t the one in your passport, write to them before you book.</p>
 <h2>How to be the person everyone’s glad came</h2>
 <ul><li>Say your limits early: money, food, sleep, heights.</li><li>Pay your share the day you owe it.</li><li>Take one job, such as finding dinner or reading the map.</li><li>Take an afternoon alone when you need one. Say so, and go.</li></ul>
-<h2>Joining a trip on RoamMate</h2>
-<p>Each trip shows where it’s going, when, who’s on it and how many spots are left. Liking a trip sends the group a request, and you’re in when they like you back. Then you get the group chat and shared costs. RoamMate is new, so if you don’t see your destination yet, <a href="../organize-a-group-trip/">post the trip yourself</a>. Need inspiration? Here’s <a href="../group-trip-ideas/">which trip suits which group</a>.</p>''',
+<h2>Joining a trip on Roamsquad</h2>
+<p>Each trip shows where it’s going, when, who’s on it and how many spots are left. Liking a trip sends the group a request, and you’re in when they like you back. Then you get the group chat and shared costs. Roamsquad is new, so if you don’t see your destination yet, <a href="../organize-a-group-trip/">post the trip yourself</a>. Need inspiration? Here’s <a href="../group-trip-ideas/">which trip suits which group</a>.</p>''',
  [('Can I join a group trip alone?', 'Yes. Many people on group trips come by themselves. Check the group size, the dates, the cost and who is already going before you commit.'),
   ('Are group trips cheaper than traveling solo?', 'They can be, because rooms, cars and taxis are shared. Organized tours can cost more than doing it yourself, since you also pay for the planning and a guide.')]),
 
@@ -188,7 +188,7 @@ PAGES = [
 <p>A good invitation answers the questions people are too polite to ask: what it costs, where they’d sleep and who else is going. The writer at the top of this page covers them all.</p>
 <p>The “what it isn’t” line does more work than it seems. Saying what a trip isn’t saves everyone a bad week.</p>
 <h2>4. Choose who comes</h2>
-<p>Talk to each person before you say yes, and let anyone already going have a say. On <a href="../">RoamMate</a>, nobody joins your trip until you like them back, and you can ask everyone on board to approve new people.</p>
+<p>Talk to each person before you say yes, and let anyone already going have a say. On <a href="../">Roamsquad</a>, nobody joins your trip until you like them back, and you can ask everyone on board to approve new people.</p>
 <h2>5. Get commitment before you book</h2>
 <ul><li>Set a date by which people are in or out.</li><li>Book things that can be canceled for as long as you can.</li><li>Have each person buy their own flight. It’s the clearest yes there is.</li><li>Agree now what happens to someone’s share <a href="../friend-canceled-trip/">if they drop out</a>.</li></ul>
 <h2>6. Book as a group only when it’s cheaper</h2>
@@ -214,7 +214,7 @@ PAGES = [
 <ul><li><strong>Use this page</strong> when one person is keeping track, and nobody wants to install anything. There’s no account, no ads and no limit on costs per day. It won’t remind anyone to pay.</li><li><strong>Use Tricount or Splitwise</strong> when everyone wants to add their own costs as they go. <a href="https://tricount.com/comparisons/tricount-vs-splitwise" rel="noopener">Tricount</a> says it has no daily limit. Splitwise sells <a href="https://www.splitwise.com/pro" rel="noopener">unlimited daily expenses</a> and receipt scanning as part of its paid plan.</li><li><strong>Use a sheet of paper</strong> if there are three of you and it’s a weekend.</li></ul>
 <p>What matters is that it’s written down the same day. People don’t argue about money nearly as much as they argue about who remembers what.</p>
 <h2>Tracking a whole trip</h2>
-<p>You can send the list back and forth as a link, but everyone who opens it gets their own copy, so let one person keep the real one. In <a href="../">RoamMate</a>, each trip has a shared costs tab where everyone adds what they paid to the same list, chooses who it was for and sees the balance.</p>''',
+<p>You can send the list back and forth as a link, but everyone who opens it gets their own copy, so let one person keep the real one. In <a href="../">Roamsquad</a>, each trip has a shared costs tab where everyone adds what they paid to the same list, chooses who it was for and sees the balance.</p>''',
  [('How do you split costs fairly on a group trip?', 'Agree what is shared before you go, record each shared cost when it happens, divide it between the people who used it, and settle up at least once before the last day.'),
   ('Is there a free Splitwise alternative with no sign-up?', 'Yes. This page splits a whole trip’s costs without an account, an app or a daily limit. It suits one person keeping the list. If everyone needs to add costs from their own phone, use an app such as Tricount.'),
   ('How do you split a cost only some people shared?', 'Divide it only between the people who took part, then add it to everything else before you settle up. In the calculator on this page, untick anyone who wasn’t part of that cost.'),
@@ -246,8 +246,8 @@ PAGES = [
 <h2>Reasons to walk away</h2>
 <ul><li>They avoid a video call, or their story keeps changing.</li><li>They push you to share a room, pay early or decide right now.</li><li>They get angry when you say no to something small.</li><li>They want you to stop telling people at home where you are.</li></ul>
 <p>You don’t need proof or a polite reason. Leave first and explain later, or don’t explain. If you’re in danger, call the local emergency number.</p>
-<h2>What RoamMate does, and what it can’t</h2>
-<p>You can only chat once both sides have said yes. You can block or report someone from any card or chat, and blocking removes them from your matches and trips. Reports are reviewed within 24 hours. RoamMate doesn’t run background checks, so please use this list every time.</p>''',
+<h2>What Roamsquad does, and what it can’t</h2>
+<p>You can only chat once both sides have said yes. You can block or report someone from any card or chat, and blocking removes them from your matches and trips. Reports are reviewed within 24 hours. Roamsquad doesn’t run background checks, so please use this list every time.</p>''',
  [('Is it safe to travel with someone you met online?', 'It carries real risk, and nobody can guarantee a stranger is safe. You lower the risk by having a video call first, meeting in public, booking your own room, keeping your own money and documents, and telling someone at home your plans.'),
   ('Should I share a room with a travel buddy I just met?', 'Not at first. Book separate rooms for at least the first nights, so either of you can leave easily.')]),
 ]
@@ -260,7 +260,7 @@ ACTIONS = {
     'group-trips-for-solo-travelers': ('Tell travelers where you want to go, and join a group that likes you back.', 'Find a group trip free'),
     'organize-a-group-trip': ('Already have dates? Post the trip and choose who joins.', 'Post your trip free'),
     'split-trip-costs': ('Keep the whole trip’s costs, chat and people in one place.', 'Start a trip free'),
-    'travel-buddy-safety': ('On RoamMate, nobody can message you until you’ve both said yes.', 'Create a free profile'),
+    'travel-buddy-safety': ('On Roamsquad, nobody can message you until you’ve both said yes.', 'Create a free profile'),
 }
 
 PAGES += [g[:8] for g in MORE + SHAREABLE + PLANNING + FUN + PLAY + COMPANY + CREW + COUNTRY]
@@ -293,7 +293,7 @@ EMBED = {'solo-spring-break': 820, 'solo-travel-statistics': 740, 'bachelor-part
 for n, p in enumerate(PAGES):
     if p[0] in STARTERS:
         first, second, rest = p[6].split('<h2>', 2)
-        section = 'Write your post</h2>\n<p>Change anything, then copy it to wherever you’re asking: a group chat, a forum or <a href="../">RoamMate</a>.' + ALSO.get(p[0], '') + '</p>' + post(*STARTERS[p[0]]) + '\n'
+        section = 'Write your post</h2>\n<p>Change anything, then copy it to wherever you’re asking: a group chat, a forum or <a href="../">Roamsquad</a>.' + ALSO.get(p[0], '') + '</p>' + post(*STARTERS[p[0]]) + '\n'
         PAGES[n] = p[:6] + ('<h2>'.join([first, second, section, rest]),) + p[7:]
 # Guides whose day has come.
 due = [x for x in LATER if x['day'] <= TODAY or os.environ.get('SHOW_LATER')]
@@ -342,8 +342,8 @@ def page(p):
     e = html.escape
     data = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Article', 'headline': h1, 'description': desc, 'image': f'{SITE}img/{photo}.jpg', 'datePublished': seen[slug]['published'], 'dateModified': seen[slug]['changed'],
-         'mainEntityOfPage': url, 'author': {'@type': 'Organization', 'name': 'RoamMate', 'url': SITE + 'about/'}, 'publisher': {'@type': 'Organization', 'name': 'Flash Education LLC'}},
-        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'RoamMate', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]},
+         'mainEntityOfPage': url, 'author': {'@type': 'Organization', 'name': 'Roamsquad', 'url': SITE + 'about/'}, 'publisher': {'@type': 'Organization', 'name': 'Flash Education LLC'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Roamsquad', 'item': SITE}, {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]}
     if 'id="tool"' in body:
         data['@graph'].append({'@type': 'WebApplication', 'name': h1, 'description': desc, 'url': url, 'applicationCategory': 'TravelApplication', 'operatingSystem': 'Any', 'browserRequirements': 'Requires JavaScript', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}})
@@ -362,7 +362,7 @@ def page(p):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} | RoamMate</title>
+<title>{e(title)} | Roamsquad</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0A1B2E">
@@ -370,7 +370,7 @@ def page(p):
 <link rel="icon" href="../icon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<script>if(/[?&]embed/.test(location.search))document.documentElement.className='embed'</script><link rel="preload" as="image" href="../img/{photo}.jpg" media="(min-width:601px)" fetchpriority="high"><link rel="preload" as="image" href="../img/phone/{photo}.jpg" media="(max-width:600px)" fetchpriority="high"><link rel="alternate" type="application/rss+xml" title="RoamMate travel guides" href="../feed.xml"><link rel="stylesheet" href="../guide.css">
+<script>if(/[?&]embed/.test(location.search))document.documentElement.className='embed'</script><link rel="preload" as="image" href="../img/{photo}.jpg" media="(min-width:601px)" fetchpriority="high"><link rel="preload" as="image" href="../img/phone/{photo}.jpg" media="(max-width:600px)" fetchpriority="high"><link rel="alternate" type="application/rss+xml" title="Roamsquad travel guides" href="../feed.xml"><link rel="stylesheet" href="../guide.css">
 <style>.top{{background-image:{TINT},url(../img/{photo}.jpg)}}@media(max-width:600px){{.top{{background-image:{TINT},url(../img/phone/{photo}.jpg)}}}}</style>
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -379,23 +379,23 @@ def page(p):
 <meta property="og:image" content="{SITE}img/share/{slug}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:site_name" content="RoamMate">
+<meta property="og:site_name" content="Roamsquad">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header><nav aria-label="Main"><a class="logo" href="../">{MARK}RoamMate</a><a class="wide" href="../guides/">Travel guides</a><a class="btn" data-go data-soon href="../app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a></nav></header>
+<header><nav aria-label="Main"><a class="logo" href="../">{MARK}Roamsquad</a><a class="wide" href="../guides/">Travel guides</a><a class="btn" data-go data-soon href="../app/">Sign up free</a><a class="btn" data-go data-live hidden href="https://apps.apple.com/app/id6846638082">Get the app</a></nav></header>
 <main>
 <div class="top"><h1>{h1}</h1></div>
 <article>{body}
 <h2>Common questions</h2>{qs}
 <div class="share" data-share><span>Share this</span><button type="button" data-native hidden>Share</button><a data-to="https://wa.me/?text=%t%20%u">WhatsApp</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=%u">Facebook</a><a data-to="https://www.pinterest.com/pin/create/button/?url=%u&amp;media={quote(SITE, safe="")}img%2Fpins%2F{slug}.jpg&amp;description=%t">Pinterest</a><a data-to="https://x.com/intent/tweet?text=%t&amp;url=%u">X</a><a data-to="mailto:?subject=%t&amp;body=%u">Email</a><button type="button" data-copy>Copy link</button><span role="status"></span></div></article>
-<section class="cta"><div><h2>Find your people, then go</h2><p>RoamMate is a free app for meeting travel buddies and joining group trips. For travelers 18 and over.</p>
+<section class="cta"><div><h2>Find your people, then go</h2><p>Roamsquad is a free app for meeting travel buddies and joining group trips. For travelers 18 and over.</p>
 <p class="acts">{button(go)}<span data-soon>Works in your browser. iPhone app coming soon.</span><a class="btn line" data-go data-live hidden href="../app/">Use it in your browser</a></p></div></section>
 <section class="more"><h2>More travel guides</h2><div class="gs">{others}</div><p class="all"><a href="../guides/">See all travel guides</a></p></section>
 </main>
 <div class="stick">{button(go)}</div>
-<p class="by"><a href="{url}" target="_blank" rel="noopener">Free tool by RoamMate</a></p><footer><span>© {TODAY[:4]} Flash Education LLC</span><a href="../">Home</a><a href="../about/">About</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
+<p class="by"><a href="{url}" target="_blank" rel="noopener">Free tool by Roamsquad</a></p><footer><span>© {TODAY[:4]} Flash Education LLC</span><a href="../">Home</a><a href="../about/">About</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><p>Photo credits are on the <a href="../">home page</a>.</p></footer>
 <script src="../site.js"></script>
 </body>
 </html>
@@ -433,27 +433,27 @@ if(q.value)q.oninput();
     return s[:a] + find + '<div class="hub">' + lists + '</div>' + script + s[b:c] + s[s.index('</main>'):]
 
 ABOUT = '''
-<p class="lead">RoamMate helps people who want to travel find someone to go with. You make a profile, look through solo travelers and open trips, and you can only talk once both sides say yes.</p>
+<p class="lead">Roamsquad helps people who want to travel find someone to go with. You make a profile, look through solo travelers and open trips, and you can only talk once both sides say yes.</p>
 <h2>Who makes it</h2>
-<p>RoamMate is made by Flash Education LLC. It’s new, so in some places you’ll be one of the first people there. We’d rather tell you that than show you made-up travelers.</p>
-<p>A few other travel apps have names like ours, and we’re not connected to any of them. Ours is RoamMate Travel, and its only website is roamsquad.app.</p>
+<p>Roamsquad is made by Flash Education LLC. It’s new, so in some places you’ll be one of the first people there. We’d rather tell you that than show you made-up travelers.</p>
+<p>Our only website is roamsquad.app. We’re not connected to other travel apps with similar names.</p>
 <h2>How the guides are put together</h2>
-<ul><li><strong>Things that change get checked.</strong> For entry rules, seasons and train times we look for an official or first-hand source, and link to it so you can check too. Always look again before you book.</li><li><strong>If we can’t confirm something, we leave it out.</strong></li><li><strong>No paid recommendations.</strong> The guides have no affiliate links, and nobody has paid to be in them. When we compare RoamMate with other apps, we say which one is ours and when another is the better choice.</li><li><strong>Example figures are examples.</strong> The numbers already filled into our calculators aren’t real prices.</li></ul>
+<ul><li><strong>Things that change get checked.</strong> For entry rules, seasons and train times we look for an official or first-hand source, and link to it so you can check too. Always look again before you book.</li><li><strong>If we can’t confirm something, we leave it out.</strong></li><li><strong>No paid recommendations.</strong> The guides have no affiliate links, and nobody has paid to be in them. When we compare Roamsquad with other apps, we say which one is ours and when another is the better choice.</li><li><strong>Example figures are examples.</strong> The numbers already filled into our calculators aren’t real prices.</li></ul>
 <h2>The free tools</h2>
 <p>The <a href="../find-a-date-that-works-for-everyone/">date finder</a>, <a href="../split-trip-costs/">cost splitter</a>, <a href="../group-trip-itinerary-template/">itinerary template</a> and the rest work without an account. What you type stays on your device or inside the link you choose to send. You’re welcome to put several of them on your own website. The code is at the bottom of each one.</p>
 <h2>Staying safe</h2>
-<p>RoamMate doesn’t run background checks, and no app can promise a stranger is safe. You can block or report anyone from a card or a chat, and reports are reviewed within 24 hours. Please read the <a href="../travel-buddy-safety/">safety checklist</a> before you meet anyone.</p>
+<p>Roamsquad doesn’t run background checks, and no app can promise a stranger is safe. You can block or report anyone from a card or a chat, and reports are reviewed within 24 hours. Please read the <a href="../travel-buddy-safety/">safety checklist</a> before you meet anyone.</p>
 <h2>Found a mistake?</h2>
 <p>Please tell us. The support address is at the bottom of the <a href="../">home page</a>.</p>'''
 
 def about():
-    title, desc = 'About RoamMate and How We Make Our Travel Guides', 'Who makes RoamMate, how our travel guides are checked, what the free tools do with what you type, and how to tell us about a mistake.'
+    title, desc = 'About Roamsquad and How We Make Our Travel Guides', 'Who makes Roamsquad, how our travel guides are checked, what the free tools do with what you type, and how to tell us about a mistake.'
     e, first = html.escape, PAGES[0]
     s = page(first)
-    ld = json.dumps({'@context': 'https://schema.org', '@type': 'AboutPage', 'name': title, 'url': SITE + 'about/', 'mainEntity': {'@type': 'Organization', 'name': 'RoamMate', 'alternateName': 'RoamMate Travel', 'url': SITE, 'logo': SITE + 'apple-touch-icon.png', 'parentOrganization': {'@type': 'Organization', 'name': 'Flash Education LLC'}}})
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'AboutPage', 'name': title, 'url': SITE + 'about/', 'mainEntity': {'@type': 'Organization', 'name': 'Roamsquad', 'url': SITE, 'logo': SITE + 'apple-touch-icon.png', 'parentOrganization': {'@type': 'Organization', 'name': 'Flash Education LLC'}}})
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: f'<script type="application/ld+json">{ld}</script>', s, flags=re.S)
     s = s.replace(e(first[1]), title).replace(e(first[4]), desc).replace(f'{SITE}{first[0]}/', SITE + 'about/').replace(f'img/share/{first[0]}.jpg', 'img/share/home.jpg').replace('content="article"', 'content="website"')
-    s = re.sub(r'<h1>.*?</h1>', '<h1>About RoamMate</h1>', s)
+    s = re.sub(r'<h1>.*?</h1>', '<h1>About Roamsquad</h1>', s)
     return s[:s.index('<article>') + 9] + ABOUT + s[s.index('</article>'):]
 
 (DOCS / 'about').mkdir(exist_ok=True)
@@ -479,7 +479,7 @@ def item(p):
     day = datetime.datetime.fromisoformat(seen[p[0]]['published'] + 'T12:00:00+00:00')
     return f'<item><title>{html.escape(p[2])}</title><link>{SITE}{p[0]}/</link><guid>{SITE}{p[0]}/</guid><pubDate>{day:%a, %d %b %Y %H:%M:%S} +0000</pubDate><description>{html.escape(p[4])}</description></item>\n'
 newest = sorted(reversed(PAGES), key=lambda p: seen[p[0]]['published'], reverse=True)[:30]
-(DOCS / 'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>RoamMate travel guides</title><link>{SITE}guides/</link><atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/><description>Guides and free tools for solo travelers and group trips</description><language>en-us</language>\n' + ''.join(map(item, newest)) + '</channel></rss>\n')
+(DOCS / 'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Roamsquad travel guides</title><link>{SITE}guides/</link><atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/><description>Guides and free tools for solo travelers and group trips</description><language>en-us</language>\n' + ''.join(map(item, newest)) + '</channel></rss>\n')
 
 print(len(PAGES), 'guides written')
 
@@ -488,7 +488,7 @@ llms = DOCS / 'llms.txt'
 s = llms.read_text()
 top, end = s.index('## Pages'), s.index('- Privacy Policy:')
 lists = ''.join(f'### {h}\n\n' + ''.join(f'- [{BY_SLUG[x][2]}]({SITE}{x}/): {BY_SLUG[x][4]}\n' for x in g) + '\n' for h, g in GROUPS)
-llms.write_text(s[:top] + f'## Pages\n\nThe tools on these pages are free and need no account.\n\n- [Home]({SITE})\n- [All travel guides]({SITE}guides/)\n- [About RoamMate]({SITE}about/): who makes it and how the guides are checked\n\n{lists}### Legal\n\n' + s[end:])
+llms.write_text(s[:top] + f'## Pages\n\nThe tools on these pages are free and need no account.\n\n- [Home]({SITE})\n- [All travel guides]({SITE}guides/)\n- [About Roamsquad]({SITE}about/): who makes it and how the guides are checked\n\n{lists}### Legal\n\n' + s[end:])
 
 # What a wrong address shows: the same list of guides, kept out of search results.
 missing = (DOCS / 'guides' / 'index.html').read_text()

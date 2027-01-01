@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Your RoamMate emails - RoamMate</title>
+<title>Your Roamsquad emails - Roamsquad</title>
 <link rel="icon" href="../icon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
@@ -29,7 +29,7 @@
 </head>
 <body>
 <main>
-  <h1>Your RoamMate emails</h1>
+  <h1>Your Roamsquad emails</h1>
   <p id="lead">Loading your settings.</p>
   <form id="form" hidden>
     <label><span><b>Messages</b><small>When you have not opened a new message after a few minutes.</small></span><input type="checkbox" id="messages"></label>
@@ -53,7 +53,7 @@
     }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   function dead() {
-    $('lead').innerHTML = 'This link is incomplete or no longer works. You can also change your emails in <a href="../app/#open/emails">RoamMate, under Profile</a>.';
+    $('lead').innerHTML = 'This link is incomplete or no longer works. You can also change your emails in <a href="../app/#open/emails">Roamsquad, under Profile</a>.';
   }
   function save(messages, activity) {
     $('said').textContent = 'Saving.';

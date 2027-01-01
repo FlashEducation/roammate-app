@@ -24,7 +24,7 @@ function show(){const now=new Date();now.setHours(0,0,0,0);boxes.forEach(b=>{con
 $('ics').onclick=()=>{if(!at(0)){$('said').textContent='Choose the day you leave first.';return}
  const now=new Date();now.setHours(0,0,0,0);const day=d=>iso(d).split('-').join(''),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  const ev=boxes.filter(b=>!b.checked).map(b=>{let d=at(+b.dataset.d);if(d<now)d=now;const e=new Date(d);e.setDate(e.getDate()+1);return['BEGIN:VEVENT','UID:'+b.dataset.d+'-'+day(at(0))+'@roamsquad.app','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+day(d),'DTEND;VALUE=DATE:'+day(e),'SUMMARY:Trip: '+b.dataset.t.replace(/([,;])/g,'\\\\$1'),'END:VEVENT'].join('\\r\\n')});
- const a=el('a',{href:URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RoamMate//Trip checklist//EN',...ev,'END:VCALENDAR',''].join('\\r\\n')],{type:'text/calendar'})),download:'trip-checklist.ics'});document.body.append(a);a.click();a.remove();$('said').textContent='Downloaded. Open the file to add the dates to your calendar.'};
+ const a=el('a',{href:URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Roamsquad//Trip checklist//EN',...ev,'END:VCALENDAR',''].join('\\r\\n')],{type:'text/calendar'})),download:'trip-checklist.ics'});document.body.append(a);a.click();a.remove();$('said').textContent='Downloaded. Open the file to add the dates to your calendar.'};
 $('go').onchange=show;$('tool').onsubmit=e=>e.preventDefault();show();
 }
 </script>'''
@@ -151,12 +151,12 @@ $('far').onchange=$('kind').onchange=show;$('tool').onsubmit=e=>e.preventDefault
 PLANNING = [
 ('travel-buddy-apps', 'Best Travel Buddy Apps in 2027, Compared Honestly', 'Travel buddy apps compared',
  'Fifteen places to find company, what each is for, and how to choose. We make one of them.',
- 'Fifteen travel buddy apps and sites compared by one of them: GAFFL, Nomadtable, Tourlina, NomadHer, TripBFF, RoamMate and more. Two questions to find yours.',
+ 'Fifteen travel buddy apps and sites compared by one of them: GAFFL, Nomadtable, Tourlina, NomadHer, TripBFF, Roamsquad and more. Two questions to find yours.',
  'sunset', '''
-<p class="lead">We make RoamMate, so we’re not neutral. We’ve put what each service says about itself, linked to it, and told you when another one is the better choice. Checked on their own websites in December 2026.</p>
+<p class="lead">We make Roamsquad, so we’re not neutral. We’ve put what each service says about itself, linked to it, and told you when another one is the better choice. Checked on their own websites in December 2026.</p>
 <h2>Which one is for you?</h2>''' + APPS_TOOL + '''
 <h2>The short version</h2>
-<ul><li><strong>You want a women-only space:</strong> NomadHer or Travel Ladies.</li><li><strong>You’re already there and want plans tonight:</strong> Nomadtable.</li><li><strong>You want someone else to run the trip:</strong> WeRoad or JoinMyTrip.</li><li><strong>You want company in your own city:</strong> Meetup.</li><li><strong>You want a buddy or a small group where both sides choose:</strong> RoamMate or Tourlina.</li><li><strong>You want the biggest crowd today:</strong> not us. RoamMate is new, and the older ones have more people.</li></ul>
+<ul><li><strong>You want a women-only space:</strong> NomadHer or Travel Ladies.</li><li><strong>You’re already there and want plans tonight:</strong> Nomadtable.</li><li><strong>You want someone else to run the trip:</strong> WeRoad or JoinMyTrip.</li><li><strong>You want company in your own city:</strong> Meetup.</li><li><strong>You want a buddy or a small group where both sides choose:</strong> Roamsquad or Tourlina.</li><li><strong>You want the biggest crowd today:</strong> not us. Roamsquad is new, and the older ones have more people.</li></ul>
 <h2>Apps for finding a person</h2>
 <h3><a href="https://www.gogaffl.com/" rel="noopener">GAFFL</a></h3><p>Search a destination, look through trips, locals and nearby travelers, then connect and chat. It says it has had over 90,000 trips. Good for joining plans that already exist.</p>
 <h3><a href="https://tourlina.com/" rel="noopener">Tourlina</a></h3><p>Enter a country and dates, then swipe. It began as a women-only app and says it has been open to men since 2024. It says its team checks every new user. Free to find a companion, with a paid upgrade.</p>
@@ -169,7 +169,7 @@ PLANNING = [
 <h3><a href="https://tripbff.com/" rel="noopener">TripBFF</a></h3><p>For solo travelers looking for friends. You add your interests and a wishlist of places, and it suggests people. There are groups, trip plans and nearby travelers too. Free, with paid subscriptions, and rated 18+.</p>
 <h3><a href="https://goingsolo.app/" rel="noopener">Going Solo</a></h3><p>Location groups, a feed and shared trip plans, with buddy matching as a paid extra. It added identity checks in 2026. Rated 18+.</p>
 <h3><a href="http://wesolo.com/" rel="noopener">We Solo</a></h3><p>Conversations by destination, plus trips you can invite people to. Its verified badge comes with paid membership, so a missing badge may only mean someone hasn’t paid. Rated 13+, so check ages.</p>
-<h3><a href="../">RoamMate</a> (ours)</h3><p>Swipe on solo travelers and on open group trips. A trip has to like you back before you’re in, and nobody can message you until you’ve both said yes. Each trip has a group chat and shared costs. It’s free in the browser, with an optional paid plan. The weak spot: it’s new, so you may not find your destination yet, and there are no background checks.</p>
+<h3><a href="../">Roamsquad</a> (ours)</h3><p>Swipe on solo travelers and on open group trips. A trip has to like you back before you’re in, and nobody can message you until you’ve both said yes. Each trip has a group chat and shared costs. It’s free in the browser, with an optional paid plan. The weak spot: it’s new, so you may not find your destination yet, and there are no background checks.</p>
 <h2>Services for joining a group</h2>
 <h3><a href="https://www.joinmytrip.com/" rel="noopener">JoinMyTrip</a></h3><p>Small group trips led by “TripLeaders”, priced per trip. More choice than one tour company, and more structure than finding a stranger yourself.</p>
 <h3><a href="https://www.weroad.com" rel="noopener">WeRoad</a></h3><p>Group tours by age range with a group leader, for people who mostly come alone. You pay a tour price and somebody else handles the details.</p>
@@ -177,9 +177,9 @@ PLANNING = [
 <h2>How to choose</h2>
 <ol><li><strong>Search your real destination and month first,</strong> before you fill in a long profile. An app with nobody going to your place is no use to you, however nice it is. That includes ours.</li><li><strong>Check who can message you,</strong> and how you block someone.</li><li><strong>Read what “verified” means.</strong> A checked photo isn’t a background check.</li><li><strong>Look at what’s free.</strong> You should be able to see whether anyone suits you before you pay.</li></ol>
 <p>Use two at once. Then, whichever finds your person, go through the <a href="../travel-buddy-safety/">safety checklist</a> and take the <a href="../travel-compatibility-quiz/">compatibility quiz</a> together.</p>''',
- [('What is the best app to find a travel buddy?', 'It depends on the trip. NomadHer is women-only, WeRoad and JoinMyTrip run group trips, Meetup is for local groups, and RoamMate and Tourlina match you with people when both sides agree. Search your destination on two of them before you decide.'),
+ [('What is the best app to find a travel buddy?', 'It depends on the trip. NomadHer is women-only, WeRoad and JoinMyTrip run group trips, Meetup is for local groups, and Roamsquad and Tourlina match you with people when both sides agree. Search your destination on two of them before you decide.'),
   ('Are travel buddy apps free?', 'Many let you look around and match for free and charge for extras. Group trips and tours charge per trip. Check the price inside the app before you sign up for anything paid.')],
- ('See whether anyone’s going your way. If not, post your trip and be the first.', 'Try RoamMate free')),
+ ('See whether anyone’s going your way. If not, post your trip and be the first.', 'Try Roamsquad free')),
 
 ('trip-planning-checklist', 'Trip Planning Checklist: What to Do and When', 'Trip planning checklist',
  'Enter the day you leave and get a date for every job. Add it to your calendar.',

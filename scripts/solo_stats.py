@@ -87,7 +87,7 @@ STATS = dict(day='2026-12-31', group='Going solo, going together',
 <li><strong>Anything about “solo travel” searches.</strong> A record number of searches doesn’t tell you how many people went.</li></ul>
 <h2>Using these figures</h2>
 <p>Please do. Credit whoever did the research, and link to them. If this page saved you the digging, a link to it helps other people find it. Seen a newer figure, or a mistake? Write to the address on <a href="../privacy.html">our privacy page</a> and we’ll fix it. Last checked December 31, 2026.</p>
-<p>RoamMate is an app for finding people to travel with, so we have an interest here too. That’s why every figure has its source next to it.</p>''',
+<p>Roamsquad is an app for finding people to travel with, so we have an interest here too. That’s why every figure has its source next to it.</p>''',
  [('How many people travel solo?', 'In the UK, 21% of people who took a holiday in the year to July 2026 took one by themselves, according to ABTA. In the US, one in three adults took a solo leisure trip in the five years to February 2025, according to Morning Consult.'),
   ('Is solo travel growing?', 'Yes, in the surveys that repeat the same question. ABTA’s UK figure went from 17% in 2024 to 19% in 2025 and 21% in 2026.'),
   ('What age group travels solo the most?', 'In ABTA’s 2026 survey, people aged 18 to 24: 32% of those who had a holiday took one alone. Next came 25 to 34, at 27%.'),
