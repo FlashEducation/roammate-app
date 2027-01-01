@@ -1,3 +1,4 @@
+from drivers import DRIVERS
 """A sixth set of guides: finding company for one kind of trip, and going alone. Same shape as more_guides.py."""
 from say import DORM_TOOL
 from more_guides import checks
@@ -140,9 +141,9 @@ COMPANY = [
   ('How do I know if a dive buddy is any good?', 'Listen for honesty about recent experience and when they last called off a dive. Then do an easy, guided dive together before anything deeper.')],
  ('Your dates, your level, your reef. Find someone to go down with.', 'Find a dive buddy free')),
 
-('road-trip-buddy', 'Find a Road Trip Buddy: Share the Drive and the Cost', 'Find a road trip buddy',
+('road-trip-buddy', 'Find a Road Trip Buddy, and What a Second Driver Costs', 'Find a road trip buddy',
  'Where to look, what to ask about driving, and a safe first leg.',
- 'How to find a road trip buddy or partner: where to look, what to ask before you share a car, how to split costs, and how to try a short drive first.',
+ 'How to find a road trip buddy, and what to ask before you share a car. Plus what 11 US rental companies charge for a second driver, worked out for your trip.',
  'road', '''
 <p class="lead">A road trip alone is lovely for two days. Then you’re paying for all the gas, eating a sandwich at a pump, with nobody to say “look at that” to.</p>
 <h2>Be exact about the trip</h2>
@@ -158,7 +159,7 @@ COMPANY = [
 <ol><li>How long have you had your license? Any trouble with it?</li><li>How many hours a day do you like to drive?</li><li>Are you all right driving at night, in rain, in mountains?</li><li>Music, podcasts or quiet?</li><li>Smoking, vaping or eating in the car?</li><li>Do you mind stopping for photos, or do you want to get there?</li><li>What do we do if one of us wants out halfway?</li></ol>
 <h2>Sort out the car</h2>
 <ul><li><strong>Insurance.</strong> Every driver must be covered, whether it’s your policy or the rental contract. Check, don’t assume.</li><li><strong>Damage and tickets.</strong> Agree that whoever’s driving pays their own fines, and how you’ll split an excess.</li><li><strong>Fuel.</strong> Use the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>, and decide whether the car’s owner pays less.</li></ul>
-<h2>Visiting US national parks from abroad?</h2>
+''' + DRIVERS + '''<h2>Visiting US national parks from abroad?</h2>
 <p>Sharing a car saves you more than gas. Visitors of 16 and over who don’t live in the US pay an extra $100 each at 11 big parks, including the Grand Canyon, Yosemite, Yellowstone and Zion. But the <a href="https://www.nps.gov/planyourvisit/passes.htm" rel="noopener">National Park Service</a> says one $250 Non-Resident Annual Pass covers the holder and everyone else in the same private car, for a year. For four people that’s $62.50 each. On your own, it’s all yours to pay.</p>
 <p>If your buddy lives in the US, it’s cheaper still. Their $80 resident’s pass <a href="https://www.nps.gov/aboutus/nonresident-fees.htm" rel="noopener">covers visitors in their car too</a>, including the $100 each. They have to be there, with photo ID.</p>
 <h2>Meet, then drive a short leg</h2>
