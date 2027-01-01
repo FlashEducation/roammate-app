@@ -28,7 +28,7 @@ CAR_TOOL = '''<form class="tool" id="tool" aria-label="Rental car size calculato
 <label for="p">How many people?</label><input type="number" id="p" min="1" max="15" value="6" inputmode="numeric">
 <div class="pair" style="margin-top:14px"><div><label for="big">Large suitcases</label><input type="number" id="big" min="0" max="20" value="2" inputmode="numeric"></div><div><label for="small">Small bags</label><input type="number" id="small" min="0" max="20" value="4" inputmode="numeric"></div></div>
 <div id="out" role="status"></div>
-<h3>Which is cheaper?</h3><p>Type in the prices you’ve been quoted, for the whole rental.</p>
+<h3>Which is cheaper?</h3><p>The prices below are only examples. Type in the ones you’ve been quoted, for the whole rental.</p>
 <div class="pair"><div><label for="one">One big one, $</label><input type="number" id="one" min="0" value="700" inputmode="decimal"></div><div><label for="two">Each smaller car, $</label><input type="number" id="two" min="0" value="320" inputmode="decimal"></div></div>
 <label for="park">Parking for one car, whole trip, $</label><input type="number" id="park" min="0" value="0" inputmode="decimal">
 <p id="cost" role="status"></p>
@@ -49,7 +49,7 @@ function show(){const p=Math.max(1,Math.min(15,W('p'))),b=W('big'),t=W('small'),
  if(a&&d&&p>1)box.append(el('p',{textContent:'With two cars: '+name(d)+'.'}));
  if(!a){let k=b;while(k>0&&!best(1,p,k,t+b-k))k--;if(best(1,p,k,t+b-k))box.append(el('p',{textContent:'Swap '+(b-k)+(b-k===1?' large suitcase':' large suitcases')+' for small bags and '+name(best(1,p,k,t+b-k))+' would do.'}))}
  const x=v('one',1e6)+v('park',1e6),y=2*(v('two',1e6)+v('park',1e6)),g=Math.abs(x-y);
- $('cost').textContent='One: '+money(x)+', or '+money(Math.round(x/p*100)/100)+' each. Two: '+money(y)+', or '+money(Math.round(y/p*100)/100)+' each. '+(g?(x<y?'One big one':'Two cars')+' saves '+money(g)+' before gas.':'It’s a tie before gas.');
+ $('cost').textContent='One: '+money(x)+', or '+money(Math.round(x/p*100)/100)+' each. Two: '+money(y)+', or '+money(Math.round(y/p*100)/100)+' each. '+(g?(x<y?'One big one saves ':'Two cars save ')+money(g)+' before gas.':'It’s a tie before gas.');
  text=p+(p===1?' person, ':' people, ')+b+' large and '+t+' small bags: '+big+' '+$('cost').textContent}
 $('tool').addEventListener('input',()=>{$('said').textContent='';show()});
 $('tool').onsubmit=async q=>{q.preventDefault();const t=text+' https://roamsquad.app/rental-car-size-calculator/';try{await navigator.clipboard.writeText(t);$('said').textContent='Copied. Paste it into the group chat.'}catch{$('said').textContent=t}};

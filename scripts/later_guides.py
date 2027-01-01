@@ -685,7 +685,7 @@ LATER = [
   ('How do you split an Airbnb with one couple and one single person?', 'By person, each pays a third. By room, the couple pays half between them and the single person pays half. Half and half puts the single person at about 42% and each of the couple at about 29%.')],
  ('Tired of being the odd one out? Meet other people going solo.', 'Find travelers free'))),
 
- dict(day='2027-01-08', group='Free tools for planning together',
+ dict(day='2027-01-22', group='Free tools for planning together',
   next=['friend-canceled-trip', 'group-trip-agreement', 'group-trip-budget-template', 'split-costs-couples-and-singles'],
   mention={
    'organize-a-group-trip': 'Collect before you book. This <a href="../collect-money-for-a-group-trip/">payment schedule and tracker</a> keeps it friendly.',
@@ -1191,7 +1191,7 @@ LATER = [
   ('Do I need a visa for Egypt?', 'Most visitors do. Many can buy one on arrival for $30 or apply online before they fly. Check the rule for your own passport.')],
  ('One guide, one car, one empty seat.', 'Find a buddy for Egypt'))),
 
- dict(day='2027-01-22', group='Free tools for planning together',
+ dict(day='2027-01-08', group='Free tools for planning together',
   next=['road-trip-gas-split-calculator', 'group-trip-packing-list', 'road-trip-buddy', 'split-trip-costs'],
   mention={
    'road-trip-gas-split-calculator': 'Still choosing the car? See <a href="../rental-car-size-calculator/">what size you need for your people and bags</a>.',
