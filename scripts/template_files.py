@@ -124,6 +124,43 @@ def budget():
     book(OUT / 'group-trip-budget-template.xlsx', 'Group trip budget template', [s, paid])
     return each
 
+def packing():
+    one = Sheet('Who brings what', [44, 24, 14, 34], freeze=3, landscape=False)
+    top(one, 'Who’s bringing what', 'One of each for the whole group. Put a name beside it. Delete what you don’t need.')
+    one.add(*[('head', x) for x in ('Shared thing', 'Who’s bringing it', 'Packed?', 'Note')], high=26)
+    one.add(*[('example', x) for x in ('Example: corkscrew and a sharp knife', 'Sam', 'Yes', 'Checked bag only')])
+    for x in ('First aid kit', 'Plug adapter with several sockets', 'Laundry soap', 'Playing cards or a board game', 'Sunscreen, large', 'Phone mount and charger for the car', 'Paper towels, toilet paper and trash bags', 'Coffee, and filters to go with it', 'Dish soap, sponge and dishwasher tablets', 'Cooking oil, salt and pepper', 'Foil and food bags', 'Cooler and ice packs', 'Charcoal and a lighter', 'Bug spray', 'Flashlight or lantern', 'Floats, and a pump', 'Beach umbrella or canopy', 'Ice scraper and snow brush', *[''] * 8): one.add(('input', x), ('input', ''), ('check', ''), ('input', ''), high=20)
+    one.lists.append((f'C5:C{len(one.rows)}', ['Yes', 'Not yet', 'No need']))
+    one.add(('note', f'Free template from {SITE}/group-trip-packing-list/'))
+    own = Sheet('My own bag', [48, 14, 34], freeze=3, landscape=False)
+    top(own, 'My own bag', 'Everyone makes a copy of this page. Right-click the tab, then Duplicate.')
+    own.add(*[('head', x) for x in ('What', 'Packed?', 'Note')], high=26)
+    for x in ('Passport or ID, and a copy kept somewhere else', 'Bank card, and a second one kept apart', 'Insurance details', 'My medicine, in its original packaging', 'Phone, cable and power bank', 'Refillable water bottle', 'Shoes I’ve already walked in', 'Rain jacket', 'A warm layer, even for hot places', 'Earplugs and an eye mask', 'Small day bag', 'Swimwear', 'Sheets and a towel, if the house doesn’t supply them', 'Shampoo and soap', *[''] * 10): own.add(('input', x), ('check', ''), ('input', ''), high=20)
+    own.lists.append((f'B4:B{len(own.rows)}', ['Yes', 'Not yet']))
+    book(OUT / 'group-trip-packing-list.xlsx', 'Group trip packing list', [one, own])
+
+def meals():
+    m = Sheet('Meals', [14, 30, 20, 20, 20, 30], freeze=5)
+    top(m, 'Group trip meal plan', 'Type in the yellow cells. Change the first day and every date follows. Whoever cooks doesn’t wash up.')
+    start = datetime.date(2027, 6, 11)
+    m.add(('label', 'First day'), ('inputdate', start)); m.add()
+    m.add(*[('head', x) for x in ('Day', 'Dinner', 'Who cooks', 'Who washes up', 'Who buys the food', 'Breakfast, lunch and notes')], high=32)
+    m.add(*[('example', x) for x in ('Example', 'Tacos', 'Sam and Lee', 'Ana and Jo', 'Sam', 'Eggs. Everyone makes their own lunch')], high=28)
+    for i in range(10): m.add(('date', f'=IF($B$3="","Day {i + 1}",$B$3+{i})', serial(start) + i), *[('input', '')] * 5, high=32)
+    m.add(('note', f'Free template from {SITE}/group-trip-meal-planner/'))
+    buy = Sheet('Shopping', [36, 16, 22, 14, 16], freeze=3, landscape=False)
+    top(buy, 'Shopping', 'One list, so nobody brings the third bottle of ketchup.')
+    buy.add(*[('head', x) for x in ('What', 'How much', 'Who’s buying it', 'Got it?', 'Cost')], high=26)
+    buy.add(('example', 'Example: tortillas'), ('example', '24'), ('example', 'Sam'), ('example', 'Yes'), ('example', '6'))
+    for _ in range(30): buy.add(('input', ''), ('input', ''), ('input', ''), ('check', ''), ('money', ''), high=20)
+    z = len(buy.rows); buy.lists.append((f'D5:D{z}', ['Yes', 'Not yet'])); buy.add(('label', 'Total'), None, None, None, ('sumbold', f'=SUM(E5:E{z})', 0))
+    eat = Sheet('What people can’t eat', [24, 40, 40], freeze=3)
+    top(eat, 'What people can’t eat', 'Ask before you shop. Talk about an allergy in person as well.')
+    eat.add(*[('head', x) for x in ('Name', 'Can’t eat, or allergic to', 'Doesn’t like')], high=26)
+    eat.add(('example', 'Example: Jo'), ('example', 'Peanuts, serious'), ('example', 'Olives'))
+    for _ in range(12): eat.add(*[('input', '')] * 3, high=24)
+    book(OUT / 'group-trip-meal-planner.xlsx', 'Group trip meal planner', [m, buy, eat])
+
 def word():
     from docx import Document
     from docx.enum.section import WD_ORIENT
@@ -193,4 +230,4 @@ def word():
     foot(d, f'A plain-language template for friends, and not legal advice. From {SITE}/group-trip-agreement/'); d.save(OUT / 'group-trip-agreement-template.docx')
 
 if __name__ == '__main__':
-    OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); word(); print(sorted(p.name for p in OUT.iterdir()))
+    OUT.mkdir(exist_ok=True); itinerary(); print('budget, each:', budget()); packing(); meals(); word(); print(sorted(p.name for p in OUT.iterdir()))

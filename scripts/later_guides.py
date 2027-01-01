@@ -711,6 +711,7 @@ LATER = [
  'A free meal planner for a group trip or vacation house. Add names and nights, get a fair cooking and washing-up plan with easy dinners, and copy it to the chat.',
  'table', '''
 <p class="lead">On every house trip, two people cook all week and one person says “just tell me if you need help”. Share it out before you arrive, and nobody has to be told.</p>''' + MEALS + '''
+<p><strong>Rather use a shared sheet?</strong> <a href="../files/group-trip-meal-planner.xlsx" download>Download it for Excel and Google Sheets</a>. It has a page for dinners, one for shopping, and one for what people can’t eat.</p>
 <h2>How the turns work</h2>
 <p>With four or more people, two cook and two others wash up, and it moves along the list every night. Whoever cooks never washes up the same evening. If someone truly can’t cook, let them swap a dinner for two rounds of washing up.</p>
 <h2>Before anyone goes shopping</h2>

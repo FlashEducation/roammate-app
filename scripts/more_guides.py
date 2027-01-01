@@ -188,9 +188,10 @@ MORE = [
 
 ('group-trip-packing-list', 'Packing List for a Cabin, Lake House, Beach House or Ski Trip', 'Group trip packing list',
  'What the group needs one of, what everyone needs, and what to save offline.',
- 'A free printable packing list for a cabin, lake house, beach house, Airbnb or ski trip with friends. See what one person brings for everyone, and what you each need.',
+ 'A free packing list for a cabin, lake house, beach house, Airbnb or ski trip with friends. See who brings what, print it, or download it for Excel and Google Sheets.',
  'lake', '''
 <p class="lead">Six people don’t need six first aid kits. Most of the weight in a group’s bags is the same thing packed over and over. Choose where you’re staying, put names beside the shared things, send it to the chat, then tick off your own.</p>''' + PACKING + '''
+<p><strong>Rather use a shared sheet?</strong> <a href="../files/group-trip-packing-list.xlsx" download>Download it for Excel and Google Sheets</a>. Everyone puts a name beside one thing, and there’s a page for your own bag.</p>
 <h2>What an Airbnb gives you, and what it doesn’t</h2>
 <p>Airbnb <a href="https://www.airbnb.com/help/article/2343" rel="noopener">“strongly encourages” hosts</a> to provide five things: toilet paper, soap, one towel each, one pillow each, and sheets for the beds. It doesn’t say must. So look for “Essentials” in the listing’s amenities. A host who ticks that and doesn’t provide them can be penalized.</p>
 <p>One towel each is fine until somebody gets in the hot tub. And one roll of paper towels won’t last eight people past breakfast. Send the host one message before you shop:</p>
