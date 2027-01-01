@@ -7,6 +7,7 @@ import json
 from plates import PLATES
 from car_size import CAR_TOOL, GLANCE, TABLE as CAR_TABLE
 from draw import DRAW
+from bedroom_price import BEDROOM
 from beach_dogs import DOG_TOOL, DOG_TABLE, DOG_COUNT, DOG_NEVER, DOG_ALWAYS
 from beach_fires import FIRE_TOOL, FIRE_TABLE, FIRE_COUNT, FIRE_NO
 from beach_drinks import DRINK_TOOL, DRINK_TABLE, DRINK_COUNT, DRINK_NO
@@ -795,7 +796,7 @@ LATER = [
 <ul><li><strong>Southeast:</strong> Rio de Janeiro, São Paulo and Belo Horizonte. The easiest three to combine.</li><li><strong>Northeast:</strong> Salvador, Recife and Fortaleza. Warm and by the sea, but June and July are rainy months in Salvador and Recife.</li><li><strong>South:</strong> Porto Alegre. It’s winter there, so take a proper jacket.</li><li><strong>In the middle:</strong> Brasília, the capital, usually reached by plane.</li></ul>
 <p>Pick one group and stay in it. Following a team can mean a flight between every game, so agree on what you’ll do if yours is sent across the country.</p>
 <h2>Sort these out early</h2>
-<ul><li><strong>Tickets.</strong> FIFA says general tickets and supporter tickets are already on sale. Buy only from FIFA, and each keep your own.</li><li><strong>A visa.</strong> Visitors from the US, Canada and Australia need an electronic one. Start from the <a href="https://www.gov.br/mre/pt-br/consulado-miami/information-about-visas-in-english/electronic-visitor-visa-e-visa" rel="noopener">Brazilian consulate’s page</a>, because copycat sites charge more.</li><li><strong>Beds near a metro or a safe ride home.</strong> Night games finish late.</li><li><strong>Flights inside Brazil,</strong> once you know your cities.</li></ul>
+<ul><li><strong>Tickets.</strong> General tickets and supporter tickets are on sale now, and <a href="https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027/articles/womens-world-cup-2027-sales-phases" rel="noopener">this sale closes on March 23</a>, at 10:00 in Rio. A last-minute sale comes after it, with no dates yet. Buy only from FIFA, and each keep your own.</li><li><strong>A visa.</strong> Visitors from the US, Canada and Australia need an electronic one. Start from the <a href="https://www.gov.br/mre/pt-br/consulado-miami/information-about-visas-in-english/electronic-visitor-visa-e-visa" rel="noopener">Brazilian consulate’s page</a>, because copycat sites charge more.</li><li><strong>Beds near a metro or a safe ride home.</strong> Night games finish late.</li><li><strong>Flights inside Brazil,</strong> once you know your cities.</li></ul>
 <h2>Where to find people</h2>
 <ul><li><strong>Your team’s supporters’ group.</strong> They often travel together and know who has a spare bed.</li><li><strong>Your local women’s team.</strong> Ask at the next home game.</li><li><strong>A travel buddy app.</strong> Put the team, the cities and the dates in the first line.</li></ul>
 <h2>Agree before you book</h2>
@@ -1697,5 +1698,39 @@ LATER = [
   ('Does the best man pay for the bachelor party?', 'No. The best man organizes it, and the cost is shared by everyone who comes. Collect deposits first, so he isn’t lending money to the whole group.'),
   ('How far in advance should you plan a bachelor party?', 'Four to six months for a weekend away, so people can get the time off and pay in parts. A local night needs about a month.')],
  ('Next trip, no wedding required.', 'Find travelers free'))),
+ dict(day='2027-02-11', group='Trips for your kind of group',
+  next=['split-costs-couples-and-singles', 'vacation-with-another-family', 'travel-compatibility-quiz', 'group-trip-ideas'],
+  mention={
+   'vacation-with-another-family': 'No kids coming? Here’s the version for <a href="../vacation-with-another-couple/">two couples sharing a house</a>.',
+   'room-split-calculator': 'Just two couples and two bedrooms? <a href="../vacation-with-another-couple/">Name a secret price for the better one</a>.',
+   'how-to-travel-with-friends': 'Going as a four? See <a href="../vacation-with-another-couple/">going on vacation with another couple</a>.',
+   'split-trip-costs': 'Two couples, one good bedroom? <a href="../vacation-with-another-couple/">Settle it with a secret price</a>.'},
+  guide=('vacation-with-another-couple', 'Vacation With Another Couple: Who Gets the Big Bedroom?', 'Going on vacation with another couple',
+ 'Each couple names a secret price for the better bedroom. We work out who gets it.',
+ 'Sharing a house with another couple? Each name a secret price for the better bedroom, and see who gets it and what you each pay. Plus what to settle first.',
+ 'table', '''
+<p class="lead">There’s always one good bedroom. Somebody says “honestly, we don’t mind”, and they do. So settle it here. Each couple types a secret number, and you both end up with a deal at least as good as the one you asked for. The names and amounts are only examples.</p>''' + BEDROOM + '''
+<h2>Why this is fair</h2>
+<p>Say the house costs 1,600. Ana and Ben would pay 300 more to have the good room. Chris and Dee would pay 100 more. Ana and Ben care more, so they get it, and the two rooms end up 200 apart, which is halfway. They pay 900, and Chris and Dee pay 700.</p>
+<p>Ana and Ben got the room for less than they were willing to pay. Chris and Dee saved more than the room was worth to them. Nobody had to pretend not to mind.</p>
+<p>Put your real number. A high number just to win means paying more for the room than it’s worth to you. And yes, anyone who’s good at math can work out what the other couple said.</p>
+<h2>Talk about these before you book</h2>
+<ul><li><strong>The budget for a dinner.</strong> Not “nice places”. A number. This is where couples differ most, and it comes up every single night.</li><li><strong>How much time together.</strong> All day, or just the evenings?</li><li><strong>Mornings.</strong> If two of you are up at six and two at ten, don’t wait for each other.</li><li><strong>Who drives,</strong> and who’s allowed to comment on it.</li><li><strong>Cooking.</strong> One couple cooks, the other washes up. Swap the next night.</li><li><strong>Who books.</strong> If it’s always the same person, say thank you, and take the next job.</li></ul>
+<p>Each of the four of you can take the <a href="../travel-compatibility-quiz/">travel compatibility quiz</a> and compare. Couples are often surprised by the person they came with.</p>
+<h2>Splitting everything else</h2>
+<ul><li><strong>The house, the car and the gas:</strong> in half, apart from the bedroom.</li><li><strong>Groceries:</strong> in half. Don’t count the yogurts.</li><li><strong>Restaurants:</strong> in half if you eat and drink about the same. If one couple doesn’t drink, take the wine off first, without being asked.</li><li><strong>Trips and tickets:</strong> each couple pays for what it does.</li></ul>
+<p>Keep a list as you go with the <a href="../split-trip-costs/">cost splitter</a>, and pay each other once, at the end. Is a single friend coming as well? Then <a href="../split-costs-couples-and-singles/">halves don’t work, but this does</a>.</p>
+<h2>Plan a day apart</h2>
+<p>Do it before you go, so it isn’t about anything. “Wednesday we each do our own thing, and meet for dinner.” You’ll have something to talk about, and it’s usually the day everyone remembers kindly.</p>
+<h2>When it gets tense</h2>
+<ul><li><strong>If the other couple argue,</strong> go for a walk. A long one. Don’t take sides, and don’t bring it up at breakfast.</li><li><strong>If you two argue,</strong> do it in your room or after the trip.</li><li><strong>If one of them is driving you mad,</strong> tell your own partner once, not every night.</li><li><strong>If money’s the problem,</strong> say it early and plainly: “We’d like to eat in tonight.” No reasons needed.</li></ul>
+<h2>If they cancel</h2>
+<p>You’d be left with a whole house. Before you pay, agree that whoever drops out still pays their half unless someone takes their place. Put it in the <a href="../group-trip-agreement/">group agreement</a>, which takes two minutes. If it’s already happened, here’s <a href="../friend-canceled-trip/">what to do now</a>.</p>
+<h2>A first trip that’s hard to ruin</h2>
+<p>Go for three nights, not ten. Pick a place with two bathrooms if you can, and two bedrooms that don’t share a wall. Choose somewhere you can walk to dinner, so nobody has to stay sober to drive. If you’re all still talking on Sunday, book the big one.</p>''',
+ [('How do two couples split a vacation rental with one better bedroom?', 'Each couple secretly says how much more they’d pay to have the better room. Whoever says more gets it, and the difference between the two rooms is the amount halfway between your numbers.'),
+  ('How do couples split costs on a trip together?', 'In half for the house, the car and groceries. Each couple pays for its own activities. Keep a list and settle up once, at the end.'),
+  ('How long should a first vacation with another couple be?', 'Three or four nights. It’s long enough to find out if you travel well together, and short enough to laugh about if you don’t.')],
+ ('Your four could be a six.', 'Find travelers free'))),
  STATS,
 ]
