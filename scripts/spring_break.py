@@ -214,6 +214,9 @@ STATES = {
 for k, v in {'Alabama': 'Alabama|Auburn|Troy|UAB', 'Arizona': 'Arizona|Arizona State|Northern Arizona', 'Colorado': 'Colorado (Boulder)|Colorado State|Denver', 'Connecticut': 'Connecticut (UConn)|Quinnipiac', 'Indiana': 'Ball State|Indiana (Bloomington)|Notre Dame|Purdue', 'Kentucky': 'Kentucky|Louisville', 'Louisiana': 'LSU|Tulane', 'Maryland and Washington, DC': 'George Washington|Georgetown|Howard|Johns Hopkins|Maryland (College Park)|Towson', 'Minnesota': 'Minnesota (Twin Cities)', 'Missouri': 'Missouri|Missouri State|Saint Louis', 'New Jersey': 'Montclair State|Princeton|Rowan|Rutgers', 'Oregon and Washington': 'Oregon|Oregon State|Portland State|Washington (Seattle)|Washington State', 'Utah': 'Utah|Utah State', 'Wisconsin': 'Marquette|Wisconsin–Madison|Wisconsin–Milwaukee'}.items():
     STATES[k] = v
 CODES = {'AL': 'Alabama', 'AZ': 'Arizona', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut', 'DC': 'Maryland and Washington, DC', 'FL': 'Florida', 'GA': 'Georgia', 'IL': 'Illinois', 'IN': 'Indiana', 'KY': 'Kentucky', 'LA': 'Louisiana', 'MA': 'Massachusetts', 'MD': 'Maryland and Washington, DC', 'MI': 'Michigan', 'MN': 'Minnesota', 'MO': 'Missouri', 'NC': 'North Carolina', 'NJ': 'New Jersey', 'NY': 'New York', 'OH': 'Ohio', 'OR': 'Oregon and Washington', 'PA': 'Pennsylvania', 'SC': 'South Carolina', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VA': 'Virginia', 'WA': 'Oregon and Washington', 'WI': 'Wisconsin'}
+for k, codes, names in (('Arkansas', 'AR', 'Arkansas'), ('Iowa', 'IA', 'Iowa|Iowa State'), ('Kansas', 'KS', 'Kansas|Kansas State'), ('Oklahoma', 'OK', 'Oklahoma|Oklahoma State'), ('Nebraska', 'NE', 'Nebraska (Lincoln)|Creighton'), ('Mississippi', 'MS', 'Mississippi State|Mississippi (Ole Miss)'), ('North and South Dakota', 'ND SD', 'North Dakota State'), ('Idaho, Montana and Wyoming', 'ID', 'Boise State|Idaho|Montana|Montana State|Wyoming'), ('Nevada and New Mexico', 'NM', 'New Mexico|UNLV|Nevada (Reno)'), ('Maine, New Hampshire, Rhode Island and Vermont', '', 'Brown|Maine (Orono)|New Hampshire|Providence College|Rhode Island|Vermont')):
+    STATES[k] = names
+    CODES.update({c: k for c in codes.split()})
 for n, s, *_ in MORE:
     if s in CODES:
         STATES[CODES[s]] += '|' + n
@@ -225,7 +228,7 @@ def state(names):
 BY_STATE = '<ul>' + ''.join(f'<li><strong>{k}.</strong> {state(v)}.</li>' for k, v in STATES.items() ) + '</ul>'
 
 def options(picked):
-    named = ''.join(f'<option value="{w}"{" selected" if n == picked else ""}>{n}</option>' for n, w, _, _ in sorted(COLLEGES))
+    named = ''.join(f'<option value="{w}"{" selected" if n == picked else ""}{" data-long" if "two weeks" in d else ""}>{n}</option>' for n, w, d, _ in sorted(COLLEGES))
     other = ''.join(f'<option value="{w}">Week of March {w}</option>' for w in (1, 8, 15, 22, 29))
     return f'<optgroup label="Not listed? Pick your week">{other}</optgroup><optgroup label="Colleges">{named}</optgroup>'
 
@@ -244,10 +247,10 @@ TOOL = f'''
 <script>
 {{
 const $=i=>document.getElementById(i),el=(t,p={{}})=>Object.assign(document.createElement(t),p),day=n=>new Date(2027,2,n).toLocaleDateString('en-US',{{month:'long',day:'numeric'}});
-const off=w=>day(w-2)+' to '+day(w+6),named=s=>s.selectedOptions[0].parentNode.label==='Colleges'?s.selectedOptions[0].text:'';
-const show=()=>{{const a=+$('mine').value,b=+$('theirs').value,gap=Math.abs(a-b),late=Math.max(a,b),me=named($('mine')),friend=named($('theirs'));
- const head=gap===0?'Same week. Go together.':gap===7?'You share one weekend: '+day(late-2)+' and '+day(late-1)+'.':'No days in common.';
- const tip=gap===0?'You’re both off '+off(a)+', counting the weekends.':gap===7?'One break ends as the other begins. Meet for those two days, or each find someone on your own week.':'You’re off '+off(a)+'. They’re off '+off(b)+'. Save the big trip for May, and find someone on your week for this one.';
+const long=s=>'long' in s.selectedOptions[0].dataset?7:0,named=s=>s.selectedOptions[0].parentNode.label==='Colleges'?s.selectedOptions[0].text:'';
+const show=()=>{{const a=+$('mine').value,b=+$('theirs').value,endA=a+6+long($('mine')),endB=b+6+long($('theirs')),from=Math.max(a,b)-2,to=Math.min(endA,endB),days=to-from+1,both=day(from)+' to '+day(to),me=named($('mine')),friend=named($('theirs'));
+ const head=days>6?(a===b?'Same week. Go together.':'You share a week. Go together.'):days>0?'You share one weekend: '+day(from)+' and '+day(to)+'.':'No days in common.';
+ const tip=days>6?'You’re both off '+both+', counting the weekends.':days>0?'One break ends as the other begins. Meet for those two days, or each find someone on your own week.':'You’re off '+day(a-2)+' to '+day(endA)+'. They’re off '+day(b-2)+' to '+day(endB)+'. Save the big trip for May, and find someone on your week for this one.';
  const dates=[me,friend].filter((n,i,l)=>n&&l.indexOf(n)===i).map(n=>[...document.querySelectorAll('.dates li')].find(l=>l.firstChild.textContent===n)).filter(Boolean).map(l=>{{const p=el('p');p.append(...[...l.childNodes].map(n=>n.cloneNode(true)));const d=p.lastChild.textContent;if(!/March|Feb/.test(d))p.lastChild.textContent=/^: \\d/.test(d)?d.replace(': ',': March '):d.replace(/the (\\d+)/,'March $1');return p}});
  const same=[...$('mine').querySelectorAll('optgroup:last-child option')].filter(o=>+o.value===a&&o.text!==me&&o.text!==friend).map(o=>o.text);
  $('match').replaceChildren(el('strong',{{className:'big',textContent:head}}),el('p',{{textContent:tip,style:'margin-top:8px'}}),...dates,el('p',{{textContent:same.length?same.length+' other colleges on our list are off that week: '+same.slice(0,12).join(', ')+(same.length>12?' and more, all listed below.':'.'):'No other college on our list has your week. There are plenty we haven’t listed.'}}))}};
