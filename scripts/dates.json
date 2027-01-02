@@ -11,12 +11,12 @@
  },
  "cruise-buddy": {
   "changed": "2027-01-01",
-  "mark": "d4260a59acb75053",
+  "mark": "b911021f0ec04a37",
   "published": "2026-12-30"
  },
  "festival-buddy": {
   "changed": "2027-01-01",
-  "mark": "64b2d6f27ffb8bb8",
+  "mark": "8c10f5db7049ec7b",
   "published": "2026-12-30"
  },
  "find-a-backpacking-buddy": {
@@ -106,7 +106,7 @@
  },
  "group-trips-for-solo-travelers": {
   "changed": "2027-01-01",
-  "mark": "9b3d167afc35e0ab",
+  "mark": "b581f3264e653a1e",
   "published": "2026-12-30"
  },
  "group-trips-in-your-30s-and-40s": {
@@ -246,7 +246,7 @@
  },
  "travel-buddy-for-greece": {
   "changed": "2027-01-01",
-  "mark": "5977e13a08aba90c",
+  "mark": "7979d8c3809e267e",
   "published": "2026-12-30"
  },
  "travel-buddy-for-iceland": {
@@ -328,5 +328,10 @@
   "changed": "2027-01-01",
   "mark": "93e0e8340ee23035",
   "published": "2026-12-30"
+ },
+ "yacht-week-solo": {
+  "changed": "2027-01-01",
+  "mark": "31849e5ec5e21fe5",
+  "published": "2027-01-01"
  }
 }

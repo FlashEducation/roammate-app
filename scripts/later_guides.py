@@ -26,6 +26,7 @@ from canada_parks import TOOL as CANADA_TOOL, TABLE as CANADA_TABLE, COUNT as CA
 from park_dates import TABLE as PARK_ENTRY, TOOL as PARK_TOOL
 from post import post
 from solo_stats import STATS
+from yacht_week import YACHT_WEEK
 from checkin import H as BEACH_HOTELS
 
 MEALS = '''
@@ -1906,4 +1907,5 @@ LATER = [
   ('Which of these beaches allow both alcohol and dogs?', 'Assateague Island, on the Maryland side, and Cape Hatteras for beer and wine. Port Aransas and East Beach in Galveston do too, apart from spring break evenings in Port Aransas. Keep the dog on a leash at all of them. Some other towns have a dog beach, so look yours up.')],
  ('Eight people is easier than two.', 'Find travelers free'))),
  STATS,
+ YACHT_WEEK,
 ]
