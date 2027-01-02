@@ -5,12 +5,15 @@ GOV = 'https://www.gov.uk/foreign-travel-advice/'
 
 COUNTRY = [
 ('travel-buddy-for-greece', 'Find a Travel Buddy for Greece: Islands, Ferries and Rooms', 'Find a travel buddy for Greece',
- 'Agree on how many islands before you agree on which.',
- 'How to find a travel buddy for Greece: which islands suit which people, how many to fit in, when to go, scooters and quad bikes, and what to settle first.',
+ 'Where to look, which islands suit which people, and how many to fit in.',
+ 'Where to find a travel buddy for Greece, a post to copy, which islands suit which people, how many to fit in, and what to settle before you book.',
  'santorini', f'''
 <p class="lead">Every Greek island trip has one argument, and it’s always the same: how many islands? One person sees a week as five ferries. The other sees it as one sunbed. Find out which one you’ve got.</p>
 <h2>Islands are for different people</h2>
 <ul><li><strong>Santorini:</strong> the view, the crowds and the prices. Two nights is enough for most people.</li><li><strong>Mykonos:</strong> beach clubs and late nights. Bring money.</li><li><strong>Naxos and Paros:</strong> long beaches, real towns, easier prices. The safest choice for a mixed pair.</li><li><strong>Ios:</strong> young and loud in high summer.</li><li><strong>Crete:</strong> big enough for its own trip, with gorges, food and a car.</li><li><strong>Milos, Folegandros, Amorgos:</strong> quieter, with more walking and fewer people.</li></ul>
+<h2 id="who">Where to find someone going to Greece</h2>
+<ul><li><strong>Roamsquad.</strong> <a href="../">Put in Greece and your dates</a>. It’s free, and you only talk once you’ve both said yes.</li><li><strong>A shared boat, if you’re 18 to 35.</strong> MedSailors runs week-long sailing trips from Athens and Corfu, May to October. You can <a href="https://www.medsailors.com/solo-travel" rel="noopener">book one place in a twin cabin</a> with no extra charge for being alone. It says nearly half its guests come by themselves.</li><li><strong>A boat with your own cabin.</strong> Solos sells a <a href="https://www.solosholidays.com/uk/holidays/greece-gulet-Kos-sailing/" rel="noopener">week’s sailing from Kos</a> in June and September 2027, only for people traveling alone. The price includes flights from the UK. Check which weeks still have room.</li><li><strong>An island-hopping group.</strong> G Adventures’ <a href="https://www.gadventures.com/trips/solo-ish-greece/EGAO/" rel="noopener">Solo-ish Greece</a> takes nine days from Athens to Santorini by way of Mykonos and Naxos. You share a twin room with someone of the same sex, with no single supplement.</li><li><strong>Rick Steves’ <a href="https://community.ricksteves.com/travel-forum/travel-partners" rel="noopener">Travel Partners board</a>.</strong> Better for ruins and Meteora than for beach clubs. It’s quiet, so post early, and keep phone numbers in private messages.</li></ul>
+<p>Already there and on your own? Take a food or walking tour on your first day in Athens, and ask who’s heading to the same island.</p>
 <h2>Two islands in a week, not four</h2>
 <p>Each move eats most of a day: pack, wait, ferry, find the room. Pick islands on the same ferry line, and spend the last night in Athens or wherever you fly from. Strong summer winds can cancel boats, and a missed flight is an expensive way to learn that.</p>
 <h2>An easy ten days to share</h2>

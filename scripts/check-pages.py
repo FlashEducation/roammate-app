@@ -22,6 +22,9 @@ for url in urls:
     if not image or not (DOCS / image[1]).exists(): bad.append(f'{path}: no share picture')
     if path.endswith('.html'): continue
     if len(re.findall(r'<h1\b', markup)) != 1: bad.append(f'{path}: needs one h1')
+    ids = re.findall(r'<[a-z0-9]+\b[^>]*?\sid="([^"]+)"', markup)
+    twice = sorted({i for i in ids if ids.count(i) > 1})
+    if twice: bad.append(f'{path}: id used twice, which can break the tool: {", ".join(twice)}')
     if re.search(r'&lt;/?(a|strong|em|br|p|li)\b', markup): bad.append(f'{path}: raw code showing in the text')
     for name, seen, found, most in (('title', titles, re.search(r'<title>(.*?)</title>', s), 78), ('description', descs, re.search(r'name="description" content="(.*?)"', s), 165)):
         if not found: bad.append(f'{path}: no {name}'); continue
