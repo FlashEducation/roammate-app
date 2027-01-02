@@ -359,14 +359,17 @@ PLANNING = [
  ('Go solo, and still know someone when you land.', 'Meet travelers free')),
 
 ('travel-buddy-for-vietnam', 'Find a Travel Buddy for Vietnam: North, South or Both', 'Find a travel buddy for Vietnam',
- 'Match your month to a region, pick a direction, and share the ride.',
- 'Looking for a travel buddy for Vietnam? Which region suits your month, a two-week route that’s easy to join, motorbike rules, and what to agree on.',
+ 'Where to look, which region suits your month, and how to share the ride.',
+ 'Where to find a travel buddy for Vietnam, a post to copy, which region suits your month, a two-week route that’s easy to join, and motorbike rules.',
  'mountains', '''
 <p class="lead">Vietnam is long and thin, so almost everyone is on the same road, going up it or down it. That makes it one of the easiest places to find someone, as long as you’re going the same way.</p>
 <h2>Match your month to a region</h2>
 <p>There isn’t one season for the whole country. Vietnam’s tourism board says <a href="https://vietnam.travel/things-to-do/weather-and-climate-vietnam/" rel="noopener">March to May has the best weather countrywide</a>. For other months, it suggests roughly:</p>
 <ul><li><strong>Hanoi:</strong> April to June, or September to December.</li><li><strong>Hoi An:</strong> February to August. Storms can hit the central coast from about September.</li><li><strong>Ho Chi Minh City:</strong> December to April.</li></ul>
 <p><strong>Watch out for Tết,</strong> the Lunar New Year. In 2027 it falls on Saturday, February 6, and <a href="https://www.vietnamtourism.com/en/tet-dates" rel="noopener">the official break runs from February 4 to 10</a>. Many shops and restaurants close, and trains and buses fill with people going home. It’s lovely if you’re settled in one place, and hard work if you’re moving every day.</p>
+<h2 id="who">Where to find someone going to Vietnam</h2>
+<ul><li><strong>Roamsquad.</strong> <a href="../">Put in Vietnam and your dates</a>. It’s free, and you only talk once you’ve both said yes.</li><li><strong>The chat for your first hostel.</strong> Book a bed through Hostelworld and its app lets you into <a href="https://www.hostelworld.com/blog/app-features/" rel="noopener">a chat for that hostel and one for the city</a>, from 14 days before you check in. Say “Hanoi, going south” or “Ho Chi Minh City, going north” first. It saves a lot of messages.</li><li><strong>A group where everyone came alone.</strong> G Adventures’ <a href="https://www.gadventures.com/trips/solo-ish-vietnam/AVHA/" rel="noopener">Solo-ish Vietnam</a> takes 11 days from Hanoi to Ho Chi Minh City, with a night on a boat and a night train. It’s for anyone 18 or over. You share with someone of the same sex, with no single supplement.</li></ul>
+<p>Only want company for a morning? <a href="https://hanoikids.org/" rel="noopener">Hanoikids</a> is a club of students who show visitors around Hanoi for free. You pay for entry, food and any taxis, for them as well as you. Book on their site, and allow up to three days for a reply.</p>
 <h2>Two weeks that are easy to join</h2>
 <ol><li>Hanoi and Ha Long Bay, four nights.</li><li>Hue and Hoi An, five nights.</li><li>Ho Chi Minh City and the Mekong Delta, four nights.</li></ol>
 <p>The night train or a short flight links them. Say clearly which way you’re going and where someone could hop on. People often join for just the middle.</p>
@@ -382,6 +385,7 @@ PLANNING = [
 <p>Mostly yes, and women traveling alone are a common sight. The warnings are about getting home and walking alone at night. <a href="https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security" rel="noopener">The British government</a> says women have been groped while walking alone, and that serious assaults are often linked to unlicensed taxi drivers.</p>
 <ul><li><strong>Book every ride in an app,</strong> Grab or XanhSM, for the whole journey. Don’t take one from someone who says they work for Grab.</li><li><strong>Save your hotel on your map</strong> before you go out, with the address in Vietnamese.</li><li><strong>Buy your own drinks</strong> and keep them in sight.</li><li><strong>Get hotels to call the taxi</strong> if your phone has died.</li></ul>''',
  [('Is Vietnam safe for solo female travelers?', 'Mostly yes, with care at night. The British government warns about unlicensed taxi drivers and about women being groped while walking alone. Use Grab or XanhSM for the whole trip, keep your drink in sight and save your hotel’s address on your phone.'),
+  ('How do I find someone to travel to Vietnam with?', 'Decide your weeks and whether you’re going north to south or south to north. Then look on Roamsquad, or in the chat for your first hostel. Ask someone to join for one leg first, such as Hanoi to Hoi An, and carry on together if it works.'),
   ('How long do you need in Vietnam?', 'Two weeks covers the north, center and south at a fair pace. With one week, choose one region and stay there.'),
   ('Is Vietnam good for solo travelers?', 'Yes. The route is well worn, there are places to stay at every budget, and it’s easy to meet people going the same way. Traffic is the main thing to be careful about.')],
  ('Heading north or south? Post your dates and find someone going the same way.', 'Find a buddy for Vietnam')),
@@ -416,10 +420,13 @@ PLANNING = [
  ('Canggu or Ubud? Say which, and find someone who agrees.', 'Find a buddy for Bali')),
 
 ('travel-buddy-for-iceland', 'Find a Travel Buddy for Iceland, and When F-Roads Open', 'Find a travel buddy for Iceland',
- 'The country where an empty seat costs the most. How to fill it and share the drive.',
- 'Looking for a travel buddy for Iceland? Why sharing a car matters so much there, a one-week plan, winter or summer, and what to agree on first.',
+ 'The country where an empty seat costs the most. Where to find someone to fill it.',
+ 'Where to find a travel buddy for Iceland, a post to copy, how to share the car and its costs, when the F-roads open, and a one-week plan.',
  'waterfall', '''
 <p class="lead">Iceland might be the best argument for company there is. The waterfalls are free. The car, the fuel and the rooms are not, and they cost the same whether there’s one of you or four.</p>
+<h2 id="who">Where to find someone going to Iceland</h2>
+<ul><li><strong>Roamsquad.</strong> <a href="../">Put in Iceland and your dates</a>. It’s free, and you only talk once you’ve both said yes.</li><li><strong>Samferda, Iceland’s own ride board.</strong> <a href="https://samferda.net/en" rel="noopener">It’s free, it’s in English</a>, and people have used it since 2005 to share a car and the fuel. On January 2, 2027, most posts were from people who wanted a lift, many of them between Reykjavik and Akureyri. So if you’re the one with the car, post your empty seats. It’s for single drives, not whole trips.</li><li><strong>A group, sharing a room.</strong> G Adventures’ <a href="https://www.gadventures.com/trips/best-of-iceland/ELBI/" rel="noopener">Best of Iceland</a> goes around the country in seven days, and nobody in the group has to drive. Come alone and you share with someone of the same sex, with no single supplement. You can pay more for your own room.</li><li><strong>A group, with your own room.</strong> Just You’s <a href="https://www.justyou.co.uk/tours/europe/iceland/icelandic-splendours/" rel="noopener">Icelandic Splendours</a> is five days based in Reykjavik, only for people traveling alone, with no single supplement. It flies from the UK. March 2027 is sold out, and the next date is October 30.</li></ul>
+<p>Getting in a car with someone from a ride board? Ask for their name and the number plate, send both to a friend, and sort out the fuel money before you set off.</p>
 <h2>Start with the car</h2>
 <p>Most of what people come for is along the roads, not in the capital. Try your own numbers in the <a href="../road-trip-gas-split-calculator/">gas split calculator</a>, first with one person and then with three. Then agree on:</p>
 <ul><li>Who’s driving, and that they’re all on the rental contract.</li><li>Which insurance you’re taking. Gravel and wind both damage cars here.</li><li>Bags. Four people and four big suitcases don’t fit in a small car.</li></ul>
@@ -446,6 +453,7 @@ PLANNING = [
 <h2>Meet before you share a car</h2>
 <p>You can’t easily walk away from a car in the middle of nowhere. Have a video call, spend a first night or two in Reykjavik in separate rooms, and go through the <a href="../travel-buddy-safety/">safety checklist</a> before you drive off together.</p>''',
  [('Is Iceland expensive for solo travelers?', 'Yes, mostly because cars and rooms cost nearly the same for one as for two. Sharing a car and cooking some meals makes the biggest difference.'),
+  ('How do I find someone to share a car with in Iceland?', 'For a whole trip, post your dates and route on Roamsquad and have a video call before you book the car. For a single drive, use Samferda, Iceland’s free ride board, where drivers offer seats and passengers ask for lifts.'),
   ('When do F-roads open in Iceland?', 'Between late May and mid-July, depending on the road and the snow. From 2021 to 2025 the road to Landmannalaugar from Sigalda opened between May 23 and June 23, and Sprengisandur between June 21 and July 13. Check umferdin.is before you drive.'),
   ('Do you need a car in Iceland?', 'Not for Reykjavik, where day tours leave daily. For the south coast at your own pace or the ring road, a car is much easier, and cheaper when shared.')],
  ('Got a car booked for Iceland? Or need a seat in one?', 'Find a buddy for Iceland')),
