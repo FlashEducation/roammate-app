@@ -85,8 +85,8 @@
   "published": "2026-12-30"
  },
  "group-trip-names": {
-  "changed": "2027-01-01",
-  "mark": "aa0bccef11634376",
+  "changed": "2027-01-02",
+  "mark": "fda42215b1b5c6f2",
   "published": "2026-12-30"
  },
  "group-trip-packing-list": {
@@ -160,8 +160,8 @@
   "published": "2026-12-30"
  },
  "road-trip-gas-split-calculator": {
-  "changed": "2027-01-01",
-  "mark": "6320ced4a5ba5f3c",
+  "changed": "2027-01-02",
+  "mark": "260bcd3782a33d84",
   "published": "2026-12-30"
  },
  "road-trip-questions": {
@@ -240,19 +240,24 @@
   "published": "2026-12-30"
  },
  "travel-buddy-for-europe": {
-  "changed": "2027-01-01",
-  "mark": "e76a7f05bbd1a7f8",
+  "changed": "2027-01-02",
+  "mark": "0b32642c6923a6fc",
   "published": "2026-12-30"
  },
  "travel-buddy-for-greece": {
-  "changed": "2027-01-01",
-  "mark": "7979d8c3809e267e",
+  "changed": "2027-01-02",
+  "mark": "429116ac633a9219",
   "published": "2026-12-30"
  },
  "travel-buddy-for-iceland": {
   "changed": "2027-01-01",
   "mark": "90157baeba0e7bc0",
   "published": "2026-12-30"
+ },
+ "travel-buddy-for-italy": {
+  "changed": "2027-01-02",
+  "mark": "9dfbe1d44b3cb140",
+  "published": "2027-01-02"
  },
  "travel-buddy-for-japan": {
   "changed": "2027-01-01",
@@ -270,8 +275,8 @@
   "published": "2026-12-30"
  },
  "travel-buddy-for-portugal": {
-  "changed": "2027-01-01",
-  "mark": "52f2597b98f1d9fc",
+  "changed": "2027-01-02",
+  "mark": "d70dcb748beb4f2c",
   "published": "2026-12-30"
  },
  "travel-buddy-for-thailand": {

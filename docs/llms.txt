@@ -64,7 +64,7 @@ The tools on these pages are free and need no account.
 - [Group trip budget template](https://roamsquad.app/group-trip-budget-template/): A free group trip budget template and calculator. See the price per person, download it, and work out the 2027 hotel tax in 22 places.
 - [Split trip costs without the awkward part](https://roamsquad.app/split-trip-costs/): Free trip cost splitter. Add who paid for what and see who owes whom, couples and families included. Use it here or as a spreadsheet for Excel and Google Sheets.
 - [Room split calculator](https://roamsquad.app/room-split-calculator/): Split an Airbnb, vacation rental or hotel fairly between couples and singles. Add your rooms and who’s in each, and see what each person should pay.
-- [Road trip gas split calculator](https://roamsquad.app/road-trip-gas-split-calculator/): Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays and what 26 clubs suggest, or get a free road trip planner.
+- [Road trip gas split calculator](https://roamsquad.app/road-trip-gas-split-calculator/): Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays and what 25 clubs suggest, or get a free road trip planner.
 - [Trip planning checklist](https://roamsquad.app/trip-planning-checklist/): A free trip planning checklist with dates. Enter the day you leave, see what to do by when, then print it, add it to your calendar or open it in Excel or Sheets.
 - [Group trip packing list](https://roamsquad.app/group-trip-packing-list/): A free packing list for a cabin, lake house, beach house, Airbnb or ski trip with friends. See who brings what, print it, or download it for Excel and Google Sheets.
 - [Group trip survey questions](https://roamsquad.app/group-trip-survey-questions/): A free group trip survey. Tick from 16 questions about dates, budget, rooms and pace, share the form with a link, and friends answer without an account.
@@ -79,7 +79,7 @@ The tools on these pages are free and need no account.
 - [Road trip questions](https://roamsquad.app/road-trip-questions/): 104 road trip questions for friends, couples, families and people who’ve just met: easy, funny, deeper. Deal them one at a time or read the whole list.
 - [Road trip games](https://roamsquad.app/road-trip-games/): 30 road trip games for adults, couples, teens and kids that need no equipment, plus 12 free road trip bingo cards to print or play on your phone.
 - [Would you rather: travel edition](https://roamsquad.app/would-you-rather-travel-questions/): 78 would you rather travel questions about places, journeys, food, money and the people you go with, plus 18 for kids. Deal one at a time or read them all.
-- [Group trip names](https://roamsquad.app/group-trip-names/): Funny group trip names for your chat: family, cousins, couples, girls’ and guys’ trips, beach, lake, Vegas, cruise, plus a generator that uses your destination.
+- [Group trip names](https://roamsquad.app/group-trip-names/): Funny trip names and travel group names: short ones, friends, family, girls’ and guys’ trips, beach and Vegas, plus a generator that uses your destination.
 - [Travel captions for your photos](https://roamsquad.app/travel-captions/): 138 original travel captions for Instagram: friends, family, couples, solo trips, city breaks, beaches, mountains and road trips. Tap for one, or see the list.
 - [Group trip ideas](https://roamsquad.app/group-trip-ideas/): Group trip ideas for friends and adults, sorted by budget, length and mood. Plus 20 lodges, huts and houseboats that take a whole group, with the price each.
 - [Travel bucket list](https://roamsquad.app/travel-bucket-list/): Make a travel bucket list for free. Add your own ideas or pick from ours, tick them off, copy or print it. Saved in your browser, with no account needed.
@@ -112,6 +112,7 @@ The tools on these pages are free and need no account.
 - [Find a travel buddy for Morocco](https://roamsquad.app/travel-buddy-for-morocco/): How to find a travel buddy for Morocco: an easy route by train and car, sharing a desert trip, picking a guide, Ramadan dates, and what to agree on first.
 - [Find a travel buddy for Costa Rica](https://roamsquad.app/travel-buddy-for-costa-rica/): How to find a travel buddy for Costa Rica: choosing a coast, sharing a car and driver, rainy season, staying safe in the sea, and what to agree on before you go.
 - [Find a travel buddy for New Zealand](https://roamsquad.app/travel-buddy-for-new-zealand/): How to find a travel buddy for New Zealand: sharing a car or campervan, one island or two, what to ask before you live in a van, and how to go without a car.
+- [Find a travel buddy for Italy](https://roamsquad.app/travel-buddy-for-italy/): Where to find a travel buddy for Italy, a post to copy, an easy train route, what’s cheaper shared, and the 2027 dates for the Venice day fee.
 
 ### Free files
 

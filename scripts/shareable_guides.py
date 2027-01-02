@@ -1,3 +1,4 @@
+import json
 from say import ASK_TOOL
 """Guides built around something to use and pass on. Same shape as more_guides.py."""
 
@@ -90,6 +91,8 @@ $('copy').onclick=copy;$('tool').oninput=show;$('tool').onsubmit=e=>e.preventDef
 
 NAMES = {
     'Funny': ['We Should Do This More Often', 'Someone Has the Tickets, Right?', 'Lost but Making Good Time', 'The Group Chat Finally Happened', 'Who Booked This?', 'Ten Minutes Away (We’re Not)', 'Sorry, I Was in the Shower', 'Budget Airline Survivors', 'Carry-On Only', 'Snacks Before Sights', 'Adults, Allegedly', 'No Refunds', 'Group Decision Pending', 'It Was Cheaper in March'],
+    'Short, one or two words': ['Wanderlost', 'Jet Lagged', 'Gate Changed', 'Mostly Lost', 'Bag Drop', 'Aisle Be There', 'Plane Crazy', 'Loose Itinerary', 'Overpacked', 'Hangry Abroad', 'Delayed Again', 'Map Quitters', 'Roam Alone-ish', 'Tripod'],
+    'Friends': ['It Left the Group Chat', 'Five Opinions, One Car', 'Friends With Baggage', 'Who Invited the Spreadsheet?', 'Still Waiting on Dave', 'Trip Happens', 'We Said Yes by Accident', 'Same Friends, New Airport'],
     'Beach': ['Vitamin Sea Committee', 'Sand in Everything', 'High Tide, Low Effort', 'SPF 50 and Friends', 'The Salty Ones', 'Out of Office, In the Water', 'Shell Company', 'Tan Lines and Deadlines'],
     'Road trip': ['Are We There Yet?', 'Shotgun Was Taken', 'One More Gas Station', 'The Aux Cord Dispute', 'Wrong Turn Club', 'Windows Down', 'Miles and Miles of Snacks', 'Recalculating'],
     'Hiking and camping': ['It’s Just Over This Ridge', 'Blister Sisters and Misters', 'Peak Performance', 'Tents Situation', 'Trail Mixed Emotions', 'False Summit Society', 'Happy Campers, Mostly', 'Switchback Street Boys'],
@@ -107,7 +110,7 @@ NAMES = {
     'Bachelorette': ['Last Fling, Good Shoes', 'Bride and Seek', 'The Veil Dwellers', 'She Said Yes, We Said Go', 'Maids of Dishonor', 'Something Borrowed: Money', 'Till Brunch Do Us Part', 'Vows and Views'],
     'Cruise': ['Ship Happens', 'Buffet Before Bed', 'Deck of Friends', 'Which Way Is Our Cabin?', 'Knot Working', 'Seas the Buffet', 'Overboard, Under Budget', 'Port and Starboard Only'],
     'City break': ['20,000 Steps Later', 'One More Museum', 'Lost Near the Station', 'Coffee, Walk, Repeat', 'It’s a Short Walk', 'Tiny Hotel, Big Plans', 'The Wrong Metro', 'Window Seat Society'],
-    'With your destination': ['{place} or Bust', 'Meet Me in {place}', '{place} Has No Idea', 'Ready for {place}, Packed Nothing', 'Out of Office, In {place}', 'The {place} Situation'],
+    'With your destination': ['{place} or Bust', 'Meet Me in {place}', '{place} Has No Idea', 'Ready for {place}, Packed Nothing', 'Out of Office, In {place}', 'The {place} Situation', '{place}, Eventually', 'Lost in {place}', 'The {place} Committee', '{place} on a Budget'],
 }
 NAME_COUNT = sum(map(len, NAMES.values()))
 NAME_LISTS = ''.join(f'<h3>{k}</h3><ul class="names" data-kind="{k}">' + ''.join(f'<li>{n.replace("{place}", "Lisbon")}</li>' for n in v) + '</ul>' for k, v in NAMES.items())
@@ -119,7 +122,7 @@ NAMER = '''
 </form>
 <script>
 addEventListener('DOMContentLoaded',()=>{
-const $=i=>document.getElementById(i),own=['{place} or Bust','Meet Me in {place}','{place} Has No Idea','Ready for {place}, Packed Nothing','Out of Office, In {place}','The {place} Situation'];
+const $=i=>document.getElementById(i),own=''' + json.dumps(NAMES['With your destination']) + ''';
 const lists=[...document.querySelectorAll('.names')],last=lists.find(l=>l.dataset.kind==='With your destination');let now='';
 const fill=()=>{const p=$('place').value.trim()||'Lisbon';[...last.children].forEach((l,i)=>l.textContent=own[i].split('{place}').join(p))};
 const pick=()=>{fill();const k=$('kind').value,all=lists.filter(l=>k==='Any'||l.dataset.kind===k).flatMap(l=>[...l.children].map(x=>x.textContent)).filter(x=>x!==now);now=all[Math.floor(Math.random()*all.length)];$('out').replaceChildren(Object.assign(document.createElement('strong'),{className:'big',textContent:now}));$('said').textContent=''};
@@ -154,7 +157,7 @@ SHAREABLE = [
 
 ('road-trip-gas-split-calculator', 'Gas Split Calculator for Road Trips and Carpools', 'Road trip gas split calculator',
  'Distance, fuel and people in. What each person owes out.',
- 'Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays and what 26 clubs suggest, or get a free road trip planner.',
+ 'Split gas on a road trip or carpool, by gas price or by a rate per mile. See what each person pays and what 25 clubs suggest, or get a free road trip planner.',
  'canal', '''
 <p class="lead">Put in the drive and the car, and get what each person owes. It works in miles or kilometers. The prices are only examples, so use what your pump says.</p>''' + GAS + '''
 <p><strong>More than one day of driving?</strong> <a href="../files/road-trip-planner.xlsx" download>Get the road trip planner for Excel and Google Sheets</a>. Type in each leg, and it works out the hours, the gas and the rooms, for everyone and for each of you.</p>
@@ -163,7 +166,7 @@ SHAREABLE = [
 <h2>How much for wear on the car?</h2>
 <p>Outdoor clubs have been working this out for years, because they carpool every weekend. The <a href="https://www.wasatchmountainclub.org/carpool-rates-and-guidelines" rel="noopener">Wasatch Mountain Club</a> in Utah suggests 15 to 20 cents a mile on the highway, plus the fuel, split by everyone in the car. On rougher roads it suggests more. To use that, put 0.15 in the wear box.</p>
 <p>The driver’s own share of it isn’t money anyone hands over. It’s what the drive costs them. Whatever you choose, say it before you leave, not at the last gas stop.</p>
-<h2>What 26 outdoor clubs suggest</h2>
+<h2>What 25 outdoor clubs suggest</h2>
 <p>There are two ways to do it. Some clubs set a rate for the car and everyone in it splits the total, the driver too. Others have each passenger pay a small amount per mile, so the driver gets more when the car is full.</p>
 <h3>US and Canada</h3>
 <table><thead><tr><th scope="col">Club</th><th scope="col">What it suggests</th></tr></thead><tbody>
@@ -197,7 +200,6 @@ SHAREABLE = [
 <tr><th scope="row"><a href="https://www.eastwood-ramblers.org.uk/about-eastwood/car-sharing.html" rel="noopener">Eastwood Ramblers</a></th><td>40p a mile for each car, and the total is split by everyone on the walk</td></tr>
 <tr><th scope="row"><a href="https://next.ramblers-oxon.org.uk/patrick/walks-guidance/105-car-sharing.html" rel="noopener">Oxfordshire Ramblers</a></th><td>10p a mile from anyone getting a lift</td></tr>
 <tr><th scope="row"><a href="https://www.plymouthramblers.org.uk/about-our-walks/car-share.html" rel="noopener">Plymouth Ramblers</a></th><td>35p a mile for the car, plus parking, ferries and tolls, split by everyone in it</td></tr>
-<tr><th scope="row"><a href="https://richmondshireramblers.org.uk/about-us/frequently-asked-questions.html" rel="noopener">Richmondshire Ramblers</a></th><td>25p a mile for the car, plus parking, split by everyone in it</td></tr>
 <tr><th scope="row"><a href="https://harrogateramblingclub.org.uk/walk-information/" rel="noopener">Harrogate Rambling Club</a></th><td>30p a mile for the car, split by everyone in it</td></tr>
 </tbody></table>
 <p>From their own pages, December 31, 2026. Most of them say it’s voluntary. The calculator does both kinds: choose “One rate for the car” or “A rate each passenger pays”.</p>
@@ -223,11 +225,11 @@ SHAREABLE = [
   ('How do I work out gas cost per person?', 'Divide the distance by your MPG, multiply by the price of a gallon, then divide by the number of people paying.')],
  ('Got a spare seat? Fill it and everyone pays less.', 'Post your road trip free')),
 
-('group-trip-names', f'{NAME_COUNT} Funny Group Trip Names for Your Travel Group Chat', 'Group trip names',
+('group-trip-names', f'{NAME_COUNT} Funny Trip Names for Your Travel Group Chat', 'Group trip names',
  'Funny names for the group chat, by kind of trip, with a generator.',
- 'Funny group trip names for your chat: family, cousins, couples, girls’ and guys’ trips, beach, lake, Vegas, cruise, plus a generator that uses your destination.',
+ 'Funny trip names and travel group names: short ones, friends, family, girls’ and guys’ trips, beach and Vegas, plus a generator that uses your destination.',
  'sunset', '''
-<p class="lead">A trip isn’t real until the group chat has a name. Type in where you’re going and keep pressing until somebody laughs.</p>''' + NAMER + '''
+<p class="lead">A trip isn’t real until the group chat has a name. Here are ''' + str(NAME_COUNT) + ''' funny trip names, short ones included. Type in where you’re going and keep pressing until somebody laughs.</p>''' + NAMER + '''
 <h2>Every name, by kind of trip</h2>''' + NAME_LISTS + '''
 <h2>How to come up with your own</h2>
 <ul><li>Use the thing that already went wrong. It’ll be funnier in ten years than any pun.</li><li>Use the one friend who’s always late. They know.</li><li>Keep it under about 25 letters, or your phone will cut it off.</li></ul>
