@@ -329,12 +329,15 @@ MORE = [
  ('Meet people heading to the same place, before you get there.', 'Find people going free')),
 
 ('travel-buddy-for-japan', 'Find a Travel Buddy for Japan, and 2027 Cherry Blossom Dates', 'Find a travel buddy for Japan',
- 'Agree on pace and budget, plan the trains, and leave room to split up.',
- 'Looking for a travel buddy for Japan? See the 2027 cherry blossom forecast for six cities, a simple first route, train and luggage tips, and what to agree on first.',
+ 'Where to look, what to agree on, and when the cherry blossom is due.',
+ 'Where to find a travel buddy for Japan, a post to copy, the 2027 cherry blossom forecast for six cities, a simple first route, and what to agree on first.',
  'lake', '''
 <p class="lead">Japan is one of the easiest countries to travel alone and one of the best to share: more dishes on the table, someone to read the platform signs with, and a friend for the karaoke room.</p>
 <h2>Four things to agree on first</h2>
 <ul><li><strong>Pace.</strong> Days here run on walking. Say honestly whether you mean 10,000 steps or 30,000.</li><li><strong>Food.</strong> Is it convenience-store breakfasts and one special dinner, or a reservation every night?</li><li><strong>Rooms.</strong> Budget hotel rooms are often very small. Two people with two suitcases may be happier in two singles.</li><li><strong>Interests.</strong> Temples, food, anime, hiking or trains. You only need one or two in common if you’re happy to split up.</li></ul>
+<h2 id="who">Where to find someone going to Japan</h2>
+<ul><li><strong>Roamsquad.</strong> <a href="../">Put in Japan and your dates</a>. It’s free, and you only talk once you’ve both said yes.</li><li><strong>Kanpai’s <a href="https://www.kanpai-japan.com/isshoni-travel-companions" rel="noopener">Isshoni board</a>.</strong> It’s only for Japan, and you can search by month, age and gender. On January 1, 2027, the newest posts were for this winter. Plenty of people only want company for a day or two. Replies are public and some are spam, so don’t post your phone number, and don’t click links from strangers.</li><li><strong>A group, sharing a room.</strong> G Adventures’ <a href="https://www.gadventures.com/trips/solo-ish-japan/AJTS/" rel="noopener">Solo-ish Japan</a> takes 11 days from Tokyo to Osaka, with a night in a temple. You share with someone of the same sex, with no single supplement.</li><li><strong>A group, with your own room.</strong> Distant Journeys’ <a href="https://www.distantjourneys.co.uk/japan-tours/treasures-of-japan-tour/" rel="noopener">Treasures of Japan</a> is 16 days, only for people traveling alone, with no single supplement and 19 people at most. It flies from the UK.</li></ul>
+<p>Only want company for an afternoon? <a href="https://www.japan.travel/en/sg/guide/free-english-tours-japan/" rel="noopener">Volunteer guides</a> in many cities show visitors around for free. You chip in for their transport, entry and meals, and usually book one to two weeks ahead.</p>
 <h2>A simple first route</h2>
 <p>With ten to fourteen days, many first-timers go Tokyo, then Kyoto, then Osaka, with one quieter stop between, such as Hakone or Kanazawa. It’s easy to join for part of it. A buddy can meet you in Kyoto and leave from Osaka.</p>
 <h2>Travel light, or plan for the big bag</h2>
@@ -359,18 +362,20 @@ MORE = [
  [('Is Japan safe for solo female travelers?', 'Yes, it’s one of the easier places to travel alone as a woman. The British government says sexual assault is rare but can happen, and warns about touching on crowded commuter trains. Use the women-only cars at rush hour and avoid bars whose staff stop you in the street.'),
   ('When is cherry blossom season in Japan in 2027?', 'The first forecast, from December 17, 2026, has full bloom around March 27 in Tokyo, March 31 in Osaka and April 1 in Kyoto. Sapporo is around April 23. The Japan Meteorological Corporation updates it through the winter.'),
   ('Is Japan good for solo travelers?', 'Yes. Public transport is excellent and eating alone is completely normal. A buddy mostly adds shared dishes, shared rooms and company in the evenings.'),
-  ('How do I find someone to travel to Japan with?', 'Fix your dates, a rough route and a daily budget, then look for people with the same weeks. Try a video call, and start with a few days together before you commit to the whole trip.')],
+  ('How do I find someone to travel to Japan with?', 'Fix your dates, a rough route and a daily budget. Then look on Roamsquad, or on Kanpai’s Isshoni board, which is only for Japan. Have a video call, and try a few days together before you commit to the whole trip.')],
  ('Going to Japan? Post your dates and see who wants to come.', 'Find a buddy for Japan')),
 
 ('travel-buddy-for-thailand', 'Find a Travel Buddy for Thailand: Islands, Seasons, Safety', 'Find a travel buddy for Thailand',
- 'Pick the right coast for your month, then find someone with the same plan.',
- 'Looking for a travel buddy for Thailand? Which coast suits your dates, a two-week route, the new 30-day limit, the arrival card, and staying safe.',
+ 'Where to look, and which coast suits your month.',
+ 'Where to find a travel buddy for Thailand, a post to copy, which coast suits your dates, a two-week route, the new 30-day limit, and staying safe.',
  'sunset', '''
 <p class="lead">Thailand is where a lot of people travel alone for the first time, and few stay alone for long. The trick is finding someone who wants the same Thailand: temples and night markets, quiet islands, or the full moon.</p>
 <h2>Match your month to a coast</h2>
 <p>The two sides of the south get their heaviest rain at different times. As a rough guide:</p>
 <ul><li><strong>Andaman side</strong> (Phuket, Krabi, Koh Lanta): usually driest from about November to April.</li><li><strong>Gulf side</strong> (Koh Samui, Koh Phangan, Koh Tao): often wettest from about October to December.</li></ul>
 <p>Around April 13 to 15 the whole country has a water fight for Songkran, the Thai New Year. It’s wonderful, and buses and rooms sell out. Weather varies from year to year, and some boats and hotels close in the wet months. Settle this with your buddy before anyone books an island.</p>
+<h2 id="who">Where to find someone going to Thailand</h2>
+<ul><li><strong>Roamsquad.</strong> <a href="../">Put in Thailand and your dates</a>. It’s free, and you only talk once you’ve both said yes.</li><li><strong>Your hostel’s chat, before you land.</strong> Book a bed through Hostelworld and its app <a href="https://www.hostelworld.com/blog/app-features/" rel="noopener">adds you to a group chat</a> for that hostel, and one for the whole city. Ask who’s taking the same night train.</li><li><strong>A dive course on Koh Tao.</strong> Three days or so in the same small group, and then you all know somebody on the island. Big Blue has <a href="https://www.bigbluediving.com/diving-courses/beginner/open-water-diver/" rel="noopener">no more than four students to an instructor</a>, and cheap dorm beds for people on the course. Already certified? Here’s <a href="../find-a-dive-buddy/">how to find a dive buddy</a>.</li><li><strong>A hostel trip, if you’re 18 to 29.</strong> TruTravels’ <a href="https://www.trutravels.com/travel-styles/essentials" rel="noopener">Essentials trip</a> goes from Bangkok to Phuket in ten days, usually in dorms. It says most people join alone.</li><li><strong>A group of any age over 18.</strong> G Adventures’ <a href="https://www.gadventures.com/trips/solo-ish-thailand/ATCK/" rel="noopener">Solo-ish Thailand</a> takes 12 days from Chiang Mai to Phuket. You share with someone of the same sex, with no single supplement.</li></ul>
 <h2>A two-week route that’s easy to share</h2>
 <p>Bangkok for three nights, Chiang Mai for four, then one or two islands for a week. People often join for just the north or just the islands, so say which half you’re looking for company on. Here’s <a href="../find-a-backpacking-buddy/">how to find a backpacking buddy</a> for one leg.</p>
 ''' + SHARE('thailand') + '''<h2>What to agree on</h2>
@@ -392,6 +397,7 @@ MORE = [
 <ul><li><strong>Going to a full moon party?</strong> Go with people, and leave with them.</li><li><strong>Arrange your ride home before you go out,</strong> so you never have to accept a lift.</li><li><strong>Keep your drink with you,</strong> and expect bar drinks to be strong.</li><li><strong>Pick a women’s dorm or a small guesthouse</strong> for the first nights. Somebody there will be going where you’re going.</li></ul>''',
  [('Is Thailand safe for solo female travelers?', 'For most women, yes, and it’s a popular first solo trip. The British government says assaults are most common at full moon parties and near bars late at night. Go with people, plan your ride home first and keep your drink in sight.'),
   ('Is Thailand good for a first solo trip?', 'It’s one of the most popular choices: well-worn routes, lots of places to stay at every budget and plenty of other travelers. Take the usual care with money, drinks and scooters.'),
+  ('How do I find someone to travel to Thailand with?', 'Pick your weeks and your coast, then look on Roamsquad or in the chat for your first hostel. A dive course on Koh Tao or a group trip from Bangkok or Chiang Mai works too, because most people there are also meeting for the first time.'),
   ('How long do I need in Thailand?', 'Two weeks is comfortable for Bangkok, the north and one or two islands. With one week, choose either the north or the islands.')],
  ('Say which weeks and which coast, and find someone on the same plan.', 'Find a buddy for Thailand')),
 
