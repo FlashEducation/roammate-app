@@ -36,10 +36,12 @@ COUNTRY = [
  ('Naxos in June? Say which islands, and find someone who agrees.', 'Find a buddy for Greece')),
 
 ('travel-buddy-for-new-zealand', 'Find a Travel Buddy for New Zealand: Split the Campervan', 'Find a travel buddy for New Zealand',
- 'Going without a car? Or got a campervan and an empty seat? Start here.',
- 'How to find a travel buddy for New Zealand: sharing a car or campervan, one island or two, what to ask before you live in a van, and how to go without a car.',
+ 'Where to find someone to share the drive, the van or the walk.',
+ 'Where to find a travel buddy for New Zealand, a post to copy, what to ask before you share a campervan, and how to meet people without a car.',
  'mountains', f'''
 <p class="lead">New Zealand is a beautiful place to be alone and an expensive place to drive alone. One campervan, one tank, one ferry ticket for the car. All of it gets better divided by two.</p>
+<h2 id="who">Where to find someone going to New Zealand</h2>
+<ul><li><strong>Roamsquad.</strong> <a href="../">Put in New Zealand and your dates</a>. It’s free, and you only talk once you’ve both said yes. Say which island, and whether you have a car, want one or won’t drive.</li><li><strong>A hop-on hop-off bus.</strong> <a href="https://www.kiwiexperience.com/hop-on-hop-off-bus-passes/why-hop-on-hop-off" rel="noopener">Kiwi Experience</a> says <a href="https://www.kiwiexperience.com/blog/solo-travel" rel="noopener">more than half of its passengers travel alone</a>. Get off where you like and catch a later bus, for up to 12 months. Book your buses ahead from December to March. From May to September there are fewer of them.</li><li><strong>A group where everyone came alone.</strong> G Adventures’ <a href="https://www.gadventures.com/trips/solo-ish-new-zealand/ONRQ/" rel="noopener">Solo-ish New Zealand</a> takes 14 days from Auckland to Queenstown. It’s for anyone 18 or over. You share with someone of the same sex, with no single supplement, or pay more for your own room.</li><li><strong>A local hiking club, for a day.</strong> New Zealanders call it tramping. Clubs near <a href="https://www.nstc.org.nz/Upcoming-Tramps" rel="noopener">Auckland</a>, <a href="https://www.ttc.org.nz/TTC/Activities" rel="noopener">Wellington</a> and <a href="https://otmc.co.nz/daytrips.html" rel="noopener">Dunedin</a> let people who aren’t members join walks. Contact the trip’s leader first, and be honest about how far you usually walk.</li></ul>
 <h2>One island or two?</h2>
 <ul><li><strong>Ten days or less:</strong> pick one. The South Island has the big mountains and long empty roads. The North has volcanoes, hot pools, beaches and more towns.</li><li><strong>Three weeks:</strong> both, with a day for the ferry between them.</li></ul>
 <p>Roads are narrow and winding, so days take longer than the map says. If you’re new to driving on the left, make the first day short.</p>
@@ -57,6 +59,7 @@ COUNTRY = [
 <h2>Meet before you share a van</h2>
 <p>Spend two nights in the same town in your own rooms, then hire the car for three days, not three weeks. Don’t leave bags on show in a parked car or van, because thieves look for them. And read the <a href="../travel-buddy-safety/">safety checklist</a>.</p>''',
  [('Can you travel New Zealand without a car?', 'Yes. Buses link the main towns, and tours or shared cars cover places like Milford Sound. It takes more planning, and sharing a rental for a few days fills the gaps.'),
+  ('How do I find someone to share a campervan with in New Zealand?', 'Post your dates, your island and your budget on Roamsquad, and say whether the van is booked yet. Have a video call and agree who sleeps where. Then meet in town, and hire a car together for three days before you commit to weeks in a van.'),
   ('Is New Zealand good for solo travel?', 'Yes. There’s a well-worn hostel route and plenty of people traveling alone. The main drawback is the cost of a car or van for one, which is why many people share.')],
  ('Got a van with a spare bunk? Or need a seat in one?', 'Find a buddy for New Zealand')),
 
